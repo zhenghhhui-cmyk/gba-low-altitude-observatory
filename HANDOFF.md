@@ -55,17 +55,19 @@ pnpm dev
 
 ## Current GitHub and Netlify state
 
-- Local branch: `main`; latest local commit before this handoff: `e74b86d Record public Netlify access verification`.
+- Local branch: `main`; latest local commit before this account handoff update: `66ade62 Add project handoff notes`.
 - Local `origin`: `https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory.git`.
 - Remote repository exists and is public, but the `main` branch is empty. No code has been pushed yet.
-- GitHub connector login is `Nansonyeung`; GitHub API reports repository permission `push=false`. The local GitHub CLI web-auth attempt failed because `https://github.com/login/device/code` timed out, and `git push` failed with a connection reset.
+- User's explicit account instruction: use the user's `zhenghhhui` GitHub account directly; do not connect or grant repository access to `Nansonyeung`.
+- The GitHub connector previously available in this chat was authenticated as `Nansonyeung` and reported `push=false`; do not use that connection for repository changes. The repository owner in the current remote URL is `zhenghhhui-cmyk`, so verify that the signed-in `zhenghhhui` account is the owner or has write access before pushing.
+- A local GitHub CLI web-auth attempt failed because `https://github.com/login/device/code` timed out, and a previous `git push` failed with a connection reset. No GitHub access token is stored in this project.
 - Netlify URL: `https://gba-low-altitude-observatory.netlify.app`; site ID `4023e5a4-e1db-462f-99b1-82bd5f8572ec`; successful manual production deploy ID `6b1aba898dda5988c6e923ae`.
 - The Netlify site is public and serves correctly, but Netlify's site list still reports `repo_url: null`. It is not linked to GitHub, so automatic deploys are not enabled.
 
 ## Remaining work
 
-1. Obtain write access to `zhenghhhui-cmyk/gba-low-altitude-observatory` through the repository-owning GitHub account or another explicitly authorized credential route. Do not ask the user to paste a personal access token into chat.
-2. Push local `main` (including this handoff commit once created) to the empty remote. Confirm the remote branch head and files.
+1. Use the user's already logged-in `zhenghhhui` GitHub session or reconnect the GitHub integration as `zhenghhhui`; do not use or invite `Nansonyeung`. Verify the account can write to `zhenghhhui-cmyk/gba-low-altitude-observatory`. Do not ask the user to paste a personal access token into chat.
+2. Push local `main` (including the handoff/account-instruction updates) to the empty remote. Confirm the remote branch head and files.
 3. Connect the existing Netlify project to the GitHub repository, using `pnpm build` and `dist` from `netlify.toml`.
 4. Trigger and verify a Git-connected production deploy; confirm SPA refresh, aggregate JSON, and public visibility afterward.
 5. Update `reports/TEST_REPORT.md`, `docs/DEPLOYMENT.md`, and README with the final GitHub commit, Netlify link and deployment URL.
