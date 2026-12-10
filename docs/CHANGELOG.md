@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2 — 2026-12-11
+
+- Integrated the nine-city administrative boundaries exported from Tianditu (EPSG:4490 / CGCS2000) and supplied by the research team. New builder `scripts/build_maps.py` merges the nine per-city files, checks the `gb` code against each city, computes spherical area and an area-weighted centroid, and cross-checks the result against published municipal land areas (max deviation 4.5%, Zhuhai).
+- Added the published payload under `public/maps/`: `gba-nine-cities.geojson` (52 KB), `city_geometry.json` and `sources.json` (provider, acquisition route, CRS, licence, area check).
+- Spatial page now renders a real choropleth: metric switch between record counts, records per 100 km² and current-active share; hover read-out; click-through to the city page with filters preserved. The province outline is intentionally not published, so the nine cities keep the full canvas.
+- Added city-scale spatial analysis: total area, regional density, density leader, enterprise barycentre, CR3 concentration and HHI, year-by-year barycentre displacement, plus area, density and distance-to-centre columns in the comparison matrix.
+- Replaced the "boundary pending" placeholder and limitation text; methodology page now carries a boundary provenance card with a per-city area reconciliation table and marks the check as passed.
+- Added `tests/test_build_maps.py` (geometry maths plus published-payload consistency); 11 tests pass.
+
 ## 0.1.1 — 2026-12-10
 
 - Published the code base to the public repository `zhenghhhui-cmyk/gba-low-altitude-observatory` (`main` at `f20cfa1`, 6 commits, 59 files). Local history author/committer identity normalized to `zhenghhhui-cmyk`; no force push, because the remote branch had been empty.

@@ -13,6 +13,6 @@
   "enterpriseListPublic": false,
   "taxonomyAssignmentsAvailable": false,
   "officialSizeClassificationAvailable": false,
-  "mapBoundaryAvailable": false,
+  "mapBoundaryAvailable": true,
   "evidenceLabel": "候选企业数据库记录（当前数据库是否低空经济企业字段在本次表中为统一单值；尚无逐家业务证据核验表）"
 }

@@ -1,8 +1,8 @@
 # Handoff: GBA Low-Altitude Economy Observatory
 
-Updated: 2026-12-10 (after the GitHub push)
+Updated: 2026-12-11 (after the boundary integration)
 
-This document describes the state of the project and the single remaining integration step.
+This document describes the current state of the project.
 
 ## Project and source
 
@@ -15,7 +15,10 @@ This document describes the state of the project and the single remaining integr
 
 - React + TypeScript + Vite + React Router + Apache ECharts frontend.
 - Seven sections: Home, Evolution, Spatial, Industry, Cities, Enterprises, Methodology. City detail routes use `/cities/:city`.
-- Python ETL and validation: `scripts/build_data.py`, `scripts/validate_data.py`.
+- Python ETL and validation: `scripts/build_data.py`, `scripts/validate_data.py`, `scripts/build_maps.py` (boundary merge, area/centroid computation, area cross-check).
+- Boundary payload in `public/maps/`: `gba-nine-cities.geojson`, `city_geometry.json`, `sources.json`.
+- Spatial page: ECharts choropleth with a record-count / density / active-share switch, hover read-out, click-through to city pages, enterprise barycentre and yearly displacement, plus area / density / distance columns in the city matrix.
+- Methodology page: boundary provenance card with a per-city area reconciliation table.
 - Public aggregate JSON under `public/data/`; private local enterprise preview under `.local-data/enterprise_master.json`.
 - Local enterprise preview supports search, filters, pagination, sorting, safe-field detail and CSV export. Public enterprise-list release remains disabled.
 - Shared filters persist in URL parameters; default window 2000–2025.
@@ -31,13 +34,16 @@ This document describes the state of the project and the single remaining integr
 - 398 registered-capital values could not be parsed under the supported explicit-unit rules.
 - Existing research labels for the national low-altitude taxonomy (4 major, 23 middle, 65 minor classes), 36 core minor classes and 20/20/25 upstream/midstream/downstream classes are loaded. The enterprise-to-minor-category association file is missing, so low-altitude category, core/non-core and chain counts are `null`/pending, not zero.
 - The source lacks headcount, operating revenue, total assets and official enterprise-size labels. Official size classification is undetermined; capital is not used as a substitute.
-- No reliable nine-city GeoJSON was found. The Spatial page uses real city rankings/comparisons rather than approximate boundaries.
+- Boundary layer: nine-city administrative vector from Tianditu, EPSG:4490 / CGCS2000, supplied by the research team on 2026-12-11 in `D:\huihui\Documents\低空经济产业研究\低空数据库\边界文件`. Geometric area totals 54,724.6 km²; per-city deviation from published land area runs −4.5% (Zhuhai) to +0.6% (Zhaoqing). The province outline exists in the source but is not published on purpose.
+- Enterprises carry a registered city only; the map assigns them to city centroids, so density and barycentre are city-scale measures, not park-level locations.
 - The source low-altitude flag is uniform across the workbook. The observed database is a candidate sample, not a verified census.
 
 ## Validation already run
 
 - `scripts/validate_data.py`: passed; nine-city and annual totals reconcile; public JSON is aggregate-only.
-- `tsc -b` and Vite production build: passed. ECharts chunk is 578.20 kB minified / 195.76 kB gzip (Vite 500 kB advisory only); main chunk 269.15 kB / 86.30 kB gzip.
+- `tsc -b` and Vite production build: passed. The Spatial route carries its own 85.74 kB chunk (29.32 kB gzip) holding `MapChart` and the geo modules, so the map costs nothing on other routes.
+- 11 unit tests pass, including the new geometry-maths and published-boundary-consistency tests in `tests/test_build_maps.py`.
+- Rendered verification in the in-app browser against `vite preview`: the choropleth colours correctly for all three metrics, the metric switch works, clicking Shenzhen navigates to `/cities/深圳市` while preserving the query string, the barycentre curve and the matrix render, and the methodology provenance table lists all nine cities.
 - Local HTTP smoke checks earlier covered all primary routes and `/cities/深圳市`.
 - Anonymous production checks after the access-control fix: `/`, `/evolution`, `/spatial`, `/industry`, `/cities`, `/cities/深圳市`, `/enterprises`, `/methodology`, `/data/overview.json` all return HTTP 200.
 - Live entry bundle `assets/index-Cujzdiz7.js` matches the current local build, so the deployed site equals the pushed code.
@@ -45,6 +51,7 @@ This document describes the state of the project and the single remaining integr
 Re-run locally:
 
 ```powershell
+python scripts/build_maps.py --source "D:\huihui\Documents\低空经济产业研究\低空数据库\边界文件"
 python scripts/validate_data.py
 python -m unittest discover -s tests -v
 pnpm build
@@ -74,8 +81,11 @@ Note: the unit tests import `numpy`; install `requirements.txt` first in whichev
 
 None required. Continuous deployment is live: pushing `main` builds and publishes automatically.
 
+Open data question: the enterprise-to-minor-category association file is still missing, so low-altitude class, core/non-core and chain counts stay pending. The boundary work does not change that.
+
 Optional cleanups:
 
 - Delete the local `backup-pre-identity` branch and `refs/original/` once the pushed history is confirmed good.
 - Consider pinning `packageManager` in `package.json` if a future Netlify build image ships a pnpm version incompatible with `pnpm-lock.yaml` (lockfileVersion 9.0). Current builds pass without it.
 - Keep the enterprise-list publication gate closed until the association file and field review exist.
+- If the boundary source ever changes (different provider or vintage), re-run `build_maps.py` and re-check the area table on the methodology page; `sources.json` must be updated in the same commit.

@@ -8,7 +8,7 @@
 - 九市统计合计与 26 个注册年份合计均为 15,742，数据校验已通过。
 - 已沿用既有国标分类目录（4 大类、23 中类、65 小类）、核心产业标记及上中下游 20/20/25 个小类映射。当前九市企业与这些小类的关联明细尚未接入，因此对应企业数显示“待接入”。
 - 当前源数据不含从业人数、营业收入、资产总额或正式企业划型结果，官方大中小微规模无法判定；注册资本只用于资本结构分析。
-- 未找到可靠的九市行政边界 GeoJSON，空间页面使用真实城市统计与排名，不绘制示意边界。
+- 九市行政边界已接入：底图为天地图·国家地理信息公共服务平台导出的九市矢量（EPSG:4490），几何面积合计 54,724.6 km²，逐市与公开陆地面积偏差在 −4.5%～+0.6% 之间。空间页面据此提供分级设色地图、密度与重心分析。
 - 网站统计描述的是当前候选数据库中可观察到的记录，不代表经逐户核验的完整低空经济企业普查。
 
 更多来源审计、数据字段、统计口径和限制见 [数据源审计](docs/DATA_SOURCE_AUDIT.md)、[数据结构](docs/DATA_SCHEMA.md) 和 [研究方法](docs/METHODOLOGY.md)。
@@ -28,6 +28,8 @@ python -m pip install -r requirements.txt
 python scripts/build_data.py `
   --source "D:\huihui\Documents\低空经济产业研究\低空数据库\广东珠三角九市-低空经济企业数据库1966-2025年.xlsx" `
   --taxonomy-workbook "D:\huihui\Documents\低空经济产业研究\低空数据库\企业总体特征分析\02_统计结果\企业总体特征统计结果.xlsx"
+python scripts/build_maps.py `
+  --source "D:\huihui\Documents\低空经济产业研究\低空数据库\边界文件"
 python scripts/validate_data.py
 python -m unittest discover -s tests -v
 
@@ -40,12 +42,23 @@ pnpm dev
 
 ```powershell
 python scripts/build_data.py --source "<本机九市企业数据库路径>" --taxonomy-workbook "<本机既有分类统计文件路径>"
+python scripts/build_maps.py --source "<本机边界文件目录>"
 python scripts/validate_data.py
 python -m unittest discover -s tests -v
 pnpm build
 ```
 
 校验报告位于 `reports/data_quality_report.md` 和 `public/data/data_quality_report.json`。硬性校验失败时，数据脚本以非零状态退出并保留上一版汇总文件。请按[部署与更新说明](docs/DEPLOYMENT.md)复核公开字段后再发布。
+
+## 空间边界数据
+
+边界脚本 `scripts/build_maps.py` 读取研究团队从天地图下载的九市边界 GeoJSON，做四件事：按 `name` 与站点 `CITIES` 逐一对齐（缺一个市直接失败）、按 `gb` 字段校验行政区划代码、按球面公式计算面积与面积加权质心、与各市公开陆地面积交叉校验（容差 10%，实测偏差 −4.5%～+0.6%）。产物写入 `public/maps/`：
+
+- `gba-nine-cities.geojson`：九个市的多边形，`properties` 为 `name` / `adcode` / `areaKm2`。
+- `city_geometry.json`：逐市面积、质心、包围盒、多边形片数，以及校验结果 `checks`。
+- `sources.json`：提供方、获取方式、坐标系、许可与面积校验结论，供研究方法页直接引用。
+
+企业只按登记城市归属到市级质心，不做地址级地理编码；因此空间页面呈现城市尺度格局，不定位园区或具体点位。省界轮廓数据默认不发布（`--with-province` 可开启），因为九市本身已构成研究区，叠加全省轮廓会把九市压缩到画布中部。
 
 ## 隐私与发布门槛
 

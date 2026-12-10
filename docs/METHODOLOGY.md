@@ -25,4 +25,10 @@ Core and non-core groups can overlap where one entity has multiple minor-categor
 
 ## Space
 
-No reliable nine-city GeoJSON boundary file was supplied or found in the source directory. The Spatial page uses measured city counts, rankings, shares, and city links. It does not draw approximate administrative boundaries.
+The boundary layer is the nine-city administrative vector exported from Tianditu (national geographic information public service platform), EPSG:4490 / CGCS2000, supplied by the research team on 2026-12-11 and merged by `scripts/build_maps.py`.
+
+- **Coverage check.** A missing city file aborts the build; every feature name must match the site's city list and every `gb` value must match the expected adcode.
+- **Area check.** Areas are computed on the WGS84 sphere and compared with published municipal land areas. Deviations run from −4.5% (Zhuhai, where offshore islands and coastal water accounting differ) to +0.6% (Zhaoqing); the nine-city sum is −0.8%. The geometry is not adjusted to force agreement.
+- **Assignment.** Enterprises keep their registered city only. The map colours a city by its count, its records per 100 km², or its current-active share, and the enterprise barycentre is the count-weighted mean of city centroids. No address-level geocoding is performed, so a dark patch means a city with many registered enterprises, not a specific park.
+- **Barycentre drift.** The yearly displacement series measures the great-circle distance between a year's barycentre and the first observed year's barycentre. A falling line means the barycentre moved back toward its starting position; it is not cumulative path length.
+- **Concentration.** CR3 and HHI are computed from city shares of the filtered sample and describe sample concentration, not market concentration.

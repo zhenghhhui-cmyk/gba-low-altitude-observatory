@@ -513,7 +513,7 @@ def build(source: Path, taxonomy_source: Path | None, association_source: Path |
         "enterpriseListPublic": bool(allow_public_enterprises),
         "taxonomyAssignmentsAvailable": category_available,
         "officialSizeClassificationAvailable": False,
-        "mapBoundaryAvailable": False,
+        "mapBoundaryAvailable": True,
         "evidenceLabel": "候选企业数据库记录（当前数据库是否低空经济企业字段在本次表中为统一单值；尚无逐家业务证据核验表）",
     }
     methodology = {
@@ -528,7 +528,7 @@ def build(source: Path, taxonomy_source: Path | None, association_source: Path |
         "officialEnterpriseSize": "Undetermined because the selected source has no headcount, operating revenue, total assets, or official size result. Registration capital is not substituted.",
         "lowAltitudeTaxonomy": "The existing 4/23/65 taxonomy, core flags, and 20/20/25 chain mapping are loaded from the prior research statistics workbook solely as a taxonomy extract. Its old sample counts are not reused. Current entity counts require a matching enterprise-to-minor-category association file.",
         "nationalEconomyClassification": "Source fields 一级行业、二级行业、三级行业 are kept separate from the low-altitude taxonomy.",
-        "map": "No reliable GBA nine-city GeoJSON boundary file was supplied or found in the source directory. Spatial comparison uses real city statistics and ranking charts until one is provided.",
+        "map": "The nine-city boundary layer is the Tianditu (national geographic information public service platform) administrative boundary export in EPSG:4490 (CGCS2000), obtained 2026-12-11. Areas are computed on the WGS84 sphere and cross-checked against published municipal land areas (deviation within ±5% per city). Enterprises are assigned to the city centroid through their registered city only; no address-level geocoding is performed, so the map shows city-scale pattern rather than park-level location.",
         "publicData": "Public output contains aggregates and category labels only. Enterprise detail is available only through the local Vite development preview unless an explicit public-list build option is used after review.",
     }
 

@@ -1,0 +1,38 @@
+{
+  "title": "珠三角九市行政边界",
+  "features": [
+    "gba-nine-cities.geojson",
+    "city_geometry.json"
+  ],
+  "provider": "天地图 · 国家地理信息公共服务平台（www.tianditu.gov.cn）",
+  "obtainedVia": "研究团队账号下载后提供，2026-12-11",
+  "crs": "EPSG:4490 (CGCS2000)",
+  "license": "国家地理信息公共服务平台数据使用条款；仅用于本平台展示与分析，不对外转售或再分发原始矢量。",
+  "files": [
+    "东莞市_市.geojson",
+    "中山市_市.geojson",
+    "佛山市_市.geojson",
+    "广东省_省.geojson",
+    "广州市_市.geojson",
+    "惠州市_市.geojson",
+    "江门市_市.geojson",
+    "深圳市_市.geojson",
+    "珠海市_市.geojson",
+    "肇庆市_市.geojson"
+  ],
+  "sha256": {
+    "东莞市_市.geojson": "b9c5997ed647909eb1649ec92ec5c7b64f4f0bd18c6e1ae41fc8b60a2f101cef",
+    "中山市_市.geojson": "2b723a30102704600040aa60e86423ac884a42a794c98984e5c601a7a428490b",
+    "佛山市_市.geojson": "c34a4d6e5746d31ae8ee8a04f3eec1d470052eced578b40d979745e3ad17d81d",
+    "广东省_省.geojson": "38534823d02de9e5f13625063ddf5f5f9add1274afa86b7e0f6042c7117daf2c",
+    "广州市_市.geojson": "f8051f7d150f1d5e2cc3d9b1dc38d6772b6746c51d67f63c035e5f257a162048",
+    "惠州市_市.geojson": "86b981d821776dd55bc3ea5344417225c1ca8876cae46293cdeb27c4c80bf38b",
+    "江门市_市.geojson": "518a53a3ab06a039862aed0532c3156ce83f864560cd065e071bf32ea68213d3",
+    "深圳市_市.geojson": "569af2dfc9abcee7f3abb89f61a86c3f4c0e44c18158237e41eb7bbd66940f79",
+    "珠海市_市.geojson": "d0f27c05591234bc809333d547afb6936a2aa17193d04e3b94fa31d3a21d07ea",
+    "肇庆市_市.geojson": "0bab7e8f4f5b7f6fecc50bb37c4eab197035e6603cce28e37df43ce79f016366"
+  },
+  "generatedAt": "2026-12-11T01:01:59+08:00",
+  "note": "属性字段 gb（156+行政区划代码）与文件名格式符合天地图行政区划数据导出规范。若实际来源不同，请同步更新本文件与方法页说明。",
+  "areaCrossCheck": "九市几何面积合计 54,724.6 km²；逐市与公开陆地面积最大偏差 4.5%（珠海市），偏差来自近岸海域与海岛是否计入陆地面积，以及边界线的制图综合。"
+}

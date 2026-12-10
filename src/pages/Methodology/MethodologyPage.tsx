@@ -2,11 +2,12 @@ import { ChartCard } from '../../components/ChartCard'
 import { Notice } from '../../components/Notice'
 import { PageTitle } from '../../components/PageTitle'
 import { useObservatoryData } from '../../services/data'
+import { useBoundaryMeta } from '../../services/maps'
 
 const limitations = [
   ['候选企业口径', '当前九市数据库中的低空经济标记为统一单值，但没有逐家业务证据核验表。结果描述候选样本，不代表已核实企业普查。'],
   ['年度序列', '年度新增按现有记录的注册年份统计。数据库未证明各年完整覆盖，不推算历史存量。'],
-  ['空间归属', '城市按来源注册地址城市字段。没有可靠行政边界 GeoJSON，因此使用城市排名与对比表。'],
+  ['空间归属', '城市按来源注册地址城市字段。行政边界已接入，但企业只归属到市级质心，不代表园区或地址级点位。'],
   ['国标分类', '保留4大类、23中类、65小类和核心/产业链映射标签。企业关联表缺失时，企业计数显示待接入。'],
   ['国民经济行业', '工商一级、二级、三级行业与国家低空经济统计分类是不同体系，本站分开展示。'],
   ['企业规模', '从业人员、营业收入、资产总额和正式划型结果均未接入。不能用注册资本推定官方企业规模。'],
@@ -15,8 +16,10 @@ const limitations = [
 
 export function MethodologyPage() {
   const { data, loading, error } = useObservatoryData()
+  const boundaryState = useBoundaryMeta()
   if (loading || !data) return <div className="analysisPage"><div className="pageLoading">观测数据载入中…</div></div>
   const quality = data.quality
+  const boundary = boundaryState.meta
   return <div className="analysisPage">
     <PageTitle kicker="06 / DATA & METHODS" title="数据来源与研究方法" description="版本选择、统计单元、指标定义、分类规则和数据质量检查均可追溯。" tag={`快照 ${data.metadata.sourceFileLastModified.slice(0, 10)}`} />
     <div className="methodHero">
@@ -28,9 +31,29 @@ export function MethodologyPage() {
     <Notice tone="info" title="样本解释边界">{data.overview.dataMeaning}</Notice>
     <ChartCard title="数据质量检查摘要" eyebrow="BUILD-TIME RECONCILIATION" note="完整检查结果随公开汇总数据生成；没有列出任何企业原始值。">
       <div className="qualityMetricGrid"><div><span>来源记录数</span><strong>{quality.sourceRows.toLocaleString('zh-CN')}</strong></div><div><span>研究期记录</span><strong>{quality.inStudyPeriodRows.toLocaleString('zh-CN')}</strong></div><div><span>重复统一信用代码</span><strong className={quality.hardErrors.length ? 'qualityBad' : ''}>{quality.hardErrors.length ? '存在错误' : '0'}</strong></div><div><span>硬性校验错误</span><strong className={quality.hardErrors.length ? 'qualityBad' : 'qualityGood'}>{quality.hardErrors.length}</strong></div><div><span>提示项</span><strong>{quality.warnings.length}</strong></div><div><span>官方企业规模覆盖</span><strong className="qualityWarn">0%</strong></div></div>
-      <div className="reconcileRows"><div><span>九市企业总量之和 = 研究期记录</span><b className="passBadge">一致</b></div><div><span>年度新增记录之和 = 研究期记录</span><b className="passBadge">一致</b></div><div><span>4大类 / 23中类 / 65小类目录</span><b className="passBadge">目录校验通过</b></div><div><span>上游20 / 中游20 / 下游25映射</span><b className="passBadge">目录校验通过</b></div><div><span>企业—小类关联数据覆盖</span><b className="pendingBadge">待接入</b></div><div><span>九市行政边界 GeoJSON</span><b className="pendingBadge">待接入</b></div></div>
+      <div className="reconcileRows"><div><span>九市企业总量之和 = 研究期记录</span><b className="passBadge">一致</b></div><div><span>年度新增记录之和 = 研究期记录</span><b className="passBadge">一致</b></div><div><span>4大类 / 23中类 / 65小类目录</span><b className="passBadge">目录校验通过</b></div><div><span>上游20 / 中游20 / 下游25映射</span><b className="passBadge">目录校验通过</b></div><div><span>企业—小类关联数据覆盖</span><b className="pendingBadge">待接入</b></div><div><span>九市行政边界 GeoJSON</span><b className="passBadge">已接入 · 面积校验通过</b></div></div>
       <div className="qualityWarnings"><h3>本次构建提示</h3>{quality.warnings.map((warning) => <p key={warning}><i />{warning}</p>)}</div>
     </ChartCard>
+    {boundary && <ChartCard title="行政边界来源与面积校验" eyebrow="BOUNDARY PROVENANCE" note="边界仅用于城市尺度设色与面积分母；企业不落到具体点位，因此不涉及点位坐标转换。" className="boundarySourceCard">
+      <div className="boundarySourceGrid">
+        <div><span>数据提供方</span><b>{boundary.source.provider}</b></div>
+        <div><span>获取方式</span><b>{boundary.source.obtainedVia}</b></div>
+        <div><span>坐标系</span><b>{boundary.source.crs}</b></div>
+        <div><span>九市几何面积合计</span><b>{boundary.geometry.totalAreaKm2.toLocaleString('zh-CN')} km²</b></div>
+      </div>
+      <p className="boundaryLicense">{boundary.source.license}</p>
+      <div className="comparisonTableWrap"><table className="dataTable boundaryCheckTable"><thead><tr><th>城市</th><th>行政区划代码</th><th>几何面积（km²）</th><th>公开陆地面积（km²）</th><th>偏差</th><th>多边形片数</th></tr></thead><tbody>
+        {(boundary.geometry.checks ?? []).map((check) => <tr key={check.adcode}>
+          <td><strong>{check.city}</strong></td>
+          <td>{check.adcode}</td>
+          <td>{check.areaKm2.toLocaleString('zh-CN')}</td>
+          <td>{check.referenceAreaKm2.toLocaleString('zh-CN')}</td>
+          <td>{check.deviation > 0 ? '+' : ''}{check.deviation}%</td>
+          <td>{check.polygons}</td>
+        </tr>)}
+      </tbody></table></div>
+      <p className="boundaryNote">{boundary.source.areaCrossCheck}</p>
+    </ChartCard>}
     <div className="twoChartGrid methodologyGrid">
       <ChartCard title="版本与数据选择" eyebrow="SOURCE SELECTION">
         <div className="sourceVersionList"><div className="sourceVersion selected"><span>12.10</span><div><strong>九市企业 Excel · 主分析源</strong><small>15,807行 · 21字段 · 2000—2025研究窗口</small></div><b>已确认</b></div><div className="sourceVersion"><span>11.24</span><div><strong>全国企业 Excel · 版本对照</strong><small>88,133行 · 21字段 · 不是九市项目统计底数</small></div><b>仅对照</b></div><div className="sourceVersion"><span>11.14</span><div><strong>全国企业 Stata · 版本对照</strong><small>88,133行 · 21字段 · 文件早于 Excel 版本</small></div><b>仅对照</b></div><div className="sourceVersion muted"><span>11.24</span><div><strong>旧研究统计结果 · 分类目录来源</strong><small>100,750家样本 · 与九市主表不是同一统计底数</small></div><b>不复用数量</b></div></div>

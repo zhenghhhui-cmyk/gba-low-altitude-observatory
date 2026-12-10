@@ -199,12 +199,34 @@ h1, h2, h3, p { margin-top: 0; }
 /* Spatial and city pages */
 .spatialLayout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, .75fr); gap: 13px; margin-bottom: 15px; }
 .spatialRankCard .chartCanvas { height: 365px; }
-.mapStatusCard { min-height: 420px; background: linear-gradient(155deg, #102d42, #0d2336); border: 1px solid #183e55; border-radius: 8px; padding: 21px; color: #e3edf3; display: flex; flex-direction: column; }
-.mapStatusCard .eyebrow { color: #56c1c7; }
-.mapIcon { position: relative; display: grid; place-items: center; width: 103px; height: 103px; border: 1px solid rgba(68, 160, 183, .33); border-radius: 50%; margin: 25px auto 18px; background: radial-gradient(circle, rgba(24, 93, 117, .25), transparent 65%); }
-.mapIcon::before, .mapIcon::after { content: ''; position: absolute; inset: 13px; border: 1px dashed rgba(68, 160, 183, .24); border-radius: 50%; }.mapIcon::after { inset: 30px; border-style: solid; }
-.mapIcon i { width: 6px; height: 6px; position: absolute; border-radius: 50%; background: #31c5bd; box-shadow: 0 0 9px rgba(49, 197, 189, .55); }.mapIcon i:nth-of-type(1) { top: 19px; left: 46px; }.mapIcon i:nth-of-type(2) { right: 21px; top: 50px; }.mapIcon i:nth-of-type(3) { left: 23px; bottom: 25px; }.mapCross { width: 1px; height: 65px; background: rgba(68, 160, 183, .24); position: absolute; }.mapCross::after { content: ''; position: absolute; width: 65px; height: 1px; background: rgba(68, 160, 183, .24); left: -32px; top: 32px; }
-.mapStatusCard h2 { text-align: center; font-size: 15px; margin: 0 0 7px; }.mapStatusCard p { text-align: center; max-width: 300px; align-self: center; color: #95aebd; font-size: 9px; line-height: 1.7; margin: 0 auto 18px; }.mapStatusMeta { display: flex; justify-content: space-between; border-top: 1px solid rgba(140, 173, 191, .14); padding: 12px 0; color: #8aa2b0; font-size: 9px; }.mapStatusMeta b { color: #54c8be; font-weight: 500; }.mapStatusCard > a { display: flex; justify-content: space-between; margin-top: auto; border-top: 1px solid rgba(140, 173, 191, .14); padding-top: 12px; color: #69c5d0; font-size: 9px; }
+.spatialMapCard { margin-bottom: 15px; }
+.spatialMapCard .chartCardHeader { flex-wrap: wrap; }
+.mapCanvas { width: 100%; height: 452px; }
+.mapFootnote { color: #93a2ae; font-size: 8px; margin: 6px 0 0; line-height: 1.6; }
+.mapPlaceholder { display: grid; place-items: center; height: 452px; border: 1px dashed #d9e3ea; border-radius: 6px; background: #fafcfd; color: #8d9ba7; font-size: 10px; text-align: center; padding: 0 20px; }
+.metricSwitch { display: flex; flex-wrap: wrap; gap: 4px; }
+.metricSwitch button { border: 1px solid #dfe7ec; border-radius: 20px; background: #fff; color: #5d7182; font-size: 8px; padding: 6px 10px; transition: color .16s, border-color .16s, background .16s; }
+.metricSwitch button:hover { border-color: #b9dce4; color: #147e99; }
+.metricSwitch button.selected { background: #2189a3; border-color: #208caa; color: #fff; }
+.spatialStatsCard { display: flex; flex-direction: column; min-width: 0; border: 1px solid #e2e9ef; border-radius: 8px; background: #fff; padding: 18px; box-shadow: 0 5px 18px rgba(28, 49, 69, .035); }
+.spatialStatsCard .eyebrow { color: #16879e; }
+.spatialStatsCard h2 { color: #23394d; font-size: 13px; font-weight: 600; margin: 5px 0 13px; }
+.spatialStatGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; overflow: hidden; border: 1px solid #eef2f5; border-radius: 6px; background: #eef2f5; }
+.spatialStatGrid > div { display: flex; flex-direction: column; gap: 4px; background: #fff; padding: 10px 12px; }
+.spatialStatGrid span { color: #8493a1; font-size: 8px; }
+.spatialStatGrid b { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; color: #1f3a4f; font-size: 16px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.spatialStatGrid b small { color: #8fa0ac; font-size: 8px; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
+.spatialStatGrid b.statText { font-size: 12px; white-space: nowrap; }
+.spatialStatNote { color: #8493a1; font-size: 8px; line-height: 1.7; margin: 12px 0 0; }
+.spatialStatLink { display: flex; justify-content: space-between; margin-top: auto; border-top: 1px solid #eef2f5; padding-top: 12px; color: #2189a3; font-size: 9px; }
+.centreDriftCard { margin-bottom: 15px; }.centreDriftCard .chartCanvas { height: 235px; }
+.boundarySourceCard { margin-top: 15px; }
+.boundarySourceGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; overflow: hidden; border: 1px solid #eef2f5; border-radius: 6px; background: #eef2f5; margin-bottom: 12px; }
+.boundarySourceGrid > div { display: flex; flex-direction: column; gap: 4px; background: #fff; padding: 10px 12px; }
+.boundarySourceGrid span { color: #8493a1; font-size: 8px; }.boundarySourceGrid b { color: #33495c; font-size: 9px; font-weight: 500; line-height: 1.5; }
+.boundaryLicense { color: #9a8a6b; font-size: 8px; line-height: 1.7; margin: 0 0 12px; background: #fbf8f1; border: 1px solid #f1e8d6; border-radius: 5px; padding: 9px 11px; }
+.boundaryCheckTable { min-width: 620px; }
+.boundaryNote { color: #8493a1; font-size: 8px; line-height: 1.7; margin: 10px 0 0; }
 .cityMatrixCard { margin-top: 15px; }.comparisonTableWrap, .taxonomyTableWrap, .enterpriseTableWrap { overflow: auto; width: 100%; }
 .dataTable { border-collapse: collapse; width: 100%; min-width: 760px; text-align: left; }
 .dataTable th { color: #8493a1; background: #f8fafb; font-size: 8px; font-weight: 600; white-space: nowrap; padding: 11px 10px; border-bottom: 1px solid #e7edf1; }
@@ -243,7 +265,7 @@ h1, h2, h3, p { margin-top: 0; }
 @media (max-width: 900px) {
   .topbar { height: auto; min-height: 66px; flex-wrap: wrap; padding: 9px 18px 0; }.brand { flex: 1; min-height: 44px; }.mainNav { order: 3; flex-basis: 100%; height: 42px; overflow-x: auto; justify-content: flex-start; }.navLink { flex: 0 0 auto; padding: 0 10px; }.navLink small { display: none; }.navLink.active::after { bottom: 0; }
   .globalFilters { top: 108px; padding: 8px 18px; }.filterHeading { flex-basis: 100%; }.globalFilters label { flex: 1 1 120px; }.globalFilters select { width: 100%; }.heroCoverageCard { min-height: 280px; }.homeHero { grid-template-columns: 1.2fr .8fr; gap: 20px; }.cityOrbit { transform: scale(.9); transform-origin: center; margin-block: 0; }.heroContent h1 { font-size: 43px; }
-  .spatialLayout { grid-template-columns: 1fr; }.mapStatusCard { min-height: 300px; }.mapIcon { margin: 12px auto; }.majorDirectoryGrid { grid-template-columns: repeat(2, 1fr); }
+  .spatialLayout { grid-template-columns: 1fr; }.mapCanvas, .mapPlaceholder { height: 380px; }.majorDirectoryGrid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
   .topbar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 108px; padding: 8px 13px 0; }
@@ -256,6 +278,6 @@ h1, h2, h3, p { margin-top: 0; }
   .homeBody { padding: 15px 13px 38px; }.notice { display: block; font-size: 9px; }.notice > strong { margin-bottom: 4px; }.kpiGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }.kpiCard { padding: 12px; min-height: 88px; }.kpiCard strong { font-size: 19px; }.kpiLabel { font-size: 8px; }.kpiDetail { font-size: 8px; }.homeKpis { margin: 12px 0 28px; }.homeSectionHeading { align-items: start; }.homeSectionHeading h2 { font-size: 17px; }.homeChartGrid, .twoChartGrid { grid-template-columns: 1fr; }.chartCard { padding: 14px 12px 9px; }.chartCanvas { height: 250px; }.homeChartGrid .chartCanvas { height: 250px; }.moduleGrid { grid-template-columns: 1fr; }.moduleCard { min-height: 72px; }.modulesHeading { display: block; margin-top: 31px; }.modulesHeading p { margin-top: 8px; }.sectionPeriod { font-size: 8px; }.siteFooter { flex-direction: column; align-items: start; gap: 11px; padding: 22px 16px; }.footerEdition { margin-top: 3px; }
   .analysisPage { padding: 25px 13px 36px; }.pageTitle h1 { font-size: 25px; }.pageTitle > p { font-size: 9px; }.pageTitleRow { align-items: start; flex-wrap: wrap; }.sectionTitle { align-items: flex-start; }.sectionTitle > span { max-width: 110px; font-size: 8px; }.sectionTitle h2 { font-size: 13px; }.subnav { overflow-x: auto; flex-wrap: nowrap; }.subnav a { white-space: nowrap; }
   .majorColorRow { grid-template-columns: repeat(2, 1fr); }.majorColorChip { padding: 8px; }.majorColorChip span { font-size: 8px; }.chainStageGrid, .chainDirectoryGrid { grid-template-columns: 1fr; }.chainStage { min-height: 87px; }.twoColumnNotes, .corePairCards { grid-template-columns: 1fr; }.dataPending { align-items: flex-start; padding: 12px; gap: 8px; }.dataPending > b { margin-left: auto; }.pendingMark { flex-basis: 25px; height: 25px; }
-  .spatialRankCard .chartCanvas, .citiesRanking .chartCanvas { height: 300px; }.spatialLayout { grid-template-columns: minmax(0,1fr); }.mapStatusCard { min-height: 290px; }.cityCardGrid { grid-template-columns: 1fr; }.citySummaryCard { padding: 13px; }.cityCompareFoot { display: grid; }.majorDirectoryGrid { grid-template-columns: 1fr 1fr; gap: 7px; }.majorDirectoryCard { padding: 10px; min-height: 110px; }.majorDirectoryCard h3 { font-size: 10px; }
+  .spatialRankCard .chartCanvas, .citiesRanking .chartCanvas { height: 300px; }.spatialLayout { grid-template-columns: minmax(0,1fr); }.mapCanvas, .mapPlaceholder { height: 300px; }.metricSwitch { width: 100%; }.centreDriftCard .chartCanvas { height: 210px; }.cityCardGrid { grid-template-columns: 1fr; }.citySummaryCard { padding: 13px; }.cityCompareFoot { display: grid; }.majorDirectoryGrid { grid-template-columns: 1fr 1fr; gap: 7px; }.majorDirectoryCard { padding: 10px; min-height: 110px; }.majorDirectoryCard h3 { font-size: 10px; }
   .taxonomyControls { align-items: stretch; flex-direction: column; }.taxonomyControls .taxonomySearch { max-width: none; }.taxonomyControls select { width: 100%; }.enterpriseFilters { grid-template-columns: repeat(2, minmax(0,1fr)); }.enterpriseToolbar { align-items: stretch; }.enterpriseSearch { flex-basis: 100%; max-width: none; }.enterpriseToolbar > button { flex: 1; }.enterpriseResultBar { flex-wrap: wrap; }.enterpriseResultBar > span { flex-basis: 100%; }.enterpriseResultBar small { margin-left: auto; }.detailGrid { grid-template-columns: 1fr; }.enterpriseModal { padding: 22px 16px; max-height: 88vh; overflow: auto; }.qualityMetricGrid { grid-template-columns: repeat(2, 1fr); }.sourceVersion { grid-template-columns: 38px 1fr; }.sourceVersion > b { grid-column: 2; }.limitationGrid { grid-template-columns: 1fr; }.methodMeta { gap: 7px 12px; }.methodHero { padding: 16px; }
 }
