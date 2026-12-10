@@ -16,6 +16,7 @@
 | CSV 字段白名单 | 通过 | 导出不含统一社会信用代码、注册地址、经营范围或邮箱字段。 |
 | PC 与移动端布局 | 通过 | 检查 1440px 桌面视口及 390px 移动视口；移动页面宽度无横向溢出。 |
 | 发布数据目录 | 通过 | `public/data/` 不含企业名单；原始 Excel/Stata 格式和本机预览目录均列入 Git 忽略规则。 |
+| GitHub 推送一致性 | 通过 | 本地 `HEAD` 与远端 `refs/heads/main` 同为 `f20cfa1`；远端共 6 个提交、59 个文件；提交作者为 `zhenghhhui-cmyk`。 |
 
 ## 数据质量提示
 
@@ -32,6 +33,10 @@
 
 ## 发布状态
 
-Netlify 生产部署已成功上传，站点地址为 `https://gba-low-altitude-observatory.netlify.app`，Deploy ID 为 `6b1aba898dda5988c6e923ae`。项目改为 Public 后，匿名访问首页、`/evolution` 和 `overview.json` 均返回 HTTP 200。
+更新于 2026-12-10（GitHub 交接后）。
 
-GitHub 公开仓库 `zhenghhhui-cmyk/gba-low-altitude-observatory` 已创建，但 `main` 分支为空。本地仓库已配置该远端；通过 GitHub API 检查，当前连接器账号（`Nansonyeung`）对仓库只有读取权限（`push=false`）。GitHub CLI 网页授权因 `github.com/login/device/code` 连接超时而失败，直接 `git push` 也因 GitHub 连接重置失败。Netlify 项目列表的 `repo_url` 为空，因此自动部署尚未连接。企业名单仍仅在本机开发预览中使用。
+- **GitHub 推送**：`zhenghhhui-cmyk/gba-low-altitude-observatory` 为公开仓库，`main` 分支已推送提交 `f20cfa1`（6 个提交、59 个文件）。本地 `git rev-parse HEAD` 与 `git ls-remote origin` 的 `refs/heads/main` 完全一致；提交作者与提交者已统一为 `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>`。
+- **Netlify 线上**：`https://gba-low-altitude-observatory.netlify.app`，生产 Deploy ID `6b1aba898dda5988c6e923ae`。线上入口包为 `assets/index-Cujzdiz7.js`，与本地 `pnpm build` 产物文件名一致。
+- **访问控制修复**：站点此前被置为 `sso_login=true`，所有路由返回 HTTP 401 并跳转 Netlify 登录页。经 Netlify API 关闭后，`/`、`/evolution`、`/spatial`、`/industry`、`/cities`、`/cities/深圳市`、`/enterprises`、`/methodology`、`/data/overview.json` 均恢复 HTTP 200 的匿名访问。
+- **连续部署**：尚未启用。站点 `repo_url` 仍为空，`PUT /api/v1/sites/{id}` 携带 `repo` 对象会被忽略，因为 Netlify GitHub App 尚未安装授权。需要一次浏览器操作完成绑定，详见 `docs/DEPLOYMENT.md`。
+- 企业名单仍仅在本机开发预览中使用，未进入公开仓库或线上产物。

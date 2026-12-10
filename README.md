@@ -53,4 +53,9 @@ pnpm build
 
 ## 部署
 
-`netlify.toml` 已配置 `pnpm build`、`dist` 发布目录、Node.js 24.22.3 和 SPA 刷新重写规则。Netlify 生产部署已上传至 [gba-low-altitude-observatory.netlify.app](https://gba-low-altitude-observatory.netlify.app)，并已验证匿名访问正常。GitHub 公开仓库 `zhenghhhui-cmyk/gba-low-altitude-observatory` 已创建，但 `main` 仍为空；本机 `origin` 已指向它。当前 GitHub 连接账号对仓库只有读取权限，代码推送和 Netlify 自动部署仍待处理。
+`netlify.toml` 已配置 `pnpm build`、`dist` 发布目录、Node.js 24.22.3 和 SPA 刷新重写规则。
+
+- 线上站点：[gba-low-altitude-observatory.netlify.app](https://gba-low-altitude-observatory.netlify.app)（Netlify site ID `4023e5a4-e1db-462f-99b1-82bd5f8572ec`），匿名访问首页、六个主页面、城市详情页与 `/data/overview.json` 均返回 200。
+- 代码仓库：[zhenghhhui-cmyk/gba-low-altitude-observatory](https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory)，`main` 分支 HEAD 为 `f20cfa1`，共 6 个提交、59 个文件。
+- 当前线上产物由 `pnpm build` 生成后经 Netlify CLI 上传（Deploy ID `6b1aba898dda5988c6e923ae`），入口为 `assets/index-Cujzdiz7.js`，与仓库内代码一致。
+- Netlify 与 GitHub 的仓库绑定尚未建立（`repo_url` 为空），自动部署仍待一次浏览器内的 Netlify GitHub App 授权。完成绑定后每次推送 `main` 即可自动构建发布，构建命令与发布目录由 `netlify.toml` 提供。
