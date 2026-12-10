@@ -53,4 +53,4 @@ pnpm build
 
 ## 部署
 
-`netlify.toml` 已配置 `pnpm build`、`dist` 发布目录、Node.js 24.22.3 和 SPA 刷新重写规则。Netlify 生产部署已上传至 [gba-low-altitude-observatory.netlify.app](https://gba-low-altitude-observatory.netlify.app)，但账号团队将新项目默认为私有，当前还不能匿名访问。请在 Netlify 项目设置的 **Project visibility** 中将项目改为 **Public**；成功部署后，Netlify 才允许开放访问。当前 GitHub 远端仓库尚未创建，自动 Git 部署尚未连接。
+`netlify.toml` 已配置 `pnpm build`、`dist` 发布目录、Node.js 24.22.3 和 SPA 刷新重写规则。Netlify 生产部署已上传至 [gba-low-altitude-observatory.netlify.app](https://gba-low-altitude-observatory.netlify.app)，但当前匿名访问返回 HTTP 401；请在 Netlify 项目设置的 **Project visibility** 中确认并保存 **Public**。GitHub 公开仓库 `zhenghhhui-cmyk/gba-low-altitude-observatory` 已创建，当前仍为空仓库。本机 `origin` 已指向该仓库；自动部署尚未连接。
