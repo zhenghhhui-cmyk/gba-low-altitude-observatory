@@ -44,3 +44,7 @@ The default build writes a reduced list only under `.local-data/`. To generate a
 ## GitHub
 
 Keep the repository free of original Excel/Stata files and `.local-data/`. Commit only source code, documentation, aggregate JSON that has passed checks, and taxonomy labels approved for use. Configure the Git remote for the repository `gba-low-altitude-observatory` after it exists.
+
+## Current release state
+
+The production bundle was uploaded on 2026-12-10 to `https://gba-low-altitude-observatory.netlify.app` (deploy ID `6b1aba898dda5988c6e923ae`). This account's team defaults new projects to private. Make the project public in **Project configuration → General → Visitor access → Project visibility** before sharing the URL. Netlify's current documentation does not provide a CLI or API setting for this visibility control. GitHub automatic deployment is pending creation of the remote repository `Nansonyeung/gba-low-altitude-observatory` and connecting it in Netlify.

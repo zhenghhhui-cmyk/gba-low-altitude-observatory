@@ -32,4 +32,6 @@
 
 ## 发布状态
 
-本地网站和发布配置已准备好。尚未创建 GitHub 远端仓库，也未创建 Netlify 站点，因此没有正式访问地址。当前工具连接可查询和写入现有 GitHub 仓库，但不提供创建仓库能力，也没有 Netlify 发布连接器；已登录网页不会自动提供这些连接权限。企业名单仍仅在本机开发预览中使用。
+Netlify 生产部署已成功上传，站点地址为 `https://gba-low-altitude-observatory.netlify.app`，Deploy ID 为 `6b1aba898dda5988c6e923ae`。账号团队的新项目默认设为私有，因此目前匿名 HTTP 请求会跳转到 Netlify 登录页；需在 Netlify 项目设置里把 **Project visibility** 改为 **Public** 后，网站才能对外开放。该可见性设置没有 Netlify CLI/API 操作入口。
+
+GitHub 本地仓库已初始化并提交（`48ce398`），但远端 `Nansonyeung/gba-low-altitude-observatory` 还未创建。GitHub CLI 的网页登录授权请求因 `github.com/login/device/code` 连接超时而失败，故尚未推送或连接 Netlify 自动部署。企业名单仍仅在本机开发预览中使用。
