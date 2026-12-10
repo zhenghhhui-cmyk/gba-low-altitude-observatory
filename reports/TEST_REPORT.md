@@ -32,6 +32,6 @@
 
 ## 发布状态
 
-Netlify 生产部署已成功上传，站点地址为 `https://gba-low-altitude-observatory.netlify.app`，Deploy ID 为 `6b1aba898dda5988c6e923ae`。之后匿名访问首页、`/evolution` 和 `overview.json` 均返回 HTTP 401；需在 Netlify 项目设置里确认并保存 **Project visibility → Public** 后，网站才能对外开放。该可见性设置没有 Netlify CLI/API 操作入口。
+Netlify 生产部署已成功上传，站点地址为 `https://gba-low-altitude-observatory.netlify.app`，Deploy ID 为 `6b1aba898dda5988c6e923ae`。项目改为 Public 后，匿名访问首页、`/evolution` 和 `overview.json` 均返回 HTTP 200。
 
-GitHub 公开仓库 `zhenghhhui-cmyk/gba-low-altitude-observatory` 已创建，但 `main` 分支为空。本地仓库已配置该远端；通过 GitHub API 检查，当前连接器账号对仓库只有读取权限（`push=false`）。GitHub CLI 网页授权因 `github.com/login/device/code` 连接超时而失败，直接 `git push` 也因 GitHub 连接重置失败。Netlify 项目列表的 `repo_url` 为空，因此自动部署尚未连接。企业名单仍仅在本机开发预览中使用。
+GitHub 公开仓库 `zhenghhhui-cmyk/gba-low-altitude-observatory` 已创建，但 `main` 分支为空。本地仓库已配置该远端；通过 GitHub API 检查，当前连接器账号（`Nansonyeung`）对仓库只有读取权限（`push=false`）。GitHub CLI 网页授权因 `github.com/login/device/code` 连接超时而失败，直接 `git push` 也因 GitHub 连接重置失败。Netlify 项目列表的 `repo_url` 为空，因此自动部署尚未连接。企业名单仍仅在本机开发预览中使用。
