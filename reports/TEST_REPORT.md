@@ -35,8 +35,8 @@
 
 更新于 2026-12-10（GitHub 交接后）。
 
-- **GitHub 推送**：`zhenghhhui-cmyk/gba-low-altitude-observatory` 为公开仓库，`main` 分支已推送提交 `f20cfa1`（6 个提交、59 个文件）。本地 `git rev-parse HEAD` 与 `git ls-remote origin` 的 `refs/heads/main` 完全一致；提交作者与提交者已统一为 `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>`。
-- **Netlify 线上**：`https://gba-low-altitude-observatory.netlify.app`，生产 Deploy ID `6b1aba898dda5988c6e923ae`。线上入口包为 `assets/index-Cujzdiz7.js`，与本地 `pnpm build` 产物文件名一致。
-- **访问控制修复**：站点此前被置为 `sso_login=true`，所有路由返回 HTTP 401 并跳转 Netlify 登录页。经 Netlify API 关闭后，`/`、`/evolution`、`/spatial`、`/industry`、`/cities`、`/cities/深圳市`、`/enterprises`、`/methodology`、`/data/overview.json` 均恢复 HTTP 200 的匿名访问。
-- **连续部署**：尚未启用。站点 `repo_url` 仍为空，`PUT /api/v1/sites/{id}` 携带 `repo` 对象会被忽略，因为 Netlify GitHub App 尚未安装授权。需要一次浏览器操作完成绑定，详见 `docs/DEPLOYMENT.md`。
+- **GitHub 推送**：`zhenghhhui-cmyk/gba-low-altitude-observatory` 为公开仓库；`main` 已推送至 `908e782`（含文档提交），与本地 `HEAD` 及 `git ls-remote` 完全一致。提交作者与提交者已统一为 `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>`。
+- **Netlify 线上**：`https://gba-low-altitude-observatory.netlify.app`。站点已与 GitHub 仓库绑定（`main` 分支，GitHub App 安装 `191336881`）；首个 Git 构建发布的生产部署为 `6b1ace16ad782863072f39a8`（提交 `908e782`，`pnpm build` 构建成功），线上入口包 `assets/index-Cujzdiz7.js` 与本地构建产物一致。此后提交仅涉及文档，构建产物不变。
+- **连续部署**：已启用。2026-12-10 两次 Git 构建（`f20cfa1` → `6b1acdfae897d6451de0615a`，`908e782` → `6b1ace16ad782863072f39a8`）均为 `ready`。更早的 `6b1ac8664f6ff764a0caa0e2` 因远端分支为空而报 `Unable to access repos`，已被后续部署取代。
+- **访问控制修复**：站点此前被置为 `sso_login=true`，所有路由返回 HTTP 401 并跳转 Netlify 登录页。经 Netlify API 关闭后，`/`、`/evolution`、`/spatial`、`/industry`、`/cities`、`/cities/深圳市`、`/enterprises`、`/methodology`、`/data/overview.json` 均恢复 HTTP 200 的匿名访问，且在 Git 构建发布后仍为 200。
 - 企业名单仍仅在本机开发预览中使用，未进入公开仓库或线上产物。

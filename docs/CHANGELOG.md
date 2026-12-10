@@ -5,7 +5,7 @@
 - Published the code base to the public repository `zhenghhhui-cmyk/gba-low-altitude-observatory` (`main` at `f20cfa1`, 6 commits, 59 files). Local history author/committer identity normalized to `zhenghhhui-cmyk`; no force push, because the remote branch had been empty.
 - Recorded the release state, network path and credential handling in `docs/DEPLOYMENT.md`, `README.md` and `reports/TEST_REPORT.md`.
 - Restored anonymous access on the Netlify site after `sso_login` had been enabled and returned HTTP 401 on every route.
-- Documented that Netlify continuous deployment still needs one browser authorization step (Netlify GitHub App + repository linking).
+- Enabled Netlify continuous deployment: the project is linked to the GitHub repository (`main`, GitHub App installation `191336881`), and commit `908e782` was built with `pnpm build` and published as deploy `6b1ace16ad782863072f39a8`.
 
 ## 0.1.0 — 2026-12-10
 

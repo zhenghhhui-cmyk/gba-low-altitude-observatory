@@ -56,28 +56,26 @@ Note: the unit tests import `numpy`; install `requirements.txt` first in whichev
 ## GitHub state (done)
 
 - Repository: `https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory`, public.
-- `main` HEAD: `f20cfa1f777963146ca44b15e852300ba08f795f` — 6 commits, 59 tracked files. Verified with `git ls-remote origin`.
+- `main` HEAD: `908e782f84d2a6e3b5174bdf18cb367907423860` — 7 commits, 59 tracked files. Verified with `git rev-parse HEAD` against `git ls-remote origin`.
 - Pushed as `zhenghhhui-cmyk` after switching the GitHub connector account; the previously connected read-only account (`Nansonyeung`) is not used and has no access role. Do not connect it again.
 - Local history was rewritten so all six commits carry `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>` as author and committer. The pre-rewrite tip is preserved in the local branch `backup-pre-identity` and in `refs/original/`.
 - Git Credential Manager now stores a credential for `zhenghhhui-cmyk`, so later pushes need no new login.
-- Network constraint in this environment: `github.com` HTTPS only works through the local proxy `http://127.0.0.1:58588`, while `api.github.com` works directly. The repository-local Git config pins `http.proxy` and `http.version=HTTP/1.1`; this is local-only, not committed.
+- Network constraint in this environment: `github.com` HTTPS goes through the session proxy and is intermittent (`CONNECT tunnel failed, response 502`, `Empty reply from server`); a push may need two or three retries. `api.github.com` is stable. Git uses the session's `HTTP(S)_PROXY` env vars — no proxy address is hard-coded in the repo; local config keeps only `http.version=HTTP/1.1`.
 - Do not upload `.local-data/enterprise_master.json`, original workbooks, or the original enterprise list. Keep low-altitude class counts pending until the matching association file is found and validated.
 
-## Netlify state
+## Netlify state (done)
 
 - Site: `https://gba-low-altitude-observatory.netlify.app`; site ID `4023e5a4-e1db-462f-99b1-82bd5f8572ec`; account `huihui-zheng`.
-- Current production deploy: `6b1aba898dda5988c6e923ae` (CLI upload of `pnpm build` output). Site content is public again after `sso_login` was switched off via `PATCH /api/v1/sites/{id}`.
-- The site is **not** linked to GitHub: `repo_url` is null and `PUT /api/v1/sites/{id}` with a `repo` object is silently ignored, because the Netlify GitHub App has no installation for this account. There is no public API endpoint to create that installation.
+- Linked to `https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory`, branch `main`, GitHub App installation `191336881`. Build command and publish directory come from `netlify.toml`.
+- Published production deploy: `6b1ace16ad782863072f39a8` (commit `908e782`, Git-sourced, `pnpm build`, `state: ready`, published 2026-12-10T16:06:57Z). Earlier Git-sourced deploy `6b1acdfae897d6451de0615a` built commit `f20cfa1`.
+- `sso_login` is off again. Anonymous checks after the Git-built deploy: `/`, `/evolution`, `/spatial`, `/industry`, `/cities`, `/cities/深圳市`, `/enterprises`, `/methodology`, `/data/overview.json` all return HTTP 200; live entry bundle `assets/index-Cujzdiz7.js` matches the local build.
 
-## Remaining work (one browser step)
+## Remaining work
 
-1. Open the Netlify project → **Project configuration → Developer settings → Continuous deployment → Repository → Link repository → GitHub**.
-2. Authorize/install the Netlify GitHub App for `zhenghhhui-cmyk` if prompted (grant access to `gba-low-altitude-observatory`), then select that repository with branch `main`.
-3. Leave build command and publish directory untouched — `netlify.toml` supplies `pnpm build` and `dist`.
-4. Verify the auto-triggered deploy: the build log should run `pnpm build`, the deploy should be a production deploy of `main`, and after it finishes `/`, an SPA route and `/data/overview.json` should return HTTP 200 anonymously.
-5. Then update `docs/DEPLOYMENT.md`, `reports/TEST_REPORT.md` and `README.md` with the Git-connected deploy ID and remove the "not linked" notes.
+None required. Continuous deployment is live: pushing `main` builds and publishes automatically.
 
-Optional cleanups after that:
+Optional cleanups:
 
 - Delete the local `backup-pre-identity` branch and `refs/original/` once the pushed history is confirmed good.
-- Decide whether to keep `http.proxy` in `.git/config`; it is machine-specific.
+- Consider pinning `packageManager` in `package.json` if a future Netlify build image ships a pnpm version incompatible with `pnpm-lock.yaml` (lockfileVersion 9.0). Current builds pass without it.
+- Keep the enterprise-list publication gate closed until the association file and field review exist.

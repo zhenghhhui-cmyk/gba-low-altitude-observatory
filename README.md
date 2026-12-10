@@ -57,5 +57,5 @@ pnpm build
 
 - 线上站点：[gba-low-altitude-observatory.netlify.app](https://gba-low-altitude-observatory.netlify.app)（Netlify site ID `4023e5a4-e1db-462f-99b1-82bd5f8572ec`），匿名访问首页、六个主页面、城市详情页与 `/data/overview.json` 均返回 200。
 - 代码仓库：[zhenghhhui-cmyk/gba-low-altitude-observatory](https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory)，`main` 分支 HEAD 为 `f20cfa1`，共 6 个提交、59 个文件。
-- 当前线上产物由 `pnpm build` 生成后经 Netlify CLI 上传（Deploy ID `6b1aba898dda5988c6e923ae`），入口为 `assets/index-Cujzdiz7.js`，与仓库内代码一致。
-- Netlify 与 GitHub 的仓库绑定尚未建立（`repo_url` 为空），自动部署仍待一次浏览器内的 Netlify GitHub App 授权。完成绑定后每次推送 `main` 即可自动构建发布，构建命令与发布目录由 `netlify.toml` 提供。
+- 线上产物由 Netlify 从 GitHub 构建：首个 Git 发布为 Deploy `6b1ace16ad782863072f39a8`（提交 `908e782`，`main` 分支），入口 `assets/index-Cujzdiz7.js` 与仓库内代码一致。此后仅有文档类提交，构建产物不变。
+- Netlify 已与 GitHub 仓库绑定（构建命令 `pnpm build`、发布目录 `dist` 均来自 `netlify.toml`），每次推送 `main` 自动构建发布。
