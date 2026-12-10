@@ -1,0 +1,56 @@
+# GBA Low-Altitude Economy Observatory
+
+**粤港澳大湾区低空经济产业观测平台**：面向学术研究的珠三角九市低空经济企业数据分析网站。当前分析样本来自用户确认的《广东珠三角九市-低空经济企业数据库1966-2025年》，研究期为 2000—2025 年。
+
+## 当前数据结论
+
+- 主数据表有 15,807 条企业记录、21 个字段；研究期内记录为 15,742 条。
+- 九市统计合计与 26 个注册年份合计均为 15,742，数据校验已通过。
+- 已沿用既有国标分类目录（4 大类、23 中类、65 小类）、核心产业标记及上中下游 20/20/25 个小类映射。当前九市企业与这些小类的关联明细尚未接入，因此对应企业数显示“待接入”。
+- 当前源数据不含从业人数、营业收入、资产总额或正式企业划型结果，官方大中小微规模无法判定；注册资本只用于资本结构分析。
+- 未找到可靠的九市行政边界 GeoJSON，空间页面使用真实城市统计与排名，不绘制示意边界。
+- 网站统计描述的是当前候选数据库中可观察到的记录，不代表经逐户核验的完整低空经济企业普查。
+
+更多来源审计、数据字段、统计口径和限制见 [数据源审计](docs/DATA_SOURCE_AUDIT.md)、[数据结构](docs/DATA_SCHEMA.md) 和 [研究方法](docs/METHODOLOGY.md)。
+
+## 页面
+
+首页、年度演化、空间格局、产业结构、九市分析、企业检索、研究方法。城市详情使用 `/cities/:city` 路由。全局筛选条件会保留在页面地址中。
+
+## 本机运行
+
+环境要求：Node.js 24.22.3、pnpm、Python 3.10 或更新版本。
+
+```powershell
+pnpm install
+python -m pip install -r requirements.txt
+
+python scripts/build_data.py `
+  --source "D:\huihui\Documents\低空经济产业研究\低空数据库\广东珠三角九市-低空经济企业数据库1966-2025年.xlsx" `
+  --taxonomy-workbook "D:\huihui\Documents\低空经济产业研究\低空数据库\企业总体特征分析\02_统计结果\企业总体特征统计结果.xlsx"
+python scripts/validate_data.py
+python -m unittest discover -s tests -v
+
+pnpm dev
+```
+
+网站默认在 `http://127.0.0.1:5173/` 运行。数据构建脚本会把汇总 JSON 写入 `public/data/`，并将经筛选的企业预览数据写到被 Git 忽略的 `.local-data/`。开发服务器提供本机检索、分页、排序和 CSV 导出。生产构建不会包含企业名单。
+
+更新本地源表后，先重新运行数据构建和校验，再运行单元测试及生产构建：
+
+```powershell
+python scripts/build_data.py --source "<本机九市企业数据库路径>" --taxonomy-workbook "<本机既有分类统计文件路径>"
+python scripts/validate_data.py
+python -m unittest discover -s tests -v
+pnpm build
+```
+
+校验报告位于 `reports/data_quality_report.md` 和 `public/data/data_quality_report.json`。硬性校验失败时，数据脚本以非零状态退出并保留上一版汇总文件。请按[部署与更新说明](docs/DEPLOYMENT.md)复核公开字段后再发布。
+
+## 隐私与发布门槛
+
+原始 Excel / Stata 文件、完整企业名单和 `.local-data/` 均不得提交到公开仓库。默认企业明细仅供本地预览；`enterpriseListPublic` 关闭。企业明细公开开关只能在逐字段审查后显式启用。公开 JSON 仅包含通过汇总校验的统计和现有分类标签。
+
+## 部署
+
+`netlify.toml` 已配置 `pnpm build`、`dist` 发布目录、Node.js 24.22.3 和 SPA 刷新重写规则。创建名为 `gba-low-altitude-observatory` 的 GitHub 仓库并由 Netlify 连接该仓库后，可按部署说明开启自动发布。当前工作环境可完成本地源码与构建，但没有可用的仓库创建或 Netlify 发布连接器，因此尚未创建远端仓库或部署生产站点。

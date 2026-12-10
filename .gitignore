@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.local-data/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+reports/*.private.*
+*.xlsx
+*.xls
+*.xlsm
+*.dta
+public/data/enterprise_master.json
+public/data/enterprise_public.json
+public/maps/*.private.*

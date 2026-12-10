@@ -1,0 +1,15 @@
+{
+  "entityGrain": "One enterprise legal-entity record, de-duplicated by the source unified credit code; source codes are never published.",
+  "population": "The selected GBA nine-city enterprise candidate database. It is a screening dataset, not independently verified low-altitude-economy business activity.",
+  "studyPeriod": "2000–2025, based on registration year.",
+  "annualCounts": "Counts of records in the current candidate database by registration year. They do not establish complete annual registrations or historical active stock.",
+  "currentStatus": "Current registry status at the source snapshot. It is not reconstructed for historic years and does not change when the year filter changes.",
+  "activeStatus": "Current statuses normalized to 存续、在业、开业、正常 are included in the current active-status KPI.",
+  "city": "Source registration city; no inference from exact address is made.",
+  "capital": "Registration capital only, not actual investment or official enterprise size. Existing research workbook capital bands are used; amounts are converted to ten-thousand RMB only when the source string gives a supported RMB unit.",
+  "officialEnterpriseSize": "Undetermined because the selected source has no headcount, operating revenue, total assets, or official size result. Registration capital is not substituted.",
+  "lowAltitudeTaxonomy": "The existing 4/23/65 taxonomy, core flags, and 20/20/25 chain mapping are loaded from the prior research statistics workbook solely as a taxonomy extract. Its old sample counts are not reused. Current entity counts require a matching enterprise-to-minor-category association file.",
+  "nationalEconomyClassification": "Source fields 一级行业、二级行业、三级行业 are kept separate from the low-altitude taxonomy.",
+  "map": "No reliable GBA nine-city GeoJSON boundary file was supplied or found in the source directory. Spatial comparison uses real city statistics and ranking charts until one is provided.",
+  "publicData": "Public output contains aggregates and category labels only. Enterprise detail is available only through the local Vite development preview unless an explicit public-list build option is used after review."
+}

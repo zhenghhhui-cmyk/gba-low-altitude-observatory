@@ -1,0 +1,130 @@
+export type IndustryNode = {
+  code: string
+  name: string
+  majorCode?: string
+  middleCode?: string
+  majorName?: string
+  middleName?: string
+  isCore?: boolean
+  chain?: string
+  color?: string
+  enterpriseCount?: number | null
+  enterpriseCategoryPairs?: number | null
+  shareOfMajorCategoryPairs?: number | null
+}
+
+export type BreakdownRow = {
+  year: number
+  city: string
+  industry1: string
+  status: string
+  capitalTier: string
+  count: number
+}
+
+export type IndustryMetric = { name: string; count: number; share: number }
+
+export type CityStat = {
+  name: string
+  shortName: string
+  count: number
+  share: number
+  annual: Record<string, number>
+  currentStatus: Record<string, number>
+  capitalTiers: Record<string, number>
+  nationalIndustry: Record<string, IndustryMetric[]>
+}
+
+export type ObservatoryData = {
+  metadata: {
+    generatedAt: string
+    sourceFileName: string
+    sourceFileLastModified: string
+    sourceRecordCount: number
+    studyPeriod: { startYear: number; endYear: number }
+    cityCount: number
+    aggregateOnly: boolean
+    enterpriseListPublic: boolean
+    taxonomyAssignmentsAvailable: boolean
+    officialSizeClassificationAvailable: boolean
+    mapBoundaryAvailable: boolean
+    evidenceLabel: string
+  }
+  overview: {
+    sourceRecordCount: number
+    studyPeriodCount: number
+    currentActiveCount: number
+    currentStatusDistribution: Record<string, number>
+    cityCoverage: number
+    cityCount: Record<string, number>
+    annualCount: Record<string, number>
+    capitalTiers: Array<{ label: string; count: number; share: number }>
+    officialSize: { determinedCount: number; undeterminedCount: number; coverage: number; reason: string }
+    lowAltitudeTaxonomy: { majorCount: number; middleCount: number; minorCount: number; assignmentCoverage: number | null }
+    coreCount: number | null
+    nonCoreCount: number | null
+    chainCounts: Record<string, number | null>
+    dataMeaning: string
+  }
+  annual: {
+    years: Array<{ year: number; count: number; cumulativeSampleRecords: number; yearOverYearGrowth: number | null }>
+    byCity: Record<string, Array<{ year: number; count: number }>>
+    breakdown: BreakdownRow[]
+    meaning: string
+  }
+  cities: { cities: CityStat[]; cityOrder: string[]; byYear: Record<string, Record<string, number>>; studyPeriodCount: number }
+  industry: {
+    taxonomy: { available: boolean; source: string | null; major: IndustryNode[]; middle: IndustryNode[]; minor: IndustryNode[]; validation: Record<string, unknown> }
+    taxonomyAssignmentsAvailable: boolean
+    taxonomyStatus: { status: string; reason: string | null; taxonomySource: string | null }
+    major: IndustryNode[]
+    middle: IndustryNode[]
+    minor: IndustryNode[]
+    core: { enterpriseCount: number | null; coverage: number | null }
+    nonCore: { enterpriseCount: number | null; coverage: number | null }
+    annualMajor: Record<string, Array<{ year: number; count: number }>> | null
+    cityMajor: Record<string, Record<string, number>> | null
+    nationalEconomy: Record<string, IndustryMetric[]>
+    note: string
+  }
+  chain: {
+    mappingAvailable: boolean
+    associationDataAvailable: boolean
+    segments: Array<{ name: string; minorCount: number; enterpriseCount: number | null; share?: number | null }>
+    byCity: Record<string, Record<string, number>> | null
+    annual: unknown
+    note: string
+  }
+  methodology: Record<string, string>
+  quality: {
+    sourceFileName: string
+    sourceLastModified: string
+    sourceRows: number
+    inStudyPeriodRows: number
+    hardErrors: string[]
+    warnings: string[]
+    publishAllowed: boolean
+  }
+}
+
+export type GlobalFilters = {
+  city: string
+  yearFrom: number
+  yearTo: number
+  industry1: string
+  status: string
+  capitalTier: string
+}
+
+export type LocalEnterprise = {
+  rowKey: number
+  name: string
+  city: string
+  county: string
+  year: number
+  capitalTier: string
+  status: string
+  industry1: string
+  industry2: string
+  industry3: string
+}

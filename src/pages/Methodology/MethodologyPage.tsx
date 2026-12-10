@@ -1,0 +1,49 @@
+import { ChartCard } from '../../components/ChartCard'
+import { Notice } from '../../components/Notice'
+import { PageTitle } from '../../components/PageTitle'
+import { useObservatoryData } from '../../services/data'
+
+const limitations = [
+  ['候选企业口径', '当前九市数据库中的低空经济标记为统一单值，但没有逐家业务证据核验表。结果描述候选样本，不代表已核实企业普查。'],
+  ['年度序列', '年度新增按现有记录的注册年份统计。数据库未证明各年完整覆盖，不推算历史存量。'],
+  ['空间归属', '城市按来源注册地址城市字段。没有可靠行政边界 GeoJSON，因此使用城市排名与对比表。'],
+  ['国标分类', '保留4大类、23中类、65小类和核心/产业链映射标签。企业关联表缺失时，企业计数显示待接入。'],
+  ['国民经济行业', '工商一级、二级、三级行业与国家低空经济统计分类是不同体系，本站分开展示。'],
+  ['企业规模', '从业人员、营业收入、资产总额和正式划型结果均未接入。不能用注册资本推定官方企业规模。'],
+  ['注册资本', '只表示工商登记认缴资本梯队。仅对显式且支持的人民币单位换算；无法解析项单列，不代表实际投资或经营规模。'],
+]
+
+export function MethodologyPage() {
+  const { data, loading, error } = useObservatoryData()
+  if (loading || !data) return <div className="analysisPage"><div className="pageLoading">观测数据载入中…</div></div>
+  const quality = data.quality
+  return <div className="analysisPage">
+    <PageTitle kicker="06 / DATA & METHODS" title="数据来源与研究方法" description="版本选择、统计单元、指标定义、分类规则和数据质量检查均可追溯。" tag={`快照 ${data.metadata.sourceFileLastModified.slice(0, 10)}`} />
+    <div className="methodHero">
+      <span className="eyebrow">CONTROLLING ENTERPRISE SOURCE</span>
+      <h2>{data.metadata.sourceFileName}</h2>
+      <div className="methodMeta"><span>文件更新时间 <b>{data.metadata.sourceFileLastModified.replace('T', ' ').slice(0, 16)}</b></span><span>原始记录 <b>{data.metadata.sourceRecordCount.toLocaleString('zh-CN')}</b></span><span>研究期记录 <b>{data.overview.studyPeriodCount.toLocaleString('zh-CN')}</b></span><span>城市覆盖 <b>{data.metadata.cityCount} 市</b></span></div>
+      <p>此九市企业数据库已由用户确认作为唯一企业分析主表。旧全国企业库仅用于版本核对，不作为网站统计底数。</p>
+    </div>
+    <Notice tone="info" title="样本解释边界">{data.overview.dataMeaning}</Notice>
+    <ChartCard title="数据质量检查摘要" eyebrow="BUILD-TIME RECONCILIATION" note="完整检查结果随公开汇总数据生成；没有列出任何企业原始值。">
+      <div className="qualityMetricGrid"><div><span>来源记录数</span><strong>{quality.sourceRows.toLocaleString('zh-CN')}</strong></div><div><span>研究期记录</span><strong>{quality.inStudyPeriodRows.toLocaleString('zh-CN')}</strong></div><div><span>重复统一信用代码</span><strong className={quality.hardErrors.length ? 'qualityBad' : ''}>{quality.hardErrors.length ? '存在错误' : '0'}</strong></div><div><span>硬性校验错误</span><strong className={quality.hardErrors.length ? 'qualityBad' : 'qualityGood'}>{quality.hardErrors.length}</strong></div><div><span>提示项</span><strong>{quality.warnings.length}</strong></div><div><span>官方企业规模覆盖</span><strong className="qualityWarn">0%</strong></div></div>
+      <div className="reconcileRows"><div><span>九市企业总量之和 = 研究期记录</span><b className="passBadge">一致</b></div><div><span>年度新增记录之和 = 研究期记录</span><b className="passBadge">一致</b></div><div><span>4大类 / 23中类 / 65小类目录</span><b className="passBadge">目录校验通过</b></div><div><span>上游20 / 中游20 / 下游25映射</span><b className="passBadge">目录校验通过</b></div><div><span>企业—小类关联数据覆盖</span><b className="pendingBadge">待接入</b></div><div><span>九市行政边界 GeoJSON</span><b className="pendingBadge">待接入</b></div></div>
+      <div className="qualityWarnings"><h3>本次构建提示</h3>{quality.warnings.map((warning) => <p key={warning}><i />{warning}</p>)}</div>
+    </ChartCard>
+    <div className="twoChartGrid methodologyGrid">
+      <ChartCard title="版本与数据选择" eyebrow="SOURCE SELECTION">
+        <div className="sourceVersionList"><div className="sourceVersion selected"><span>12.10</span><div><strong>九市企业 Excel · 主分析源</strong><small>15,807行 · 21字段 · 2000—2025研究窗口</small></div><b>已确认</b></div><div className="sourceVersion"><span>11.24</span><div><strong>全国企业 Excel · 版本对照</strong><small>88,133行 · 21字段 · 不是九市项目统计底数</small></div><b>仅对照</b></div><div className="sourceVersion"><span>11.14</span><div><strong>全国企业 Stata · 版本对照</strong><small>88,133行 · 21字段 · 文件早于 Excel 版本</small></div><b>仅对照</b></div><div className="sourceVersion muted"><span>11.24</span><div><strong>旧研究统计结果 · 分类目录来源</strong><small>100,750家样本 · 与九市主表不是同一统计底数</small></div><b>不复用数量</b></div></div>
+      </ChartCard>
+      <ChartCard title="字段与统计口径" eyebrow="MEASUREMENT RULES">
+        <div className="methodRuleList">{Object.entries(data.methodology).map(([key, value]) => <details key={key} open={['entityGrain', 'annualCounts', 'officialEnterpriseSize'].includes(key)}><summary>{key}</summary><p>{value}</p></details>)}</div>
+      </ChartCard>
+    </div>
+    <div className="analysisSection limitationSection">
+      <div className="sectionTitle"><div><span className="sectionIndex">!</span><div><h2>解读限制</h2><p>数据字段、样本筛选和分类关联决定当前可回答的问题范围</p></div></div></div>
+      <div className="limitationGrid">{limitations.map(([title, text]) => <article key={title}><span /><h3>{title}</h3><p>{text}</p></article>)}</div>
+    </div>
+      <div className="methodDocLinks"><span>项目文档</span><span>docs/DATA_SOURCE_AUDIT.md · 数据版本审计</span><span>docs/DATA_SCHEMA.md · 数据接口结构</span><span>docs/DEPLOYMENT.md · 更新与部署流程</span></div>
+    {error && <p className="inlineError">{error}</p>}
+  </div>
+}

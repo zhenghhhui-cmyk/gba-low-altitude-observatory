@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Validate generated aggregate data and prevent private enterprise fields leaking."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "public" / "data"
+FORBIDDEN_KEYS = re.compile(r"信用代码|统一社会|法定代表人|电话|手机|邮箱|地址|经营范围|联系人|email|phone|address|scope|legal.?rep", re.I)
+REQUIRED = ["metadata.json", "overview.json", "annual_statistics.json", "city_statistics.json", "industry_statistics.json", "chain_statistics.json", "methodology.json", "data_quality_report.json"]
+
+
+def main() -> int:
+    errors: list[str] = []
+    data: dict[str, object] = {}
+    def has_forbidden_key(payload: object) -> bool:
+        if isinstance(payload, dict):
+            return any(FORBIDDEN_KEYS.search(str(key)) or has_forbidden_key(value) for key, value in payload.items())
+        if isinstance(payload, list):
+            return any(has_forbidden_key(item) for item in payload)
+        return False
+
+    for filename in REQUIRED:
+        path = DATA / filename
+        if not path.exists():
+            errors.append(f"Missing {filename}")
+            continue
+        try:
+            data[filename] = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as error:
+            errors.append(f"Invalid JSON in {filename}: {error}")
+    if errors:
+        print("\n".join(errors), file=sys.stderr)
+        return 1
+    meta = data["metadata.json"]
+    overview = data["overview.json"]
+    annual = data["annual_statistics.json"]
+    cities = data["city_statistics.json"]
+    quality = data["data_quality_report.json"]
+    assert isinstance(meta, dict) and isinstance(overview, dict) and isinstance(annual, dict) and isinstance(cities, dict) and isinstance(quality, dict)
+    if meta.get("enterpriseListPublic") is False and (DATA / "enterprise_master.json").exists():
+        errors.append("Public enterprise detail exists while enterpriseListPublic is false.")
+    if overview.get("cityCoverage") != 9:
+        errors.append(f"Expected nine covered cities, got {overview.get('cityCoverage')}.")
+    city_counts = overview.get("cityCount", {})
+    if not isinstance(city_counts, dict) or sum(city_counts.values()) != overview.get("studyPeriodCount"):
+        errors.append("City totals do not reconcile to the study-period total.")
+    annual_rows = annual.get("years", [])
+    if sum(int(row.get("count", 0)) for row in annual_rows) != overview.get("studyPeriodCount"):
+        errors.append("Annual counts do not reconcile to the study-period total.")
+    if len(annual_rows) != 26 or [row.get("year") for row in annual_rows] != list(range(2000, 2026)):
+        errors.append("Annual series must include every year from 2000 through 2025.")
+    if sum(item.get("count", 0) for item in overview.get("capitalTiers", [])) != overview.get("studyPeriodCount"):
+        errors.append("Registration-capital tier counts do not reconcile.")
+    if overview.get("officialSize", {}).get("coverage") != 0:
+        errors.append("Official enterprise size coverage must remain zero until official inputs exist.")
+    if quality.get("hardErrors"):
+        errors.append("Data quality report contains hard errors.")
+    for filename in REQUIRED:
+        payload = data.get(filename)
+        if isinstance(payload, (dict, list)) and has_forbidden_key(payload):
+            errors.append(f"Forbidden private field key found in {filename}.")
+    public_enterprise = DATA / "enterprise_master.json"
+    if public_enterprise.exists():
+        payload = json.loads(public_enterprise.read_text(encoding="utf-8"))
+        if not meta.get("enterpriseListPublic"):
+            errors.append("Public enterprise list is not enabled in metadata.")
+        if has_forbidden_key(payload):
+            errors.append("Forbidden private field key found in enterprise_master.json.")
+    if errors:
+        print("DATA VALIDATION FAILED")
+        for error in errors:
+            print(f"- {error}")
+        return 1
+    print("DATA VALIDATION PASSED")
+    print(f"Study-period entities: {overview['studyPeriodCount']:,}; nine-city and annual totals reconcile.")
+    print("Public outputs contain aggregate data only; official size classification remains undetermined.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

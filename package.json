@@ -1,0 +1,31 @@
+{
+  "name": "gba-low-altitude-observatory",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "data:build": "python scripts/build_data.py",
+    "data:validate": "python scripts/validate_data.py",
+    "test:data": "python -m unittest discover -s tests -v"
+  },
+  "dependencies": {
+    "echarts": "6.1.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-router": "8.5.3"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "latest",
+    "typescript": "latest",
+    "vite": "8.4.2"
+  }
+}

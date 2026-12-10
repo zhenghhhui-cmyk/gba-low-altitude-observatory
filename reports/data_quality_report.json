@@ -1,0 +1,73 @@
+{
+  "sourceFileName": "广东珠三角九市-低空经济企业数据库1966-2025年.xlsx",
+  "sourceLastModified": "2026-12-10T19:16:08+08:00",
+  "sourceRows": 15807,
+  "inStudyPeriodRows": 15742,
+  "fieldCount": 21,
+  "sourceFieldCount": 21,
+  "uniqueEnterpriseCodes": 15807,
+  "duplicateEnterpriseCodeRows": 0,
+  "missingEnterpriseCodeRows": 0,
+  "duplicateCompanyNameRows": 6,
+  "invalidEnterpriseCodeFormatRows": 0,
+  "missingCompanyNameRows": 0,
+  "unrecognizedCityRows": 0,
+  "missingRegistrationYearRows": 0,
+  "outsideStudyPeriodRows": 65,
+  "cities": {
+    "广州市": 7001,
+    "深圳市": 6303,
+    "珠海市": 447,
+    "佛山市": 344,
+    "东莞市": 919,
+    "中山市": 185,
+    "惠州市": 351,
+    "江门市": 92,
+    "肇庆市": 100
+  },
+  "cityCountSumMatches": true,
+  "annualCountSumMatches": true,
+  "currentStatus": {
+    "存续": 10585,
+    "注销": 3744,
+    "在业": 681,
+    "吊销": 643,
+    "撤销": 80,
+    "其他/待核实": 7,
+    "迁出": 2
+  },
+  "capitalParseFailureRows": 398,
+  "capitalTierCountSumMatches": true,
+  "taxonomy": {
+    "majorCount": 4,
+    "middleCount": 23,
+    "minorCount": 65,
+    "coreMinorCount": 36,
+    "chainMinorCounts": {
+      "中游": 20,
+      "上游": 20,
+      "下游": 25
+    },
+    "matchesExpected": true
+  },
+  "associationData": {
+    "available": false,
+    "source": null,
+    "rowCount": null,
+    "matchedCompanies": 0
+  },
+  "officialEnterpriseSize": {
+    "coverage": 0,
+    "undeterminedRows": 15742,
+    "requiredFieldsPresent": false
+  },
+  "hardErrors": [],
+  "warnings": [
+    "65 records fall outside the 2000–2025 research window and are excluded from study statistics.",
+    "6 rows share a company name; distinct unique codes are retained as separate legal-entity records.",
+    "398 in-scope registration-capital values have no supported unit or could not be parsed; they remain unclassified.",
+    "No enterprise-to-65-minor-category association file was supplied; category, core/non-core, and chain counts remain unavailable rather than zero.",
+    "Headcount, operating revenue, total assets, and an official size result are absent; official large/medium/small/micro classification is undetermined for all in-scope records."
+  ],
+  "publishAllowed": true
+}

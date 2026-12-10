@@ -1,0 +1,126 @@
+{
+  "sourceRecordCount": 15807,
+  "studyPeriodCount": 15742,
+  "currentActiveCount": 11266,
+  "currentStatusDistribution": {
+    "存续": 10585,
+    "注销": 3744,
+    "在业": 681,
+    "吊销": 643,
+    "撤销": 80,
+    "其他/待核实": 7,
+    "迁出": 2
+  },
+  "cityCoverage": 9,
+  "cityCount": {
+    "广州市": 7001,
+    "深圳市": 6303,
+    "珠海市": 447,
+    "佛山市": 344,
+    "东莞市": 919,
+    "中山市": 185,
+    "惠州市": 351,
+    "江门市": 92,
+    "肇庆市": 100
+  },
+  "annualCount": {
+    "2000": 21,
+    "2001": 20,
+    "2002": 29,
+    "2003": 40,
+    "2004": 39,
+    "2005": 54,
+    "2006": 50,
+    "2007": 60,
+    "2008": 82,
+    "2009": 98,
+    "2010": 107,
+    "2011": 140,
+    "2012": 187,
+    "2013": 283,
+    "2014": 407,
+    "2015": 709,
+    "2016": 1377,
+    "2017": 2017,
+    "2018": 2116,
+    "2019": 2149,
+    "2020": 1683,
+    "2021": 780,
+    "2022": 467,
+    "2023": 661,
+    "2024": 805,
+    "2025": 1361
+  },
+  "capitalTiers": [
+    {
+      "label": "0–10万元",
+      "count": 1852,
+      "share": 0.11764705882352941
+    },
+    {
+      "label": "10–50万元",
+      "count": 1754,
+      "share": 0.11142167450133401
+    },
+    {
+      "label": "50–100万元",
+      "count": 4088,
+      "share": 0.25968746029729384
+    },
+    {
+      "label": "100–200万元",
+      "count": 1151,
+      "share": 0.0731165036208868
+    },
+    {
+      "label": "200–500万元",
+      "count": 2657,
+      "share": 0.16878414432727734
+    },
+    {
+      "label": "500–1,000万元",
+      "count": 2144,
+      "share": 0.13619616313047897
+    },
+    {
+      "label": "1,000–5,000万元",
+      "count": 1236,
+      "share": 0.07851607165544404
+    },
+    {
+      "label": "5,000万元–1亿元",
+      "count": 289,
+      "share": 0.0183585313174946
+    },
+    {
+      "label": "1亿元以上",
+      "count": 173,
+      "share": 0.010989709058569433
+    },
+    {
+      "label": "缺失/无法解析",
+      "count": 398,
+      "share": 0.025282683267691525
+    }
+  ],
+  "officialSize": {
+    "determinedCount": 0,
+    "undeterminedCount": 15742,
+    "coverage": 0,
+    "reason": "缺少从业人员、营业收入、资产总额或正式划型结果；注册资本不用于官方企业规模划型。"
+  },
+  "lowAltitudeTaxonomy": {
+    "majorCount": 4,
+    "middleCount": 23,
+    "minorCount": 65,
+    "assignmentCoverage": null
+  },
+  "coreCount": null,
+  "nonCoreCount": null,
+  "chainCounts": {
+    "上游": null,
+    "中游": null,
+    "下游": null
+  },
+  "dataMeaning": "Counts describe unique enterprises in the selected candidate database with registration years in 2000–2025; they are not an official census of all low-altitude-economy businesses."
+}

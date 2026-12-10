@@ -1,0 +1,3432 @@
+{
+  "taxonomy": {
+    "available": true,
+    "source": "企业总体特征统计结果.xlsx",
+    "sourceType": "existing research statistics workbook taxonomy extract; category counts are not carried forward",
+    "major": [
+      {
+        "code": "01",
+        "name": "低空制造业",
+        "color": "#2F80ED"
+      },
+      {
+        "code": "02",
+        "name": "低空运营业",
+        "color": "#12A889"
+      },
+      {
+        "code": "03",
+        "name": "低空基建与信息服务业",
+        "color": "#8B70D6"
+      },
+      {
+        "code": "04",
+        "name": "低空配套业",
+        "color": "#E7973D"
+      }
+    ],
+    "middle": [
+      {
+        "code": "0101",
+        "name": "低空航空器整机制造",
+        "majorCode": "01"
+      },
+      {
+        "code": "0102",
+        "name": "低空航空器器材及零部件制造",
+        "majorCode": "01"
+      },
+      {
+        "code": "0103",
+        "name": "低空航空器材料制造",
+        "majorCode": "01"
+      },
+      {
+        "code": "0104",
+        "name": "低空航空器及相关装备维修",
+        "majorCode": "01"
+      },
+      {
+        "code": "0105",
+        "name": "低空专用设施设备制造",
+        "majorCode": "01"
+      },
+      {
+        "code": "0201",
+        "name": "低空生产作业",
+        "majorCode": "02"
+      },
+      {
+        "code": "0202",
+        "name": "低空公共服务",
+        "majorCode": "02"
+      },
+      {
+        "code": "0203",
+        "name": "低空运输",
+        "majorCode": "02"
+      },
+      {
+        "code": "0204",
+        "name": "低空消费",
+        "majorCode": "02"
+      },
+      {
+        "code": "0205",
+        "name": "其他低空运营服务",
+        "majorCode": "02"
+      },
+      {
+        "code": "0301",
+        "name": "低空基础设施建设",
+        "majorCode": "03"
+      },
+      {
+        "code": "0302",
+        "name": "低空基础设施配套建设",
+        "majorCode": "03"
+      },
+      {
+        "code": "0303",
+        "name": "低空工程技术与设计服务",
+        "majorCode": "03"
+      },
+      {
+        "code": "0304",
+        "name": "低空信息技术服务",
+        "majorCode": "03"
+      },
+      {
+        "code": "0305",
+        "name": "低空飞行辅助活动",
+        "majorCode": "03"
+      },
+      {
+        "code": "0401",
+        "name": "低空科学研究和技术服务",
+        "majorCode": "04"
+      },
+      {
+        "code": "0402",
+        "name": "低空装备检测服务",
+        "majorCode": "04"
+      },
+      {
+        "code": "0403",
+        "name": "低空工业产品设计服务",
+        "majorCode": "04"
+      },
+      {
+        "code": "0404",
+        "name": "低空人才教育培训",
+        "majorCode": "04"
+      },
+      {
+        "code": "0405",
+        "name": "低空装卸搬运和仓储服务",
+        "majorCode": "04"
+      },
+      {
+        "code": "0406",
+        "name": "低空金融服务",
+        "majorCode": "04"
+      },
+      {
+        "code": "0407",
+        "name": "低空保险服务",
+        "majorCode": "04"
+      },
+      {
+        "code": "0408",
+        "name": "低空会展服务",
+        "majorCode": "04"
+      }
+    ],
+    "minor": [
+      {
+        "code": "010101",
+        "name": "有人驾驶低空航空器制造",
+        "middleCode": "0101",
+        "middleName": "低空航空器整机制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "中游"
+      },
+      {
+        "code": "010102",
+        "name": "无人驾驶低空航空器制造",
+        "middleCode": "0101",
+        "middleName": "低空航空器整机制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "中游"
+      },
+      {
+        "code": "010201",
+        "name": "低空航空器电动机制造",
+        "middleCode": "0102",
+        "middleName": "低空航空器器材及零部件制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "上游"
+      },
+      {
+        "code": "010202",
+        "name": "低空航空器电池制造",
+        "middleCode": "0102",
+        "middleName": "低空航空器器材及零部件制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "上游"
+      },
+      {
+        "code": "010203",
+        "name": "低空航空器发动机制造",
+        "middleCode": "0102",
+        "middleName": "低空航空器器材及零部件制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "上游"
+      },
+      {
+        "code": "010204",
+        "name": "低空航空器飞控系统制造",
+        "middleCode": "0102",
+        "middleName": "低空航空器器材及零部件制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "上游"
+      },
+      {
+        "code": "010205",
+        "name": "低空飞行管理服务保障网络等专用仪器和器材制造",
+        "middleCode": "0102",
+        "middleName": "低空航空器器材及零部件制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "上游"
+      },
+      {
+        "code": "010206",
+        "name": "低空航空器桨叶及零件制造",
+        "middleCode": "0102",
+        "middleName": "低空航空器器材及零部件制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "上游"
+      },
+      {
+        "code": "010207",
+        "name": "低空照相机及器材制造",
+        "middleCode": "0102",
+        "middleName": "低空航空器器材及零部件制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "上游"
+      },
+      {
+        "code": "010208",
+        "name": "低空航空器橡胶制品制造",
+        "middleCode": "0102",
+        "middleName": "低空航空器器材及零部件制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "上游"
+      },
+      {
+        "code": "010301",
+        "name": "低空复合材料制造",
+        "middleCode": "0103",
+        "middleName": "低空航空器材料制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": false,
+        "chain": "上游"
+      },
+      {
+        "code": "010302",
+        "name": "低空玻璃纤维及制品制造",
+        "middleCode": "0103",
+        "middleName": "低空航空器材料制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": false,
+        "chain": "上游"
+      },
+      {
+        "code": "010303",
+        "name": "其他低空合成纤维制造",
+        "middleCode": "0103",
+        "middleName": "低空航空器材料制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": false,
+        "chain": "上游"
+      },
+      {
+        "code": "010304",
+        "name": "低空石墨及碳素制品制造",
+        "middleCode": "0103",
+        "middleName": "低空航空器材料制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": false,
+        "chain": "上游"
+      },
+      {
+        "code": "010305",
+        "name": "低空有色金属铸造及合金制造",
+        "middleCode": "0103",
+        "middleName": "低空航空器材料制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": false,
+        "chain": "上游"
+      },
+      {
+        "code": "010306",
+        "name": "低空航空器用铁、钢冶炼及加工",
+        "middleCode": "0103",
+        "middleName": "低空航空器材料制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": false,
+        "chain": "上游"
+      },
+      {
+        "code": "010307",
+        "name": "低空锻件及粉末冶金制品制造",
+        "middleCode": "0103",
+        "middleName": "低空航空器材料制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": false,
+        "chain": "上游"
+      },
+      {
+        "code": "010308",
+        "name": "低空金属结构及其制品制造",
+        "middleCode": "0103",
+        "middleName": "低空航空器材料制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": false,
+        "chain": "上游"
+      },
+      {
+        "code": "010309",
+        "name": "低空用燃料、石油制品制造",
+        "middleCode": "0103",
+        "middleName": "低空航空器材料制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": false,
+        "chain": "上游"
+      },
+      {
+        "code": "010401",
+        "name": "低空航空器及相关装备维修",
+        "middleCode": "0104",
+        "middleName": "低空航空器及相关装备维修",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": false,
+        "chain": "中游"
+      },
+      {
+        "code": "010501",
+        "name": "低空起降设施设备制造",
+        "middleCode": "0105",
+        "middleName": "低空专用设施设备制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "中游"
+      },
+      {
+        "code": "010502",
+        "name": "低空飞行管理服务保障设施设备制造",
+        "middleCode": "0105",
+        "middleName": "低空专用设施设备制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "中游"
+      },
+      {
+        "code": "010503",
+        "name": "低空安全防护设施设备制造",
+        "middleCode": "0105",
+        "middleName": "低空专用设施设备制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "中游"
+      },
+      {
+        "code": "010504",
+        "name": "低空质量技术设施设备制造",
+        "middleCode": "0105",
+        "middleName": "低空专用设施设备制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "中游"
+      },
+      {
+        "code": "010505",
+        "name": "低空智能网联系统设施设备制造",
+        "middleCode": "0105",
+        "middleName": "低空专用设施设备制造",
+        "majorCode": "01",
+        "majorName": "低空制造业",
+        "isCore": true,
+        "chain": "中游"
+      },
+      {
+        "code": "020101",
+        "name": "低空农林业生产服务",
+        "middleCode": "0201",
+        "middleName": "低空生产作业",
+        "majorCode": "02",
+        "majorName": "低空运营业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "020102",
+        "name": "低空作业服务",
+        "middleCode": "0201",
+        "middleName": "低空生产作业",
+        "majorCode": "02",
+        "majorName": "低空运营业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "020201",
+        "name": "低空城市治理",
+        "middleCode": "0202",
+        "middleName": "低空公共服务",
+        "majorCode": "02",
+        "majorName": "低空运营业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "020202",
+        "name": "低空医疗救护",
+        "middleCode": "0202",
+        "middleName": "低空公共服务",
+        "majorCode": "02",
+        "majorName": "低空运营业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "020203",
+        "name": "低空应急救援",
+        "middleCode": "0202",
+        "middleName": "低空公共服务",
+        "majorCode": "02",
+        "majorName": "低空运营业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "020204",
+        "name": "低空气象服务",
+        "middleCode": "0202",
+        "middleName": "低空公共服务",
+        "majorCode": "02",
+        "majorName": "低空运营业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "020301",
+        "name": "低空载货运输",
+        "middleCode": "0203",
+        "middleName": "低空运输",
+        "majorCode": "02",
+        "majorName": "低空运营业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "020302",
+        "name": "低空载客运输",
+        "middleCode": "0203",
+        "middleName": "低空运输",
+        "majorCode": "02",
+        "majorName": "低空运营业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "020401",
+        "name": "低空旅游",
+        "middleCode": "0204",
+        "middleName": "低空消费",
+        "majorCode": "02",
+        "majorName": "低空运营业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "020402",
+        "name": "低空文化娱乐",
+        "middleCode": "0204",
+        "middleName": "低空消费",
+        "majorCode": "02",
+        "majorName": "低空运营业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "020403",
+        "name": "低空运动",
+        "middleCode": "0204",
+        "middleName": "低空消费",
+        "majorCode": "02",
+        "majorName": "低空运营业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "020501",
+        "name": "其他低空运营服务",
+        "middleCode": "0205",
+        "middleName": "其他低空运营服务",
+        "majorCode": "02",
+        "majorName": "低空运营业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "030101",
+        "name": "低空垂直起降设施建设",
+        "middleCode": "0301",
+        "middleName": "低空基础设施建设",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": true,
+        "chain": "中游"
+      },
+      {
+        "code": "030102",
+        "name": "低空飞行管理服务保障设施建设",
+        "middleCode": "0301",
+        "middleName": "低空基础设施建设",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": true,
+        "chain": "中游"
+      },
+      {
+        "code": "030103",
+        "name": "低空安全防护设施设备建设",
+        "middleCode": "0301",
+        "middleName": "低空基础设施建设",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": true,
+        "chain": "中游"
+      },
+      {
+        "code": "030104",
+        "name": "低空质量技术设施建设",
+        "middleCode": "0301",
+        "middleName": "低空基础设施建设",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": true,
+        "chain": "中游"
+      },
+      {
+        "code": "030105",
+        "name": "低空智能网联系统建设",
+        "middleCode": "0301",
+        "middleName": "低空基础设施建设",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": true,
+        "chain": "中游"
+      },
+      {
+        "code": "030201",
+        "name": "通用机场低空适配性建设",
+        "middleCode": "0302",
+        "middleName": "低空基础设施配套建设",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": false,
+        "chain": "中游"
+      },
+      {
+        "code": "030202",
+        "name": "航空飞行营地建设",
+        "middleCode": "0302",
+        "middleName": "低空基础设施配套建设",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": false,
+        "chain": "中游"
+      },
+      {
+        "code": "030301",
+        "name": "低空工程技术与设计服务",
+        "middleCode": "0303",
+        "middleName": "低空工程技术与设计服务",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": false,
+        "chain": "中游"
+      },
+      {
+        "code": "030401",
+        "name": "低空信息传输服务",
+        "middleCode": "0304",
+        "middleName": "低空信息技术服务",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": false,
+        "chain": "中游"
+      },
+      {
+        "code": "030402",
+        "name": "低空信息技术咨询服务",
+        "middleCode": "0304",
+        "middleName": "低空信息技术服务",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": false,
+        "chain": "中游"
+      },
+      {
+        "code": "030403",
+        "name": "低空数据相关服务",
+        "middleCode": "0304",
+        "middleName": "低空信息技术服务",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": false,
+        "chain": "中游"
+      },
+      {
+        "code": "030501",
+        "name": "低空起降设施服务",
+        "middleCode": "0305",
+        "middleName": "低空飞行辅助活动",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "030502",
+        "name": "低空空中交通管理和飞行服务",
+        "middleCode": "0305",
+        "middleName": "低空飞行辅助活动",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "030503",
+        "name": "低空智能网联及其他信息系统集成及运维服务",
+        "middleCode": "0305",
+        "middleName": "低空飞行辅助活动",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "030504",
+        "name": "其他低空飞行辅助活动",
+        "middleCode": "0305",
+        "middleName": "低空飞行辅助活动",
+        "majorCode": "03",
+        "majorName": "低空基建与信息服务业",
+        "isCore": true,
+        "chain": "下游"
+      },
+      {
+        "code": "040101",
+        "name": "低空科学研究和试验",
+        "middleCode": "0401",
+        "middleName": "低空科学研究和技术服务",
+        "majorCode": "04",
+        "majorName": "低空配套业",
+        "isCore": false,
+        "chain": "上游"
+      },
+      {
+        "code": "040102",
+        "name": "低空工程技术研究和试验",
+        "middleCode": "0401",
+        "middleName": "低空科学研究和技术服务",
+        "majorCode": "04",
+        "majorName": "低空配套业",
+        "isCore": false,
+        "chain": "上游"
+      },
+      {
+        "code": "040201",
+        "name": "低空装备检测服务",
+        "middleCode": "0402",
+        "middleName": "低空装备检测服务",
+        "majorCode": "04",
+        "majorName": "低空配套业",
+        "isCore": false,
+        "chain": "中游"
+      },
+      {
+        "code": "040301",
+        "name": "低空工业产品设计服务",
+        "middleCode": "0403",
+        "middleName": "低空工业产品设计服务",
+        "majorCode": "04",
+        "majorName": "低空配套业",
+        "isCore": false,
+        "chain": "上游"
+      },
+      {
+        "code": "040401",
+        "name": "低空驾驶培训服务",
+        "middleCode": "0404",
+        "middleName": "低空人才教育培训",
+        "majorCode": "04",
+        "majorName": "低空配套业",
+        "isCore": false,
+        "chain": "下游"
+      },
+      {
+        "code": "040402",
+        "name": "低空教育及专业技能培训",
+        "middleCode": "0404",
+        "middleName": "低空人才教育培训",
+        "majorCode": "04",
+        "majorName": "低空配套业",
+        "isCore": false,
+        "chain": "下游"
+      },
+      {
+        "code": "040501",
+        "name": "低空装卸搬运服务",
+        "middleCode": "0405",
+        "middleName": "低空装卸搬运和仓储服务",
+        "majorCode": "04",
+        "majorName": "低空配套业",
+        "isCore": false,
+        "chain": "下游"
+      },
+      {
+        "code": "040502",
+        "name": "低空仓储服务",
+        "middleCode": "0405",
+        "middleName": "低空装卸搬运和仓储服务",
+        "majorCode": "04",
+        "majorName": "低空配套业",
+        "isCore": false,
+        "chain": "下游"
+      },
+      {
+        "code": "040601",
+        "name": "低空金融服务",
+        "middleCode": "0406",
+        "middleName": "低空金融服务",
+        "majorCode": "04",
+        "majorName": "低空配套业",
+        "isCore": false,
+        "chain": "下游"
+      },
+      {
+        "code": "040701",
+        "name": "低空人身保险",
+        "middleCode": "0407",
+        "middleName": "低空保险服务",
+        "majorCode": "04",
+        "majorName": "低空配套业",
+        "isCore": false,
+        "chain": "下游"
+      },
+      {
+        "code": "040702",
+        "name": "低空财产保险",
+        "middleCode": "0407",
+        "middleName": "低空保险服务",
+        "majorCode": "04",
+        "majorName": "低空配套业",
+        "isCore": false,
+        "chain": "下游"
+      },
+      {
+        "code": "040703",
+        "name": "其他低空保险服务",
+        "middleCode": "0407",
+        "middleName": "低空保险服务",
+        "majorCode": "04",
+        "majorName": "低空配套业",
+        "isCore": false,
+        "chain": "下游"
+      },
+      {
+        "code": "040801",
+        "name": "低空会展服务",
+        "middleCode": "0408",
+        "middleName": "低空会展服务",
+        "majorCode": "04",
+        "majorName": "低空配套业",
+        "isCore": false,
+        "chain": "下游"
+      }
+    ],
+    "validation": {
+      "majorCount": 4,
+      "middleCount": 23,
+      "minorCount": 65,
+      "coreMinorCount": 36,
+      "chainMinorCounts": {
+        "中游": 20,
+        "上游": 20,
+        "下游": 25
+      },
+      "matchesExpected": true
+    }
+  },
+  "taxonomyAssignmentsAvailable": false,
+  "taxonomyStatus": {
+    "status": "待接入",
+    "reason": "企业—65小类关联表未在当前数据目录中找到。",
+    "taxonomySource": "企业总体特征统计结果.xlsx"
+  },
+  "major": [
+    {
+      "code": "01",
+      "name": "低空制造业",
+      "color": "#2F80ED",
+      "enterpriseCategoryPairs": null,
+      "shareOfMajorCategoryPairs": null
+    },
+    {
+      "code": "02",
+      "name": "低空运营业",
+      "color": "#12A889",
+      "enterpriseCategoryPairs": null,
+      "shareOfMajorCategoryPairs": null
+    },
+    {
+      "code": "03",
+      "name": "低空基建与信息服务业",
+      "color": "#8B70D6",
+      "enterpriseCategoryPairs": null,
+      "shareOfMajorCategoryPairs": null
+    },
+    {
+      "code": "04",
+      "name": "低空配套业",
+      "color": "#E7973D",
+      "enterpriseCategoryPairs": null,
+      "shareOfMajorCategoryPairs": null
+    }
+  ],
+  "middle": [
+    {
+      "code": "0101",
+      "name": "低空航空器整机制造",
+      "majorCode": "01",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0102",
+      "name": "低空航空器器材及零部件制造",
+      "majorCode": "01",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0103",
+      "name": "低空航空器材料制造",
+      "majorCode": "01",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0104",
+      "name": "低空航空器及相关装备维修",
+      "majorCode": "01",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0105",
+      "name": "低空专用设施设备制造",
+      "majorCode": "01",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0201",
+      "name": "低空生产作业",
+      "majorCode": "02",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0202",
+      "name": "低空公共服务",
+      "majorCode": "02",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0203",
+      "name": "低空运输",
+      "majorCode": "02",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0204",
+      "name": "低空消费",
+      "majorCode": "02",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0205",
+      "name": "其他低空运营服务",
+      "majorCode": "02",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0301",
+      "name": "低空基础设施建设",
+      "majorCode": "03",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0302",
+      "name": "低空基础设施配套建设",
+      "majorCode": "03",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0303",
+      "name": "低空工程技术与设计服务",
+      "majorCode": "03",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0304",
+      "name": "低空信息技术服务",
+      "majorCode": "03",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0305",
+      "name": "低空飞行辅助活动",
+      "majorCode": "03",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0401",
+      "name": "低空科学研究和技术服务",
+      "majorCode": "04",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0402",
+      "name": "低空装备检测服务",
+      "majorCode": "04",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0403",
+      "name": "低空工业产品设计服务",
+      "majorCode": "04",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0404",
+      "name": "低空人才教育培训",
+      "majorCode": "04",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0405",
+      "name": "低空装卸搬运和仓储服务",
+      "majorCode": "04",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0406",
+      "name": "低空金融服务",
+      "majorCode": "04",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0407",
+      "name": "低空保险服务",
+      "majorCode": "04",
+      "enterpriseCount": null
+    },
+    {
+      "code": "0408",
+      "name": "低空会展服务",
+      "majorCode": "04",
+      "enterpriseCount": null
+    }
+  ],
+  "minor": [
+    {
+      "code": "010101",
+      "name": "有人驾驶低空航空器制造",
+      "middleCode": "0101",
+      "middleName": "低空航空器整机制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010102",
+      "name": "无人驾驶低空航空器制造",
+      "middleCode": "0101",
+      "middleName": "低空航空器整机制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010201",
+      "name": "低空航空器电动机制造",
+      "middleCode": "0102",
+      "middleName": "低空航空器器材及零部件制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010202",
+      "name": "低空航空器电池制造",
+      "middleCode": "0102",
+      "middleName": "低空航空器器材及零部件制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010203",
+      "name": "低空航空器发动机制造",
+      "middleCode": "0102",
+      "middleName": "低空航空器器材及零部件制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010204",
+      "name": "低空航空器飞控系统制造",
+      "middleCode": "0102",
+      "middleName": "低空航空器器材及零部件制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010205",
+      "name": "低空飞行管理服务保障网络等专用仪器和器材制造",
+      "middleCode": "0102",
+      "middleName": "低空航空器器材及零部件制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010206",
+      "name": "低空航空器桨叶及零件制造",
+      "middleCode": "0102",
+      "middleName": "低空航空器器材及零部件制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010207",
+      "name": "低空照相机及器材制造",
+      "middleCode": "0102",
+      "middleName": "低空航空器器材及零部件制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010208",
+      "name": "低空航空器橡胶制品制造",
+      "middleCode": "0102",
+      "middleName": "低空航空器器材及零部件制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010301",
+      "name": "低空复合材料制造",
+      "middleCode": "0103",
+      "middleName": "低空航空器材料制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": false,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010302",
+      "name": "低空玻璃纤维及制品制造",
+      "middleCode": "0103",
+      "middleName": "低空航空器材料制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": false,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010303",
+      "name": "其他低空合成纤维制造",
+      "middleCode": "0103",
+      "middleName": "低空航空器材料制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": false,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010304",
+      "name": "低空石墨及碳素制品制造",
+      "middleCode": "0103",
+      "middleName": "低空航空器材料制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": false,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010305",
+      "name": "低空有色金属铸造及合金制造",
+      "middleCode": "0103",
+      "middleName": "低空航空器材料制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": false,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010306",
+      "name": "低空航空器用铁、钢冶炼及加工",
+      "middleCode": "0103",
+      "middleName": "低空航空器材料制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": false,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010307",
+      "name": "低空锻件及粉末冶金制品制造",
+      "middleCode": "0103",
+      "middleName": "低空航空器材料制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": false,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010308",
+      "name": "低空金属结构及其制品制造",
+      "middleCode": "0103",
+      "middleName": "低空航空器材料制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": false,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010309",
+      "name": "低空用燃料、石油制品制造",
+      "middleCode": "0103",
+      "middleName": "低空航空器材料制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": false,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010401",
+      "name": "低空航空器及相关装备维修",
+      "middleCode": "0104",
+      "middleName": "低空航空器及相关装备维修",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": false,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010501",
+      "name": "低空起降设施设备制造",
+      "middleCode": "0105",
+      "middleName": "低空专用设施设备制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010502",
+      "name": "低空飞行管理服务保障设施设备制造",
+      "middleCode": "0105",
+      "middleName": "低空专用设施设备制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010503",
+      "name": "低空安全防护设施设备制造",
+      "middleCode": "0105",
+      "middleName": "低空专用设施设备制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010504",
+      "name": "低空质量技术设施设备制造",
+      "middleCode": "0105",
+      "middleName": "低空专用设施设备制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "010505",
+      "name": "低空智能网联系统设施设备制造",
+      "middleCode": "0105",
+      "middleName": "低空专用设施设备制造",
+      "majorCode": "01",
+      "majorName": "低空制造业",
+      "isCore": true,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "020101",
+      "name": "低空农林业生产服务",
+      "middleCode": "0201",
+      "middleName": "低空生产作业",
+      "majorCode": "02",
+      "majorName": "低空运营业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "020102",
+      "name": "低空作业服务",
+      "middleCode": "0201",
+      "middleName": "低空生产作业",
+      "majorCode": "02",
+      "majorName": "低空运营业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "020201",
+      "name": "低空城市治理",
+      "middleCode": "0202",
+      "middleName": "低空公共服务",
+      "majorCode": "02",
+      "majorName": "低空运营业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "020202",
+      "name": "低空医疗救护",
+      "middleCode": "0202",
+      "middleName": "低空公共服务",
+      "majorCode": "02",
+      "majorName": "低空运营业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "020203",
+      "name": "低空应急救援",
+      "middleCode": "0202",
+      "middleName": "低空公共服务",
+      "majorCode": "02",
+      "majorName": "低空运营业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "020204",
+      "name": "低空气象服务",
+      "middleCode": "0202",
+      "middleName": "低空公共服务",
+      "majorCode": "02",
+      "majorName": "低空运营业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "020301",
+      "name": "低空载货运输",
+      "middleCode": "0203",
+      "middleName": "低空运输",
+      "majorCode": "02",
+      "majorName": "低空运营业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "020302",
+      "name": "低空载客运输",
+      "middleCode": "0203",
+      "middleName": "低空运输",
+      "majorCode": "02",
+      "majorName": "低空运营业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "020401",
+      "name": "低空旅游",
+      "middleCode": "0204",
+      "middleName": "低空消费",
+      "majorCode": "02",
+      "majorName": "低空运营业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "020402",
+      "name": "低空文化娱乐",
+      "middleCode": "0204",
+      "middleName": "低空消费",
+      "majorCode": "02",
+      "majorName": "低空运营业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "020403",
+      "name": "低空运动",
+      "middleCode": "0204",
+      "middleName": "低空消费",
+      "majorCode": "02",
+      "majorName": "低空运营业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "020501",
+      "name": "其他低空运营服务",
+      "middleCode": "0205",
+      "middleName": "其他低空运营服务",
+      "majorCode": "02",
+      "majorName": "低空运营业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030101",
+      "name": "低空垂直起降设施建设",
+      "middleCode": "0301",
+      "middleName": "低空基础设施建设",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": true,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030102",
+      "name": "低空飞行管理服务保障设施建设",
+      "middleCode": "0301",
+      "middleName": "低空基础设施建设",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": true,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030103",
+      "name": "低空安全防护设施设备建设",
+      "middleCode": "0301",
+      "middleName": "低空基础设施建设",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": true,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030104",
+      "name": "低空质量技术设施建设",
+      "middleCode": "0301",
+      "middleName": "低空基础设施建设",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": true,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030105",
+      "name": "低空智能网联系统建设",
+      "middleCode": "0301",
+      "middleName": "低空基础设施建设",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": true,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030201",
+      "name": "通用机场低空适配性建设",
+      "middleCode": "0302",
+      "middleName": "低空基础设施配套建设",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": false,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030202",
+      "name": "航空飞行营地建设",
+      "middleCode": "0302",
+      "middleName": "低空基础设施配套建设",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": false,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030301",
+      "name": "低空工程技术与设计服务",
+      "middleCode": "0303",
+      "middleName": "低空工程技术与设计服务",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": false,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030401",
+      "name": "低空信息传输服务",
+      "middleCode": "0304",
+      "middleName": "低空信息技术服务",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": false,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030402",
+      "name": "低空信息技术咨询服务",
+      "middleCode": "0304",
+      "middleName": "低空信息技术服务",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": false,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030403",
+      "name": "低空数据相关服务",
+      "middleCode": "0304",
+      "middleName": "低空信息技术服务",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": false,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030501",
+      "name": "低空起降设施服务",
+      "middleCode": "0305",
+      "middleName": "低空飞行辅助活动",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030502",
+      "name": "低空空中交通管理和飞行服务",
+      "middleCode": "0305",
+      "middleName": "低空飞行辅助活动",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030503",
+      "name": "低空智能网联及其他信息系统集成及运维服务",
+      "middleCode": "0305",
+      "middleName": "低空飞行辅助活动",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "030504",
+      "name": "其他低空飞行辅助活动",
+      "middleCode": "0305",
+      "middleName": "低空飞行辅助活动",
+      "majorCode": "03",
+      "majorName": "低空基建与信息服务业",
+      "isCore": true,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "040101",
+      "name": "低空科学研究和试验",
+      "middleCode": "0401",
+      "middleName": "低空科学研究和技术服务",
+      "majorCode": "04",
+      "majorName": "低空配套业",
+      "isCore": false,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "040102",
+      "name": "低空工程技术研究和试验",
+      "middleCode": "0401",
+      "middleName": "低空科学研究和技术服务",
+      "majorCode": "04",
+      "majorName": "低空配套业",
+      "isCore": false,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "040201",
+      "name": "低空装备检测服务",
+      "middleCode": "0402",
+      "middleName": "低空装备检测服务",
+      "majorCode": "04",
+      "majorName": "低空配套业",
+      "isCore": false,
+      "chain": "中游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "040301",
+      "name": "低空工业产品设计服务",
+      "middleCode": "0403",
+      "middleName": "低空工业产品设计服务",
+      "majorCode": "04",
+      "majorName": "低空配套业",
+      "isCore": false,
+      "chain": "上游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "040401",
+      "name": "低空驾驶培训服务",
+      "middleCode": "0404",
+      "middleName": "低空人才教育培训",
+      "majorCode": "04",
+      "majorName": "低空配套业",
+      "isCore": false,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "040402",
+      "name": "低空教育及专业技能培训",
+      "middleCode": "0404",
+      "middleName": "低空人才教育培训",
+      "majorCode": "04",
+      "majorName": "低空配套业",
+      "isCore": false,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "040501",
+      "name": "低空装卸搬运服务",
+      "middleCode": "0405",
+      "middleName": "低空装卸搬运和仓储服务",
+      "majorCode": "04",
+      "majorName": "低空配套业",
+      "isCore": false,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "040502",
+      "name": "低空仓储服务",
+      "middleCode": "0405",
+      "middleName": "低空装卸搬运和仓储服务",
+      "majorCode": "04",
+      "majorName": "低空配套业",
+      "isCore": false,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "040601",
+      "name": "低空金融服务",
+      "middleCode": "0406",
+      "middleName": "低空金融服务",
+      "majorCode": "04",
+      "majorName": "低空配套业",
+      "isCore": false,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "040701",
+      "name": "低空人身保险",
+      "middleCode": "0407",
+      "middleName": "低空保险服务",
+      "majorCode": "04",
+      "majorName": "低空配套业",
+      "isCore": false,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "040702",
+      "name": "低空财产保险",
+      "middleCode": "0407",
+      "middleName": "低空保险服务",
+      "majorCode": "04",
+      "majorName": "低空配套业",
+      "isCore": false,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "040703",
+      "name": "其他低空保险服务",
+      "middleCode": "0407",
+      "middleName": "低空保险服务",
+      "majorCode": "04",
+      "majorName": "低空配套业",
+      "isCore": false,
+      "chain": "下游",
+      "enterpriseCount": null
+    },
+    {
+      "code": "040801",
+      "name": "低空会展服务",
+      "middleCode": "0408",
+      "middleName": "低空会展服务",
+      "majorCode": "04",
+      "majorName": "低空配套业",
+      "isCore": false,
+      "chain": "下游",
+      "enterpriseCount": null
+    }
+  ],
+  "core": {
+    "enterpriseCount": null,
+    "coverage": null
+  },
+  "nonCore": {
+    "enterpriseCount": null,
+    "coverage": null
+  },
+  "annualMajor": null,
+  "cityMajor": null,
+  "nationalEconomy": {
+    "industry1": [
+      {
+        "name": "信息技术",
+        "count": 5965,
+        "share": 0.3789226273662813
+      },
+      {
+        "name": "商贸零售",
+        "count": 3830,
+        "share": 0.24329818320416718
+      },
+      {
+        "name": "商业服务",
+        "count": 2017,
+        "share": 0.12812857324355229
+      },
+      {
+        "name": "航空航天与国防",
+        "count": 1074,
+        "share": 0.06822513022487613
+      },
+      {
+        "name": "机械设备",
+        "count": 950,
+        "share": 0.0603481133274044
+      },
+      {
+        "name": "文化传媒",
+        "count": 319,
+        "share": 0.020264261212044214
+      },
+      {
+        "name": "交通运输",
+        "count": 268,
+        "share": 0.01702452039130987
+      },
+      {
+        "name": "社会服务",
+        "count": 160,
+        "share": 0.010163892770931268
+      },
+      {
+        "name": "电力设备",
+        "count": 151,
+        "share": 0.009592173802566382
+      },
+      {
+        "name": "建筑业",
+        "count": 136,
+        "share": 0.008639308855291577
+      },
+      {
+        "name": "汽车",
+        "count": 127,
+        "share": 0.008067589886926694
+      },
+      {
+        "name": "轻工制造",
+        "count": 123,
+        "share": 0.00781349256765341
+      },
+      {
+        "name": "农林牧渔",
+        "count": 110,
+        "share": 0.006987676280015246
+      },
+      {
+        "name": "医药生物",
+        "count": 107,
+        "share": 0.006797103290560285
+      },
+      {
+        "name": "基础化工",
+        "count": 85,
+        "share": 0.005399568034557235
+      },
+      {
+        "name": "环保",
+        "count": 83,
+        "share": 0.005272519374920594
+      },
+      {
+        "name": "金融业",
+        "count": 64,
+        "share": 0.004065557108372506
+      },
+      {
+        "name": "房地产",
+        "count": 51,
+        "share": 0.0032397408207343412
+      },
+      {
+        "name": "纺织服装",
+        "count": 35,
+        "share": 0.0022233515436412147
+      },
+      {
+        "name": "家用电器",
+        "count": 30,
+        "share": 0.0019057298945496124
+      },
+      {
+        "name": "公用事业",
+        "count": 16,
+        "share": 0.0010163892770931266
+      },
+      {
+        "name": "石油石化",
+        "count": 10,
+        "share": 0.0006352432981832042
+      },
+      {
+        "name": "建材及非金属",
+        "count": 9,
+        "share": 0.0005717189683648838
+      },
+      {
+        "name": "食品饮料",
+        "count": 9,
+        "share": 0.0005717189683648838
+      },
+      {
+        "name": "金属及金属矿",
+        "count": 8,
+        "share": 0.0005081946385465633
+      },
+      {
+        "name": "综合",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "煤炭",
+        "count": 2,
+        "share": 0.00012704865963664082
+      }
+    ],
+    "industry2": [
+      {
+        "name": "商品批发",
+        "count": 3520,
+        "share": 0.22360564096048788
+      },
+      {
+        "name": "计算机",
+        "count": 2637,
+        "share": 0.16751365773091093
+      },
+      {
+        "name": "电子",
+        "count": 1971,
+        "share": 0.12520645407190953
+      },
+      {
+        "name": "科学研究和技术服务业",
+        "count": 1362,
+        "share": 0.0865201372125524
+      },
+      {
+        "name": "航空航天",
+        "count": 1073,
+        "share": 0.0681616058950578
+      },
+      {
+        "name": "新兴信息技术",
+        "count": 813,
+        "share": 0.0516452801422945
+      },
+      {
+        "name": "通用设备制造",
+        "count": 617,
+        "share": 0.0391945114979037
+      },
+      {
+        "name": "专业服务业",
+        "count": 571,
+        "share": 0.036272392326260956
+      },
+      {
+        "name": "通信",
+        "count": 540,
+        "share": 0.034303138101893026
+      },
+      {
+        "name": "商品零售",
+        "count": 278,
+        "share": 0.017659763689493076
+      },
+      {
+        "name": "专用设备制造",
+        "count": 260,
+        "share": 0.01651632575276331
+      },
+      {
+        "name": "航空运输业",
+        "count": 192,
+        "share": 0.01219667132511752
+      },
+      {
+        "name": "文化娱乐",
+        "count": 153,
+        "share": 0.009719222462203024
+      },
+      {
+        "name": "其他文化传媒",
+        "count": 153,
+        "share": 0.009719222462203024
+      },
+      {
+        "name": "其他农林牧渔业",
+        "count": 94,
+        "share": 0.005971287002922119
+      },
+      {
+        "name": "汽车服务",
+        "count": 76,
+        "share": 0.0048278490661923515
+      },
+      {
+        "name": "文教体育用品制造",
+        "count": 75,
+        "share": 0.0047643247363740315
+      },
+      {
+        "name": "建筑工程",
+        "count": 68,
+        "share": 0.004319654427645789
+      },
+      {
+        "name": "建筑设计与服务",
+        "count": 68,
+        "share": 0.004319654427645789
+      },
+      {
+        "name": "环境保护服务",
+        "count": 67,
+        "share": 0.004256130097827468
+      },
+      {
+        "name": "医疗服务",
+        "count": 65,
+        "share": 0.004129081438190827
+      },
+      {
+        "name": "其他金融业",
+        "count": 63,
+        "share": 0.004002032778554186
+      },
+      {
+        "name": "储能设备制造",
+        "count": 61,
+        "share": 0.0038749841189175452
+      },
+      {
+        "name": "化学制品制造",
+        "count": 61,
+        "share": 0.0038749841189175452
+      },
+      {
+        "name": "租赁业",
+        "count": 57,
+        "share": 0.003620886799644264
+      },
+      {
+        "name": "教育",
+        "count": 52,
+        "share": 0.0033032651505526616
+      },
+      {
+        "name": "物流及仓储业",
+        "count": 46,
+        "share": 0.002922119171642739
+      },
+      {
+        "name": "房地产服务",
+        "count": 43,
+        "share": 0.002731546182187778
+      },
+      {
+        "name": "交通运输设备制造",
+        "count": 41,
+        "share": 0.0026044975225511372
+      },
+      {
+        "name": "电网设备制造",
+        "count": 40,
+        "share": 0.002540973192732817
+      },
+      {
+        "name": "-",
+        "count": 34,
+        "share": 0.0021598272138228943
+      },
+      {
+        "name": "电机及零部件制造",
+        "count": 34,
+        "share": 0.0021598272138228943
+      },
+      {
+        "name": "居民服务",
+        "count": 33,
+        "share": 0.002096302884004574
+      },
+      {
+        "name": "电子商务",
+        "count": 32,
+        "share": 0.002032778554186253
+      },
+      {
+        "name": "服装服饰制造",
+        "count": 31,
+        "share": 0.001969254224367933
+      },
+      {
+        "name": "汽车零部件制造",
+        "count": 31,
+        "share": 0.001969254224367933
+      },
+      {
+        "name": "其他社会服务",
+        "count": 26,
+        "share": 0.0016516325752763308
+      },
+      {
+        "name": "医疗器械制造",
+        "count": 24,
+        "share": 0.00152458391563969
+      },
+      {
+        "name": "其他商业服务业",
+        "count": 21,
+        "share": 0.0013340109261847288
+      },
+      {
+        "name": "其他交通运输业",
+        "count": 21,
+        "share": 0.0013340109261847288
+      },
+      {
+        "name": "船舶及相关装置制造",
+        "count": 19,
+        "share": 0.0012069622665480879
+      },
+      {
+        "name": "日用轻工制造",
+        "count": 19,
+        "share": 0.0012069622665480879
+      },
+      {
+        "name": "住宿和餐饮业",
+        "count": 18,
+        "share": 0.0011434379367297675
+      },
+      {
+        "name": "汽车整车制造",
+        "count": 18,
+        "share": 0.0011434379367297675
+      },
+      {
+        "name": "小家电制造",
+        "count": 17,
+        "share": 0.0010799136069114472
+      },
+      {
+        "name": "体育",
+        "count": 16,
+        "share": 0.0010163892770931266
+      },
+      {
+        "name": "发电设备制造",
+        "count": 16,
+        "share": 0.0010163892770931266
+      },
+      {
+        "name": "环保设备制造",
+        "count": 16,
+        "share": 0.0010163892770931266
+      },
+      {
+        "name": "电力、热力生产及供应业",
+        "count": 15,
+        "share": 0.0009528649472748062
+      },
+      {
+        "name": "家具家居制造",
+        "count": 15,
+        "share": 0.0009528649472748062
+      },
+      {
+        "name": "农业",
+        "count": 14,
+        "share": 0.0008893406174564859
+      },
+      {
+        "name": "化学纤维制造",
+        "count": 13,
+        "share": 0.0008258162876381654
+      },
+      {
+        "name": "旅游业",
+        "count": 12,
+        "share": 0.000762291957819845
+      },
+      {
+        "name": "橡胶和塑料制品业",
+        "count": 10,
+        "share": 0.0006352432981832042
+      },
+      {
+        "name": "医药商业",
+        "count": 10,
+        "share": 0.0006352432981832042
+      },
+      {
+        "name": "新闻出版",
+        "count": 9,
+        "share": 0.0005717189683648838
+      },
+      {
+        "name": "水上运输业",
+        "count": 8,
+        "share": 0.0005081946385465633
+      },
+      {
+        "name": "医药制造",
+        "count": 8,
+        "share": 0.0005081946385465633
+      },
+      {
+        "name": "工艺美术及礼仪用品制造",
+        "count": 7,
+        "share": 0.00044467030872824293
+      },
+      {
+        "name": "油气储运及流通",
+        "count": 7,
+        "share": 0.00044467030872824293
+      },
+      {
+        "name": "房地产开发",
+        "count": 7,
+        "share": 0.00044467030872824293
+      },
+      {
+        "name": "建筑材料",
+        "count": 6,
+        "share": 0.0003811459789099225
+      },
+      {
+        "name": "食品加工",
+        "count": 6,
+        "share": 0.0003811459789099225
+      },
+      {
+        "name": "有色金属",
+        "count": 5,
+        "share": 0.0003176216490916021
+      },
+      {
+        "name": "造纸业",
+        "count": 4,
+        "share": 0.00025409731927328164
+      },
+      {
+        "name": "包装印刷业",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "黑色家电制造",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "非金属材料",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "纺织制造",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "厨卫电器制造",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "油气加工",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "多元化集团企业",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "林业",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "饮料生产",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "社会工作服务",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "广播电视",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "白色家电制造",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "黑色金属",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "家用纺织品制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "煤炭加工及销售",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "保险业",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "农副食品加工",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "燃气生产及供应业",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "其他金属",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "房地产租赁",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "化学原料制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "道路运输业",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "国防工业",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      }
+    ],
+    "industry3": [
+      {
+        "name": "IT服务",
+        "count": 1443,
+        "share": 0.09166560792783636
+      },
+      {
+        "name": "电子设备及零配件制造",
+        "count": 1382,
+        "share": 0.08779062380891882
+      },
+      {
+        "name": "航空工业",
+        "count": 1058,
+        "share": 0.06720874094778301
+      },
+      {
+        "name": "机械设备批发",
+        "count": 857,
+        "share": 0.0544403506543006
+      },
+      {
+        "name": "科技推广和应用服务",
+        "count": 803,
+        "share": 0.051010036844111296
+      },
+      {
+        "name": "软件开发",
+        "count": 760,
+        "share": 0.048278490661923516
+      },
+      {
+        "name": "轻工产品批发",
+        "count": 594,
+        "share": 0.03773345191208233
+      },
+      {
+        "name": "电子产品批发",
+        "count": 554,
+        "share": 0.03519247871934951
+      },
+      {
+        "name": "-",
+        "count": 537,
+        "share": 0.03411256511243806
+      },
+      {
+        "name": "研究和试验发展",
+        "count": 422,
+        "share": 0.026807267183331217
+      },
+      {
+        "name": "计算机设备制造",
+        "count": 368,
+        "share": 0.023376953373141912
+      },
+      {
+        "name": "咨询服务",
+        "count": 366,
+        "share": 0.023249904713505274
+      },
+      {
+        "name": "通信服务",
+        "count": 342,
+        "share": 0.021725320797865582
+      },
+      {
+        "name": "人工智能",
+        "count": 322,
+        "share": 0.020454834201499173
+      },
+      {
+        "name": "自动化设备制造",
+        "count": 322,
+        "share": 0.020454834201499173
+      },
+      {
+        "name": "计算机、软件及辅助设备批发",
+        "count": 279,
+        "share": 0.017723288019311396
+      },
+      {
+        "name": "纺织服装批发",
+        "count": 251,
+        "share": 0.015944606784398425
+      },
+      {
+        "name": "互联网服务",
+        "count": 218,
+        "share": 0.01384830390039385
+      },
+      {
+        "name": "电力设备批发",
+        "count": 205,
+        "share": 0.013022487612755686
+      },
+      {
+        "name": "电子服务",
+        "count": 204,
+        "share": 0.012958963282937365
+      },
+      {
+        "name": "通信设备制造",
+        "count": 197,
+        "share": 0.012514292974209123
+      },
+      {
+        "name": "大数据服务",
+        "count": 185,
+        "share": 0.011752001016389277
+      },
+      {
+        "name": "其他专用设备制造",
+        "count": 154,
+        "share": 0.009782746792021344
+      },
+      {
+        "name": "农林牧渔产品批发",
+        "count": 151,
+        "share": 0.009592173802566382
+      },
+      {
+        "name": "技术服务",
+        "count": 137,
+        "share": 0.008702833185109896
+      },
+      {
+        "name": "其他通用设备制造",
+        "count": 136,
+        "share": 0.008639308855291577
+      },
+      {
+        "name": "化工产品批发",
+        "count": 133,
+        "share": 0.008448735865836615
+      },
+      {
+        "name": "广告营销",
+        "count": 127,
+        "share": 0.008067589886926694
+      },
+      {
+        "name": "食品饮料批发",
+        "count": 123,
+        "share": 0.00781349256765341
+      },
+      {
+        "name": "半导体",
+        "count": 122,
+        "share": 0.0077499682378350905
+      },
+      {
+        "name": "贸易经纪与代理",
+        "count": 113,
+        "share": 0.007178249269470207
+      },
+      {
+        "name": "航空运输辅助活动",
+        "count": 109,
+        "share": 0.006924151950196925
+      },
+      {
+        "name": "电子元件制造",
+        "count": 98,
+        "share": 0.006225384322195401
+      },
+      {
+        "name": "农林牧渔专业及辅助性活动",
+        "count": 94,
+        "share": 0.005971287002922119
+      },
+      {
+        "name": "光学光电子制造",
+        "count": 94,
+        "share": 0.005971287002922119
+      },
+      {
+        "name": "仪器仪表制造",
+        "count": 82,
+        "share": 0.0052089950451022745
+      },
+      {
+        "name": "通用航空服务",
+        "count": 78,
+        "share": 0.004954897725828992
+      },
+      {
+        "name": "家用电器批发",
+        "count": 69,
+        "share": 0.0043831787574641085
+      },
+      {
+        "name": "投资与资产管理",
+        "count": 63,
+        "share": 0.004002032778554186
+      },
+      {
+        "name": "通信设备批发",
+        "count": 62,
+        "share": 0.003938508448735866
+      },
+      {
+        "name": "建筑材料批发",
+        "count": 60,
+        "share": 0.003811459789099225
+      },
+      {
+        "name": "其他文化娱乐",
+        "count": 55,
+        "share": 0.003493838140007623
+      },
+      {
+        "name": "区块链",
+        "count": 55,
+        "share": 0.003493838140007623
+      },
+      {
+        "name": "会议及展览服务",
+        "count": 51,
+        "share": 0.0032397408207343412
+      },
+      {
+        "name": "电池制造",
+        "count": 48,
+        "share": 0.00304916783127938
+      },
+      {
+        "name": "轻工产品零售",
+        "count": 46,
+        "share": 0.002922119171642739
+      },
+      {
+        "name": "工业与专业设计",
+        "count": 45,
+        "share": 0.0028585948418244187
+      },
+      {
+        "name": "汽车及零配件销售服务",
+        "count": 43,
+        "share": 0.002731546182187778
+      },
+      {
+        "name": "基础设施建设",
+        "count": 42,
+        "share": 0.0026680218523694576
+      },
+      {
+        "name": "机械设备租赁",
+        "count": 41,
+        "share": 0.0026044975225511372
+      },
+      {
+        "name": "工程管理与规划服务",
+        "count": 41,
+        "share": 0.0026044975225511372
+      },
+      {
+        "name": "人力资源服务",
+        "count": 41,
+        "share": 0.0026044975225511372
+      },
+      {
+        "name": "综合零售",
+        "count": 40,
+        "share": 0.002540973192732817
+      },
+      {
+        "name": "影视传媒",
+        "count": 37,
+        "share": 0.0023504002032778554
+      },
+      {
+        "name": "玩具制造",
+        "count": 37,
+        "share": 0.0023504002032778554
+      },
+      {
+        "name": "培训教育",
+        "count": 36,
+        "share": 0.002286875873459535
+      },
+      {
+        "name": "电子产品零售",
+        "count": 34,
+        "share": 0.0021598272138228943
+      },
+      {
+        "name": "电子材料制造",
+        "count": 31,
+        "share": 0.001969254224367933
+      },
+      {
+        "name": "其他环境保护服务",
+        "count": 30,
+        "share": 0.0019057298945496124
+      },
+      {
+        "name": "其他物流及仓储业",
+        "count": 30,
+        "share": 0.0019057298945496124
+      },
+      {
+        "name": "安全保护服务",
+        "count": 29,
+        "share": 0.001842205564731292
+      },
+      {
+        "name": "物业管理",
+        "count": 28,
+        "share": 0.0017786812349129717
+      },
+      {
+        "name": "工程勘察设计",
+        "count": 27,
+        "share": 0.0017151569050946512
+      },
+      {
+        "name": "数字媒体",
+        "count": 26,
+        "share": 0.0016516325752763308
+      },
+      {
+        "name": "气液机械制造",
+        "count": 25,
+        "share": 0.0015881082454580104
+      },
+      {
+        "name": "农林牧渔产品零售",
+        "count": 25,
+        "share": 0.0015881082454580104
+      },
+      {
+        "name": "自行车和残疾人座车制造",
+        "count": 25,
+        "share": 0.0015881082454580104
+      },
+      {
+        "name": "计算机、软件及辅助设备零售",
+        "count": 24,
+        "share": 0.00152458391563969
+      },
+      {
+        "name": "检测服务",
+        "count": 23,
+        "share": 0.0014610595858213695
+      },
+      {
+        "name": "纺织服装零售",
+        "count": 21,
+        "share": 0.0013340109261847288
+      },
+      {
+        "name": "输配电设备制造",
+        "count": 21,
+        "share": 0.0013340109261847288
+      },
+      {
+        "name": "机械设备零售",
+        "count": 20,
+        "share": 0.0012704865963664084
+      },
+      {
+        "name": "摄影扩印服务",
+        "count": 20,
+        "share": 0.0012704865963664084
+      },
+      {
+        "name": "环境污染治理服务",
+        "count": 20,
+        "share": 0.0012704865963664084
+      },
+      {
+        "name": "合成材料制造",
+        "count": 20,
+        "share": 0.0012704865963664084
+      },
+      {
+        "name": "锅炉及原动设备制造",
+        "count": 18,
+        "share": 0.0011434379367297675
+      },
+      {
+        "name": "金属及金属矿批发",
+        "count": 18,
+        "share": 0.0011434379367297675
+      },
+      {
+        "name": "修理服务",
+        "count": 18,
+        "share": 0.0011434379367297675
+      },
+      {
+        "name": "体育用品制造",
+        "count": 18,
+        "share": 0.0011434379367297675
+      },
+      {
+        "name": "通信设备零售",
+        "count": 18,
+        "share": 0.0011434379367297675
+      },
+      {
+        "name": "其他医疗服务",
+        "count": 18,
+        "share": 0.0011434379367297675
+      },
+      {
+        "name": "特殊电机制造",
+        "count": 17,
+        "share": 0.0010799136069114472
+      },
+      {
+        "name": "汽车租赁与出行服务",
+        "count": 17,
+        "share": 0.0010799136069114472
+      },
+      {
+        "name": "动漫及游戏",
+        "count": 17,
+        "share": 0.0010799136069114472
+      },
+      {
+        "name": "通用零部件制造",
+        "count": 17,
+        "share": 0.0010799136069114472
+      },
+      {
+        "name": "组织管理服务",
+        "count": 16,
+        "share": 0.0010163892770931266
+      },
+      {
+        "name": "云计算服务",
+        "count": 16,
+        "share": 0.0010163892770931266
+      },
+      {
+        "name": "文具教具用品制造",
+        "count": 16,
+        "share": 0.0010163892770931266
+      },
+      {
+        "name": "建筑材料零售",
+        "count": 15,
+        "share": 0.0009528649472748062
+      },
+      {
+        "name": "装卸搬运及仓储业",
+        "count": 15,
+        "share": 0.0009528649472748062
+      },
+      {
+        "name": "运输代理服务",
+        "count": 15,
+        "share": 0.0009528649472748062
+      },
+      {
+        "name": "房地产中介服务",
+        "count": 14,
+        "share": 0.0008893406174564859
+      },
+      {
+        "name": "其他服装服饰制造",
+        "count": 14,
+        "share": 0.0008893406174564859
+      },
+      {
+        "name": "服装制造",
+        "count": 13,
+        "share": 0.0008258162876381654
+      },
+      {
+        "name": "农作物种植",
+        "count": 13,
+        "share": 0.0008258162876381654
+      },
+      {
+        "name": "农用化工产品制造",
+        "count": 13,
+        "share": 0.0008258162876381654
+      },
+      {
+        "name": "光伏设备制造",
+        "count": 13,
+        "share": 0.0008258162876381654
+      },
+      {
+        "name": "电力设备零售",
+        "count": 13,
+        "share": 0.0008258162876381654
+      },
+      {
+        "name": "基础医疗器械制造",
+        "count": 13,
+        "share": 0.0008258162876381654
+      },
+      {
+        "name": "采矿、冶金、建筑专用设备制造",
+        "count": 12,
+        "share": 0.000762291957819845
+      },
+      {
+        "name": "环境检测与咨询服务",
+        "count": 12,
+        "share": 0.000762291957819845
+      },
+      {
+        "name": "电力生产",
+        "count": 11,
+        "share": 0.0006987676280015246
+      },
+      {
+        "name": "非金属材料批发",
+        "count": 11,
+        "share": 0.0006987676280015246
+      },
+      {
+        "name": "体育赛事服务",
+        "count": 11,
+        "share": 0.0006987676280015246
+      },
+      {
+        "name": "船舶制造",
+        "count": 11,
+        "share": 0.0006987676280015246
+      },
+      {
+        "name": "日化产品制造",
+        "count": 11,
+        "share": 0.0006987676280015246
+      },
+      {
+        "name": "汽车电子电气系统制造",
+        "count": 11,
+        "share": 0.0006987676280015246
+      },
+      {
+        "name": "住宿服务",
+        "count": 10,
+        "share": 0.0006352432981832042
+      },
+      {
+        "name": "专用化学产品制造",
+        "count": 10,
+        "share": 0.0006352432981832042
+      },
+      {
+        "name": "环境污染防治专用设备制造",
+        "count": 10,
+        "share": 0.0006352432981832042
+      },
+      {
+        "name": "农、林、牧、渔专用机械制造",
+        "count": 10,
+        "share": 0.0006352432981832042
+      },
+      {
+        "name": "建筑安装工程",
+        "count": 10,
+        "share": 0.0006352432981832042
+      },
+      {
+        "name": "其他小家电制造",
+        "count": 10,
+        "share": 0.0006352432981832042
+      },
+      {
+        "name": "其他电网设备制造",
+        "count": 10,
+        "share": 0.0006352432981832042
+      },
+      {
+        "name": "其他化学纤维制造",
+        "count": 9,
+        "share": 0.0005717189683648838
+      },
+      {
+        "name": "专用汽车制造",
+        "count": 9,
+        "share": 0.0005717189683648838
+      },
+      {
+        "name": "其他汽车服务",
+        "count": 9,
+        "share": 0.0005717189683648838
+      },
+      {
+        "name": "航天工业",
+        "count": 9,
+        "share": 0.0005717189683648838
+      },
+      {
+        "name": "医药批发",
+        "count": 9,
+        "share": 0.0005717189683648838
+      },
+      {
+        "name": "食品饮料零售",
+        "count": 9,
+        "share": 0.0005717189683648838
+      },
+      {
+        "name": "餐饮服务",
+        "count": 8,
+        "share": 0.0005081946385465633
+      },
+      {
+        "name": "塑料制品业",
+        "count": 8,
+        "share": 0.0005081946385465633
+      },
+      {
+        "name": "食品、饮料、烟草及饲料生产专用设备制造",
+        "count": 8,
+        "share": 0.0005081946385465633
+      },
+      {
+        "name": "船舶相关装置制造",
+        "count": 8,
+        "share": 0.0005081946385465633
+      },
+      {
+        "name": "水上运输辅助活动",
+        "count": 8,
+        "share": 0.0005081946385465633
+      },
+      {
+        "name": "电线、电缆及其他电工器材制造",
+        "count": 8,
+        "share": 0.0005081946385465633
+      },
+      {
+        "name": "家居用品制造",
+        "count": 8,
+        "share": 0.0005081946385465633
+      },
+      {
+        "name": "其他日用轻工制造",
+        "count": 8,
+        "share": 0.0005081946385465633
+      },
+      {
+        "name": "医院",
+        "count": 8,
+        "share": 0.0005081946385465633
+      },
+      {
+        "name": "电商服务",
+        "count": 8,
+        "share": 0.0005081946385465633
+      },
+      {
+        "name": "旅行社及相关服务",
+        "count": 7,
+        "share": 0.00044467030872824293
+      },
+      {
+        "name": "会计、审计及税务服务",
+        "count": 7,
+        "share": 0.00044467030872824293
+      },
+      {
+        "name": "油气流通",
+        "count": 7,
+        "share": 0.00044467030872824293
+      },
+      {
+        "name": "摩托车制造",
+        "count": 7,
+        "share": 0.00044467030872824293
+      },
+      {
+        "name": "家具制造",
+        "count": 7,
+        "share": 0.00044467030872824293
+      },
+      {
+        "name": "普通电机制造",
+        "count": 7,
+        "share": 0.00044467030872824293
+      },
+      {
+        "name": "商品房开发",
+        "count": 7,
+        "share": 0.00044467030872824293
+      },
+      {
+        "name": "出版业",
+        "count": 7,
+        "share": 0.00044467030872824293
+      },
+      {
+        "name": "清洁服务",
+        "count": 6,
+        "share": 0.0003811459789099225
+      },
+      {
+        "name": "机床工具制造",
+        "count": 6,
+        "share": 0.0003811459789099225
+      },
+      {
+        "name": "汽车维保服务",
+        "count": 6,
+        "share": 0.0003811459789099225
+      },
+      {
+        "name": "互联网销售",
+        "count": 6,
+        "share": 0.0003811459789099225
+      },
+      {
+        "name": "文体设备和用品出租",
+        "count": 6,
+        "share": 0.0003811459789099225
+      },
+      {
+        "name": "化工产品零售",
+        "count": 6,
+        "share": 0.0003811459789099225
+      },
+      {
+        "name": "家用电器零售",
+        "count": 6,
+        "share": 0.0003811459789099225
+      },
+      {
+        "name": "包装印刷专用设备制造",
+        "count": 6,
+        "share": 0.0003811459789099225
+      },
+      {
+        "name": "化工、制药专用设备制造",
+        "count": 5,
+        "share": 0.0003176216490916021
+      },
+      {
+        "name": "铁路运输设备制造",
+        "count": 5,
+        "share": 0.0003176216490916021
+      },
+      {
+        "name": "建筑装饰装修",
+        "count": 5,
+        "share": 0.0003176216490916021
+      },
+      {
+        "name": "其他食品加工",
+        "count": 5,
+        "share": 0.0003176216490916021
+      },
+      {
+        "name": "清洁小家电制造",
+        "count": 5,
+        "share": 0.0003176216490916021
+      },
+      {
+        "name": "珠宝首饰及钟表制造",
+        "count": 5,
+        "share": 0.0003176216490916021
+      },
+      {
+        "name": "动力总成系统制造",
+        "count": 5,
+        "share": 0.0003176216490916021
+      },
+      {
+        "name": "专业工程",
+        "count": 4,
+        "share": 0.00025409731927328164
+      },
+      {
+        "name": "医药外包服务",
+        "count": 4,
+        "share": 0.00025409731927328164
+      },
+      {
+        "name": "游艺器材及娱乐用品制造",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "建筑装饰材料制造",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "工艺品制造",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "家政服务",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "服装配饰制造",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "生物药品制造",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "电商平台",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "有色金属压延加工",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "炼油化工",
+        "count": 3,
+        "share": 0.00019057298945496126
+      },
+      {
+        "name": "宠物服务",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "其他发电设备制造",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "其他林业",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "其他教育",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "体育场馆运营",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "其他黑色家电制造",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "茶叶及制品加工",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "新闻业",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "其他体育",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "婚姻服务",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "养老服务",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "其他医疗器械制造",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "纸制品制造",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "热力生产及供应",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "房屋建筑",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "橡胶制品业",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "包装制品制造",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "电力供应",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "合成纤维制造",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "化学药品制造",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "日用品出租",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "学历教育",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "钢压延加工",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "综合性集团企业",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "非金属矿采选",
+        "count": 2,
+        "share": 0.00012704865963664082
+      },
+      {
+        "name": "专业市场经营",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "印刷服务",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "有色金属冶炼",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "托儿所服务",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "煤炭及制品销售",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "保险中介服务",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "生态保护服务",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "涂料油墨及颜料制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "厨房小家电制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "非金属矿制品制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "毛绒纺织制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "制鞋业",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "水产品加工",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "医药代理",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "燃气生产及供应",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "厨房电器制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "空调制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "个护小家电制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "民爆制品制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "航空客货运输",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "金属新材料",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "快递及邮政服务",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "风电设备制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "卫浴电器制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "其他储能设备制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "洗染服务",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "商品房租赁",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "其他运输设备制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "汽车车身及内外饰件制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "其他建筑材料制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "电视机制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "冰箱洗衣机制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "城市公共交通运输",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "中药制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "纸浆及原纸制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "新能源汽车专用零部件制造",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "其他集团企业",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      },
+      {
+        "name": "国防装备",
+        "count": 1,
+        "share": 6.352432981832041e-05
+      }
+    ]
+  },
+  "note": "国民经济行业分类来自原数据库一级/二级/三级行业字段；它与国家低空经济四大类、23中类、65小类分类是两套体系。"
+}

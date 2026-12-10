@@ -1,0 +1,27 @@
+{
+  "mappingAvailable": true,
+  "associationDataAvailable": false,
+  "segments": [
+    {
+      "name": "上游",
+      "minorCount": 20,
+      "enterpriseCount": null,
+      "share": null
+    },
+    {
+      "name": "中游",
+      "minorCount": 20,
+      "enterpriseCount": null,
+      "share": null
+    },
+    {
+      "name": "下游",
+      "minorCount": 25,
+      "enterpriseCount": null,
+      "share": null
+    }
+  ],
+  "byCity": null,
+  "annual": null,
+  "note": "企业—65小类关联表未在当前数据目录中找到。"
+}
