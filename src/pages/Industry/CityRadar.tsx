@@ -109,7 +109,7 @@ export function CityRadar({ cube, scores, selectedCity, onSelectCity }: Props) {
         >
           <header><strong>{row.city.replace('市', '')}</strong><span>第 {row.rank} 名 · {row.composite.toFixed(1)}</span></header>
           <Chart option={miniOption(row)} ariaLabel={`${row.city}五维雷达`} className="radarMini" />
-          <footer><span>{row.grade}</span><em>{COUNT.format(row.labeled)} 有标签</em></footer>
+          <footer><span>{row.grade}</span><em>{COUNT.format(row.labeled)} 已分类</em></footer>
         </article>
       ))}
     </div>

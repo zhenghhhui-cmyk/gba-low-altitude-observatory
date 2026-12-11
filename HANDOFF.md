@@ -1,4 +1,4 @@
-# Handoff: GBA Low-Altitude Economy Observatory
+# Handoff: PRD珠三角 · 低空经济产业观测平台
 
 Updated: 2026-12-11 (after the 二次分类 rebuild, the city × year cube and the city radar)
 
@@ -18,8 +18,8 @@ This document describes the current state of the project.
 - Python ETL and validation: `scripts/build_data.py`, `scripts/industry_reclass.py` (二次分类 loader), `scripts/build_industry_payload.py`, `scripts/build_industry_cube.py`, `scripts/validate_data.py`, `scripts/validate_industry_cube.py`, `scripts/build_maps.py` (boundary merge, area/centroid computation, area cross-check), `scripts/build_innovation_data.py` and `scripts/validate_innovation_data.py`.
 - Boundary payload in `public/maps/`: `gba-nine-cities.geojson`, `city_geometry.json`, `sources.json`.
 - Spatial page: ECharts choropleth with a record-count / density / active-share switch, hover read-out, click-through to city pages, enterprise barycentre and yearly displacement, plus area / density / distance columns in the city matrix.
-- Industry page: rebuilt around a linked slice bar (caliber / city / year range, presets, state in the URL). Sections A–H: 切片概览 (5 KPIs), 城市内部结构 (nine-city 100% stacked major mix, coverage vs core rate, sortable 11-column table), 四大业态 (treemap, minor Top 10, annual stacked), 核心与非核心 (triple cards, split bar, 3×3 city small multiples, annual lines), 产业链 (main vs presence cards, annual, city stacked), 城市五维雷达, 分类目录 (filter + search), 国民经济来源字段与证据等级, plus a 口径说明与已知局限 grid.
-- `public/data/industry_cube.json`: 234 city × year cells × 222 measures (129 kB), pre-aggregated by `scripts/build_industry_cube.py`, so every slice-driven chart is a plain sum in the browser. `CityProfile`, `CityStructure`, `CoreSmallMultiples`, `CityRadar` and `IndustrySliceBar` are the new components.
+- Industry page: counts **only classified enterprises** — no "有标签 / 待判定 / 覆盖率" framing, and an unlabeled record enters no numerator or denominator. Rebuilt around a linked slice bar (caliber / city / year range, presets, state in the URL), and every section carries a year-by-year series. Sections A–H: 切片概览 (5 KPIs), 城市内部结构 (nine-city 100% stacked major mix, coverage vs core rate, sortable 11-column table), 四大业态 (treemap, minor Top 10, annual stacked), 核心与非核心 (triple cards, split bar, 3×3 city small multiples, annual lines), 产业链 (main vs presence cards, annual, city stacked), 城市五维雷达, 分类目录 (filter + search), 国民经济来源字段与证据等级, plus a 口径说明与已知局限 grid. Yearly coverage: A 已分类与核心占比, B 九市逐年堆叠, C 四大业态与业务环节逐年, D 核心/非核心逐年, E 链条逐年, F 综合得分逐年（滚动五年窗口）, H 国民经济一级行业逐年.
+- `public/data/industry_cube.json`: 234 city × year cells × 224 measures (130 kB), pre-aggregated by `scripts/build_industry_cube.py`, so every slice-driven chart is a plain sum in the browser. `CityProfile`, `CityStructure`, `CoreSmallMultiples`, `CityRadar` and `IndustrySliceBar` are the new components.
 - City radar: 规模体量 / 核心集聚 / 链条完整 / 制造强度 / 成长动能, each normalised to the strongest city in the same slice, composite = equal-weight mean, grades 领先 / 较强 / 中等 / 起步. Main radar compares the selected city with the nine-city average; nine mini radars switch cities; a ranked table exposes the raw values.
 - `ErrorBoundary` wraps routed pages so a render error shows a message instead of a blank page.
 - Evolution page: four-major annual labeled-enterprise lines plus current core/non-core and chain counts.

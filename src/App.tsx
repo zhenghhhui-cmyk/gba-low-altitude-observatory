@@ -36,9 +36,9 @@ function AppLayout() {
   return (
     <div className={`appFrame ${isHome ? 'appHome' : 'appAnalysis'}`}>
       <header className="topbar">
-        <Link className="brand" to={{ pathname: '/', search: location.search }} aria-label="GBA Observatory 首页">
+        <Link className="brand" to={{ pathname: '/', search: location.search }} aria-label="PRD珠三角 首页">
           <span className="brandMark"><i /><i /><i /></span>
-          <span className="brandCopy"><strong>GBA OBSERVATORY</strong><small>粤港澳大湾区低空经济产业观测平台</small></span>
+          <span className="brandCopy"><strong>PRD 珠三角</strong><small>低空经济产业观测平台</small></span>
         </Link>
         <nav className="mainNav" aria-label="主导航">
           {navigation.map((item) => <NavLink key={item.to} to={{ pathname: item.to, search: location.search }} end={item.end} className={({ isActive }) => isActive ? 'navLink active' : 'navLink'}>
@@ -51,7 +51,7 @@ function AppLayout() {
       {error && <div className="dataLoadError">数据文件加载失败：{error}</div>}
       <main className="routeMain"><ErrorBoundary><Outlet /></ErrorBoundary></main>
       <footer className="siteFooter">
-        <div><strong>GBA Low-Altitude Economy Observatory</strong><span>粤港澳大湾区低空经济产业观测平台</span></div>
+        <div><strong>PRD 珠三角 · 低空经济产业观测平台</strong><span>Pearl River Delta Low-Altitude Economy Observatory</span></div>
         <p>研究对象：珠三角九市 · 研究期：2000—2025 · 数据口径与限制见研究方法</p>
         <span className="footerEdition">RESEARCH EDITION · {data?.metadata.sourceFileLastModified.slice(0, 10) ?? 'DATA PENDING'}</span>
       </footer>

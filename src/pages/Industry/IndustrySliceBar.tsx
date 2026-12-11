@@ -21,7 +21,6 @@ const PRESETS = [
 
 export function IndustrySliceBar({ cube, slice, totals, read, onChange, onReset }: Props) {
   const caliberMeta = cube.calibers[slice.caliber]
-  const sample = read(totals, 'sample')
   const labeled = read(totals, `${slice.caliber}.labeled`)
   const core = read(totals, `${slice.caliber}.core`)
 
@@ -76,9 +75,9 @@ export function IndustrySliceBar({ cube, slice, totals, read, onChange, onReset 
         ))}
       </div>
       <div className="sliceReadout">
-        <span>样本 <b>{COUNT.format(sample)}</b></span>
-        <span>有标签 <b>{COUNT.format(labeled)}</b>（{pct(sample ? labeled / sample : 0)}）</span>
-        <span>核心产业 <b>{COUNT.format(core)}</b></span>
+        <span>已分类 <b>{COUNT.format(labeled)}</b></span>
+        <span>核心产业 <b>{COUNT.format(core)}</b>（{pct(labeled ? core / labeled : 0)}）</span>
+        <span>{slice.from === slice.to ? `${slice.to} 年` : `${slice.from}—${slice.to}`}</span>
       </div>
       <button type="button" className="sliceReset" onClick={onReset} title="恢复九市合计、2000—2025、严格口径">重置</button>
       <p className="sliceDefinition">{caliberMeta.definition}{caliberMeta.note ? ` ${caliberMeta.note}` : ''}</p>

@@ -79,7 +79,7 @@ export function EvolutionPage() {
       <div className="sectionTitle"><div><span className="sectionIndex">B</span><div><h2>四大业态演化</h2><p>低空经济国家统计分类的4大类、23中类、65小类</p></div></div><span>企业标签已接入 · 全样本口径</span></div>
       <div className="majorColorRow">{major.map((item, index) => <div key={item.code} className="majorColorChip"><i style={{ background: item.color ?? COLORS.major[index] }} /><span>{item.name}</span><b>{data.industry.major.find((node) => node.code === item.code)?.enterpriseCategoryPairs?.toLocaleString('zh-CN') ?? '—'}</b></div>)}</div>
       {majorYearOption
-        ? <ChartCard title="四大业态年度有标签企业数" eyebrow="MAJOR BY REGISTRATION YEAR" note="按注册年份统计有标签企业；同一企业跨大类时在各系列分别计入，四条线之和大于有标签企业数。"><Chart option={majorYearOption} ariaLabel="四大业态年度有标签企业数" /></ChartCard>
+        ? <ChartCard title="四大业态年度已分类企业数" eyebrow="MAJOR BY REGISTRATION YEAR" note="按注册年份统计已分类企业；同一企业跨大类时在各系列分别计入，四条线之和大于已分类企业数。"><Chart option={majorYearOption} ariaLabel="四大业态年度已分类企业数" /></ChartCard>
         : <DataPending title="四大业态年度序列不可用" description="当前数据包未生成按注册年份拆分的业态序列，请重新运行数据构建脚本。" />}
     </section>
 
@@ -88,15 +88,15 @@ export function EvolutionPage() {
       <div className="chainStageGrid">
         <div className="chainStage" style={{ '--stage-color': '#0B9F92' } as CSSProperties}><span>01</span><strong>核心产业</strong><b>36 个核心小类</b><small>覆盖 {((data.industry.core.coverage ?? 0) * 100).toFixed(1)}% 的研究期样本</small></div>
         <div className="chainStage" style={{ '--stage-color': '#8794A8' } as CSSProperties}><span>02</span><strong>非核心关联</strong><b>29 个非核心小类</b><small>无任一核心小类命中</small></div>
-        <div className="chainStage" style={{ '--stage-color': '#C3CCD4' } as CSSProperties}><span>03</span><strong>待判定</strong><b>未分类</b><small>{((data.industry.classification.labelCoverage?.coverage ?? 0) * 100).toFixed(1)}% 样本有标签，其余待判定</small></div>
+        <div className="chainStage" style={{ '--stage-color': '#C3CCD4' } as CSSProperties}><span>03</span><strong>未分类</strong><b>不计入</b><small>未获识别的记录不进入产业结构统计，也不归入非核心</small></div>
       </div>
-      <p className="inlineDataNote">核心与非核心存在重叠：{data.industry.core.enterpriseCount?.toLocaleString('zh-CN')} + {data.industry.nonCore.enterpriseCount?.toLocaleString('zh-CN')} 大于 {data.industry.classification.labelCoverage?.labeledEnterprises.toLocaleString('zh-CN')} 家有标签企业。核心/非核心的年度拆分需企业—年份—小类长表，本站仅展示当前截面，见产业结构页。</p>
+      <p className="inlineDataNote">核心与非核心存在重叠：{data.industry.core.enterpriseCount?.toLocaleString('zh-CN')} + {data.industry.nonCore.enterpriseCount?.toLocaleString('zh-CN')} 大于 {data.industry.classification.labelCoverage?.labeledEnterprises.toLocaleString('zh-CN')} 家已分类企业。逐年拆分见产业结构页的切面立方体。</p>
     </section>
 
     <section id="chain" className="analysisSection">
       <div className="sectionTitle"><div><span className="sectionIndex">D</span><div><h2>产业链演化</h2><p>研究口径：上游20个、中游20个、下游25个小类</p></div></div><span>映射标签来自既有研究</span></div>
-      <div className="chainStageGrid">{segments.map((segment, index) => <div className="chainStage" key={segment.name} style={{ '--stage-color': COLORS.chain[index] } as CSSProperties}><span>0{index + 1}</span><strong>{segment.name}</strong><b>{segment.minorCount} 个小类</b><small>{segment.enterpriseCount?.toLocaleString('zh-CN') ?? '—'} 家关联企业 · 占有标签企业 {((segment.shareOfLabeled ?? 0) * 100).toFixed(1)}%</small></div>)}</div>
-      <p className="inlineDataNote">产业链年度序列尚未按年份拆分；当前截面与九市分布见产业结构页。同一企业可跨环节，三段之和大于有标签企业数。</p>
+      <div className="chainStageGrid">{segments.map((segment, index) => <div className="chainStage" key={segment.name} style={{ '--stage-color': COLORS.chain[index] } as CSSProperties}><span>0{index + 1}</span><strong>{segment.name}</strong><b>{segment.minorCount} 个小类</b><small>{segment.enterpriseCount?.toLocaleString('zh-CN') ?? '—'} 家关联企业 · 占已分类企业 {((segment.shareOfLabeled ?? 0) * 100).toFixed(1)}%</small></div>)}</div>
+      <p className="inlineDataNote">产业链年度序列尚未按年份拆分；当前截面与九市分布见产业结构页。同一企业可跨环节，三段之和大于已分类企业数。</p>
     </section>
   </div>
 }

@@ -70,6 +70,8 @@ class CubeShapeTests(unittest.TestCase):
                 self.assertEqual(sum(cell[f"{caliber}.chainMain.{chain}"] for chain in chains), cell[f"{caliber}.labeled"])
             self.assertEqual(sum(cell[f"strict.mainMajor.{code}"] for code in majors), cell["strict.labeled"])
             self.assertEqual(sum(cell[f"strict.segment.{key}"] for key in segments), cell["strict.labeled"])
+            for caliber in ("strict", "loose"):
+                self.assertLessEqual(cell[f"{caliber}.sales"], cell[f"{caliber}.labeled"], caliber)
 
     def test_slice_totals_match_headline(self) -> None:
         total = lambda measure: sum(cell[measure] for cell in self.cells)  # noqa: E731

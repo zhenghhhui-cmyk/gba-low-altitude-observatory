@@ -61,7 +61,7 @@ def measure_layout(taxonomy: dict[str, Any]) -> list[str]:
     layout = ["sample", "sales"]
     layout += [
         "strict.labeled", "strict.core", "strict.nonCore", "strict.both",
-        "strict.multiChain", "strict.multiMajor",
+        "strict.multiChain", "strict.multiMajor", "strict.sales",
     ]
     layout += [f"strict.mainMajor.{code}" for code in majors]
     layout += [f"strict.majorPresence.{code}" for code in majors]
@@ -74,7 +74,7 @@ def measure_layout(taxonomy: dict[str, Any]) -> list[str]:
     layout += ["strict.lateral"]
     layout += [
         "loose.labeled", "loose.core", "loose.nonCore", "loose.both",
-        "loose.multiChain", "loose.multiMajor",
+        "loose.multiChain", "loose.multiMajor", "loose.sales",
     ]
     layout += [f"loose.majorPresence.{code}" for code in majors]
     layout += [f"loose.chainMain.{chain}" for chain in CHAIN_VALUES]
@@ -124,6 +124,8 @@ def add_record(cell: dict[str, int], record: Any, core_codes: set[str], non_core
             cell[f"strict.confidence.{record.strict_evidence}"] += 1
         if record.strict_lateral:
             cell["strict.lateral"] += 1
+        if record.sales:
+            cell["strict.sales"] += 1
 
     # ---- loose caliber ----
     if record.loose_labeled:
@@ -148,6 +150,8 @@ def add_record(cell: dict[str, int], record: Any, core_codes: set[str], non_core
             cell[f"loose.minor.{minor}"] += 1
         for middle in {minor_middle[minor] for minor in record.loose_minors if minor in minor_middle}:
             cell[f"loose.middle.{middle}"] += 1
+        if record.sales:
+            cell["loose.sales"] += 1
 
 
 def aggregate(records: list[Any], layout: list[str], taxonomy: dict[str, Any]) -> dict[str, Any]:

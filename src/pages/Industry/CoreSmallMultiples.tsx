@@ -91,20 +91,20 @@ export function CoreSmallMultiples({ cube, slice, rows, read, onSelectCity }: Pr
           >
             <header>
               <strong>{panel.city.replace('市', '')}</strong>
-              <span>{COUNT.format(panel.labeled)} 有标签</span>
+              <span>{COUNT.format(panel.labeled)} 已分类</span>
               <b>{pct(panel.labeled ? panel.core / panel.labeled : 0)}</b>
             </header>
             <div className="smallMultipleTrack"><i style={{ width: `${Math.min(100, panel.labeled ? (panel.core / panel.labeled) * 100 : 0)}%` }} /></div>
             {panel.items.length > 0
               ? <Chart option={option} ariaLabel={`${panel.city}中类结构小图`} className="smallMultipleChart" />
-              : <div className="smallMultipleEmpty">该切片内无有标签企业</div>}
+              : <div className="smallMultipleEmpty">该切片内无已分类企业</div>}
           </article>
         )
       })}
     </div>
     <p className="inlineDataNote smallMultipleNote">
       每格是一个城市在本切片内关联企业数前 6 的中类；<i className="coreDarkSwatch" /> 深色表示该中类包含国家核心小类，
-      <i className="coreLightSwatch" /> 浅色表示不含。右上角百分比为核心产业企业占有标签企业比例。点击任意一格把整页切换到该城市。
+      <i className="coreLightSwatch" /> 浅色表示不含。右上角百分比为核心产业企业占已分类企业比例。点击任意一格把整页切换到该城市。
     </p>
   </>
 }

@@ -1,12 +1,12 @@
 # Industry Cube Check
 
-- Generated: 2026-12-11T12:55:30+08:00
+- Generated: 2026-12-11T13:14:12+08:00
 - Source folder: `二次分类成果`
 - Corpus enterprises: 15,807
 - In-scope enterprises (2000–2025): 15,742 (excluded: 65)
 - Cube cells: 234 (9 cities × 26 years)
-- Measures per cell: 222
-- Payload size: 131.7 kB
+- Measures per cell: 224
+- Payload size: 132.8 kB
 
 ## Caliber totals
 

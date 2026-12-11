@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1 — 2026-12-11
+
+- **Renamed the site to PRD珠三角** (`PRD珠三角 · 低空经济产业观测平台`). Updated the document title, header brand, footer, home hero (`PRD 珠三角 / Pearl River Delta`), the coverage card label (`PRD · 9 CITIES`), `metadata.project` and the docs. Repository and Netlify site ids are unchanged.
+- **The Industry page now counts only classified enterprises.** "有标签 / 待判定 / 有标签率 / 覆盖率" are gone from every section: the base unit is 已分类企业, and records without a label enter neither a numerator nor a denominator and are never treated as non-core. KPIs are 已分类 5,427 / 核心 4,172 / 主营制造 3,303 / 主营中游 2,995 / 含销售·贸易 3,609; the nine-city table, four-major cards, core cards, chain cards, catalog table, evidence level and limitation notes all follow the same base.
+- Added `strict.sales` / `loose.sales` to the cube (sales/trade flag intersected with the classified set), because the sample-wide flag (8,188) would have produced a 150.9% share against 5,427. Cube is now 234 cells × 224 measures; `validate_industry_cube.py` gained an upper-bound check (76 checks).
+- **Every industry analysis now carries a year-by-year series.** A 逐年已分类企业与核心占比, B 九市逐年堆叠（柱高即当年九市合计）, C 四大业态逐年 + 主营业务环节逐年（五段互斥）, D 核心/非核心逐年, E 产业链逐年, F 综合得分逐年（rolling five-year window, 实线城市 vs 虚线九市均值）, H 国民经济一级行业逐年堆叠. Each year inside the slice is present; no skipping, no interpolation, zero is a measured zero.
+- Added `cityScoreTrend` to `src/services/industryCube.ts`. The yearly composite re-scores each year inside a rolling five-year window so 成长动能 remains meaningful; this is why the curve is not identical to the single-snapshot radar.
+- Removed the duplicated city-profile annual chart (section A already shows the slice-wide series) and switched the nine-city yearly chart from nine overlapping lines to stacked bars, which reads far better when one city dominates.
+- Terminology aligned on Home, Evolution, Cities and Methodology (已分类 / 未分类, 占已分类企业) so the site no longer mixes two framing vocabularies.
+
 ## 0.2.0 — 2026-12-11
 
 - Replaced the single classification master table with the 二次分类成果 workbooks (`01_企业产业链分类表` / `02_企业国家四大类分类表` / `03_企业核心产业属性表`). `scripts/build_data.py` now takes `--reclass-folder` instead of `--classification-workbook` / `--association-file`; `load_classification` and `load_associations` were removed.

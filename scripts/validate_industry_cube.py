@@ -94,7 +94,7 @@ def main() -> None:
     check("测度键唯一", len(layout) == len(set(layout)), f"{len(layout)} 个测度")
     required = {"sample", "sales"}
     required |= {f"{caliber}.{name}" for caliber in CALIBERS
-                 for name in ("labeled", "core", "nonCore", "both", "multiChain", "multiMajor")}
+                 for name in ("labeled", "core", "nonCore", "both", "multiChain", "multiMajor", "sales")}
     check("必备测度齐全", required <= set(layout), f"缺失 {sorted(required - set(layout))}")
     check("单元格为 9 市 × 26 年 = 234 行", len(cube["cells"]) == 234)
     check("每行测度数与布局一致", all(len(row) == len(layout) for row in cube["cells"]))
@@ -138,6 +138,9 @@ def main() -> None:
                 errors.append(f"{city} {year}: {caliber} 跨链条企业超过有标签数")
         if cell["strict.lateral"] > cell["strict.labeled"]:
             errors.append(f"{city} {year}: 横向配套企业超过有标签数")
+        for caliber in CALIBERS:
+            if cell[f"{caliber}.sales"] > cell[f"{caliber}.labeled"]:
+                errors.append(f"{city} {year}: {caliber} 含销售/贸易环节企业超过有标签数")
     check("234 个单元格全部满足计数恒等式", not errors, f"累计问题 {len(errors)} 条")
 
     middle_parent = {item["code"]: item["majorCode"] for item in cube["taxonomy"]["middles"]}
@@ -192,6 +195,10 @@ def main() -> None:
                   total(cells, all_keys, f"{caliber}.chainMain.{chain}") == headline[f"{caliber}MainChain"][chain],
                   f"{total(cells, all_keys, f'{caliber}.chainMain.{chain}'):,}")
     check("含销售/贸易环节 = 8,188", total(cells, all_keys, "sales") == headline["salesEnterprises"])
+    check("已分类企业中的销售/贸易环节不超过已分类总量",
+          total(cells, all_keys, "strict.sales") <= total(cells, all_keys, "strict.labeled")
+          and total(cells, all_keys, "loose.sales") <= total(cells, all_keys, "loose.labeled"),
+          f"严格 {total(cells, all_keys, 'strict.sales'):,} / 宽松 {total(cells, all_keys, 'loose.sales'):,}")
     check("横向配套 = 976", total(cells, all_keys, "strict.lateral") == headline["lateralEnterprises"])
     for item in cube["segments"]:
         key = f"strict.segment.{item['key']}"

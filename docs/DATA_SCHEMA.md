@@ -11,7 +11,7 @@ The Python pipeline owns aggregation and validation. React reads the generated J
 | `annual_statistics.json` | Year and available dimensions | 2000–2025 annual sample counts, cumulative sample records, growth rates, and pre-aggregated combinations of city, national-economy industry level 1, current status, and capital tier. |
 | `city_statistics.json` | City | Nine-city counts, shares, annual profiles, current status, national-economy industry profile, and capital tiers. |
 | `industry_statistics.json` | Taxonomy node or national-economy industry label | 4/23/65 directory with core and chain attributes. `calibers.strict` / `calibers.loose` hold the two re-classification calibers (definition, in-scope vs corpus labeled counts, core/non-core/both group counts, main and presence chain counts, major presence counts, confidence mix, sales-trade and lateral-support counts). `cityCaliber` gives each city's sample, strict/loose labeled and strict core; `citySegments` gives each city's business-segment split; `overlap` repeats the core/non-core intersection. `major` / `middle` / `minor` carry enterprise counts (deduplicated per node), and `annualMajor` / `cityMajor` carry year and city splits. `annualLabeled` holds labeled enterprises and in-scope records per registration year, `annualCore` and `annualChain` split core/non-core/both and upstream/midstream/downstream by year, and `cityYearLabeled` holds a city × year matrix of labeled and in-scope counts. These annual and city slices are full-sample and do not follow the industry slice bar. National-economy categories are aggregated separately from the source's industry fields. |
-| `industry_cube.json` | City × registration year (234 cells) | Pre-aggregated slice cube for the Industry page. `layout` lists 222 measure keys, `cells` is a row-major `number[][]` (26 years per city, cities in `cities` order) so a slice is a plain sum; `taxonomy`, `segments`, `chains`, `evidenceLevels` and `calibers` describe the measures; `headline` reconciles the cube against the aggregate payload; `countingNote` states the multi-label rule. |
+| `industry_cube.json` | City × registration year (234 cells) | Pre-aggregated slice cube for the Industry page. `layout` lists 224 measure keys, `cells` is a row-major `number[][]` (26 years per city, cities in `cities` order) so a slice is a plain sum; `taxonomy`, `segments`, `chains`, `evidenceLevels` and `calibers` describe the measures; `headline` reconciles the cube against the aggregate payload; `countingNote` states the multi-label rule. |
 | `chain_statistics.json` | Chain segment | Upstream/midstream/downstream mapping with enterprise counts, `shareOfLabeled` and a city split (`byCity`). Counts are deduplicated by enterprise within a segment, so the three segments can exceed the labeled total. |
 | `methodology.json` | One snapshot | Grain, time meanings, city assignment, classification source, limitations, and publication policy. |
 | `data_quality_report.json` | One build | Reconciliation checks, warning counts, source metadata, and release status; no raw enterprise values. |
@@ -25,7 +25,7 @@ Why a cube rather than front-end aggregation: each enterprise belongs to exactly
 | Element | Contents |
 |---|---|
 | `years` / `cities` | `2000–2025` and the nine cities in display order. `cells[row]` belongs to `cities[row // 26]` at `years[row % 26]`. |
-| `layout` | 222 measure keys; `cells` rows follow this order. |
+| `layout` | 224 measure keys; `cells` rows follow this order. |
 | `calibers` | `strict` / `loose` with `label`, `definition`, `labeledInScope`, `labeledCorpus`, `averageLabelsPerLabeled`, `linkedMinors`, and an optional `note`. |
 | `taxonomy` | `majors` (4), `middles` (23), `minors` (65, with `isCore`, `chain`, `lateralSupport`), `chainMinorCounts`, `lateralMinorCount`. |
 | `segments` / `chains` / `evidenceLevels` | Business segments (`制造` / `运营服务` / `基础设施与信息服务` / `配套服务` / `维修保障`), chains (`上游` / `中游` / `下游`), evidence levels (`高` / `中`). |
@@ -34,15 +34,15 @@ Why a cube rather than front-end aggregation: each enterprise belongs to exactly
 
 Measure keys:
 
-- `sample`, `sales`, `strict.lateral`;
-- `{strict|loose}.{labeled,core,nonCore,both,multiChain,multiMajor}`;
+- `sample`, `sales` (whole sample), `strict.lateral`;
+- `{strict|loose}.{labeled,core,nonCore,both,multiChain,multiMajor,sales}` — `labeled` is the set the page calls 已分类企业, and `{caliber}.sales` counts the sales/trade flag inside that set only;
 - `{strict|loose}.minor.<code>` (65), `.middle.<code>` (23), `.majorPresence.<code>` (4);
 - `strict.mainMajor.<code>` (4, exclusive split summing to `strict.labeled`);
 - `{strict|loose}.chainMain.<chain>` (exclusive, sums to `labeled`) and `.chainPresence.<chain>`;
 - `strict.segment.<name>` (5, exclusive, sums to `strict.labeled`);
 - `strict.confidence.高` / `.中`.
 
-Invariants enforced per cell: `core + nonCore − both = labeled`; main-major, main-chain and segment sums each equal `labeled`; a middle is between its largest minor and the sum of its minors; presence counts are ≥ main counts; `loose ≥ strict`; every count ≤ `sample`.
+Invariants enforced per cell: every classified count ≤ `labeled` (including `{caliber}.sales`); `core + nonCore − both = labeled`; main-major, main-chain and segment sums each equal `labeled`; a middle is between its largest minor and the sum of its minors; presence counts are ≥ main counts; `loose ≥ strict`; every count ≤ `sample`.
 
 ## Innovation output payload (`public/data/innovation/`)
 

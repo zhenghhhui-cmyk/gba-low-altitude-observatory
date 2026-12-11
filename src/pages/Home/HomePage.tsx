@@ -37,14 +37,14 @@ export function HomePage() {
       <div className="heroOrb heroOrbA" /><div className="heroOrb heroOrbB" />
       <div className="heroContent">
         <div className="heroKicker"><span /> RESEARCH OBSERVATORY <i /> PEARL RIVER DELTA</div>
-        <h1>GBA Low-Altitude<br /><em>Economy Observatory</em></h1>
+        <h1>PRD 珠三角<br /><em>Pearl River Delta</em></h1>
         <p className="heroChinese">粤港澳大湾区低空经济产业观测平台</p>
         <p className="heroDescription">以企业登记记录为观测入口，追踪珠三角九市低空经济相关企业样本的时间演化、城市分布与产业结构。</p>
         <div className="heroMetaRow"><span><b>研究期</b> 2000—2025</span><span><b>研究对象</b> 珠三角九市</span><span><b>数据快照</b> {data.metadata.sourceFileLastModified.slice(0, 10)}</span></div>
         <div className="heroActions"><Link className="primaryButton" to={linkTo('/evolution')}>进入产业分析 <span>↗</span></Link><Link className="textButton" to={linkTo('/methodology')}>查看数据口径 <span>→</span></Link></div>
       </div>
       <div className="heroCoverageCard">
-        <div className="coverageTop"><div className="coveragePulse" /><span>OBSERVATION AREA</span><small>GBA · 9 CITIES</small></div>
+        <div className="coverageTop"><div className="coveragePulse" /><span>OBSERVATION AREA</span><small>PRD · 9 CITIES</small></div>
         <div className="cityOrbit" aria-label="珠三角九市名单">
           {data.cities.cityOrder.map((city, index) => <button key={city} className={`orbitCity orbitCity${index + 1}`} onClick={() => navigate(`/cities/${encodeURIComponent(city)}${location.search}`)}><i />{city.replace(/市$/, '')}</button>)}
           <div className="orbitCore"><strong>PRD</strong><span>DELTA</span></div>
@@ -62,7 +62,7 @@ export function HomePage() {
         <KpiCard label="研究期企业记录" value={formatCount(summary.total)} detail={`${filters.yearFrom}—${filters.yearTo} 年 · 当前筛选口径`} accent="blue" />
         <KpiCard label="当前存续 / 在业" value={formatCount(activeCount)} detail={`${activeShare} · 当前状态快照，不作历史回推`} accent="teal" />
         <KpiCard label="城市覆盖" value={`${cityEntries.filter((item) => item.count > 0).length} / 9`} detail={filters.city === 'all' ? '珠三角九市' : `${filters.city}筛选结果`} accent="violet" />
-        <KpiCard label="国标分类关联覆盖" value={data.industry.taxonomyAssignmentsAvailable ? `${((data.industry.classification.labelCoverage?.coverage ?? 0) * 100).toFixed(1)}%` : '待接入'} detail={`${formatCount(data.industry.classification.labelCoverage?.labeledEnterprises ?? 0)} 家有标签 · 其余待判定`} accent="amber" />
+        <KpiCard label="国标分类关联覆盖" value={data.industry.taxonomyAssignmentsAvailable ? `${((data.industry.classification.labelCoverage?.coverage ?? 0) * 100).toFixed(1)}%` : '待接入'} detail={`${formatCount(data.industry.classification.labelCoverage?.labeledEnterprises ?? 0)} 家已分类 · 其余未分类`} accent="amber" />
       </section>
 
       <div className="homeSectionHeading"><div><span className="eyebrow">OBSERVED PATTERNS</span><h2>产业全景一览</h2></div><span className="sectionPeriod">筛选样本 · {filters.yearFrom}—{filters.yearTo}</span></div>
@@ -78,7 +78,7 @@ export function HomePage() {
         </ChartCard>
         <section className="darkTaxonomyCard">
           <div className="taxonomyCardHeading"><div><span className="eyebrow">04 / NATIONAL TAXONOMY</span><h3>低空经济国标目录</h3></div><span className="taxonomyStatus">目录已载入</span></div>
-          <p>标签按企业分类映射成果接入：研究期 {formatCount(data.industry.classification.labelCoverage?.labeledEnterprises ?? 0)} 家获得至少一个小类，{formatCount(data.industry.classification.labelCoverage?.pendingEnterprises ?? 0)} 家仍待判定。</p>
+          <p>标签按二次分类成果接入：研究期 {formatCount(data.industry.classification.labelCoverage?.labeledEnterprises ?? 0)} 家获得至少一个小类，其余记录未获识别，不进入产业结构的任何占比。</p>
           <div className="majorPreviewList">{data.industry.major.map((major) => <div key={major.code}><i style={{ background: major.color }} /><span>{major.name}</span><b>{formatCount(major.enterpriseCategoryPairs ?? 0)}</b></div>)}</div>
           <div className="taxonomyFoot"><span>{data.industry.taxonomy.middle.length} 个中类</span><span>{data.industry.taxonomy.minor.length} 个小类</span><span>{data.industry.classification.labelCoverage?.linkedMinors ?? 0} 个小类有命中</span></div>
           <Link to={linkTo('/industry')} className="taxonomyLink">浏览分类目录 <span>→</span></Link>

@@ -8,7 +8,7 @@ const limitations = [
   ['候选企业口径', '当前九市数据库中的低空经济标记为统一单值，但没有逐家业务证据核验表。结果描述候选样本，不代表已核实企业普查。'],
   ['年度序列', '年度新增按现有记录的注册年份统计。数据库未证明各年完整覆盖，不推算历史存量。'],
   ['空间归属', '城市按来源注册地址城市字段。行政边界已接入，但企业只归属到市级质心，不代表园区或地址级点位。'],
-  ['国标分类', '4大类、23中类、65小类与核心/产业链映射来自国家发改委标准分类。企业标签为经营范围规则匹配结果，仅 20% 样本获得可靠标签，其余待判定；未分类企业不默认归入非核心产业。'],
+  ['国标分类', '4大类、23中类、65小类与核心/产业链映射来自国家发改委标准分类。企业标签为经营范围规则匹配结果，严格口径下 34.5% 的企业获得具体业务证据、宽松口径下 61.9%；未获识别的企业不进入产业结构的任何占比，也不默认归入非核心产业。'],
   ['国民经济行业', '工商一级、二级、三级行业与国家低空经济统计分类是不同体系，本站分开展示。'],
   ['企业规模', '从业人员、营业收入、资产总额和正式划型结果均未接入。不能用注册资本推定官方企业规模。'],
   ['注册资本', '只表示工商登记认缴资本梯队。仅对显式且支持的人民币单位换算；无法解析项单列，不代表实际投资或经营规模。'],
@@ -34,7 +34,7 @@ export function MethodologyPage() {
     <Notice tone="info" title="样本解释边界">{data.overview.dataMeaning}</Notice>
     <ChartCard title="数据质量检查摘要" eyebrow="BUILD-TIME RECONCILIATION" note="完整检查结果随公开汇总数据生成；没有列出任何企业原始值。">
       <div className="qualityMetricGrid"><div><span>来源记录数</span><strong>{quality.sourceRows.toLocaleString('zh-CN')}</strong></div><div><span>研究期记录</span><strong>{quality.inStudyPeriodRows.toLocaleString('zh-CN')}</strong></div><div><span>重复统一信用代码</span><strong className={quality.hardErrors.length ? 'qualityBad' : ''}>{quality.hardErrors.length ? '存在错误' : '0'}</strong></div><div><span>硬性校验错误</span><strong className={quality.hardErrors.length ? 'qualityBad' : 'qualityGood'}>{quality.hardErrors.length}</strong></div><div><span>提示项</span><strong>{quality.warnings.length}</strong></div><div><span>官方企业规模覆盖</span><strong className="qualityWarn">0%</strong></div></div>
-      <div className="reconcileRows"><div><span>九市企业总量之和 = 研究期记录</span><b className="passBadge">一致</b></div><div><span>年度新增记录之和 = 研究期记录</span><b className="passBadge">一致</b></div><div><span>4大类 / 23中类 / 65小类目录</span><b className="passBadge">目录校验通过</b></div><div><span>上游20 / 中游20 / 下游25映射</span><b className="passBadge">目录校验通过</b></div><div><span>企业—小类关联覆盖</span><b className="passBadge">已接入 · {labeledText}</b></div><div><span>企业—小类 / 核心 / 产业链关联记录</span><b className="passBadge">{linkText}</b></div><div><span>有标签 + 待判定 = 研究期记录</span><b className="passBadge">逐家对账一致</b></div><div><span>九市行政边界 GeoJSON</span><b className="passBadge">已接入 · 面积校验通过</b></div></div>
+      <div className="reconcileRows"><div><span>九市企业总量之和 = 研究期记录</span><b className="passBadge">一致</b></div><div><span>年度新增记录之和 = 研究期记录</span><b className="passBadge">一致</b></div><div><span>4大类 / 23中类 / 65小类目录</span><b className="passBadge">目录校验通过</b></div><div><span>上游20 / 中游20 / 下游25映射</span><b className="passBadge">目录校验通过</b></div><div><span>企业—小类关联覆盖</span><b className="passBadge">已接入 · {labeledText}</b></div><div><span>企业—小类 / 核心 / 产业链关联记录</span><b className="passBadge">{linkText}</b></div><div><span>已分类 + 未分类 = 研究期记录</span><b className="passBadge">逐家对账一致</b></div><div><span>九市行政边界 GeoJSON</span><b className="passBadge">已接入 · 面积校验通过</b></div></div>
       <div className="qualityWarnings"><h3>本次构建提示</h3>{quality.warnings.map((warning) => <p key={warning}><i />{warning}</p>)}</div>
     </ChartCard>
     {boundary && <ChartCard title="行政边界来源与面积校验" eyebrow="BOUNDARY PROVENANCE" note="边界仅用于城市尺度设色与面积分母；企业不落到具体点位，因此不涉及点位坐标转换。" className="boundarySourceCard">

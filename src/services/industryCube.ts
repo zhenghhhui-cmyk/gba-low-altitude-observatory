@@ -126,7 +126,7 @@ export const SCORE_DIMENSIONS = [
     key: 'core',
     label: '核心集聚',
     short: '核心',
-    hint: '核心产业企业占有标签企业比例，反映结构中的核心环节密度。',
+    hint: '核心产业企业占已分类企业比例，反映结构中的核心环节密度。',
   },
   {
     key: 'chain',
@@ -138,7 +138,7 @@ export const SCORE_DIMENSIONS = [
     key: 'manufacturing',
     label: '制造强度',
     short: '制造',
-    hint: '低空制造业企业占有标签企业比例，反映制造环节权重。',
+    hint: '低空制造业企业占已分类企业比例，反映制造环节权重。',
   },
   {
     key: 'momentum',
@@ -230,6 +230,39 @@ export function cityScores(cube: IndustryCube, slice: CubeSlice): CityScore[] {
 }
 
 export const EMPTY_TOTALS = EMPTY
+
+export type ScoreTrendPoint = { year: number; composite: number; scores: Record<string, number> }
+
+/**
+ * Composite trend for one city (or the nine-city mean) across the slice years.
+ *
+ * Each point is scored inside a rolling five-year window ending at that year, so
+ * the five dimensions keep the same meaning as the snapshot radar: every window
+ * is normalised across the nine cities, and 成长动能 keeps measuring the share
+ * of the window's newest year. Without the window the momentum dimension would
+ * be constant 1 for a single-year slice and the curve would be meaningless.
+ */
+export function cityScoreTrend(cube: IndustryCube, slice: CubeSlice, city: string): ScoreTrendPoint[] {
+  const points: ScoreTrendPoint[] = []
+  for (let year = slice.from; year <= slice.to; year += 1) {
+    const window = { ...slice, city: 'all', from: Math.max(slice.from, year - 4), to: year }
+    const rows = cityScores(cube, window)
+    if (city === 'all') {
+      const dimensionScores = Object.fromEntries(SCORE_DIMENSIONS.map((dimension) => {
+        const mean = rows.reduce((sum, row) => sum + (row.scores[dimension.key] ?? 0), 0) / (rows.length || 1)
+        return [dimension.key, Math.round(mean * 10) / 10]
+      }))
+      const composite = rows.reduce((sum, row) => sum + row.composite, 0) / (rows.length || 1)
+      points.push({ year, composite: Math.round(composite * 10) / 10, scores: dimensionScores })
+    } else {
+      const row = rows.find((item) => item.city === city)
+      points.push({ year, composite: row?.composite ?? 0, scores: row?.scores ?? {} })
+    }
+  }
+  return points
+}
+
+export const SCORE_MAX = 100
 
 export function pctOf(numerator: number, denominator: number): number {
   return denominator ? numerator / denominator : 0

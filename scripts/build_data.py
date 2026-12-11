@@ -515,7 +515,7 @@ def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None,
 
     source_mtime = datetime.fromtimestamp(source.stat().st_mtime).astimezone().isoformat(timespec="seconds")
     metadata = {
-        "project": "GBA Low-Altitude Economy Observatory",
+        "project": "PRD珠三角 · 低空经济产业观测平台",
         "generatedAt": datetime.now().astimezone().isoformat(timespec="seconds"),
         "sourceFileName": source.name,
         "sourceFileLastModified": source_mtime,
