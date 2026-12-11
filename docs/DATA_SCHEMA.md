@@ -15,6 +15,26 @@ The Python pipeline owns aggregation and validation. React reads the generated J
 | `methodology.json` | One snapshot | Grain, time meanings, city assignment, classification source, limitations, and publication policy. |
 | `data_quality_report.json` | One build | Reconciliation checks, warning counts, source metadata, and release status; no raw enterprise values. |
 
+## Innovation output payload (`public/data/innovation/`)
+
+Built by `scripts/build_innovation_data.py` from the screened patent workbook only; the enterprise pipeline never writes these files. Verified by `scripts/validate_innovation_data.py`.
+
+| File | Grain | Contents |
+|---|---|---|
+| `overview.json` | One snapshot | `kpis` (21,538 main sample / 723 raw keyword hits / 46 extended+IPC additions / 769 candidates / 576 A / 120 B / 73 C / 696 technical / 68 enterprises / 820 links / 4 cross-city / 117 IPC B64U / 391 invention / 305 utility / 773 city-dedup sum), the three tier definitions, and `counters` recording region-unique vs city-dedup. |
+| `screening.json` | Tier / keyword / rule | A/B/C definitions with patent-type splits, 24 keyword hit counts plus IPC B64U, and the 15 screening rules copied from the workbook. |
+| `annual.json` | Application year | 2000–2025 rows with `candidates`, `a`, `b`, `c`, `invention`, `utility`, `design`, `cumulativeA`. Years before 2014 are all zero and kept, not imputed. |
+| `city_summary.json` | City | Nine cities with `candidates`, `a`, `b`, `c`, `invention`, `utility`, `design`, `enterprises`, `links`; plus `regionTotal` (769), `cityDedupSum` (773), `crossCityPatents` (4) and the zero-value note. |
+| `city_annual.json` | City × year | `cities[city]` holds 26 rows of `candidates` / `a` / `b` / `c`. |
+| `patent_types.json` | Tier × patent type | A (317/259/0), B (74/46/0), C (0/0/73) with within-tier shares. |
+| `technology_domains.json` | Technology theme | 11 multi-label themes with `all` / `a` / `b` counts and share; `overlapSum` (1,346) documents that themes overlap. |
+| `enterprises.json` | Enterprise | 68 patent-matched enterprises: `name`, `city`, `registrationYear`, `candidates`, `links`, `a`, `b`, `c`. No credit code or internal ID. |
+| `enterprise_patents.json` | Enterprise → patent | `byEnterprise[name]` lists patent IDs; 820 entries in total. |
+| `collaboration.json` | Edge | 7 enterprise edges, 2 city edges, 4 cross-city patents, and summary counts. |
+| `patents.json` | Patent | 769 candidates: `id`, `applicationNo`, `name`, `year`, `type`, `tier`, IPC fields, hit keywords/fields, `reason`, `evidence`, `cities`, `enterprises`, `themes`, co-application flags, `reviewStatus`. Abstract and claim text are excluded. |
+
+Counting rules for this payload: region counts dedupe by patent unique ID (769); city counts dedupe within city (sum 773, the 4 extra are cross-city co-applications counted in each city); enterprise links count enterprise ID × patent ID (820). The three figures are not interchangeable.
+
 ## Boundary payload (`public/maps/`)
 
 Built by `scripts/build_maps.py`, not by the enterprise aggregation pipeline. Geometry is never derived from statistics.

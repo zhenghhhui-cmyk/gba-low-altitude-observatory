@@ -1,6 +1,6 @@
 # Handoff: GBA Low-Altitude Economy Observatory
 
-Updated: 2026-12-11 (after the industry-classification integration)
+Updated: 2026-12-11 (after the innovation-output module)
 
 This document describes the current state of the project.
 
@@ -14,13 +14,15 @@ This document describes the current state of the project.
 ## Implemented
 
 - React + TypeScript + Vite + React Router + Apache ECharts frontend.
-- Seven sections: Home, Evolution, Spatial, Industry, Cities, Enterprises, Methodology. City detail routes use `/cities/:city`.
-- Python ETL and validation: `scripts/build_data.py`, `scripts/validate_data.py`, `scripts/build_maps.py` (boundary merge, area/centroid computation, area cross-check).
+- Eight sections: Home, Evolution, Spatial, Industry, Innovation, Cities, Enterprises, Methodology. City detail routes use `/cities/:city`. There was no Innovation page in any earlier commit.
+- Python ETL and validation: `scripts/build_data.py`, `scripts/validate_data.py`, `scripts/build_maps.py` (boundary merge, area/centroid computation, area cross-check), `scripts/build_innovation_data.py` and `scripts/validate_innovation_data.py`.
 - Boundary payload in `public/maps/`: `gba-nine-cities.geojson`, `city_geometry.json`, `sources.json`.
 - Spatial page: ECharts choropleth with a record-count / density / active-share switch, hover read-out, click-through to city pages, enterprise barycentre and yearly displacement, plus area / density / distance columns in the city matrix.
 - Industry page: coverage KPIs, four-major counts, drill-down treemap, top-10 minor ranking, four-major composition by registration year, core/non-core split with its annual trend, 20/20/25 chain cards with annual and city×chain charts, confidence distribution, and a 九市与年度 section (nine-city annual lines, city × year heatmap with a piecewise scale, city×major stacked bars) plus the full 65-minor table with enterprise counts.
 - Evolution page: four-major annual labeled-enterprise lines plus current core/non-core and chain counts.
 - Methodology page: boundary provenance card with a per-city area reconciliation table; classification limitation text updated.
+- Innovation page: KPI overview with hover definitions, annual stacked candidates (A/B/C toggle, pre-2014 mark area), invention/utility composition, cumulative A, city choropleth with A/B/C/candidate switching and click linkage, city ranking and patent-type structure, city annual trend, technology-domain bars and treemap, enterprise ranking (Top 10/20/50) and a searchable enterprise table with associated patents, co-application network with edge tables, and a candidate-patent explorer with evidence snippets.
+- Innovation payloads in `public/data/innovation/` (11 files, 951 kB), loaded only on `/innovation`. The page hides the enterprise filter bar because it runs on an independent patent sample.
 - Public aggregate JSON under `public/data/`; private local enterprise preview under `.local-data/enterprise_master.json`.
 - Local enterprise preview supports search, filters, pagination, sorting, safe-field detail and CSV export. Public enterprise-list release remains disabled.
 - Shared filters persist in URL parameters; default window 2000–2025.
@@ -39,6 +41,11 @@ This document describes the current state of the project.
 - Major counts are deduplicated by enterprise: 低空制造业 2,361; 低空运营业 1,035; 低空配套业 642; 低空基建与信息服务业 632. The sum (4,670) exceeds 3,142 because one enterprise can hold labels in several majors.
 - Core 2,943 and non-core 900 overlap by 701 enterprises. Chain: 上游 254 / 中游 2,331 / 下游 1,488, each deduplicated inside the segment.
 - The classification was run once on the whole database, so category counts are full-sample and do not follow the global city/year filters; only the national-economy chart on the Industry page is filter-driven.
+- Innovation sample: 21,538 main-sample patents, 723 raw keyword hits, 46 additions from extended terms/IPC B64U, 769 screened candidates = 576 A (317 invention + 259 utility) + 120 B (74 + 46) + 73 C product designs. 68 enterprises, 820 enterprise-patent links, 4 cross-city co-applications, 117 IPC-B64U candidates.
+- Innovation counting: region 769 (patent-ID dedupe) vs city sum 773 (city-internal dedupe, +4 cross-city counted twice) vs enterprise links 820 (enterprise × patent). The three overlap by design and must not be summed or substituted.
+- Candidate application years run 2014–2025 only. 2000–2013 stay on the axis at zero with an explicit "no candidates in the current screening" note; nothing is imputed. This is the observation window of the keyword/IPC screen, not the coverage of the enterprise database.
+- The 11 technology themes are multi-label and total 1,346 hits against 769 patents; theme counts cannot be added.
+- A-class is a rule-screened high-confidence set (title hit or IPC B64U), not expert-confirmed; B is abstract/claim-only hits awaiting review; C is designs held separately.
 - The source lacks headcount, operating revenue, total assets and official enterprise-size labels. Official size classification is undetermined; capital is not used as a substitute.
 - Boundary layer: nine-city administrative vector from Tianditu, EPSG:4490 / CGCS2000, supplied by the research team on 2026-12-11 in `D:\huihui\Documents\低空经济产业研究\低空数据库\边界文件`. Geometric area totals 54,724.6 km²; per-city deviation from published land area runs −4.5% (Zhuhai) to +0.6% (Zhaoqing). The province outline exists in the source but is not published on purpose.
 - Enterprises carry a registered city only; the map assigns them to city centroids, so density and barycentre are city-scale measures, not park-level locations.
@@ -48,7 +55,8 @@ This document describes the current state of the project.
 
 - `scripts/validate_data.py`: passed; nine-city and annual totals reconcile; public JSON is aggregate-only.
 - `tsc -b` and Vite production build: passed. The Spatial route carries its own 85.74 kB chunk (29.32 kB gzip) holding `MapChart` and the geo modules, so the map costs nothing on other routes.
-- 15 unit tests pass: the geometry and published-boundary tests plus new classification tests (header variants, label parsing, unknown-code rejection, core-attribute reconciliation).
+- `scripts/build_innovation_data.py` and `scripts/validate_innovation_data.py`: passed; 70 read-only checks on the published payloads (headline figures, per-year/per-city/per-domain reconciliation, zero-city notes, forbidden-field scan).
+- 20 unit tests pass: geometry and boundary tests, classification tests (header variants, label parsing, unknown-code rejection, core-attribute reconciliation) and five innovation payload tests.
 - Rendered verification in the in-app browser against `vite preview`: the choropleth colours correctly for all three metrics, the metric switch works, clicking Shenzhen navigates to `/cities/深圳市` while preserving the query string, the barycentre curve and the matrix render, and the methodology provenance table lists all nine cities.
 - Industry page rendered in the in-app browser against `vite preview`: coverage KPIs, major cards, drill-down treemap, minor ranking, core/non-core bar, chain cards, city×chain and city×major charts, confidence rows, and the 65-minor table with counts and zero values all render.
 - Anonymous production checks after the access-control fix: `/`, `/evolution`, `/spatial`, `/industry`, `/cities`, `/cities/深圳市`, `/enterprises`, `/methodology`, `/data/overview.json` all return HTTP 200.

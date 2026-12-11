@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.5 — 2026-12-11
+
+- Added the Innovation Output module (`/innovation`), built from `珠三角九市低空技术专利筛选结果_2000-2025_V1.0.xlsx`. The site previously had no innovation page and had never read any patent workbook, so this is a new module rather than a data swap; the old patent summary workbook remains unused on disk.
+- New builder `scripts/build_innovation_data.py` reads 12 of the 20 sheets and writes 11 payloads to `public/data/innovation/` (951 kB). It recomputes every headline figure from the 769-row candidate detail sheet and cross-checks the summary sheets, aborting on any mismatch instead of publishing a discrepancy.
+- Three counting tiers are kept apart: A 576 high-confidence technical candidates (317 invention + 259 utility), B 120 potentially relevant patents awaiting review (74 + 46), C 73 product designs. `769` is labelled as screened candidates, never as confirmed low-altitude patents.
+- Region counts dedupe by patent ID (769); city counts dedupe within city (773, the 4 extra being cross-city co-applications); enterprise links count enterprise × patent (820). All three are shown side by side with notes, so 773 and 820 cannot be mistaken for the region total.
+- Page sections: overview KPIs with hover definitions, annual stacked candidates with a pre-2014 mark-area (no imputed years), invention/utility composition, cumulative A, a city choropleth with A/B/C/candidate switching and click-through linkage, city ranking and type structure, city annual trend, technology-domain bars and treemap (multi-label), enterprise ranking (Top 10/20/50) and a searchable/filterable enterprise table with associated patents, a co-application network plus edge tables, and a candidate-patent explorer with evidence snippets.
+- 2000–2013 stay on the axis at zero and are annotated as "no candidates in the current screening"; the observed range is stated as 2014–2025 everywhere it appears.
+- Added `scripts/validate_innovation_data.py` (70 read-only checks, including cross-file reconciliation, zero-city notes and a privacy field scan) and `tests/test_innovation_data.py` (5 tests). 20 tests pass.
+- Privacy: 68 patent-matched enterprise names are published as required by the research design, but credit codes, internal enterprise IDs, abstracts and claim texts stay out of the payloads.
+
 ## 0.1.4 — 2026-12-11
 
 - Added the year and city slices the industry module was missing. `build_data.py` now emits `annualLabeled` (labeled enterprises and in-scope records per registration year), `annualCore` (core / non-core / both-count by year), `annualChain` (upstream / midstream / downstream by year) and `cityYearLabeled` (a nine-city × 26-year matrix of labeled and in-scope counts). All slices are computed from the same enterprise-minor joins, so they reconcile with the existing totals.

@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react'
 import * as echarts from 'echarts/core'
-import { BarChart, HeatmapChart, LineChart, TreemapChart } from 'echarts/charts'
-import { AriaComponent, AxisPointerComponent, GridComponent, LegendComponent, TooltipComponent, VisualMapComponent } from 'echarts/components'
+import { BarChart, GraphChart, HeatmapChart, LineChart, TreemapChart } from 'echarts/charts'
+import { AriaComponent, AxisPointerComponent, GridComponent, LegendComponent, MarkAreaComponent, TooltipComponent, VisualMapComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import type { EChartsOption } from 'echarts'
 
-echarts.use([BarChart, HeatmapChart, LineChart, TreemapChart, AriaComponent, AxisPointerComponent, GridComponent, LegendComponent, TooltipComponent, VisualMapComponent, CanvasRenderer])
+echarts.use([BarChart, GraphChart, HeatmapChart, LineChart, TreemapChart, AriaComponent, AxisPointerComponent, GridComponent, LegendComponent, MarkAreaComponent, TooltipComponent, VisualMapComponent, CanvasRenderer])
 
 type Props = { option: EChartsOption; className?: string; ariaLabel: string; onClick?: (dataIndex: number) => void }
 

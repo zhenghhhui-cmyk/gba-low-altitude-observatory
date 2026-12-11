@@ -10,12 +10,13 @@
 - 当前源数据不含从业人数、营业收入、资产总额或正式企业划型结果，官方大中小微规模无法判定；注册资本只用于资本结构分析。
 - 九市行政边界已接入：底图为天地图·国家地理信息公共服务平台导出的九市矢量（EPSG:4490），几何面积合计 54,724.6 km²，逐市与公开陆地面积偏差在 −4.5%～+0.6% 之间。空间页面据此提供分级设色地图、密度与重心分析。
 - 网站统计描述的是当前候选数据库中可观察到的记录，不代表经逐户核验的完整低空经济企业普查。
+- 创新产出模块基于《珠三角九市低空技术专利筛选结果_2000-2025_V1.0》：主样本专利 21,538 项，初筛候选 769 项 = A 类高置信 576 + B 类待复核 120 + C 类外观设计 73；关联目标企业 68 家，企业—专利关联 820 条，跨城市共同申请 4 项。候选专利申请年份分布为 2014—2025。
 
 更多来源审计、数据字段、统计口径和限制见 [数据源审计](docs/DATA_SOURCE_AUDIT.md)、[数据结构](docs/DATA_SCHEMA.md) 和 [研究方法](docs/METHODOLOGY.md)。
 
 ## 页面
 
-首页、年度演化、空间格局、产业结构、九市分析、企业检索、研究方法。城市详情使用 `/cities/:city` 路由。全局筛选条件会保留在页面地址中。
+首页、年度演化、空间格局、产业结构、创新产出、九市分析、企业检索、研究方法。城市详情使用 `/cities/:city` 路由。全局筛选条件会保留在页面地址中；创新产出使用独立的专利样本，因此该页不显示企业筛选条。
 
 ## 本机运行
 
@@ -32,7 +33,10 @@ python scripts/build_data.py `
   --classification-workbook "D:\huihui\Documents\低空经济产业研究\低空数据库\企业分类映射成果\03_珠三角九市企业国标分类总表.xlsx"
 python scripts/build_maps.py `
   --source "D:\huihui\Documents\低空经济产业研究\低空数据库\边界文件"
+python scripts/build_innovation_data.py `
+  --source "D:\huihui\Documents\低空经济产业研究\低空数据库\珠三角九市低空技术专利筛选结果_2000-2025_V1.0.xlsx"
 python scripts/validate_data.py
+python scripts/validate_innovation_data.py
 python -m unittest discover -s tests -v
 
 pnpm dev
@@ -45,7 +49,9 @@ pnpm dev
 ```powershell
 python scripts/build_data.py --source "<本机九市企业数据库路径>" --taxonomy-workbook "<01_国家65小类标准分类映射表.xlsx>" --chain-mapping "<02_产业链上中下游映射表.xlsx>" --classification-workbook "<03_珠三角九市企业国标分类总表.xlsx>"
 python scripts/build_maps.py --source "<本机边界文件目录>"
+python scripts/build_innovation_data.py --source "<珠三角九市低空技术专利筛选结果_2000-2025_V1.0.xlsx>"
 python scripts/validate_data.py
+python scripts/validate_innovation_data.py
 python -m unittest discover -s tests -v
 pnpm build
 ```
@@ -76,9 +82,25 @@ pnpm build
 
 时间与城市切面：`annualLabeled`（逐年有标签企业数与该年样本）、`annualCore`（逐年核心 / 非核心 / 两类都命中）、`annualChain`（逐年上中下游）、`cityYearLabeled`（九市 × 26 年矩阵）都从同一份企业—小类关联派生，并与前述总量逐项对账。产业结构页的年度与城市图均为全样本口径，不随顶部筛选变化；小类命中数的分布高度偏斜（2025 年深圳 416 家、肇庆 8 家），因此矩阵图使用分段色阶而非线性渐变。
 
+## 创新产出数据
+
+创新产出模块以 `珠三角九市低空技术专利筛选结果_2000-2025_V1.0.xlsx` 为唯一数据源，由 `scripts/build_innovation_data.py` 读取 20 张工作表中的 12 张，生成 `public/data/innovation/` 下的 11 个 JSON（约 951 KB）。前端不接触 Excel。
+
+脚本不只抄写汇总表：它从 769 行 `全部候选专利明细` 重新聚合，再与 `九市总体统计`、`年度统计_全部候选`、`专利类型结构`、`技术主题统计`、`企业创新主体` 逐项比对，任一不一致即中止。校验项包括 21,538 / 723 / 46 / 769 / 576 / 120 / 73 / 68 / 820 / 4 等 15 个给定指标，以及 A 类 317 发明 + 259 实用新型、B 类 74 + 46、C 类 73 外观设计的结构数字。
+
+三档口径不可混用：A 类是规则筛选的高置信候选（标题直接命中对象词或 IPC 含 B64U），仍建议抽样核验；B 类仅在摘要或主权项命中，列为待复核；C 类为外观设计单列，不计入技术专利。**769 项不等于 769 项已确认的低空技术专利。**
+
+去重与重复计数：区域按专利唯一 ID 去重（769），城市按城市内部专利 ID 去重（合计 773），差额 4 项来自跨城市共同申请，会在相关城市分别计数；企业按企业 ID × 专利 ID 关联（820），同一共同申请专利可关联多家企业。因此 773、820 都不能当作区域专利总量。
+
+技术主题为多标签识别，11 个主题合计命中 1,346 次，大于 769 项，主题数量不可相加。
+
+`scripts/validate_innovation_data.py` 只读 JSON 复核 70 项（含跨表对账、零值城市说明、隐私字段扫描）；`tests/test_innovation_data.py` 另设 5 项常驻断言。详细核验见 [创新产出数据核验报告](reports/INNOVATION_DATA_CHECK.md)。
+
 ## 隐私与发布门槛
 
 原始 Excel / Stata 文件、完整企业名单和 `.local-data/` 均不得提交到公开仓库。默认企业明细仅供本地预览；`enterpriseListPublic` 关闭。企业明细公开开关只能在逐字段审查后显式启用。公开 JSON 仅包含通过汇总校验的统计和现有分类标签。
+
+创新产出模块按研究设计公开 68 家“关联目标企业”的名称与专利计数（排行榜、企业检索、合作网络），除此之外不公开统一社会信用代码、内部企业 ID、法定代表人、地址、经营范围，也不公开专利摘要与主权项全文。企业级标签仍按原口径不进入首页与九市页的企业明细。
 
 ## 部署
 

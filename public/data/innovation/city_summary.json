@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "module": "Innovation Output",
+    "sourceFileName": "珠三角九市低空技术专利筛选结果_2000-2025_V1.0.xlsx",
+    "dataVersion": "V1.0",
+    "scriptVersion": "1.0.0",
+    "generatedAt": "2026-12-11T12:14:22+08:00",
+    "sourceFileLastModified": "2026-12-11T11:40:54+08:00",
+    "studyPeriod": {
+      "startYear": 2000,
+      "endYear": 2025
+    },
+    "observedRange": {
+      "startYear": 2014,
+      "endYear": 2025
+    },
+    "countingNote": "区域按专利唯一ID去重；城市按城市内部专利唯一ID去重；企业关联按企业—专利组合计数。"
+  },
+  "regionTotal": 769,
+  "cityDedupSum": 773,
+  "crossCityPatents": 4,
+  "cities": [
+    {
+      "city": "广州市",
+      "candidates": 111,
+      "a": 85,
+      "b": 18,
+      "c": 8,
+      "enterprises": 23,
+      "links": 120,
+      "invention": 64,
+      "utility": 39,
+      "design": 8
+    },
+    {
+      "city": "深圳市",
+      "candidates": 580,
+      "a": 428,
+      "b": 90,
+      "c": 62,
+      "enterprises": 32,
+      "links": 617,
+      "invention": 278,
+      "utility": 240,
+      "design": 62
+    },
+    {
+      "city": "珠海市",
+      "candidates": 18,
+      "a": 12,
+      "b": 6,
+      "c": 0,
+      "enterprises": 6,
+      "links": 19,
+      "invention": 16,
+      "utility": 2,
+      "design": 0
+    },
+    {
+      "city": "佛山市",
+      "candidates": 7,
+      "a": 7,
+      "b": 0,
+      "c": 0,
+      "enterprises": 2,
+      "links": 7,
+      "invention": 4,
+      "utility": 3,
+      "design": 0
+    },
+    {
+      "city": "东莞市",
+      "candidates": 2,
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "enterprises": 2,
+      "links": 2,
+      "invention": 2,
+      "utility": 0,
+      "design": 0
+    },
+    {
+      "city": "中山市",
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "enterprises": 0,
+      "links": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0
+    },
+    {
+      "city": "惠州市",
+      "candidates": 55,
+      "a": 46,
+      "b": 6,
+      "c": 3,
+      "enterprises": 3,
+      "links": 55,
+      "invention": 31,
+      "utility": 21,
+      "design": 3
+    },
+    {
+      "city": "江门市",
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "enterprises": 0,
+      "links": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0
+    },
+    {
+      "city": "肇庆市",
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "enterprises": 0,
+      "links": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0
+    }
+  ],
+  "zeroNote": "No matched records in the current screened dataset — 当前筛选结果中无匹配记录，不代表当地不存在低空技术创新。"
+}

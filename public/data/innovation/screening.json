@@ -1,0 +1,359 @@
+{
+  "meta": {
+    "module": "Innovation Output",
+    "sourceFileName": "珠三角九市低空技术专利筛选结果_2000-2025_V1.0.xlsx",
+    "dataVersion": "V1.0",
+    "scriptVersion": "1.0.0",
+    "generatedAt": "2026-12-11T12:14:22+08:00",
+    "sourceFileLastModified": "2026-12-11T11:40:54+08:00",
+    "studyPeriod": {
+      "startYear": 2000,
+      "endYear": 2025
+    },
+    "observedRange": {
+      "startYear": 2014,
+      "endYear": 2025
+    },
+    "countingNote": "区域按专利唯一ID去重；城市按城市内部专利唯一ID去重；企业关联按企业—专利组合计数。"
+  },
+  "tiers": [
+    {
+      "key": "A",
+      "name": "High-confidence Technical Candidates",
+      "nameZh": "高置信低空技术候选",
+      "count": 576,
+      "types": {
+        "发明专利": 317,
+        "实用新型专利": 259,
+        "外观设计专利": 0
+      },
+      "inConservativeCount": true,
+      "definition": "发明/实用新型，标题直接命中对象词或 IPC 含 B64U；属规则筛选的高置信候选，仍建议抽样核验。"
+    },
+    {
+      "key": "B",
+      "name": "Potentially Relevant Patents",
+      "nameZh": "潜在相关专利（待复核）",
+      "count": 120,
+      "types": {
+        "发明专利": 74,
+        "实用新型专利": 46,
+        "外观设计专利": 0
+      },
+      "inConservativeCount": false,
+      "definition": "发明/实用新型，仅摘要或主权项命中，标题与 IPC 均无直接证据；待逐项复核，不并入保守口径。"
+    },
+    {
+      "key": "C",
+      "name": "Low-altitude Product Designs",
+      "nameZh": "低空产品外观设计",
+      "count": 73,
+      "types": {
+        "发明专利": 0,
+        "实用新型专利": 0,
+        "外观设计专利": 73
+      },
+      "inConservativeCount": false,
+      "definition": "低空产品外观设计单列，不计入发明与实用新型的技术专利统计。"
+    }
+  ],
+  "matches": {
+    "rawKeywordHits": 723,
+    "extendedOrIpcAdded": 46,
+    "screenedCandidates": 769,
+    "ipcB64uCandidates": 117
+  },
+  "keywords": [
+    {
+      "keyword": "低空空域",
+      "source": "截图原始词表",
+      "patents": 2,
+      "title": 0,
+      "abstract": 2,
+      "claims": 1
+    },
+    {
+      "keyword": "低空飞行",
+      "source": "截图原始词表",
+      "patents": 4,
+      "title": 2,
+      "abstract": 4,
+      "claims": 3
+    },
+    {
+      "keyword": "低空制造",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "低空保障",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "低空物流",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "低空旅游",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "低空探测",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "低空广告",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "无人机",
+      "source": "截图原始词表",
+      "patents": 714,
+      "title": 563,
+      "abstract": 708,
+      "claims": 534
+    },
+    {
+      "keyword": "eVTOL",
+      "source": "截图原始词表",
+      "patents": 5,
+      "title": 5,
+      "abstract": 5,
+      "claims": 4
+    },
+    {
+      "keyword": "low-altitude airspace",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "low-altitude flight",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "low altitude manufacturing",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "low altitude support",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "low altitude logistics",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "low altitude tourism",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "low-altitude detection",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "low altitude advertising",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "UAV",
+      "source": "截图原始词表",
+      "patents": 0,
+      "title": 0,
+      "abstract": 0,
+      "claims": 0
+    },
+    {
+      "keyword": "无人飞行器",
+      "source": "扩展召回词",
+      "patents": 26,
+      "title": 21,
+      "abstract": 25,
+      "claims": 19
+    },
+    {
+      "keyword": "无人驾驶航空器",
+      "source": "扩展召回词",
+      "patents": 1,
+      "title": 1,
+      "abstract": 1,
+      "claims": 1
+    },
+    {
+      "keyword": "垂直起降",
+      "source": "扩展召回词",
+      "patents": 33,
+      "title": 24,
+      "abstract": 32,
+      "claims": 21
+    },
+    {
+      "keyword": "多旋翼",
+      "source": "扩展召回词",
+      "patents": 37,
+      "title": 29,
+      "abstract": 37,
+      "claims": 27
+    },
+    {
+      "keyword": "VTOL",
+      "source": "扩展召回词",
+      "patents": 1,
+      "title": 1,
+      "abstract": 1,
+      "claims": 0
+    },
+    {
+      "keyword": "无人系统",
+      "source": "扩展召回词",
+      "patents": 2,
+      "title": 0,
+      "abstract": 2,
+      "claims": 0
+    },
+    {
+      "keyword": "IPC:B64U",
+      "source": "IPC分类补充",
+      "patents": 117,
+      "title": null,
+      "abstract": null,
+      "claims": null
+    }
+  ],
+  "rules": [
+    {
+      "item": "数据来源",
+      "rule": "珠三角九市低空经济企业专利创新产出最终统计结果主表_2000-2025_V1.0.xlsx",
+      "note": "使用此前生成的专利创新产出最终统计主表。"
+    },
+    {
+      "item": "主样本范围",
+      "rule": "样本归属为主样本或主样本与补充样本重叠",
+      "note": "仅保留至少关联一家注册年份2000—2025目标企业的专利。"
+    },
+    {
+      "item": "专利去重",
+      "rule": "专利唯一ID",
+      "note": "区域总体按专利唯一ID去重；企业关联按企业ID×专利唯一ID计数。"
+    },
+    {
+      "item": "原始检索字段",
+      "rule": "专利名称、摘要文本、主权项内容",
+      "note": "不使用企业名称或企业关键词作为专利相关性判定依据。"
+    },
+    {
+      "item": "截图原始关键词",
+      "rule": "低空空域、低空飞行、低空制造、低空保障、低空物流、低空旅游、低空探测、低空广告、无人机、eVTOL、low-altitude airspace、low-altitude flight、low altitude manufacturing、low altitude support、low altitude logistics、low altitude tourism、low-altitude detection、low altitude advertising、UAV",
+      "note": "按用户截图列出的关键词进行初筛。"
+    },
+    {
+      "item": "扩展召回词",
+      "rule": "无人飞行器、无人驾驶航空器、垂直起降、多旋翼、VTOL、无人系统",
+      "note": "作为补充召回词，单独记录，不冒充截图原始词表。"
+    },
+    {
+      "item": "IPC补充",
+      "rule": "B64U",
+      "note": "作为无人驾驶航空器相关分类补充召回，仍结合文本判断。"
+    },
+    {
+      "item": "A类规则",
+      "rule": "发明/实用新型；标题直接命中对象词，或IPC分类含B64U",
+      "note": "保守口径高置信候选，建议抽样核验。"
+    },
+    {
+      "item": "B类规则",
+      "rule": "发明/实用新型；正文命中但标题未命中且IPC不含B64U",
+      "note": "仅列待复核，不直接计入保守口径。"
+    },
+    {
+      "item": "C类规则",
+      "rule": "外观设计专利",
+      "note": "单独展示，不纳入发明/实用新型技术专利核心统计。"
+    },
+    {
+      "item": "主题识别",
+      "rule": "技术/应用主题多标签关键词",
+      "note": "仅用于探索性主题画像；标签可重叠，不是人工技术分类。"
+    },
+    {
+      "item": "重要限制",
+      "rule": "未对全部候选逐项开展专家人工审查",
+      "note": "本表是规则初筛结果，不是法律鉴定或已完成的人工语义审核。"
+    },
+    {
+      "item": "重要限制",
+      "rule": "未命中关键词的专利",
+      "note": "不能据此认定其与低空技术无关；需继续补充同义词、IPC及文本识别。"
+    },
+    {
+      "item": "重要限制",
+      "rule": "企业归属",
+      "note": "按现有严格匹配企业ID关联；未匹配不代表企业没有相关专利。"
+    },
+    {
+      "item": "重要限制",
+      "rule": "年度解释",
+      "note": "申请年份为时间口径；候选最早年份仅反映当前数据和词表筛选结果。"
+    },
+    {
+      "item": "重要限制",
+      "rule": "城市解释",
+      "note": "城市内按专利唯一ID去重；跨城市共同申请专利会在多个城市分别计数。"
+    }
+  ],
+  "multiLabelWarning": "关键词之间存在重叠，命中数不能直接相加；技术主题为多标签识别。"
+}

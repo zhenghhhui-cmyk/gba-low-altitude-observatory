@@ -7,6 +7,7 @@ const HomePage = lazy(() => import('./pages/Home/HomePage').then((module) => ({ 
 const EvolutionPage = lazy(() => import('./pages/Evolution/EvolutionPage').then((module) => ({ default: module.EvolutionPage })))
 const SpatialPage = lazy(() => import('./pages/Spatial/SpatialPage').then((module) => ({ default: module.SpatialPage })))
 const IndustryPage = lazy(() => import('./pages/Industry/IndustryPage').then((module) => ({ default: module.IndustryPage })))
+const InnovationPage = lazy(() => import('./pages/Innovation/InnovationPage').then((module) => ({ default: module.InnovationPage })))
 const CitiesPage = lazy(() => import('./pages/Cities/CitiesPage').then((module) => ({ default: module.CitiesPage })))
 const CityDetailPage = lazy(() => import('./pages/Cities/CityDetailPage').then((module) => ({ default: module.CityDetailPage })))
 const EnterprisesPage = lazy(() => import('./pages/Enterprises/EnterprisesPage').then((module) => ({ default: module.EnterprisesPage })))
@@ -17,6 +18,7 @@ const navigation = [
   { to: '/evolution', label: '年度演化', en: 'Evolution' },
   { to: '/spatial', label: '空间格局', en: 'Spatial' },
   { to: '/industry', label: '产业结构', en: 'Industry' },
+  { to: '/innovation', label: '创新产出', en: 'Innovation' },
   { to: '/cities', label: '九市分析', en: 'Cities' },
   { to: '/enterprises', label: '企业检索', en: 'Enterprises' },
   { to: '/methodology', label: '研究方法', en: 'Methodology' },
@@ -26,6 +28,9 @@ function AppLayout() {
   const location = useLocation()
   const { data, loading, error } = useObservatoryData()
   const isHome = location.pathname === '/'
+  // The innovation module runs on an independent patent sample, so the
+  // enterprise-level filters have nothing to act on there.
+  const showFilters = location.pathname !== '/innovation'
   return (
     <div className={`appFrame ${isHome ? 'appHome' : 'appAnalysis'}`}>
       <header className="topbar">
@@ -40,7 +45,7 @@ function AppLayout() {
         </nav>
         <div className="topbarMeta"><span className="liveDot" />{loading ? '数据载入中' : error ? '数据读取异常' : '研究数据已载入'}</div>
       </header>
-      <GlobalFilterBar />
+      {showFilters && <GlobalFilterBar />}
       {error && <div className="dataLoadError">数据文件加载失败：{error}</div>}
       <main className="routeMain"><Outlet /></main>
       <footer className="siteFooter">
@@ -60,6 +65,7 @@ export function App() {
         <Route path="evolution" element={<EvolutionPage />} />
         <Route path="spatial" element={<SpatialPage />} />
         <Route path="industry" element={<IndustryPage />} />
+        <Route path="innovation" element={<InnovationPage />} />
         <Route path="cities" element={<CitiesPage />} />
         <Route path="cities/:city" element={<CityDetailPage />} />
         <Route path="enterprises" element={<EnterprisesPage />} />

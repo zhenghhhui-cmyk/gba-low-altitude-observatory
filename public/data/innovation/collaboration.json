@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "module": "Innovation Output",
+    "sourceFileName": "珠三角九市低空技术专利筛选结果_2000-2025_V1.0.xlsx",
+    "dataVersion": "V1.0",
+    "scriptVersion": "1.0.0",
+    "generatedAt": "2026-12-11T12:14:22+08:00",
+    "sourceFileLastModified": "2026-12-11T11:40:54+08:00",
+    "studyPeriod": {
+      "startYear": 2000,
+      "endYear": 2025
+    },
+    "observedRange": {
+      "startYear": 2014,
+      "endYear": 2025
+    },
+    "countingNote": "区域按专利唯一ID去重；城市按城市内部专利唯一ID去重；企业关联按企业—专利组合计数。"
+  },
+  "enterpriseEdges": [
+    {
+      "source": "顺丰科技有限公司",
+      "target": "丰翼科技（深圳）有限公司",
+      "sourceCity": "深圳市",
+      "targetCity": "深圳市",
+      "patents": 37,
+      "firstYear": 2016,
+      "lastYear": 2019,
+      "sameCity": true
+    },
+    {
+      "source": "广州海格通信集团股份有限公司",
+      "target": "广州海格天乘技术有限公司",
+      "sourceCity": "广州市",
+      "targetCity": "广州市",
+      "patents": 6,
+      "firstYear": 2023,
+      "lastYear": 2024,
+      "sameCity": true
+    },
+    {
+      "source": "广州启安众智建设管理有限责任公司",
+      "target": "广东森旭通用设备科技有限公司",
+      "sourceCity": "广州市",
+      "targetCity": "佛山市",
+      "patents": 3,
+      "firstYear": 2025,
+      "lastYear": 2025,
+      "sameCity": false
+    },
+    {
+      "source": "广东森旭通用设备科技有限公司",
+      "target": "南方电网通用航空服务有限公司",
+      "sourceCity": "佛山市",
+      "targetCity": "广州市",
+      "patents": 3,
+      "firstYear": 2025,
+      "lastYear": 2025,
+      "sameCity": false
+    },
+    {
+      "source": "广州启安众智建设管理有限责任公司",
+      "target": "南方电网通用航空服务有限公司",
+      "sourceCity": "广州市",
+      "targetCity": "广州市",
+      "patents": 3,
+      "firstYear": 2025,
+      "lastYear": 2025,
+      "sameCity": true
+    },
+    {
+      "source": "南航科技（广东横琴）有限公司",
+      "target": "珠海翔翼航空技术有限公司",
+      "sourceCity": "珠海市",
+      "targetCity": "珠海市",
+      "patents": 1,
+      "firstYear": 2025,
+      "lastYear": 2025,
+      "sameCity": true
+    },
+    {
+      "source": "深圳市海洋王照明工程有限公司",
+      "target": "海洋王（东莞）照明科技有限公司",
+      "sourceCity": "深圳市",
+      "targetCity": "东莞市",
+      "patents": 1,
+      "firstYear": 2015,
+      "lastYear": 2015,
+      "sameCity": false
+    }
+  ],
+  "cityEdges": [
+    {
+      "source": "东莞市",
+      "target": "深圳市",
+      "patents": 1,
+      "firstYear": 2015,
+      "lastYear": 2015
+    },
+    {
+      "source": "佛山市",
+      "target": "广州市",
+      "patents": 3,
+      "firstYear": 2025,
+      "lastYear": 2025
+    }
+  ],
+  "crossCityPatents": [
+    {
+      "id": "APP:CN202510354908.0",
+      "name": "一种基于图像识别的抽蓄施工现场无人机巡检方法及系统",
+      "year": 2025,
+      "tier": "A",
+      "cities": [
+        "佛山市",
+        "广州市"
+      ],
+      "enterprises": [
+        "南方电网通用航空服务有限公司",
+        "广东森旭通用设备科技有限公司",
+        "广州启安众智建设管理有限责任公司"
+      ]
+    },
+    {
+      "id": "APP:CN202510376510.7",
+      "name": "基于无人机图像分析的抽蓄电站建设异常检测方法及系统",
+      "year": 2025,
+      "tier": "A",
+      "cities": [
+        "佛山市",
+        "广州市"
+      ],
+      "enterprises": [
+        "南方电网通用航空服务有限公司",
+        "广东森旭通用设备科技有限公司",
+        "广州启安众智建设管理有限责任公司"
+      ]
+    },
+    {
+      "id": "APP:CN202510402038.X",
+      "name": "一种基于数据分析的无人机运行状态故障预警方法及系统",
+      "year": 2025,
+      "tier": "A",
+      "cities": [
+        "佛山市",
+        "广州市"
+      ],
+      "enterprises": [
+        "南方电网通用航空服务有限公司",
+        "广东森旭通用设备科技有限公司",
+        "广州启安众智建设管理有限责任公司"
+      ]
+    },
+    {
+      "id": "APP:CN201511020143.X",
+      "name": "救援照明系统",
+      "year": 2015,
+      "tier": "B",
+      "cities": [
+        "东莞市",
+        "深圳市"
+      ],
+      "enterprises": [
+        "海洋王（东莞）照明科技有限公司",
+        "深圳市海洋王照明工程有限公司"
+      ]
+    }
+  ],
+  "summary": {
+    "enterpriseEdges": 7,
+    "cityEdges": 2,
+    "crossCityPatents": 4,
+    "intraCityEdges": 4,
+    "linkedEnterprises": 11
+  },
+  "note": "合作边仅覆盖当前候选专利中的共同申请关系，不代表城市或企业间全部技术合作。"
+}

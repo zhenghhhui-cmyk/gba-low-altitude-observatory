@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "module": "Innovation Output",
+    "sourceFileName": "珠三角九市低空技术专利筛选结果_2000-2025_V1.0.xlsx",
+    "dataVersion": "V1.0",
+    "scriptVersion": "1.0.0",
+    "generatedAt": "2026-12-11T12:14:22+08:00",
+    "sourceFileLastModified": "2026-12-11T11:40:54+08:00",
+    "studyPeriod": {
+      "startYear": 2000,
+      "endYear": 2025
+    },
+    "observedRange": {
+      "startYear": 2014,
+      "endYear": 2025
+    },
+    "countingNote": "区域按专利唯一ID去重；城市按城市内部专利唯一ID去重；企业关联按企业—专利组合计数。"
+  },
+  "kpis": {
+    "mainSamplePatents": 21538,
+    "rawKeywordHits": 723,
+    "extendedOrIpcAdded": 46,
+    "screenedCandidates": 769,
+    "highConfidence": 576,
+    "potentiallyRelevant": 120,
+    "technicalCandidates": 696,
+    "productDesigns": 73,
+    "enterprises": 68,
+    "enterprisePatentLinks": 820,
+    "crossCityPatents": 4,
+    "ipcB64uCandidates": 117,
+    "inventionCandidates": 391,
+    "utilityCandidates": 305,
+    "cityDedupSum": 773
+  },
+  "tiers": [
+    {
+      "key": "A",
+      "name": "High-confidence Technical Candidates",
+      "nameZh": "高置信低空技术候选",
+      "count": 576,
+      "types": {
+        "发明专利": 317,
+        "实用新型专利": 259,
+        "外观设计专利": 0
+      },
+      "inConservativeCount": true,
+      "definition": "发明/实用新型，标题直接命中对象词或 IPC 含 B64U；属规则筛选的高置信候选，仍建议抽样核验。"
+    },
+    {
+      "key": "B",
+      "name": "Potentially Relevant Patents",
+      "nameZh": "潜在相关专利（待复核）",
+      "count": 120,
+      "types": {
+        "发明专利": 74,
+        "实用新型专利": 46,
+        "外观设计专利": 0
+      },
+      "inConservativeCount": false,
+      "definition": "发明/实用新型，仅摘要或主权项命中，标题与 IPC 均无直接证据；待逐项复核，不并入保守口径。"
+    },
+    {
+      "key": "C",
+      "name": "Low-altitude Product Designs",
+      "nameZh": "低空产品外观设计",
+      "count": 73,
+      "types": {
+        "发明专利": 0,
+        "实用新型专利": 0,
+        "外观设计专利": 73
+      },
+      "inConservativeCount": false,
+      "definition": "低空产品外观设计单列，不计入发明与实用新型的技术专利统计。"
+    }
+  ],
+  "counters": {
+    "regionUnique": 769,
+    "cityDedupSum": 773,
+    "crossCityPatents": 4,
+    "cityOvercount": 4
+  },
+  "observedRange": {
+    "startYear": 2014,
+    "endYear": 2025
+  },
+  "preObservedNote": "2000—2013 年在当前筛选结果中没有候选记录；这反映词表与检索范围的观察起点，不表示珠三角当时没有低空技术创新。"
+}

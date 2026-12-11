@@ -1,0 +1,1677 @@
+{
+  "meta": {
+    "module": "Innovation Output",
+    "sourceFileName": "珠三角九市低空技术专利筛选结果_2000-2025_V1.0.xlsx",
+    "dataVersion": "V1.0",
+    "scriptVersion": "1.0.0",
+    "generatedAt": "2026-12-11T12:14:22+08:00",
+    "sourceFileLastModified": "2026-12-11T11:40:54+08:00",
+    "studyPeriod": {
+      "startYear": 2000,
+      "endYear": 2025
+    },
+    "observedRange": {
+      "startYear": 2014,
+      "endYear": 2025
+    },
+    "countingNote": "区域按专利唯一ID去重；城市按城市内部专利唯一ID去重；企业关联按企业—专利组合计数。"
+  },
+  "cities": {
+    "广州市": [
+      {
+        "year": 2000,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2001,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2002,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2003,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2004,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2005,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2006,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2007,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2008,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2009,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2010,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2011,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2012,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2013,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2014,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2015,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2016,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2017,
+        "candidates": 2,
+        "a": 2,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2018,
+        "candidates": 3,
+        "a": 2,
+        "b": 0,
+        "c": 1
+      },
+      {
+        "year": 2019,
+        "candidates": 1,
+        "a": 1,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2020,
+        "candidates": 4,
+        "a": 2,
+        "b": 2,
+        "c": 0
+      },
+      {
+        "year": 2021,
+        "candidates": 14,
+        "a": 9,
+        "b": 5,
+        "c": 0
+      },
+      {
+        "year": 2022,
+        "candidates": 10,
+        "a": 7,
+        "b": 1,
+        "c": 2
+      },
+      {
+        "year": 2023,
+        "candidates": 38,
+        "a": 34,
+        "b": 3,
+        "c": 1
+      },
+      {
+        "year": 2024,
+        "candidates": 22,
+        "a": 15,
+        "b": 3,
+        "c": 4
+      },
+      {
+        "year": 2025,
+        "candidates": 17,
+        "a": 13,
+        "b": 4,
+        "c": 0
+      }
+    ],
+    "深圳市": [
+      {
+        "year": 2000,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2001,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2002,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2003,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2004,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2005,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2006,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2007,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2008,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2009,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2010,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2011,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2012,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2013,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2014,
+        "candidates": 5,
+        "a": 3,
+        "b": 0,
+        "c": 2
+      },
+      {
+        "year": 2015,
+        "candidates": 37,
+        "a": 22,
+        "b": 7,
+        "c": 8
+      },
+      {
+        "year": 2016,
+        "candidates": 112,
+        "a": 87,
+        "b": 14,
+        "c": 11
+      },
+      {
+        "year": 2017,
+        "candidates": 65,
+        "a": 43,
+        "b": 17,
+        "c": 5
+      },
+      {
+        "year": 2018,
+        "candidates": 78,
+        "a": 62,
+        "b": 7,
+        "c": 9
+      },
+      {
+        "year": 2019,
+        "candidates": 54,
+        "a": 46,
+        "b": 7,
+        "c": 1
+      },
+      {
+        "year": 2020,
+        "candidates": 35,
+        "a": 25,
+        "b": 10,
+        "c": 0
+      },
+      {
+        "year": 2021,
+        "candidates": 32,
+        "a": 22,
+        "b": 4,
+        "c": 6
+      },
+      {
+        "year": 2022,
+        "candidates": 39,
+        "a": 29,
+        "b": 7,
+        "c": 3
+      },
+      {
+        "year": 2023,
+        "candidates": 46,
+        "a": 32,
+        "b": 4,
+        "c": 10
+      },
+      {
+        "year": 2024,
+        "candidates": 29,
+        "a": 18,
+        "b": 9,
+        "c": 2
+      },
+      {
+        "year": 2025,
+        "candidates": 48,
+        "a": 39,
+        "b": 4,
+        "c": 5
+      }
+    ],
+    "珠海市": [
+      {
+        "year": 2000,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2001,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2002,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2003,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2004,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2005,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2006,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2007,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2008,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2009,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2010,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2011,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2012,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2013,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2014,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2015,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2016,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2017,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2018,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2019,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2020,
+        "candidates": 1,
+        "a": 1,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2021,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2022,
+        "candidates": 3,
+        "a": 1,
+        "b": 2,
+        "c": 0
+      },
+      {
+        "year": 2023,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2024,
+        "candidates": 3,
+        "a": 3,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2025,
+        "candidates": 11,
+        "a": 7,
+        "b": 4,
+        "c": 0
+      }
+    ],
+    "佛山市": [
+      {
+        "year": 2000,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2001,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2002,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2003,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2004,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2005,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2006,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2007,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2008,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2009,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2010,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2011,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2012,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2013,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2014,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2015,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2016,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2017,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2018,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2019,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2020,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2021,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2022,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2023,
+        "candidates": 3,
+        "a": 3,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2024,
+        "candidates": 1,
+        "a": 1,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2025,
+        "candidates": 3,
+        "a": 3,
+        "b": 0,
+        "c": 0
+      }
+    ],
+    "东莞市": [
+      {
+        "year": 2000,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2001,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2002,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2003,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2004,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2005,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2006,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2007,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2008,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2009,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2010,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2011,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2012,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2013,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2014,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2015,
+        "candidates": 1,
+        "a": 0,
+        "b": 1,
+        "c": 0
+      },
+      {
+        "year": 2016,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2017,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2018,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2019,
+        "candidates": 1,
+        "a": 1,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2020,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2021,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2022,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2023,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2024,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2025,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      }
+    ],
+    "中山市": [
+      {
+        "year": 2000,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2001,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2002,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2003,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2004,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2005,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2006,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2007,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2008,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2009,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2010,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2011,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2012,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2013,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2014,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2015,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2016,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2017,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2018,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2019,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2020,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2021,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2022,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2023,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2024,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2025,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      }
+    ],
+    "惠州市": [
+      {
+        "year": 2000,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2001,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2002,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2003,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2004,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2005,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2006,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2007,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2008,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2009,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2010,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2011,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2012,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2013,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2014,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2015,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2016,
+        "candidates": 19,
+        "a": 17,
+        "b": 1,
+        "c": 1
+      },
+      {
+        "year": 2017,
+        "candidates": 23,
+        "a": 20,
+        "b": 2,
+        "c": 1
+      },
+      {
+        "year": 2018,
+        "candidates": 1,
+        "a": 0,
+        "b": 0,
+        "c": 1
+      },
+      {
+        "year": 2019,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2020,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2021,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2022,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2023,
+        "candidates": 4,
+        "a": 2,
+        "b": 2,
+        "c": 0
+      },
+      {
+        "year": 2024,
+        "candidates": 1,
+        "a": 1,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2025,
+        "candidates": 7,
+        "a": 6,
+        "b": 1,
+        "c": 0
+      }
+    ],
+    "江门市": [
+      {
+        "year": 2000,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2001,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2002,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2003,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2004,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2005,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2006,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2007,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2008,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2009,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2010,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2011,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2012,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2013,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2014,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2015,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2016,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2017,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2018,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2019,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2020,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2021,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2022,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2023,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2024,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2025,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      }
+    ],
+    "肇庆市": [
+      {
+        "year": 2000,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2001,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2002,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2003,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2004,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2005,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2006,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2007,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2008,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2009,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2010,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2011,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2012,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2013,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2014,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2015,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2016,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2017,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2018,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2019,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2020,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2021,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2022,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2023,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2024,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      },
+      {
+        "year": 2025,
+        "candidates": 0,
+        "a": 0,
+        "b": 0,
+        "c": 0
+      }
+    ]
+  }
+}

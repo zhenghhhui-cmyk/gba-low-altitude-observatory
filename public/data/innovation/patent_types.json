@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "module": "Innovation Output",
+    "sourceFileName": "珠三角九市低空技术专利筛选结果_2000-2025_V1.0.xlsx",
+    "dataVersion": "V1.0",
+    "scriptVersion": "1.0.0",
+    "generatedAt": "2026-12-11T12:14:22+08:00",
+    "sourceFileLastModified": "2026-12-11T11:40:54+08:00",
+    "studyPeriod": {
+      "startYear": 2000,
+      "endYear": 2025
+    },
+    "observedRange": {
+      "startYear": 2014,
+      "endYear": 2025
+    },
+    "countingNote": "区域按专利唯一ID去重；城市按城市内部专利唯一ID去重；企业关联按企业—专利组合计数。"
+  },
+  "tiers": [
+    {
+      "key": "A",
+      "nameZh": "高置信低空技术候选",
+      "rows": [
+        {
+          "type": "发明专利",
+          "count": 317,
+          "share": 0.5503472222222222
+        },
+        {
+          "type": "实用新型专利",
+          "count": 259,
+          "share": 0.4496527777777778
+        },
+        {
+          "type": "外观设计专利",
+          "count": 0,
+          "share": 0.0
+        }
+      ]
+    },
+    {
+      "key": "B",
+      "nameZh": "潜在相关专利（待复核）",
+      "rows": [
+        {
+          "type": "发明专利",
+          "count": 74,
+          "share": 0.6166666666666667
+        },
+        {
+          "type": "实用新型专利",
+          "count": 46,
+          "share": 0.38333333333333336
+        },
+        {
+          "type": "外观设计专利",
+          "count": 0,
+          "share": 0.0
+        }
+      ]
+    },
+    {
+      "key": "C",
+      "nameZh": "低空产品外观设计",
+      "rows": [
+        {
+          "type": "发明专利",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "type": "实用新型专利",
+          "count": 0,
+          "share": 0.0
+        },
+        {
+          "type": "外观设计专利",
+          "count": 73,
+          "share": 1.0
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "发明": 391,
+    "实用新型": 305,
+    "外观设计": 73
+  }
+}

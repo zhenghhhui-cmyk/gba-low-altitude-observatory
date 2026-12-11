@@ -1,0 +1,313 @@
+{
+  "meta": {
+    "module": "Innovation Output",
+    "sourceFileName": "珠三角九市低空技术专利筛选结果_2000-2025_V1.0.xlsx",
+    "dataVersion": "V1.0",
+    "scriptVersion": "1.0.0",
+    "generatedAt": "2026-12-11T12:14:22+08:00",
+    "sourceFileLastModified": "2026-12-11T11:40:54+08:00",
+    "studyPeriod": {
+      "startYear": 2000,
+      "endYear": 2025
+    },
+    "observedRange": {
+      "startYear": 2014,
+      "endYear": 2025
+    },
+    "countingNote": "区域按专利唯一ID去重；城市按城市内部专利唯一ID去重；企业关联按企业—专利组合计数。"
+  },
+  "years": [
+    {
+      "year": 2000,
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0,
+      "cumulativeA": 0
+    },
+    {
+      "year": 2001,
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0,
+      "cumulativeA": 0
+    },
+    {
+      "year": 2002,
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0,
+      "cumulativeA": 0
+    },
+    {
+      "year": 2003,
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0,
+      "cumulativeA": 0
+    },
+    {
+      "year": 2004,
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0,
+      "cumulativeA": 0
+    },
+    {
+      "year": 2005,
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0,
+      "cumulativeA": 0
+    },
+    {
+      "year": 2006,
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0,
+      "cumulativeA": 0
+    },
+    {
+      "year": 2007,
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0,
+      "cumulativeA": 0
+    },
+    {
+      "year": 2008,
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0,
+      "cumulativeA": 0
+    },
+    {
+      "year": 2009,
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0,
+      "cumulativeA": 0
+    },
+    {
+      "year": 2010,
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0,
+      "cumulativeA": 0
+    },
+    {
+      "year": 2011,
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0,
+      "cumulativeA": 0
+    },
+    {
+      "year": 2012,
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0,
+      "cumulativeA": 0
+    },
+    {
+      "year": 2013,
+      "candidates": 0,
+      "a": 0,
+      "b": 0,
+      "c": 0,
+      "invention": 0,
+      "utility": 0,
+      "design": 0,
+      "cumulativeA": 0
+    },
+    {
+      "year": 2014,
+      "candidates": 5,
+      "a": 3,
+      "b": 0,
+      "c": 2,
+      "invention": 2,
+      "utility": 1,
+      "design": 2,
+      "cumulativeA": 3
+    },
+    {
+      "year": 2015,
+      "candidates": 37,
+      "a": 22,
+      "b": 7,
+      "c": 8,
+      "invention": 17,
+      "utility": 12,
+      "design": 8,
+      "cumulativeA": 25
+    },
+    {
+      "year": 2016,
+      "candidates": 131,
+      "a": 104,
+      "b": 15,
+      "c": 12,
+      "invention": 50,
+      "utility": 69,
+      "design": 12,
+      "cumulativeA": 129
+    },
+    {
+      "year": 2017,
+      "candidates": 90,
+      "a": 65,
+      "b": 19,
+      "c": 6,
+      "invention": 44,
+      "utility": 40,
+      "design": 6,
+      "cumulativeA": 194
+    },
+    {
+      "year": 2018,
+      "candidates": 82,
+      "a": 64,
+      "b": 7,
+      "c": 11,
+      "invention": 35,
+      "utility": 36,
+      "design": 11,
+      "cumulativeA": 258
+    },
+    {
+      "year": 2019,
+      "candidates": 56,
+      "a": 48,
+      "b": 7,
+      "c": 1,
+      "invention": 33,
+      "utility": 22,
+      "design": 1,
+      "cumulativeA": 306
+    },
+    {
+      "year": 2020,
+      "candidates": 40,
+      "a": 28,
+      "b": 12,
+      "c": 0,
+      "invention": 22,
+      "utility": 18,
+      "design": 0,
+      "cumulativeA": 334
+    },
+    {
+      "year": 2021,
+      "candidates": 46,
+      "a": 31,
+      "b": 9,
+      "c": 6,
+      "invention": 21,
+      "utility": 19,
+      "design": 6,
+      "cumulativeA": 365
+    },
+    {
+      "year": 2022,
+      "candidates": 52,
+      "a": 37,
+      "b": 10,
+      "c": 5,
+      "invention": 29,
+      "utility": 18,
+      "design": 5,
+      "cumulativeA": 402
+    },
+    {
+      "year": 2023,
+      "candidates": 91,
+      "a": 71,
+      "b": 9,
+      "c": 11,
+      "invention": 30,
+      "utility": 50,
+      "design": 11,
+      "cumulativeA": 473
+    },
+    {
+      "year": 2024,
+      "candidates": 56,
+      "a": 38,
+      "b": 12,
+      "c": 6,
+      "invention": 35,
+      "utility": 15,
+      "design": 6,
+      "cumulativeA": 511
+    },
+    {
+      "year": 2025,
+      "candidates": 83,
+      "a": 65,
+      "b": 13,
+      "c": 5,
+      "invention": 73,
+      "utility": 5,
+      "design": 5,
+      "cumulativeA": 576
+    }
+  ],
+  "observedRange": {
+    "startYear": 2014,
+    "endYear": 2025
+  },
+  "preObservedNote": "2014 年之前未检索到候选记录；时间轴保留 2000—2025 完整区间，且不补齐、不模拟任何年度数值。",
+  "annualSource": "以专利申请年份为时间口径。"
+}

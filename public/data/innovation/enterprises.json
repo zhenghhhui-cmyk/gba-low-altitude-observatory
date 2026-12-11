@@ -1,0 +1,705 @@
+{
+  "meta": {
+    "module": "Innovation Output",
+    "sourceFileName": "珠三角九市低空技术专利筛选结果_2000-2025_V1.0.xlsx",
+    "dataVersion": "V1.0",
+    "scriptVersion": "1.0.0",
+    "generatedAt": "2026-12-11T12:14:22+08:00",
+    "sourceFileLastModified": "2026-12-11T11:40:54+08:00",
+    "studyPeriod": {
+      "startYear": 2000,
+      "endYear": 2025
+    },
+    "observedRange": {
+      "startYear": 2014,
+      "endYear": 2025
+    },
+    "countingNote": "区域按专利唯一ID去重；城市按城市内部专利唯一ID去重；企业关联按企业—专利组合计数。"
+  },
+  "enterprises": [
+    {
+      "name": "顺丰科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2009,
+      "candidates": 237,
+      "links": 237,
+      "a": 174,
+      "b": 45,
+      "c": 18
+    },
+    {
+      "name": "丰翼科技（深圳）有限公司",
+      "city": "深圳市",
+      "registrationYear": 2018,
+      "candidates": 153,
+      "links": 153,
+      "a": 109,
+      "b": 25,
+      "c": 19
+    },
+    {
+      "name": "深圳智航无人机有限公司",
+      "city": "深圳市",
+      "registrationYear": 2014,
+      "candidates": 52,
+      "links": 52,
+      "a": 41,
+      "b": 4,
+      "c": 7
+    },
+    {
+      "name": "广东泰一高新技术发展有限公司",
+      "city": "惠州市",
+      "registrationYear": 2012,
+      "candidates": 47,
+      "links": 47,
+      "a": 39,
+      "b": 5,
+      "c": 3
+    },
+    {
+      "name": "深圳曼塔智能科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2014,
+      "candidates": 33,
+      "links": 33,
+      "a": 24,
+      "b": 2,
+      "c": 7
+    },
+    {
+      "name": "深圳市华讯方舟系统技术有限公司",
+      "city": "深圳市",
+      "registrationYear": 2016,
+      "candidates": 22,
+      "links": 22,
+      "a": 22,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广州海格通信集团股份有限公司",
+      "city": "广州市",
+      "registrationYear": 2000,
+      "candidates": 32,
+      "links": 32,
+      "a": 19,
+      "b": 7,
+      "c": 6
+    },
+    {
+      "name": "广州市赛皓达智能科技有限公司",
+      "city": "广州市",
+      "registrationYear": 2016,
+      "candidates": 17,
+      "links": 17,
+      "a": 13,
+      "b": 4,
+      "c": 0
+    },
+    {
+      "name": "深圳绿土智新科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2020,
+      "candidates": 17,
+      "links": 17,
+      "a": 13,
+      "b": 4,
+      "c": 0
+    },
+    {
+      "name": "交控航空科技（深圳）有限公司",
+      "city": "深圳市",
+      "registrationYear": 2024,
+      "candidates": 16,
+      "links": 16,
+      "a": 10,
+      "b": 3,
+      "c": 3
+    },
+    {
+      "name": "广东纵横大鹏创新科技有限公司",
+      "city": "广州市",
+      "registrationYear": 2021,
+      "candidates": 10,
+      "links": 10,
+      "a": 10,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "深圳市多翼电智科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2018,
+      "candidates": 10,
+      "links": 10,
+      "a": 10,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "金宏智能无人系统（广东）有限公司",
+      "city": "广州市",
+      "registrationYear": 2022,
+      "candidates": 9,
+      "links": 9,
+      "a": 8,
+      "b": 0,
+      "c": 1
+    },
+    {
+      "name": "深圳零度智能飞行器有限公司",
+      "city": "深圳市",
+      "registrationYear": 2015,
+      "candidates": 12,
+      "links": 12,
+      "a": 7,
+      "b": 3,
+      "c": 2
+    },
+    {
+      "name": "深圳雷柏科技股份有限公司",
+      "city": "深圳市",
+      "registrationYear": 2002,
+      "candidates": 11,
+      "links": 11,
+      "a": 7,
+      "b": 1,
+      "c": 3
+    },
+    {
+      "name": "中交华南勘察测绘科技有限公司",
+      "city": "广州市",
+      "registrationYear": 2016,
+      "candidates": 8,
+      "links": 8,
+      "a": 7,
+      "b": 1,
+      "c": 0
+    },
+    {
+      "name": "广州海格天乘技术有限公司",
+      "city": "广州市",
+      "registrationYear": 2022,
+      "candidates": 8,
+      "links": 8,
+      "a": 6,
+      "b": 1,
+      "c": 1
+    },
+    {
+      "name": "深圳影翎科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2025,
+      "candidates": 6,
+      "links": 6,
+      "a": 6,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "深圳翱翔蔚蓝科技有限责任公司",
+      "city": "深圳市",
+      "registrationYear": 2024,
+      "candidates": 6,
+      "links": 6,
+      "a": 6,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "珠海隆华直升机科技有限公司",
+      "city": "珠海市",
+      "registrationYear": 2014,
+      "candidates": 5,
+      "links": 5,
+      "a": 5,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "珠海翔翼航空技术有限公司",
+      "city": "珠海市",
+      "registrationYear": 2002,
+      "candidates": 9,
+      "links": 9,
+      "a": 4,
+      "b": 5,
+      "c": 0
+    },
+    {
+      "name": "深圳南瑞科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2023,
+      "candidates": 6,
+      "links": 6,
+      "a": 4,
+      "b": 2,
+      "c": 0
+    },
+    {
+      "name": "广东粤电科试验检测技术有限公司",
+      "city": "广州市",
+      "registrationYear": 2018,
+      "candidates": 5,
+      "links": 5,
+      "a": 4,
+      "b": 1,
+      "c": 0
+    },
+    {
+      "name": "华创云疆（深圳）低空科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2024,
+      "candidates": 4,
+      "links": 4,
+      "a": 4,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广东佛燃科技有限公司",
+      "city": "佛山市",
+      "registrationYear": 2020,
+      "candidates": 4,
+      "links": 4,
+      "a": 4,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "惠州比亚迪电子有限公司",
+      "city": "惠州市",
+      "registrationYear": 2007,
+      "candidates": 4,
+      "links": 4,
+      "a": 4,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "深圳市亿能科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2004,
+      "candidates": 4,
+      "links": 4,
+      "a": 4,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "深圳纵横无人机科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2016,
+      "candidates": 4,
+      "links": 4,
+      "a": 4,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广州比逊电子科技有限公司",
+      "city": "广州市",
+      "registrationYear": 2014,
+      "candidates": 4,
+      "links": 4,
+      "a": 3,
+      "b": 0,
+      "c": 1
+    },
+    {
+      "name": "惠州乐庭电子线缆有限公司",
+      "city": "惠州市",
+      "registrationYear": 2002,
+      "candidates": 4,
+      "links": 4,
+      "a": 3,
+      "b": 1,
+      "c": 0
+    },
+    {
+      "name": "南方电网通用航空服务有限公司",
+      "city": "广州市",
+      "registrationYear": 2018,
+      "candidates": 3,
+      "links": 3,
+      "a": 3,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广东森旭通用设备科技有限公司",
+      "city": "佛山市",
+      "registrationYear": 2014,
+      "candidates": 3,
+      "links": 3,
+      "a": 3,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广州启安众智建设管理有限责任公司",
+      "city": "广州市",
+      "registrationYear": 2023,
+      "candidates": 3,
+      "links": 3,
+      "a": 3,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "深圳市卓翼智造有限公司",
+      "city": "深圳市",
+      "registrationYear": 2014,
+      "candidates": 3,
+      "links": 3,
+      "a": 2,
+      "b": 0,
+      "c": 1
+    },
+    {
+      "name": "广州信邦智能装备股份有限公司",
+      "city": "广州市",
+      "registrationYear": 2005,
+      "candidates": 2,
+      "links": 2,
+      "a": 2,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广州智飞科技有限公司",
+      "city": "广州市",
+      "registrationYear": 2022,
+      "candidates": 2,
+      "links": 2,
+      "a": 2,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "杰创智能科技股份有限公司",
+      "city": "广州市",
+      "registrationYear": 2008,
+      "candidates": 2,
+      "links": 2,
+      "a": 2,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "深圳亿嘉和科技研发有限公司",
+      "city": "深圳市",
+      "registrationYear": 2020,
+      "candidates": 2,
+      "links": 2,
+      "a": 2,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广东科诺勘测工程有限公司",
+      "city": "广州市",
+      "registrationYear": 2000,
+      "candidates": 3,
+      "links": 3,
+      "a": 1,
+      "b": 2,
+      "c": 0
+    },
+    {
+      "name": "深圳市昂德环球科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2009,
+      "candidates": 3,
+      "links": 3,
+      "a": 1,
+      "b": 0,
+      "c": 2
+    },
+    {
+      "name": "运易通科技有限公司",
+      "city": "广州市",
+      "registrationYear": 2013,
+      "candidates": 3,
+      "links": 3,
+      "a": 1,
+      "b": 2,
+      "c": 0
+    },
+    {
+      "name": "华平智慧信息技术（深圳）有限公司",
+      "city": "深圳市",
+      "registrationYear": 2014,
+      "candidates": 2,
+      "links": 2,
+      "a": 1,
+      "b": 1,
+      "c": 0
+    },
+    {
+      "name": "广州港数据科技有限公司",
+      "city": "广州市",
+      "registrationYear": 2016,
+      "candidates": 2,
+      "links": 2,
+      "a": 1,
+      "b": 1,
+      "c": 0
+    },
+    {
+      "name": "深圳市大疆创新科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2006,
+      "candidates": 2,
+      "links": 2,
+      "a": 1,
+      "b": 1,
+      "c": 0
+    },
+    {
+      "name": "深圳震有科技股份有限公司",
+      "city": "深圳市",
+      "registrationYear": 2005,
+      "candidates": 2,
+      "links": 2,
+      "a": 1,
+      "b": 1,
+      "c": 0
+    },
+    {
+      "name": "珠海航宇微科技股份有限公司",
+      "city": "珠海市",
+      "registrationYear": 2000,
+      "candidates": 2,
+      "links": 2,
+      "a": 1,
+      "b": 1,
+      "c": 0
+    },
+    {
+      "name": "南航科技（广东横琴）有限公司",
+      "city": "珠海市",
+      "registrationYear": 2024,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广东以诺通讯有限公司",
+      "city": "东莞市",
+      "registrationYear": 2011,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广东数字智慧科技有限公司",
+      "city": "广州市",
+      "registrationYear": 2023,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广东智视数字技术有限公司",
+      "city": "广州市",
+      "registrationYear": 2017,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广东省机器人创新中心有限公司",
+      "city": "广州市",
+      "registrationYear": 2018,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广州五山农业服务有限责任公司",
+      "city": "广州市",
+      "registrationYear": 2017,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广州优飞信息科技有限公司",
+      "city": "广州市",
+      "registrationYear": 2016,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广州恒泰电力工程有限公司",
+      "city": "广州市",
+      "registrationYear": 2004,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "广州货运航空有限公司",
+      "city": "广州市",
+      "registrationYear": 2022,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "深圳市卓锐通电子有限公司",
+      "city": "深圳市",
+      "registrationYear": 2010,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "深圳市弘砺科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2023,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "深圳市慧大成智能科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2014,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "深圳市蓝海华腾技术股份有限公司",
+      "city": "深圳市",
+      "registrationYear": 2006,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "深圳绿土智能科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2017,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "深圳雨燕智能科技服务有限公司",
+      "city": "深圳市",
+      "registrationYear": 2016,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "深圳黑砂科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2019,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "瀚氢动力（珠海）科技有限公司",
+      "city": "珠海市",
+      "registrationYear": 2016,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "珠海横琴中光学科技有限公司",
+      "city": "珠海市",
+      "registrationYear": 2013,
+      "candidates": 1,
+      "links": 1,
+      "a": 1,
+      "b": 0,
+      "c": 0
+    },
+    {
+      "name": "海洋王（东莞）照明科技有限公司",
+      "city": "东莞市",
+      "registrationYear": 2010,
+      "candidates": 1,
+      "links": 1,
+      "a": 0,
+      "b": 1,
+      "c": 0
+    },
+    {
+      "name": "深圳市唯特视科技有限公司",
+      "city": "深圳市",
+      "registrationYear": 2013,
+      "candidates": 1,
+      "links": 1,
+      "a": 0,
+      "b": 1,
+      "c": 0
+    },
+    {
+      "name": "深圳市广域鹏翔研究开发有限公司",
+      "city": "深圳市",
+      "registrationYear": 2019,
+      "candidates": 1,
+      "links": 1,
+      "a": 0,
+      "b": 1,
+      "c": 0
+    },
+    {
+      "name": "深圳市海洋王照明工程有限公司",
+      "city": "深圳市",
+      "registrationYear": 2003,
+      "candidates": 1,
+      "links": 1,
+      "a": 0,
+      "b": 1,
+      "c": 0
+    }
+  ],
+  "count": 68,
+  "sumCandidates": 820,
+  "sumLinks": 820,
+  "note": "同一项共同申请专利可关联多家目标企业，因此 68 家企业专利数之和大于区域专利唯一数；企业—专利关联数量与企业专利数不是同一指标。"
+}
