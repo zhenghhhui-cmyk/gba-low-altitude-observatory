@@ -66,8 +66,8 @@
 
 更新于 2026-12-11（站点更名 PRD珠三角、只统计已分类企业、各结构区块补齐逐年序列后）。
 
-- **GitHub 推送**：`zhenghhhui-cmyk/gba-low-altitude-observatory` 为公开仓库；`main` 上部署提交为 `11b2d08`（更名 + 已分类口径 + 逐年序列），共 19 个提交、103 个文件，与 `git ls-remote` 一致；其后的提交只更新文档与发布记录，不改变线上产物。提交作者与提交者统一为 `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>`。
-- **Netlify 线上**：`https://gba-low-altitude-observatory.netlify.app`。Git 连通部署在推送后约 1 分钟生效；线上入口 `assets/index-dqBZNKuw.js`、产业结构页分块 `assets/IndustryPage-ClwVK50a.js` 与本地构建文件名完全一致，`/data/industry_cube.json` 返回 135,998 字节（234 个切面 × 224 个度量）且可匿名访问，可确认线上即当前构建。
+- **GitHub 推送**：`zhenghhhui-cmyk/gba-low-altitude-observatory` 为公开仓库；`main` 上部署提交为 `8044e43`（更名 + 已分类口径 + 逐年序列 + 五维不逐年），共 21 个提交、103 个文件，与 `git ls-remote` 一致；其后的提交只更新文档与发布记录，不改变线上产物。提交作者与提交者统一为 `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>`。
+- **Netlify 线上**：`https://gba-low-altitude-observatory.netlify.app`。Git 连通部署在推送后约 1 分钟生效；线上入口 `assets/index-ExclL_SW.js`、产业结构页分块 `assets/IndustryPage-Ba5XbnFj.js` 与本地构建文件名完全一致，`/data/industry_cube.json` 返回 135,998 字节（234 个切面 × 224 个度量）且可匿名访问，可确认线上即当前构建。
 - **更名核验**：线上文档标题 `PRD珠三角 · 低空经济产业观测平台`，页头链接 `aria-label="PRD珠三角 首页"`，页脚 `PRD 珠三角 · 低空经济产业观测平台`，源码与产物中已无 `GBA …` 字样。
 - **线上逐年序列实测**：`/industry?from=2015&to=2025` 打开后 A 段（逐年已分类企业与核心占比）、B 段（九市逐年已分类堆叠 + 城市内部结构）、C 段（四大业态逐年 + 业务环节逐年）、D 段（核心/非核心逐年走势）、G 段（分类目录）、H 段（国民经济一级行业逐年构成 + 证据等级）均已渲染；F 段为单切片五维雷达与排名表（不含逐年走势）；切片读数为已分类 4,740 / 核心 3,647（76.9%）。
 - **口径自洽复核**：以 `industry_cube.json` 独立复算，F 段综合分与排名完全复现（珠海 87.4 第 1、广州 85.8 第 2、中山 82.9 第 3、深圳 74.4 第 8、肇庆 66.7 第 9）；证据等级高 2,717（57.3%）+ 中 2,023（42.7%）= 4,740，与已分类数严格相等；广州 2015—2025 已分类 1,014、深圳 2,651 与页面城市卡一致，各城市主链位之和等于该市已分类数。

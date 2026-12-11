@@ -122,6 +122,6 @@ pnpm build
 网页版已部署：<https://gba-low-altitude-observatory.netlify.app>。`netlify.toml` 已配置 `pnpm build`、`dist` 发布目录、Node.js 24.22.3 和 SPA 刷新重写规则。
 
 - 线上站点：[gba-low-altitude-observatory.netlify.app](https://gba-low-altitude-observatory.netlify.app)（Netlify site ID `4023e5a4-e1db-462f-99b1-82bd5f8572ec`），匿名访问首页、七个主页面、城市详情页、`/data/overview.json` 与 `/data/industry_cube.json` 均返回 200。
-- 代码仓库：[zhenghhhui-cmyk/gba-low-altitude-observatory](https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory)，`main` 上部署提交为 `11b2d08`（站点更名 PRD珠三角、只统计已分类企业、各结构区块逐年），共 19 个提交、103 个文件，其后的提交只更新文档与发布记录。
-- 线上产物由 Netlify 从 GitHub 构建：`11b2d08` 的线上入口包 `assets/index-dqBZNKuw.js`、产业结构页分块 `assets/IndustryPage-ClwVK50a.js` 与本地 `pnpm build` 输出文件名一致，`/data/industry_cube.json`（135,998 字节，224 个度量）可匿名获取。
+- 代码仓库：[zhenghhhui-cmyk/gba-low-altitude-observatory](https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory)，`main` 上部署提交为 `8044e43`（在 11b2d08 的更名 / 已分类口径 / 逐年序列之上，去掉五维评价的逐年走势），共 21 个提交、103 个文件，其后的提交只更新文档与发布记录。
+- 线上产物由 Netlify 从 GitHub 构建：`8044e43` 的线上入口包 `assets/index-ExclL_SW.js`、产业结构页分块 `assets/IndustryPage-Ba5XbnFj.js` 与本地 `pnpm build` 输出文件名一致，`/data/industry_cube.json`（135,998 字节，224 个度量）可匿名获取。
 - Netlify 已与 GitHub 仓库绑定（构建命令 `pnpm build`、发布目录 `dist` 均来自 `netlify.toml`），每次推送 `main` 自动构建发布。
