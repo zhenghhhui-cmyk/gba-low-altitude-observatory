@@ -70,7 +70,7 @@ Note: the unit tests import `numpy`; install `requirements.txt` first in whichev
 ## GitHub state (done)
 
 - Repository: `https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory`, public.
-- `main` HEAD: `3e1608ce7bf4986e518c2c722c5c504955a7c968` — 10 commits, 67 tracked files. Verified with `git rev-parse HEAD` against `git ls-remote origin`.
+- `main` HEAD: `3a0d6994e6b0cd02b098dc9361922f55cd7fbac5` — 12 commits, 67 tracked files. Verified with `git rev-parse HEAD` against `git ls-remote origin`.
 - Pushed as `zhenghhhui-cmyk` after switching the GitHub connector account; the previously connected read-only account (`Nansonyeung`) is not used and has no access role. Do not connect it again.
 - Local history was rewritten so all six commits carry `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>` as author and committer. The pre-rewrite tip is preserved in the local branch `backup-pre-identity` and in `refs/original/`.
 - Git Credential Manager now stores a credential for `zhenghhhui-cmyk`, so later pushes need no new login.
@@ -81,8 +81,8 @@ Note: the unit tests import `numpy`; install `requirements.txt` first in whichev
 
 - Site: `https://gba-low-altitude-observatory.netlify.app`; site ID `4023e5a4-e1db-462f-99b1-82bd5f8572ec`; account `huihui-zheng`.
 - Linked to `https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory`, branch `main`, GitHub App installation `191336881`. Build command and publish directory come from `netlify.toml`.
-- Latest production deploy is the Git-sourced build of `3e1608c` (pushed 2026-12-11, ready within about 20 seconds). Earlier deploys: `6b1ace16ad782863072f39a8` for `908e782`, `6b1acdfae897d6451de0615a` for `f20cfa1`; `e44195e` was built the same way without a separate record.
-- `sso_login` is off again. Anonymous checks after the `3e1608c` deploy: `/`, `/evolution`, `/spatial`, `/industry`, `/cities`, `/cities/深圳市`, `/enterprises`, `/methodology`, `/data/industry_statistics.json`, `/data/overview.json` all return HTTP 200. Live entry bundle `assets/index-DxE03vTK.js` and chunks `IndustryPage-jLNH6dDJ.js`, `MethodologyPage-BQjWI65l.js`, `EvolutionPage-BzXctPyJ.js` match the local build filenames exactly, which proves production serves the current `dist/`.
+- Latest production deploy is the Git-sourced build of `3a0d699` (pushed 2026-12-11, ready within about 20 seconds). Earlier deploys: `6b1ace16ad782863072f39a8` for `908e782`, `6b1acdfae897d6451de0615a` for `f20cfa1`; `e44195e` was built the same way without a separate record.
+- `sso_login` is off again. Anonymous checks after the `3e1608c` deploy: `/`, `/evolution`, `/spatial`, `/industry`, `/cities`, `/cities/深圳市`, `/enterprises`, `/methodology`, `/data/industry_statistics.json`, `/data/overview.json` all return HTTP 200. Live entry bundle `assets/index-DjBCi5PG.js` and chunk `IndustryPage-BrQ3pv8G.js` match the local build filenames exactly, which proves production serves the current `dist/`.
 
 ## Remaining work
 

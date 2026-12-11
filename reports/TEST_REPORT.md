@@ -45,10 +45,10 @@
 
 ## 发布状态
 
-更新于 2026-12-10（GitHub 交接后）。
+更新于 2026-12-11（产业结构年度与城市切面上线后）。
 
-- **GitHub 推送**：`zhenghhhui-cmyk/gba-low-altitude-observatory` 为公开仓库；`main` 已推送至 `908e782`（含文档提交），与本地 `HEAD` 及 `git ls-remote` 完全一致。提交作者与提交者已统一为 `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>`。
-- **Netlify 线上**：`https://gba-low-altitude-observatory.netlify.app`。站点已与 GitHub 仓库绑定（`main` 分支，GitHub App 安装 `191336881`）；首个 Git 构建发布的生产部署为 `6b1ace16ad782863072f39a8`（提交 `908e782`，`pnpm build` 构建成功），线上入口包 `assets/index-Cujzdiz7.js` 与本地构建产物一致。此后提交仅涉及文档，构建产物不变。
-- **连续部署**：已启用。2026-12-10 两次 Git 构建（`f20cfa1` → `6b1acdfae897d6451de0615a`，`908e782` → `6b1ace16ad782863072f39a8`）均为 `ready`。更早的 `6b1ac8664f6ff764a0caa0e2` 因远端分支为空而报 `Unable to access repos`，已被后续部署取代。
-- **访问控制修复**：站点此前被置为 `sso_login=true`，所有路由返回 HTTP 401 并跳转 Netlify 登录页。经 Netlify API 关闭后，`/`、`/evolution`、`/spatial`、`/industry`、`/cities`、`/cities/深圳市`、`/enterprises`、`/methodology`、`/data/overview.json` 均恢复 HTTP 200 的匿名访问，且在 Git 构建发布后仍为 200。
+- **GitHub 推送**：`zhenghhhui-cmyk/gba-low-altitude-observatory` 为公开仓库；`main` 已推送至 `3a0d699`（年度与城市切面），共 12 个提交、67 个文件，与本地 `HEAD` 及 `git ls-remote` 完全一致。提交作者与提交者统一为 `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>`。
+- **Netlify 线上**：`https://gba-low-altitude-observatory.netlify.app`。Git 连通部署在推送后约 20 秒生效；线上入口 `assets/index-DjBCi5PG.js`、产业结构页分块 `IndustryPage-BrQ3pv8G.js` 与本地构建文件名完全一致，线上分块内含「四大业态年度构成」「核心与非核心年度走势」「产业链环节年度走势」「九市有标签企业年度走势」「城市 × 年份 有标签企业矩阵」五个标题，可确认线上即当前构建。
+- **连续部署**：已启用，推送 `main` 即构建发布；此前的 `6b1acdfae897d6451de0615a`（`f20cfa1`）与 `6b1ace16ad782863072f39a8`（`908e782`）为最早两次 Git 构建，`6b1ac8664f6ff764a0caa0e2` 因远端分支为空失败且已被取代。
+- **访问控制修复**：站点此前被置为 `sso_login=true`，所有路由返回 HTTP 401 并跳转 Netlify 登录页。经 Netlify API 关闭后，`/`、`/evolution`、`/spatial`、`/industry`、`/cities`、`/cities/深圳市`、`/enterprises`、`/methodology`、`/data/overview.json` 均恢复 HTTP 200 的匿名访问，此后每次部署后复查仍为 200。
 - 企业名单仍仅在本机开发预览中使用，未进入公开仓库或线上产物。
