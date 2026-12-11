@@ -1,6 +1,6 @@
 # Handoff: GBA Low-Altitude Economy Observatory
 
-Updated: 2026-12-11 (after the boundary integration)
+Updated: 2026-12-11 (after the industry-classification integration)
 
 This document describes the current state of the project.
 
@@ -8,7 +8,7 @@ This document describes the current state of the project.
 
 - Workspace: `D:\ChatGPTspace\GBA-Low-Altitude-Observatory`
 - User-confirmed analysis source: `D:\huihui\Documents\低空经济产业研究\低空数据库\广东珠三角九市-低空经济企业数据库1966-2025年.xlsx`
-- Taxonomy source: `D:\huihui\Documents\低空经济产业研究\低空数据库\企业总体特征分析\02_统计结果\企业总体特征统计结果.xlsx`
+- Classification results: `D:\huihui\Documents\低空经济产业研究\低空数据库\企业分类映射成果` — `01_国家65小类标准分类映射表.xlsx` (taxonomy), `02_产业链上中下游映射表.xlsx` (chain), `03_珠三角九市企业国标分类总表.xlsx` (one row per enterprise).
 - Original Excel/Stata files were not copied into this project. `.gitignore` excludes spreadsheet/Stata files, `.local-data/`, `.netlify/`, `dist/`, and `node_modules/`.
 
 ## Implemented
@@ -18,7 +18,9 @@ This document describes the current state of the project.
 - Python ETL and validation: `scripts/build_data.py`, `scripts/validate_data.py`, `scripts/build_maps.py` (boundary merge, area/centroid computation, area cross-check).
 - Boundary payload in `public/maps/`: `gba-nine-cities.geojson`, `city_geometry.json`, `sources.json`.
 - Spatial page: ECharts choropleth with a record-count / density / active-share switch, hover read-out, click-through to city pages, enterprise barycentre and yearly displacement, plus area / density / distance columns in the city matrix.
-- Methodology page: boundary provenance card with a per-city area reconciliation table.
+- Industry page: coverage KPIs, four-major counts, drill-down treemap, top-10 minor ranking, core/non-core composition, 20/20/25 chain cards and city×chain chart, confidence distribution, city×major chart and the full 65-minor table with enterprise counts.
+- Evolution page: four-major annual labeled-enterprise lines plus current core/non-core and chain counts.
+- Methodology page: boundary provenance card with a per-city area reconciliation table; classification limitation text updated.
 - Public aggregate JSON under `public/data/`; private local enterprise preview under `.local-data/enterprise_master.json`.
 - Local enterprise preview supports search, filters, pagination, sorting, safe-field detail and CSV export. Public enterprise-list release remains disabled.
 - Shared filters persist in URL parameters; default window 2000–2025.
@@ -32,7 +34,11 @@ This document describes the current state of the project.
 - Annual totals sum to 15,742. Source unified credit codes are unique; six same-name cases with distinct codes are retained.
 - Current active/operating snapshot count: 11,266. Current status is not backcast to historical years.
 - 398 registered-capital values could not be parsed under the supported explicit-unit rules.
-- Existing research labels for the national low-altitude taxonomy (4 major, 23 middle, 65 minor classes), 36 core minor classes and 20/20/25 upstream/midstream/downstream classes are loaded. The enterprise-to-minor-category association file is missing, so low-altitude category, core/non-core and chain counts are `null`/pending, not zero.
+- Enterprise classification is connected. 3,142 in-scope enterprises (20.0%) carry at least one minor label; 12,600 remain 待判定 and are never assigned to a residual or non-core group. Confidence: 高 192 / 中 1,906 / 低 1,044 / 待判定 12,600.
+- 29 of the 65 minor categories have matched enterprises; the other 36 are measured zeros for this sample. There are 5,489 in-scope enterprise-minor links, 1.75 labels per labeled enterprise.
+- Major counts are deduplicated by enterprise: 低空制造业 2,361; 低空运营业 1,035; 低空配套业 642; 低空基建与信息服务业 632. The sum (4,670) exceeds 3,142 because one enterprise can hold labels in several majors.
+- Core 2,943 and non-core 900 overlap by 701 enterprises. Chain: 上游 254 / 中游 2,331 / 下游 1,488, each deduplicated inside the segment.
+- The classification was run once on the whole database, so category counts are full-sample and do not follow the global city/year filters; only the national-economy chart on the Industry page is filter-driven.
 - The source lacks headcount, operating revenue, total assets and official enterprise-size labels. Official size classification is undetermined; capital is not used as a substitute.
 - Boundary layer: nine-city administrative vector from Tianditu, EPSG:4490 / CGCS2000, supplied by the research team on 2026-12-11 in `D:\huihui\Documents\低空经济产业研究\低空数据库\边界文件`. Geometric area totals 54,724.6 km²; per-city deviation from published land area runs −4.5% (Zhuhai) to +0.6% (Zhaoqing). The province outline exists in the source but is not published on purpose.
 - Enterprises carry a registered city only; the map assigns them to city centroids, so density and barycentre are city-scale measures, not park-level locations.
@@ -42,15 +48,16 @@ This document describes the current state of the project.
 
 - `scripts/validate_data.py`: passed; nine-city and annual totals reconcile; public JSON is aggregate-only.
 - `tsc -b` and Vite production build: passed. The Spatial route carries its own 85.74 kB chunk (29.32 kB gzip) holding `MapChart` and the geo modules, so the map costs nothing on other routes.
-- 11 unit tests pass, including the new geometry-maths and published-boundary-consistency tests in `tests/test_build_maps.py`.
+- 15 unit tests pass: the geometry and published-boundary tests plus new classification tests (header variants, label parsing, unknown-code rejection, core-attribute reconciliation).
 - Rendered verification in the in-app browser against `vite preview`: the choropleth colours correctly for all three metrics, the metric switch works, clicking Shenzhen navigates to `/cities/深圳市` while preserving the query string, the barycentre curve and the matrix render, and the methodology provenance table lists all nine cities.
-- Local HTTP smoke checks earlier covered all primary routes and `/cities/深圳市`.
+- Industry page rendered in the in-app browser against `vite preview`: coverage KPIs, major cards, drill-down treemap, minor ranking, core/non-core bar, chain cards, city×chain and city×major charts, confidence rows, and the 65-minor table with counts and zero values all render.
 - Anonymous production checks after the access-control fix: `/`, `/evolution`, `/spatial`, `/industry`, `/cities`, `/cities/深圳市`, `/enterprises`, `/methodology`, `/data/overview.json` all return HTTP 200.
 - Live entry bundle `assets/index-Cujzdiz7.js` matches the current local build, so the deployed site equals the pushed code.
 
 Re-run locally:
 
 ```powershell
+python scripts/build_data.py --source "<九市企业库.xlsx>" --taxonomy-workbook "<企业分类映射成果/01_国家65小类标准分类映射表.xlsx>" --chain-mapping "<企业分类映射成果/02_产业链上中下游映射表.xlsx>" --classification-workbook "<企业分类映射成果/03_珠三角九市企业国标分类总表.xlsx>"
 python scripts/build_maps.py --source "D:\huihui\Documents\低空经济产业研究\低空数据库\边界文件"
 python scripts/validate_data.py
 python -m unittest discover -s tests -v
@@ -68,7 +75,7 @@ Note: the unit tests import `numpy`; install `requirements.txt` first in whichev
 - Local history was rewritten so all six commits carry `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>` as author and committer. The pre-rewrite tip is preserved in the local branch `backup-pre-identity` and in `refs/original/`.
 - Git Credential Manager now stores a credential for `zhenghhhui-cmyk`, so later pushes need no new login.
 - Network constraint in this environment: `github.com` HTTPS goes through the session proxy and is intermittent (`CONNECT tunnel failed, response 502`, `Empty reply from server`); a push may need two or three retries. `api.github.com` is stable. Git uses the session's `HTTP(S)_PROXY` env vars — no proxy address is hard-coded in the repo; local config keeps only `http.version=HTTP/1.1`.
-- Do not upload `.local-data/enterprise_master.json`, original workbooks, or the original enterprise list. Keep low-altitude class counts pending until the matching association file is found and validated.
+- Do not upload `.local-data/enterprise_master.json`, original workbooks, or the original enterprise list. The classification master table is read at build time only; no enterprise identifier, address or business-scope text reaches `public/data/`.
 
 ## Netlify state (done)
 
@@ -81,7 +88,7 @@ Note: the unit tests import `numpy`; install `requirements.txt` first in whichev
 
 None required. Continuous deployment is live: pushing `main` builds and publishes automatically.
 
-Open data question: the enterprise-to-minor-category association file is still missing, so low-altitude class, core/non-core and chain counts stay pending. The boundary work does not change that.
+Open data question: 80% of the sample is still 待判定 and 36 of 65 minor categories have no matched enterprise. Improving coverage requires better product/project evidence, not a different aggregation.
 
 Optional cleanups:
 

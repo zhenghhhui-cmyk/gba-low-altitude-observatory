@@ -11,15 +11,16 @@
 - Annual sum reconciles: yes
 - Capital values not classified: 398
 - Official enterprise size coverage: 0 / 15,742
-- Current enterprise-to-taxonomy association file: missing
+- Current enterprise-to-taxonomy association file: available
 
 ## Warnings
 
 - 65 records fall outside the 2000–2025 research window and are excluded from study statistics.
 - 6 rows share a company name; distinct unique codes are retained as separate legal-entity records.
 - 398 in-scope registration-capital values have no supported unit or could not be parsed; they remain unclassified.
-- No enterprise-to-65-minor-category association file was supplied; category, core/non-core, and chain counts remain unavailable rather than zero.
 - Headcount, operating revenue, total assets, and an official size result are absent; official large/medium/small/micro classification is undetermined for all in-scope records.
+- 12,600 in-scope enterprises carry no minor-category label and remain pending; category counts describe 3,142 labeled enterprises only.
+- 36 of 65 minor categories have no matched enterprise in the current sample; their counts are zero, not unknown.
 
 ## Release gate
 

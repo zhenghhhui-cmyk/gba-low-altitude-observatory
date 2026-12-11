@@ -145,7 +145,42 @@ def find_column(columns: list[str], key: str, required: bool = True) -> str | No
     return None
 
 
-def load_taxonomy(path: Path | None) -> dict[str, Any]:
+def read_chain_mapping(path: Path) -> dict[str, dict[str, Any]]:
+    """Read the 65-minor industry-chain positions from a mapping workbook."""
+    workbook = load_workbook(path, read_only=True, data_only=True)
+    try:
+        selected = None
+        for worksheet in workbook.worksheets:
+            first = next(worksheet.iter_rows(min_row=1, max_row=1, values_only=True), ())
+            headers = {clean_text(value) for value in first if value is not None}
+            if "小类代码" in headers and ({"产业链位置", "产业链环节"} & headers):
+                selected = worksheet
+                break
+        if selected is None:
+            raise BuildError("Chain mapping workbook has no sheet with 小类代码 and 产业链位置 columns.")
+        headers = [clean_text(value) for value in next(selected.iter_rows(min_row=1, max_row=1, values_only=True))]
+        code_col = headers.index("小类代码")
+        chain_col = headers.index("产业链位置") if "产业链位置" in headers else headers.index("产业链环节")
+        lateral_col = headers.index("横向支撑属性") if "横向支撑属性" in headers else None
+        lateral_type_col = headers.index("横向支撑类型") if "横向支撑类型" in headers else None
+        mapping: dict[str, dict[str, Any]] = {}
+        for row in selected.iter_rows(min_row=2, values_only=True):
+            code = clean_text(row[code_col])
+            if not code:
+                continue
+            mapping[code] = {
+                "chain": clean_text(row[chain_col]),
+                "lateralSupport": clean_text(row[lateral_col]) == "是" if lateral_col is not None else False,
+                "lateralType": clean_text(row[lateral_type_col]) if lateral_type_col is not None else "",
+            }
+        if not mapping:
+            raise BuildError("Chain mapping workbook contains no minor-category rows.")
+        return mapping
+    finally:
+        workbook.close()
+
+
+def load_taxonomy(path: Path | None, chain_path: Path | None = None) -> dict[str, Any]:
     if not path or not path.exists():
         return {"available": False, "source": None, "major": [], "middle": [], "minor": [], "validation": {}}
     workbook = load_workbook(path, read_only=True, data_only=True)
@@ -162,14 +197,18 @@ def load_taxonomy(path: Path | None) -> dict[str, Any]:
             raise BuildError("Taxonomy workbook has no sheet with the expected 65-minor-category columns.")
         headers = [clean_text(value) for value in next(selected.iter_rows(min_row=1, max_row=1, values_only=True))]
         index = {name: headers.index(name) for name in required_headers}
-        core_col = headers.index("核心产业") if "核心产业" in headers else None
-        chain_col = headers.index("产业链环节") if "产业链环节" in headers else None
+        core_col = next((headers.index(name) for name in ("核心产业小类", "核心产业", "国家文件核心标记") if name in headers), None)
+        chain_col = next((headers.index(name) for name in ("产业链环节", "产业链位置") if name in headers), None)
+        chain_mapping = read_chain_mapping(chain_path) if chain_path and chain_path.exists() else {}
         minor_rows = []
         for row in selected.iter_rows(min_row=2, values_only=True):
             code = clean_text(row[index["小类代码"]])
             if not code:
                 continue
             major_code = clean_text(row[index["大类代码"]])
+            core_text = clean_text(row[core_col]) if core_col is not None else ""
+            chain_text = clean_text(row[chain_col]) if chain_col is not None else ""
+            lateral = chain_mapping.get(code, {})
             minor_rows.append({
                 "code": code,
                 "name": clean_text(row[index["小类名称"]]),
@@ -177,8 +216,10 @@ def load_taxonomy(path: Path | None) -> dict[str, Any]:
                 "middleName": clean_text(row[index["中类名称"]]),
                 "majorCode": major_code,
                 "majorName": clean_text(row[index["大类名称"]]),
-                "isCore": bool(core_col is not None and "★" in clean_text(row[core_col])),
-                "chain": clean_text(row[chain_col]) if chain_col is not None else "",
+                "isCore": core_text in {"是", "★"} or "★" in core_text,
+                "chain": chain_text or lateral.get("chain", ""),
+                "lateralSupport": bool(lateral.get("lateralSupport", False)),
+                "lateralType": lateral.get("lateralType", ""),
             })
         major_by_code: dict[str, dict[str, Any]] = {}
         middle_by_code: dict[str, dict[str, Any]] = {}
@@ -193,12 +234,14 @@ def load_taxonomy(path: Path | None) -> dict[str, Any]:
             }
         chain_counts = Counter(item["chain"] for item in minor_rows if item["chain"])
         core_count = sum(1 for item in minor_rows if item["isCore"])
+        lateral_count = sum(1 for item in minor_rows if item["lateralSupport"])
         validation = {
             "majorCount": len(major_by_code),
             "middleCount": len(middle_by_code),
             "minorCount": len(minor_rows),
             "coreMinorCount": core_count,
             "chainMinorCounts": dict(chain_counts),
+            "lateralMinorCount": lateral_count,
             "matchesExpected": (
                 len(major_by_code) == 4 and len(middle_by_code) == 23 and len(minor_rows) == 65
                 and core_count == 36
@@ -210,7 +253,8 @@ def load_taxonomy(path: Path | None) -> dict[str, Any]:
         return {
             "available": True,
             "source": path.name,
-            "sourceType": "existing research statistics workbook taxonomy extract; category counts are not carried forward",
+            "chainSource": chain_path.name if chain_path and chain_mapping else None,
+            "sourceType": "国家发展改革委《低空经济及其核心产业统计分类（试行）》（发改低空〔2025〕1676号）标准分类表；产业链位置为研究分析映射",
             "major": sorted(major_by_code.values(), key=lambda item: item["code"]),
             "middle": sorted(middle_by_code.values(), key=lambda item: item["code"]),
             "minor": sorted(minor_rows, key=lambda item: item["code"]),
@@ -253,6 +297,96 @@ def load_associations(path: Path | None, source_codes: set[str], taxonomy: dict[
     }
 
 
+def load_classification(path: Path | None, source_codes: set[str], taxonomy: dict[str, Any]) -> tuple[pd.DataFrame | None, pd.DataFrame | None, dict[str, Any]]:
+    """Read the enterprise-level classification master table (one row per enterprise).
+
+    Returns the enterprise-to-minor association pairs, the per-enterprise
+    confidence/core attributes, and a reconciliation record. The workbook is
+    never published: only the aggregates derived from it leave this function.
+    """
+    if not path:
+        return None, None, {"available": False, "source": None, "rowCount": None, "matchedCompanies": 0}
+    if not path.exists():
+        raise BuildError(f"Classification workbook not found: {path}")
+    needed = ["企业唯一标识", "全部国家小类代码列表", "整体分类置信度", "核心产业属性"]
+    header = pd.read_excel(path, nrows=0).columns.tolist()
+    missing = [name for name in needed if name not in header]
+    if missing:
+        raise BuildError(f"Classification workbook is missing required columns: {missing}")
+    keep = needed + [name for name in ("国家小类关联数", "主营分类代码") if name in header]
+    frame = pd.read_excel(path, dtype=str, keep_default_na=False, usecols=keep)
+    frame["code"] = frame["企业唯一标识"].map(clean_text)
+    frame = frame[frame["code"] != ""]
+    if frame["code"].duplicated().any():
+        raise BuildError("Classification workbook has duplicate enterprise identifiers.")
+    catalog_codes = {item["code"] for item in taxonomy["minor"]}
+    core_codes = {item["code"] for item in taxonomy["minor"] if item["isCore"]}
+
+    pairs: list[dict[str, str]] = []
+    per_enterprise: list[dict[str, Any]] = []
+    unknown: set[str] = set()
+    for row in frame.to_dict(orient="records"):
+        raw = clean_text(row.get("全部国家小类代码列表"))
+        codes = [code.strip() for code in re.split(r"[;；,，、\s]+", raw) if code.strip()]
+        unknown.update(code for code in codes if code not in catalog_codes)
+        per_enterprise.append({
+            "code": row["code"],
+            "minorCount": len(codes),
+            "confidence": clean_text(row.get("整体分类置信度")),
+            "coreAttr": clean_text(row.get("核心产业属性")),
+            "declaredMinorCount": clean_text(row.get("国家小类关联数", "")),
+        })
+        for code in codes:
+            pairs.append({"code": row["code"], "minorCode": code})
+    if unknown:
+        raise BuildError(f"Classification workbook contains minor codes outside the 65-category catalog: {sorted(unknown)[:10]}")
+
+    assoc = pd.DataFrame(pairs, columns=["code", "minorCode"]).drop_duplicates()
+    duplicate_pairs = len(pairs) - len(assoc)
+    if duplicate_pairs:
+        raise BuildError(f"Classification workbook repeats {duplicate_pairs} enterprise-minor pairs.")
+
+    per = pd.DataFrame(per_enterprise)
+    allowed_confidence = {"高", "中", "低", "待判定"}
+    bad_confidence = sorted(set(per["confidence"]) - allowed_confidence)
+    if bad_confidence:
+        raise BuildError(f"Unexpected confidence labels in classification workbook: {bad_confidence}")
+    declared = pd.to_numeric(per["declaredMinorCount"].replace("", "0"), errors="coerce")
+    if declared.notna().any() and int(declared.fillna(0).sum()) != len(pairs):
+        raise BuildError("Classification workbook's 国家小类关联数 does not reconcile with the parsed code lists.")
+
+    labeled_codes = set(assoc["code"])
+    core_labeled = set(assoc.loc[assoc["minorCode"].isin(core_codes), "code"])
+    computed_attr = per["code"].map(
+        lambda code: "核心产业" if code in core_labeled else ("非核心产业" if code in labeled_codes else "待判定"),
+    )
+    mismatched = int((computed_attr != per["coreAttr"]).sum())
+    if mismatched:
+        raise BuildError(f"{mismatched} enterprises' 核心产业属性 does not reconcile with their mapped minor categories.")
+
+    orphan_rows = int((~assoc["code"].isin(source_codes)).sum())
+    assoc = assoc[assoc["code"].isin(source_codes)]
+    per = per[per["code"].isin(source_codes)]
+    linked_minors = int(assoc["minorCode"].nunique()) if not assoc.empty else 0
+    labeled = int(assoc["code"].nunique()) if not assoc.empty else 0
+    return assoc, per, {
+        "available": True,
+        "source": path.name,
+        "rowCount": int(len(assoc)),
+        "matchedCompanies": labeled,
+        "labeledEnterprises": labeled,
+        "pendingEnterprises": int(len(per) - labeled),
+        "links": int(len(assoc)),
+        "linkedMinors": linked_minors,
+        "unlinkedMinors": int(len(catalog_codes) - linked_minors),
+        "averageLabelsPerLabeled": round(len(assoc) / labeled, 2) if labeled else None,
+        "confidenceCounts": {label: int(per["confidence"].eq(label).sum()) for label in ("高", "中", "低", "待判定")},
+        "coreAttributeCounts": {label: int(per["coreAttr"].eq(label).sum()) for label in ("核心产业", "非核心产业", "待判定")},
+        "orphanAssociationRows": orphan_rows,
+        "reconciles": {"minorCodesInsideCatalog": True, "coreAttributeDerivable": True, "declaredLinkCountMatches": True},
+    }
+
+
 def write_json(path: Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_name(path.name + ".tmp")
@@ -264,7 +398,7 @@ def as_records(df: pd.DataFrame) -> list[dict[str, Any]]:
     return df.where(pd.notna(df), None).to_dict(orient="records")
 
 
-def build(source: Path, taxonomy_source: Path | None, association_source: Path | None, allow_public_enterprises: bool) -> dict[str, Any]:
+def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None, classification_source: Path | None, association_source: Path | None, allow_public_enterprises: bool) -> dict[str, Any]:
     if not source.exists():
         raise BuildError(f"Enterprise source file not found: {source}")
     raw = pd.read_excel(source, dtype=object, keep_default_na=False)
@@ -296,8 +430,14 @@ def build(source: Path, taxonomy_source: Path | None, association_source: Path |
     out_of_period_rows = int((records["year"].notna() & ~records["year"].between(2000, 2025)).sum())
     in_scope = records[records["year"].between(2000, 2025, inclusive="both") & records["city"].notna()].copy()
     scope_count = int(len(in_scope))
-    taxonomy = load_taxonomy(taxonomy_source)
-    associations, association_meta = load_associations(association_source, set(records["code"]), taxonomy)
+    taxonomy = load_taxonomy(taxonomy_source, chain_source)
+    classification_pairs, classification_entities, association_meta = load_classification(
+        classification_source, set(records["code"]), taxonomy,
+    )
+    if classification_pairs is not None:
+        associations = classification_pairs
+    else:
+        associations, association_meta = load_associations(association_source, set(records["code"]), taxonomy)
 
     hard_errors = []
     warnings = []
@@ -329,7 +469,7 @@ def build(source: Path, taxonomy_source: Path | None, association_source: Path |
     elif not taxonomy["validation"].get("matchesExpected"):
         hard_errors.append("The supplied taxonomy does not reconcile to 4 major, 23 middle, 65 minor, 36 core minor, and chain counts 20/20/25.")
     if not association_meta["available"]:
-        warnings.append("No enterprise-to-65-minor-category association file was supplied; category, core/non-core, and chain counts remain unavailable rather than zero.")
+        warnings.append("No enterprise-level classification workbook was supplied; category, core/non-core, and chain counts remain unavailable rather than zero.")
     if not any(column and any(token in column for token in ("从业人员", "营业收入", "资产总额", "企业规模")) for column in raw.columns):
         warnings.append("Headcount, operating revenue, total assets, and an official size result are absent; official large/medium/small/micro classification is undetermined for all in-scope records.")
     if association_meta.get("orphanAssociationRows", 0):
@@ -426,15 +566,30 @@ def build(source: Path, taxonomy_source: Path | None, association_source: Path |
         core_set = set(joined.loc[joined["minorCode"].isin(core_codes), "code"]) if not joined.empty else set()
         noncore_codes = {item["code"] for item in taxonomy["minor"] if not item["isCore"]}
         noncore_set = set(joined.loc[joined["minorCode"].isin(noncore_codes), "code"]) if not joined.empty else set()
+        labeled_count = int(joined["code"].nunique()) if not joined.empty else 0
+        scoped_confidence = None
+        if classification_entities is not None:
+            scoped_entities = classification_entities[classification_entities["code"].isin(set(in_scope["code"]))]
+            scoped_confidence = {label: int(scoped_entities["confidence"].eq(label).sum()) for label in ("高", "中", "低", "待判定")}
         association_statistics = {
-            "matchedEntities": int(joined["code"].nunique()) if not joined.empty else 0,
-            "coverage": float(joined["code"].nunique() / scope_count) if scope_count else 0,
-            "major": [{**major, "enterpriseCategoryPairs": major_counts[major["code"]], "shareOfMajorCategoryPairs": major_counts[major["code"]] / total_major_pairs if total_major_pairs else 0} for major in taxonomy["major"]],
+            "matchedEntities": labeled_count,
+            "coverage": float(labeled_count / scope_count) if scope_count else 0,
+            "major": [{**major, "enterpriseCategoryPairs": major_counts[major["code"]], "shareOfMajorCategoryPairs": major_counts[major["code"]] / total_major_pairs if total_major_pairs else 0, "shareOfLabeled": major_counts[major["code"]] / labeled_count if labeled_count else 0} for major in taxonomy["major"]],
             "middle": [{**middle, "enterpriseCount": int(joined.loc[joined["middleCode"] == middle["code"], "code"].nunique()) if not joined.empty else 0} for middle in taxonomy["middle"]],
-            "minor": [{**minor, "enterpriseCount": minor_counts[minor["code"]]} for minor in taxonomy["minor"]],
-            "core": {"enterpriseCount": len(core_set), "coverage": len(core_set) / scope_count if scope_count else 0},
-            "nonCore": {"enterpriseCount": len(noncore_set), "coverage": len(noncore_set) / scope_count if scope_count else 0},
-            "chain": [{"name": chain, "enterpriseCount": chain_counts[chain], "minorCount": taxonomy["validation"]["chainMinorCounts"].get(chain, 0)} for chain in ("上游", "中游", "下游")],
+            "minor": [{**minor, "enterpriseCount": minor_counts[minor["code"]], "shareOfLabeled": minor_counts[minor["code"]] / labeled_count if labeled_count else 0} for minor in taxonomy["minor"]],
+            "core": {"enterpriseCount": len(core_set), "coverage": len(core_set) / scope_count if scope_count else 0, "shareOfLabeled": len(core_set) / labeled_count if labeled_count else 0},
+            "nonCore": {"enterpriseCount": len(noncore_set), "coverage": len(noncore_set) / scope_count if scope_count else 0, "shareOfLabeled": len(noncore_set) / labeled_count if labeled_count else 0},
+            "chain": [{"name": chain, "enterpriseCount": chain_counts[chain], "minorCount": taxonomy["validation"]["chainMinorCounts"].get(chain, 0), "shareOfLabeled": chain_counts[chain] / labeled_count if labeled_count else 0} for chain in ("上游", "中游", "下游")],
+            "labelCoverage": {
+                "labeledEnterprises": labeled_count,
+                "pendingEnterprises": int(scope_count - labeled_count),
+                "coverage": float(labeled_count / scope_count) if scope_count else 0,
+                "links": int(len(joined)),
+                "linkedMinors": int(joined["minorCode"].nunique()) if not joined.empty else 0,
+                "catalogMinors": len(taxonomy["minor"]),
+                "averageLabelsPerLabeled": round(len(joined) / labeled_count, 2) if labeled_count else None,
+                "confidence": scoped_confidence,
+            },
             "annualMajor": {
                 major["code"]: [{"year": year, "count": int(joined.loc[(joined["majorCode"] == major["code"]) & (joined["year"] == year), "code"].nunique()) if not joined.empty else 0} for year in YEARS]
                 for major in taxonomy["major"]
@@ -449,11 +604,22 @@ def build(source: Path, taxonomy_source: Path | None, association_source: Path |
             },
             "countingNote": "One company can be linked to multiple minor categories, major categories, core/non-core groups, and chain segments. Category enterprise counts therefore overlap; category-pair shares are separately labeled.",
         }
+        if classification_entities is not None:
+            coverage = association_statistics["labelCoverage"]
+            warnings.append(
+                f"{coverage['pendingEnterprises']:,} in-scope enterprises carry no minor-category label and remain pending; "
+                f"category counts describe {coverage['labeledEnterprises']:,} labeled enterprises only.",
+            )
+            if coverage["linkedMinors"] < coverage["catalogMinors"]:
+                warnings.append(
+                    f"{coverage['catalogMinors'] - coverage['linkedMinors']} of {coverage['catalogMinors']} minor categories "
+                    "have no matched enterprise in the current sample; their counts are zero, not unknown.",
+                )
 
     category_available = association_statistics is not None
     unknown_classification = {
         "status": "available" if category_available else "待接入",
-        "reason": None if category_available else "企业—65小类关联表未在当前数据目录中找到。",
+        "reason": None if category_available else "企业分类映射成果（企业—65小类关联）未接入。",
         "taxonomySource": taxonomy.get("source"),
     }
     chain_payload = {
@@ -465,7 +631,7 @@ def build(source: Path, taxonomy_source: Path | None, association_source: Path |
         ],
         "byCity": association_statistics["cityChain"] if category_available else None,
         "annual": None,
-        "note": unknown_classification["reason"] or "产业链企业数量来自企业—小类关联表，按现有研究映射统计。",
+        "note": unknown_classification["reason"] or "产业链企业数量来自企业—小类关联表，按现有研究映射统计。多标签主体在各环节分别计数，因此三段之和大于有标签企业数。",
     }
     industry_payload = {
         "taxonomy": taxonomy,
@@ -478,6 +644,17 @@ def build(source: Path, taxonomy_source: Path | None, association_source: Path |
         "nonCore": association_statistics["nonCore"] if category_available else {"enterpriseCount": None, "coverage": None},
         "annualMajor": association_statistics["annualMajor"] if category_available else None,
         "cityMajor": association_statistics["cityMajor"] if category_available else None,
+        "classification": {
+            "available": classification_entities is not None,
+            "source": association_meta.get("source"),
+            "sourceFolder": classification_source.parent.name if classification_source else None,
+            "standard": taxonomy.get("source"),
+            "standardReference": "国家发展改革委《低空经济及其核心产业统计分类（试行）》（发改低空〔2025〕1676号）",
+            "ruleBasis": "仅使用原始经营范围中可识别的具体产品或业务活动作为证据；企业名称、第三方关键词字段与工商行业分类不作为分类依据。",
+            "confidenceMeaning": "置信度反映经营范围文本到国家小类的匹配强度，不代表经营规模、产品低空用途或运营状态已经核实。",
+            "labelCoverage": association_statistics["labelCoverage"] if category_available else None,
+            "countingNote": "同一企业可命中多个小类、多个大类、核心与非核心、多个产业链环节，各类别企业数会重叠；未命中任何小类的企业计入待判定，不默认归入非核心产业。",
+        },
         "nationalEconomy": national_industry,
         "note": "国民经济行业分类来自原数据库一级/二级/三级行业字段；它与国家低空经济四大类、23中类、65小类分类是两套体系。",
     }
@@ -526,7 +703,9 @@ def build(source: Path, taxonomy_source: Path | None, association_source: Path |
         "city": "Source registration city; no inference from exact address is made.",
         "capital": "Registration capital only, not actual investment or official enterprise size. Existing research workbook capital bands are used; amounts are converted to ten-thousand RMB only when the source string gives a supported RMB unit.",
         "officialEnterpriseSize": "Undetermined because the selected source has no headcount, operating revenue, total assets, or official size result. Registration capital is not substituted.",
-        "lowAltitudeTaxonomy": "The existing 4/23/65 taxonomy, core flags, and 20/20/25 chain mapping are loaded from the prior research statistics workbook solely as a taxonomy extract. Its old sample counts are not reused. Current entity counts require a matching enterprise-to-minor-category association file.",
+        "lowAltitudeTaxonomy": "The 4/23/65 taxonomy, 36 core minor flags and 20/20/25 chain mapping come from the NDRC standard classification (发改低空〔2025〕1676号) and the research chain mapping, loaded as a taxonomy extract. Its old sample counts are not reused.",
+        "classification": "Enterprise labels come from the rule-based classification master table (企业分类映射成果) that matches only specific products or business activities written in the registered business scope. Only 3,164 of 15,807 source subjects received at least one minor label; the rest stay 待判定 rather than being assigned to a residual category. Confidence reflects text-match strength, not verified operating activity.",
+        "categoryCounting": "One enterprise may hold several minor labels, so category counts overlap. Major-level, core/non-core and chain counts are de-duplicated by enterprise within each group; minor counts are enterprise counts per minor code. Shares of labeled enterprises therefore do not sum to 100%.",
         "nationalEconomyClassification": "Source fields 一级行业、二级行业、三级行业 are kept separate from the low-altitude taxonomy.",
         "map": "The nine-city boundary layer is the Tianditu (national geographic information public service platform) administrative boundary export in EPSG:4490 (CGCS2000), obtained 2026-12-11. Areas are computed on the WGS84 sphere and cross-checked against published municipal land areas (deviation within ±5% per city). Enterprises are assigned to the city centroid through their registered city only; no address-level geocoding is performed, so the map shows city-scale pattern rather than park-level location.",
         "publicData": "Public output contains aggregates and category labels only. Enterprise detail is available only through the local Vite development preview unless an explicit public-list build option is used after review.",
@@ -630,8 +809,10 @@ def build(source: Path, taxonomy_source: Path | None, association_source: Path |
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=None, help="Local enterprise workbook path. Also read from LOW_ALTITUDE_SOURCE_XLSX.")
-    parser.add_argument("--taxonomy-workbook", type=Path, default=None, help="Existing research workbook containing the 国家65小类统计 taxonomy extract.")
-    parser.add_argument("--association-file", type=Path, default=None, help="Optional enterprise-to-65-minor-category association CSV/XLSX.")
+    parser.add_argument("--taxonomy-workbook", type=Path, default=None, help="Workbook containing the official 65-minor taxonomy (01_国家65小类标准分类映射表.xlsx).")
+    parser.add_argument("--chain-mapping", type=Path, default=None, help="Optional workbook mapping the 65 minors to 上游/中游/下游 (02_产业链上中下游映射表.xlsx).")
+    parser.add_argument("--classification-workbook", type=Path, default=None, help="Enterprise-level classification master table (03_珠三角九市企业国标分类总表.xlsx) with minor labels and confidence.")
+    parser.add_argument("--association-file", type=Path, default=None, help="Optional enterprise-to-65-minor-category association CSV/XLSX instead of a classification master table.")
     parser.add_argument("--enable-public-enterprise-list", action="store_true", help="Explicitly write an allowlisted enterprise list to public/data after manual disclosure review.")
     args = parser.parse_args()
     source = args.source or (Path(__import__("os").environ["LOW_ALTITUDE_SOURCE_XLSX"]) if __import__("os").environ.get("LOW_ALTITUDE_SOURCE_XLSX") else None)
@@ -639,7 +820,14 @@ def main() -> int:
         print("ERROR: set LOW_ALTITUDE_SOURCE_XLSX or pass --source.", file=sys.stderr)
         return 2
     try:
-        quality = build(source.resolve(), args.taxonomy_workbook.resolve() if args.taxonomy_workbook else None, args.association_file.resolve() if args.association_file else None, args.enable_public_enterprise_list)
+        quality = build(
+            source.resolve(),
+            args.taxonomy_workbook.resolve() if args.taxonomy_workbook else None,
+            args.chain_mapping.resolve() if args.chain_mapping else None,
+            args.classification_workbook.resolve() if args.classification_workbook else None,
+            args.association_file.resolve() if args.association_file else None,
+            args.enable_public_enterprise_list,
+        )
     except BuildError as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 2

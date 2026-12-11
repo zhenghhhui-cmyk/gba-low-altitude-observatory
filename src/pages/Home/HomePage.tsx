@@ -49,7 +49,7 @@ export function HomePage() {
           {data.cities.cityOrder.map((city, index) => <button key={city} className={`orbitCity orbitCity${index + 1}`} onClick={() => navigate(`/cities/${encodeURIComponent(city)}${location.search}`)}><i />{city.replace(/市$/, '')}</button>)}
           <div className="orbitCore"><strong>PRD</strong><span>DELTA</span></div>
         </div>
-        <div className="coverageBottom"><span>九市入口示意 · 非地理坐标</span><b>GeoJSON 待接入</b></div>
+        <div className="coverageBottom"><span>九市入口示意 · 非地理坐标</span><b>{data.metadata.mapBoundaryAvailable ? '九市边界已接入' : 'GeoJSON 待接入'}</b></div>
       </div>
     </section>
 
@@ -62,7 +62,7 @@ export function HomePage() {
         <KpiCard label="研究期企业记录" value={formatCount(summary.total)} detail={`${filters.yearFrom}—${filters.yearTo} 年 · 当前筛选口径`} accent="blue" />
         <KpiCard label="当前存续 / 在业" value={formatCount(activeCount)} detail={`${activeShare} · 当前状态快照，不作历史回推`} accent="teal" />
         <KpiCard label="城市覆盖" value={`${cityEntries.filter((item) => item.count > 0).length} / 9`} detail={filters.city === 'all' ? '珠三角九市' : `${filters.city}筛选结果`} accent="violet" />
-        <KpiCard label="国标分类关联覆盖" value={data.industry.taxonomyAssignmentsAvailable ? `${((data.industry.core.coverage ?? 0) * 100).toFixed(1)}%` : '待接入'} detail="企业—65小类关联表尚未接入" accent="amber" />
+        <KpiCard label="国标分类关联覆盖" value={data.industry.taxonomyAssignmentsAvailable ? `${((data.industry.classification.labelCoverage?.coverage ?? 0) * 100).toFixed(1)}%` : '待接入'} detail={`${formatCount(data.industry.classification.labelCoverage?.labeledEnterprises ?? 0)} 家有标签 · 其余待判定`} accent="amber" />
       </section>
 
       <div className="homeSectionHeading"><div><span className="eyebrow">OBSERVED PATTERNS</span><h2>产业全景一览</h2></div><span className="sectionPeriod">筛选样本 · {filters.yearFrom}—{filters.yearTo}</span></div>
@@ -78,9 +78,9 @@ export function HomePage() {
         </ChartCard>
         <section className="darkTaxonomyCard">
           <div className="taxonomyCardHeading"><div><span className="eyebrow">04 / NATIONAL TAXONOMY</span><h3>低空经济国标目录</h3></div><span className="taxonomyStatus">目录已载入</span></div>
-          <p>分类标签来自既有研究目录。当前样本的企业关联计数待接入，未用旧样本数量替代。</p>
-          <div className="majorPreviewList">{data.industry.taxonomy.major.map((major) => <div key={major.code}><i style={{ background: major.color }} /><span>{major.name}</span><b>关联数待接入</b></div>)}</div>
-          <div className="taxonomyFoot"><span>{data.industry.taxonomy.middle.length} 个中类</span><span>{data.industry.taxonomy.minor.length} 个小类</span><span>核心标记与产业链标签已保留</span></div>
+          <p>标签按企业分类映射成果接入：研究期 {formatCount(data.industry.classification.labelCoverage?.labeledEnterprises ?? 0)} 家获得至少一个小类，{formatCount(data.industry.classification.labelCoverage?.pendingEnterprises ?? 0)} 家仍待判定。</p>
+          <div className="majorPreviewList">{data.industry.major.map((major) => <div key={major.code}><i style={{ background: major.color }} /><span>{major.name}</span><b>{formatCount(major.enterpriseCategoryPairs ?? 0)}</b></div>)}</div>
+          <div className="taxonomyFoot"><span>{data.industry.taxonomy.middle.length} 个中类</span><span>{data.industry.taxonomy.minor.length} 个小类</span><span>{data.industry.classification.labelCoverage?.linkedMinors ?? 0} 个小类有命中</span></div>
           <Link to={linkTo('/industry')} className="taxonomyLink">浏览分类目录 <span>→</span></Link>
         </section>
       </div>

@@ -1,6 +1,6 @@
 {
   "project": "GBA Low-Altitude Economy Observatory",
-  "generatedAt": "2026-12-10T22:07:11+08:00",
+  "generatedAt": "2026-12-11T11:09:48+08:00",
   "sourceFileName": "广东珠三角九市-低空经济企业数据库1966-2025年.xlsx",
   "sourceFileLastModified": "2026-12-10T19:16:08+08:00",
   "sourceRecordCount": 15807,
@@ -11,7 +11,7 @@
   "cityCount": 9,
   "aggregateOnly": true,
   "enterpriseListPublic": false,
-  "taxonomyAssignmentsAvailable": false,
+  "taxonomyAssignmentsAvailable": true,
   "officialSizeClassificationAvailable": false,
   "mapBoundaryAvailable": true,
   "evidenceLabel": "候选企业数据库记录（当前数据库是否低空经济企业字段在本次表中为统一单值；尚无逐家业务证据核验表）"

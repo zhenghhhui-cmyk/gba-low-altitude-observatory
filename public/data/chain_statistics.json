@@ -1,27 +1,73 @@
 {
   "mappingAvailable": true,
-  "associationDataAvailable": false,
+  "associationDataAvailable": true,
   "segments": [
     {
       "name": "上游",
+      "enterpriseCount": 254,
       "minorCount": 20,
-      "enterpriseCount": null,
-      "share": null
+      "shareOfLabeled": 0.08084022915340547
     },
     {
       "name": "中游",
+      "enterpriseCount": 2331,
       "minorCount": 20,
-      "enterpriseCount": null,
-      "share": null
+      "shareOfLabeled": 0.7418841502227881
     },
     {
       "name": "下游",
+      "enterpriseCount": 1488,
       "minorCount": 25,
-      "enterpriseCount": null,
-      "share": null
+      "shareOfLabeled": 0.47358370464672184
     }
   ],
-  "byCity": null,
+  "byCity": {
+    "广州市": {
+      "上游": 40,
+      "中游": 728,
+      "下游": 240
+    },
+    "深圳市": {
+      "上游": 135,
+      "中游": 1059,
+      "下游": 831
+    },
+    "珠海市": {
+      "上游": 27,
+      "中游": 159,
+      "下游": 77
+    },
+    "佛山市": {
+      "上游": 7,
+      "中游": 74,
+      "下游": 53
+    },
+    "东莞市": {
+      "上游": 24,
+      "中游": 159,
+      "下游": 119
+    },
+    "中山市": {
+      "上游": 7,
+      "中游": 54,
+      "下游": 38
+    },
+    "惠州市": {
+      "上游": 8,
+      "中游": 61,
+      "下游": 70
+    },
+    "江门市": {
+      "上游": 4,
+      "中游": 24,
+      "下游": 25
+    },
+    "肇庆市": {
+      "上游": 2,
+      "中游": 13,
+      "下游": 35
+    }
+  },
   "annual": null,
-  "note": "企业—65小类关联表未在当前数据目录中找到。"
+  "note": "产业链企业数量来自企业—小类关联表，按现有研究映射统计。多标签主体在各环节分别计数，因此三段之和大于有标签企业数。"
 }

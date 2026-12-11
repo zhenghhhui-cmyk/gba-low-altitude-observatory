@@ -1,8 +1,9 @@
 {
   "taxonomy": {
     "available": true,
-    "source": "企业总体特征统计结果.xlsx",
-    "sourceType": "existing research statistics workbook taxonomy extract; category counts are not carried forward",
+    "source": "01_国家65小类标准分类映射表.xlsx",
+    "chainSource": "02_产业链上中下游映射表.xlsx",
+    "sourceType": "国家发展改革委《低空经济及其核心产业统计分类（试行）》（发改低空〔2025〕1676号）标准分类表；产业链位置为研究分析映射",
     "major": [
       {
         "code": "01",
@@ -151,7 +152,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010102",
@@ -161,7 +164,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010201",
@@ -171,7 +176,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010202",
@@ -181,7 +188,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010203",
@@ -191,7 +200,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010204",
@@ -201,7 +212,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010205",
@@ -211,7 +224,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010206",
@@ -221,7 +236,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010207",
@@ -231,7 +248,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010208",
@@ -241,7 +260,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010301",
@@ -251,7 +272,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": false,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010302",
@@ -261,7 +284,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": false,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010303",
@@ -271,7 +296,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": false,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010304",
@@ -281,7 +308,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": false,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010305",
@@ -291,7 +320,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": false,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010306",
@@ -301,7 +332,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": false,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010307",
@@ -311,7 +344,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": false,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010308",
@@ -321,7 +356,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": false,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010309",
@@ -331,7 +368,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": false,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010401",
@@ -341,7 +380,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": false,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010501",
@@ -351,7 +392,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010502",
@@ -361,7 +404,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010503",
@@ -371,7 +416,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010504",
@@ -381,7 +428,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "010505",
@@ -391,7 +440,9 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "020101",
@@ -401,7 +452,9 @@
         "majorCode": "02",
         "majorName": "低空运营业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "020102",
@@ -411,7 +464,9 @@
         "majorCode": "02",
         "majorName": "低空运营业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "020201",
@@ -421,7 +476,9 @@
         "majorCode": "02",
         "majorName": "低空运营业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "020202",
@@ -431,7 +488,9 @@
         "majorCode": "02",
         "majorName": "低空运营业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "020203",
@@ -441,7 +500,9 @@
         "majorCode": "02",
         "majorName": "低空运营业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "020204",
@@ -451,7 +512,9 @@
         "majorCode": "02",
         "majorName": "低空运营业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "020301",
@@ -461,7 +524,9 @@
         "majorCode": "02",
         "majorName": "低空运营业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "020302",
@@ -471,7 +536,9 @@
         "majorCode": "02",
         "majorName": "低空运营业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "020401",
@@ -481,7 +548,9 @@
         "majorCode": "02",
         "majorName": "低空运营业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "020402",
@@ -491,7 +560,9 @@
         "majorCode": "02",
         "majorName": "低空运营业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "020403",
@@ -501,7 +572,9 @@
         "majorCode": "02",
         "majorName": "低空运营业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "020501",
@@ -511,7 +584,9 @@
         "majorCode": "02",
         "majorName": "低空运营业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030101",
@@ -521,7 +596,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": true,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030102",
@@ -531,7 +608,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": true,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030103",
@@ -541,7 +620,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": true,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030104",
@@ -551,7 +632,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": true,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030105",
@@ -561,7 +644,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": true,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030201",
@@ -571,7 +656,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": false,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030202",
@@ -581,7 +668,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": false,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030301",
@@ -591,7 +680,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": false,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030401",
@@ -601,7 +692,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": false,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030402",
@@ -611,7 +704,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": false,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030403",
@@ -621,7 +716,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": false,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030501",
@@ -631,7 +728,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030502",
@@ -641,7 +740,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030503",
@@ -651,7 +752,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "030504",
@@ -661,7 +764,9 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": true,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "040101",
@@ -671,7 +776,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": true,
+        "lateralType": "科研"
       },
       {
         "code": "040102",
@@ -681,7 +788,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": true,
+        "lateralType": "工程技术研究"
       },
       {
         "code": "040201",
@@ -691,7 +800,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "中游"
+        "chain": "中游",
+        "lateralSupport": true,
+        "lateralType": "检测"
       },
       {
         "code": "040301",
@@ -701,7 +812,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "上游"
+        "chain": "上游",
+        "lateralSupport": true,
+        "lateralType": "工业产品设计"
       },
       {
         "code": "040401",
@@ -711,7 +824,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": false,
+        "lateralType": ""
       },
       {
         "code": "040402",
@@ -721,7 +836,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": true,
+        "lateralType": "教育及专业技能培训"
       },
       {
         "code": "040501",
@@ -731,7 +848,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": true,
+        "lateralType": "装卸搬运"
       },
       {
         "code": "040502",
@@ -741,7 +860,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": true,
+        "lateralType": "仓储"
       },
       {
         "code": "040601",
@@ -751,7 +872,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": true,
+        "lateralType": "金融"
       },
       {
         "code": "040701",
@@ -761,7 +884,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": true,
+        "lateralType": "保险"
       },
       {
         "code": "040702",
@@ -771,7 +896,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": true,
+        "lateralType": "保险"
       },
       {
         "code": "040703",
@@ -781,7 +908,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": true,
+        "lateralType": "保险"
       },
       {
         "code": "040801",
@@ -791,7 +920,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游"
+        "chain": "下游",
+        "lateralSupport": true,
+        "lateralType": "会展"
       }
     ],
     "validation": {
@@ -804,43 +935,48 @@
         "上游": 20,
         "下游": 25
       },
+      "lateralMinorCount": 12,
       "matchesExpected": true
     }
   },
-  "taxonomyAssignmentsAvailable": false,
+  "taxonomyAssignmentsAvailable": true,
   "taxonomyStatus": {
-    "status": "待接入",
-    "reason": "企业—65小类关联表未在当前数据目录中找到。",
-    "taxonomySource": "企业总体特征统计结果.xlsx"
+    "status": "available",
+    "reason": null,
+    "taxonomySource": "01_国家65小类标准分类映射表.xlsx"
   },
   "major": [
     {
       "code": "01",
       "name": "低空制造业",
       "color": "#2F80ED",
-      "enterpriseCategoryPairs": null,
-      "shareOfMajorCategoryPairs": null
+      "enterpriseCategoryPairs": 2361,
+      "shareOfMajorCategoryPairs": 0.5055674518201285,
+      "shareOfLabeled": 0.7514322087842139
     },
     {
       "code": "02",
       "name": "低空运营业",
       "color": "#12A889",
-      "enterpriseCategoryPairs": null,
-      "shareOfMajorCategoryPairs": null
+      "enterpriseCategoryPairs": 1035,
+      "shareOfMajorCategoryPairs": 0.22162740899357602,
+      "shareOfLabeled": 0.3294080203691916
     },
     {
       "code": "03",
       "name": "低空基建与信息服务业",
       "color": "#8B70D6",
-      "enterpriseCategoryPairs": null,
-      "shareOfMajorCategoryPairs": null
+      "enterpriseCategoryPairs": 632,
+      "shareOfMajorCategoryPairs": 0.13533190578158458,
+      "shareOfLabeled": 0.2011457670273711
     },
     {
       "code": "04",
       "name": "低空配套业",
       "color": "#E7973D",
-      "enterpriseCategoryPairs": null,
-      "shareOfMajorCategoryPairs": null
+      "enterpriseCategoryPairs": 642,
+      "shareOfMajorCategoryPairs": 0.13747323340471093,
+      "shareOfLabeled": 0.20432845321451304
     }
   ],
   "middle": [
@@ -848,139 +984,139 @@
       "code": "0101",
       "name": "低空航空器整机制造",
       "majorCode": "01",
-      "enterpriseCount": null
+      "enterpriseCount": 2110
     },
     {
       "code": "0102",
       "name": "低空航空器器材及零部件制造",
       "majorCode": "01",
-      "enterpriseCount": null
+      "enterpriseCount": 187
     },
     {
       "code": "0103",
       "name": "低空航空器材料制造",
       "majorCode": "01",
-      "enterpriseCount": null
+      "enterpriseCount": 4
     },
     {
       "code": "0104",
       "name": "低空航空器及相关装备维修",
       "majorCode": "01",
-      "enterpriseCount": null
+      "enterpriseCount": 459
     },
     {
       "code": "0105",
       "name": "低空专用设施设备制造",
       "majorCode": "01",
-      "enterpriseCount": null
+      "enterpriseCount": 43
     },
     {
       "code": "0201",
       "name": "低空生产作业",
       "majorCode": "02",
-      "enterpriseCount": null
+      "enterpriseCount": 256
     },
     {
       "code": "0202",
       "name": "低空公共服务",
       "majorCode": "02",
-      "enterpriseCount": null
+      "enterpriseCount": 6
     },
     {
       "code": "0203",
       "name": "低空运输",
       "majorCode": "02",
-      "enterpriseCount": null
+      "enterpriseCount": 0
     },
     {
       "code": "0204",
       "name": "低空消费",
       "majorCode": "02",
-      "enterpriseCount": null
+      "enterpriseCount": 123
     },
     {
       "code": "0205",
       "name": "其他低空运营服务",
       "majorCode": "02",
-      "enterpriseCount": null
+      "enterpriseCount": 723
     },
     {
       "code": "0301",
       "name": "低空基础设施建设",
       "majorCode": "03",
-      "enterpriseCount": null
+      "enterpriseCount": 0
     },
     {
       "code": "0302",
       "name": "低空基础设施配套建设",
       "majorCode": "03",
-      "enterpriseCount": null
+      "enterpriseCount": 0
     },
     {
       "code": "0303",
       "name": "低空工程技术与设计服务",
       "majorCode": "03",
-      "enterpriseCount": null
+      "enterpriseCount": 0
     },
     {
       "code": "0304",
       "name": "低空信息技术服务",
       "majorCode": "03",
-      "enterpriseCount": null
+      "enterpriseCount": 0
     },
     {
       "code": "0305",
       "name": "低空飞行辅助活动",
       "majorCode": "03",
-      "enterpriseCount": null
+      "enterpriseCount": 632
     },
     {
       "code": "0401",
       "name": "低空科学研究和技术服务",
       "majorCode": "04",
-      "enterpriseCount": null
+      "enterpriseCount": 63
     },
     {
       "code": "0402",
       "name": "低空装备检测服务",
       "majorCode": "04",
-      "enterpriseCount": null
+      "enterpriseCount": 0
     },
     {
       "code": "0403",
       "name": "低空工业产品设计服务",
       "majorCode": "04",
-      "enterpriseCount": null
+      "enterpriseCount": 0
     },
     {
       "code": "0404",
       "name": "低空人才教育培训",
       "majorCode": "04",
-      "enterpriseCount": null
+      "enterpriseCount": 582
     },
     {
       "code": "0405",
       "name": "低空装卸搬运和仓储服务",
       "majorCode": "04",
-      "enterpriseCount": null
+      "enterpriseCount": 0
     },
     {
       "code": "0406",
       "name": "低空金融服务",
       "majorCode": "04",
-      "enterpriseCount": null
+      "enterpriseCount": 0
     },
     {
       "code": "0407",
       "name": "低空保险服务",
       "majorCode": "04",
-      "enterpriseCount": null
+      "enterpriseCount": 0
     },
     {
       "code": "0408",
       "name": "低空会展服务",
       "majorCode": "04",
-      "enterpriseCount": null
+      "enterpriseCount": 0
     }
   ],
   "minor": [
@@ -993,7 +1129,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 10,
+      "shareOfLabeled": 0.003182686187141948
     },
     {
       "code": "010102",
@@ -1004,7 +1143,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 2101,
+      "shareOfLabeled": 0.6686823679185232
     },
     {
       "code": "010201",
@@ -1015,7 +1157,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 7,
+      "shareOfLabeled": 0.0022278803309993636
     },
     {
       "code": "010202",
@@ -1026,7 +1171,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 4,
+      "shareOfLabeled": 0.001273074474856779
     },
     {
       "code": "010203",
@@ -1037,7 +1185,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 166,
+      "shareOfLabeled": 0.05283259070655633
     },
     {
       "code": "010204",
@@ -1048,7 +1199,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 3,
+      "shareOfLabeled": 0.0009548058561425843
     },
     {
       "code": "010205",
@@ -1059,7 +1213,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 6,
+      "shareOfLabeled": 0.0019096117122851686
     },
     {
       "code": "010206",
@@ -1070,7 +1227,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 165,
+      "shareOfLabeled": 0.05251432208784214
     },
     {
       "code": "010207",
@@ -1081,7 +1241,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 1,
+      "shareOfLabeled": 0.00031826861871419476
     },
     {
       "code": "010208",
@@ -1092,7 +1255,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "010301",
@@ -1103,7 +1269,10 @@
       "majorName": "低空制造业",
       "isCore": false,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 2,
+      "shareOfLabeled": 0.0006365372374283895
     },
     {
       "code": "010302",
@@ -1114,7 +1283,10 @@
       "majorName": "低空制造业",
       "isCore": false,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 1,
+      "shareOfLabeled": 0.00031826861871419476
     },
     {
       "code": "010303",
@@ -1125,7 +1297,10 @@
       "majorName": "低空制造业",
       "isCore": false,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "010304",
@@ -1136,7 +1311,10 @@
       "majorName": "低空制造业",
       "isCore": false,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "010305",
@@ -1147,7 +1325,10 @@
       "majorName": "低空制造业",
       "isCore": false,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 1,
+      "shareOfLabeled": 0.00031826861871419476
     },
     {
       "code": "010306",
@@ -1158,7 +1339,10 @@
       "majorName": "低空制造业",
       "isCore": false,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 1,
+      "shareOfLabeled": 0.00031826861871419476
     },
     {
       "code": "010307",
@@ -1169,7 +1353,10 @@
       "majorName": "低空制造业",
       "isCore": false,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "010308",
@@ -1180,7 +1367,10 @@
       "majorName": "低空制造业",
       "isCore": false,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "010309",
@@ -1191,7 +1381,10 @@
       "majorName": "低空制造业",
       "isCore": false,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "010401",
@@ -1202,7 +1395,10 @@
       "majorName": "低空制造业",
       "isCore": false,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 459,
+      "shareOfLabeled": 0.1460852959898154
     },
     {
       "code": "010501",
@@ -1213,7 +1409,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "010502",
@@ -1224,7 +1423,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "010503",
@@ -1235,7 +1437,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 43,
+      "shareOfLabeled": 0.013685550604710375
     },
     {
       "code": "010504",
@@ -1246,7 +1451,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "010505",
@@ -1257,7 +1465,10 @@
       "majorName": "低空制造业",
       "isCore": true,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "020101",
@@ -1268,7 +1479,10 @@
       "majorName": "低空运营业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 76,
+      "shareOfLabeled": 0.0241884150222788
     },
     {
       "code": "020102",
@@ -1279,7 +1493,10 @@
       "majorName": "低空运营业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 204,
+      "shareOfLabeled": 0.06492679821769573
     },
     {
       "code": "020201",
@@ -1290,7 +1507,10 @@
       "majorName": "低空运营业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 4,
+      "shareOfLabeled": 0.001273074474856779
     },
     {
       "code": "020202",
@@ -1301,7 +1521,10 @@
       "majorName": "低空运营业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 1,
+      "shareOfLabeled": 0.00031826861871419476
     },
     {
       "code": "020203",
@@ -1312,7 +1535,10 @@
       "majorName": "低空运营业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 1,
+      "shareOfLabeled": 0.00031826861871419476
     },
     {
       "code": "020204",
@@ -1323,7 +1549,10 @@
       "majorName": "低空运营业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "020301",
@@ -1334,7 +1563,10 @@
       "majorName": "低空运营业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "020302",
@@ -1345,7 +1577,10 @@
       "majorName": "低空运营业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "020401",
@@ -1356,7 +1591,10 @@
       "majorName": "低空运营业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 5,
+      "shareOfLabeled": 0.001591343093570974
     },
     {
       "code": "020402",
@@ -1367,7 +1605,10 @@
       "majorName": "低空运营业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 114,
+      "shareOfLabeled": 0.036282622533418206
     },
     {
       "code": "020403",
@@ -1378,7 +1619,10 @@
       "majorName": "低空运营业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 10,
+      "shareOfLabeled": 0.003182686187141948
     },
     {
       "code": "020501",
@@ -1389,7 +1633,10 @@
       "majorName": "低空运营业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 723,
+      "shareOfLabeled": 0.23010821133036283
     },
     {
       "code": "030101",
@@ -1400,7 +1647,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": true,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "030102",
@@ -1411,7 +1661,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": true,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "030103",
@@ -1422,7 +1675,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": true,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "030104",
@@ -1433,7 +1689,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": true,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "030105",
@@ -1444,7 +1703,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": true,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "030201",
@@ -1455,7 +1717,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": false,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "030202",
@@ -1466,7 +1731,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": false,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "030301",
@@ -1477,7 +1745,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": false,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "030401",
@@ -1488,7 +1759,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": false,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "030402",
@@ -1499,7 +1773,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": false,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "030403",
@@ -1510,7 +1787,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": false,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "030501",
@@ -1521,7 +1801,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "030502",
@@ -1532,7 +1815,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "030503",
@@ -1543,7 +1829,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 16,
+      "shareOfLabeled": 0.005092297899427116
     },
     {
       "code": "030504",
@@ -1554,7 +1843,10 @@
       "majorName": "低空基建与信息服务业",
       "isCore": true,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 620,
+      "shareOfLabeled": 0.19732654360280077
     },
     {
       "code": "040101",
@@ -1565,7 +1857,10 @@
       "majorName": "低空配套业",
       "isCore": false,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": true,
+      "lateralType": "科研",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "040102",
@@ -1576,7 +1871,10 @@
       "majorName": "低空配套业",
       "isCore": false,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": true,
+      "lateralType": "工程技术研究",
+      "enterpriseCount": 63,
+      "shareOfLabeled": 0.02005092297899427
     },
     {
       "code": "040201",
@@ -1587,7 +1885,10 @@
       "majorName": "低空配套业",
       "isCore": false,
       "chain": "中游",
-      "enterpriseCount": null
+      "lateralSupport": true,
+      "lateralType": "检测",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "040301",
@@ -1598,7 +1899,10 @@
       "majorName": "低空配套业",
       "isCore": false,
       "chain": "上游",
-      "enterpriseCount": null
+      "lateralSupport": true,
+      "lateralType": "工业产品设计",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "040401",
@@ -1609,7 +1913,10 @@
       "majorName": "低空配套业",
       "isCore": false,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": false,
+      "lateralType": "",
+      "enterpriseCount": 558,
+      "shareOfLabeled": 0.17759388924252067
     },
     {
       "code": "040402",
@@ -1620,7 +1927,10 @@
       "majorName": "低空配套业",
       "isCore": false,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": true,
+      "lateralType": "教育及专业技能培训",
+      "enterpriseCount": 124,
+      "shareOfLabeled": 0.03946530872056015
     },
     {
       "code": "040501",
@@ -1631,7 +1941,10 @@
       "majorName": "低空配套业",
       "isCore": false,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": true,
+      "lateralType": "装卸搬运",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "040502",
@@ -1642,7 +1955,10 @@
       "majorName": "低空配套业",
       "isCore": false,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": true,
+      "lateralType": "仓储",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "040601",
@@ -1653,7 +1969,10 @@
       "majorName": "低空配套业",
       "isCore": false,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": true,
+      "lateralType": "金融",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "040701",
@@ -1664,7 +1983,10 @@
       "majorName": "低空配套业",
       "isCore": false,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": true,
+      "lateralType": "保险",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "040702",
@@ -1675,7 +1997,10 @@
       "majorName": "低空配套业",
       "isCore": false,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": true,
+      "lateralType": "保险",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "040703",
@@ -1686,7 +2011,10 @@
       "majorName": "低空配套业",
       "isCore": false,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": true,
+      "lateralType": "保险",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     },
     {
       "code": "040801",
@@ -1697,19 +2025,529 @@
       "majorName": "低空配套业",
       "isCore": false,
       "chain": "下游",
-      "enterpriseCount": null
+      "lateralSupport": true,
+      "lateralType": "会展",
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0
     }
   ],
   "core": {
-    "enterpriseCount": null,
-    "coverage": null
+    "enterpriseCount": 2943,
+    "coverage": 0.18695210265531698,
+    "shareOfLabeled": 0.9366645448758752
   },
   "nonCore": {
-    "enterpriseCount": null,
-    "coverage": null
+    "enterpriseCount": 900,
+    "coverage": 0.05717189683648838,
+    "shareOfLabeled": 0.2864417568427753
   },
-  "annualMajor": null,
-  "cityMajor": null,
+  "annualMajor": {
+    "01": [
+      {
+        "year": 2000,
+        "count": 7
+      },
+      {
+        "year": 2001,
+        "count": 7
+      },
+      {
+        "year": 2002,
+        "count": 6
+      },
+      {
+        "year": 2003,
+        "count": 6
+      },
+      {
+        "year": 2004,
+        "count": 11
+      },
+      {
+        "year": 2005,
+        "count": 16
+      },
+      {
+        "year": 2006,
+        "count": 12
+      },
+      {
+        "year": 2007,
+        "count": 18
+      },
+      {
+        "year": 2008,
+        "count": 19
+      },
+      {
+        "year": 2009,
+        "count": 10
+      },
+      {
+        "year": 2010,
+        "count": 23
+      },
+      {
+        "year": 2011,
+        "count": 31
+      },
+      {
+        "year": 2012,
+        "count": 30
+      },
+      {
+        "year": 2013,
+        "count": 35
+      },
+      {
+        "year": 2014,
+        "count": 70
+      },
+      {
+        "year": 2015,
+        "count": 80
+      },
+      {
+        "year": 2016,
+        "count": 108
+      },
+      {
+        "year": 2017,
+        "count": 115
+      },
+      {
+        "year": 2018,
+        "count": 131
+      },
+      {
+        "year": 2019,
+        "count": 140
+      },
+      {
+        "year": 2020,
+        "count": 114
+      },
+      {
+        "year": 2021,
+        "count": 114
+      },
+      {
+        "year": 2022,
+        "count": 132
+      },
+      {
+        "year": 2023,
+        "count": 154
+      },
+      {
+        "year": 2024,
+        "count": 315
+      },
+      {
+        "year": 2025,
+        "count": 657
+      }
+    ],
+    "02": [
+      {
+        "year": 2000,
+        "count": 0
+      },
+      {
+        "year": 2001,
+        "count": 1
+      },
+      {
+        "year": 2002,
+        "count": 2
+      },
+      {
+        "year": 2003,
+        "count": 3
+      },
+      {
+        "year": 2004,
+        "count": 0
+      },
+      {
+        "year": 2005,
+        "count": 2
+      },
+      {
+        "year": 2006,
+        "count": 2
+      },
+      {
+        "year": 2007,
+        "count": 4
+      },
+      {
+        "year": 2008,
+        "count": 3
+      },
+      {
+        "year": 2009,
+        "count": 0
+      },
+      {
+        "year": 2010,
+        "count": 6
+      },
+      {
+        "year": 2011,
+        "count": 9
+      },
+      {
+        "year": 2012,
+        "count": 8
+      },
+      {
+        "year": 2013,
+        "count": 12
+      },
+      {
+        "year": 2014,
+        "count": 8
+      },
+      {
+        "year": 2015,
+        "count": 35
+      },
+      {
+        "year": 2016,
+        "count": 70
+      },
+      {
+        "year": 2017,
+        "count": 57
+      },
+      {
+        "year": 2018,
+        "count": 56
+      },
+      {
+        "year": 2019,
+        "count": 60
+      },
+      {
+        "year": 2020,
+        "count": 94
+      },
+      {
+        "year": 2021,
+        "count": 45
+      },
+      {
+        "year": 2022,
+        "count": 26
+      },
+      {
+        "year": 2023,
+        "count": 38
+      },
+      {
+        "year": 2024,
+        "count": 116
+      },
+      {
+        "year": 2025,
+        "count": 378
+      }
+    ],
+    "03": [
+      {
+        "year": 2000,
+        "count": 2
+      },
+      {
+        "year": 2001,
+        "count": 1
+      },
+      {
+        "year": 2002,
+        "count": 0
+      },
+      {
+        "year": 2003,
+        "count": 2
+      },
+      {
+        "year": 2004,
+        "count": 1
+      },
+      {
+        "year": 2005,
+        "count": 1
+      },
+      {
+        "year": 2006,
+        "count": 1
+      },
+      {
+        "year": 2007,
+        "count": 1
+      },
+      {
+        "year": 2008,
+        "count": 2
+      },
+      {
+        "year": 2009,
+        "count": 2
+      },
+      {
+        "year": 2010,
+        "count": 2
+      },
+      {
+        "year": 2011,
+        "count": 4
+      },
+      {
+        "year": 2012,
+        "count": 5
+      },
+      {
+        "year": 2013,
+        "count": 5
+      },
+      {
+        "year": 2014,
+        "count": 4
+      },
+      {
+        "year": 2015,
+        "count": 18
+      },
+      {
+        "year": 2016,
+        "count": 22
+      },
+      {
+        "year": 2017,
+        "count": 15
+      },
+      {
+        "year": 2018,
+        "count": 13
+      },
+      {
+        "year": 2019,
+        "count": 20
+      },
+      {
+        "year": 2020,
+        "count": 16
+      },
+      {
+        "year": 2021,
+        "count": 20
+      },
+      {
+        "year": 2022,
+        "count": 18
+      },
+      {
+        "year": 2023,
+        "count": 28
+      },
+      {
+        "year": 2024,
+        "count": 127
+      },
+      {
+        "year": 2025,
+        "count": 302
+      }
+    ],
+    "04": [
+      {
+        "year": 2000,
+        "count": 0
+      },
+      {
+        "year": 2001,
+        "count": 0
+      },
+      {
+        "year": 2002,
+        "count": 2
+      },
+      {
+        "year": 2003,
+        "count": 1
+      },
+      {
+        "year": 2004,
+        "count": 1
+      },
+      {
+        "year": 2005,
+        "count": 2
+      },
+      {
+        "year": 2006,
+        "count": 2
+      },
+      {
+        "year": 2007,
+        "count": 0
+      },
+      {
+        "year": 2008,
+        "count": 3
+      },
+      {
+        "year": 2009,
+        "count": 1
+      },
+      {
+        "year": 2010,
+        "count": 3
+      },
+      {
+        "year": 2011,
+        "count": 5
+      },
+      {
+        "year": 2012,
+        "count": 5
+      },
+      {
+        "year": 2013,
+        "count": 4
+      },
+      {
+        "year": 2014,
+        "count": 11
+      },
+      {
+        "year": 2015,
+        "count": 19
+      },
+      {
+        "year": 2016,
+        "count": 27
+      },
+      {
+        "year": 2017,
+        "count": 25
+      },
+      {
+        "year": 2018,
+        "count": 38
+      },
+      {
+        "year": 2019,
+        "count": 18
+      },
+      {
+        "year": 2020,
+        "count": 30
+      },
+      {
+        "year": 2021,
+        "count": 23
+      },
+      {
+        "year": 2022,
+        "count": 15
+      },
+      {
+        "year": 2023,
+        "count": 16
+      },
+      {
+        "year": 2024,
+        "count": 91
+      },
+      {
+        "year": 2025,
+        "count": 300
+      }
+    ]
+  },
+  "cityMajor": {
+    "广州市": {
+      "01": 733,
+      "02": 139,
+      "03": 133,
+      "04": 116
+    },
+    "深圳市": {
+      "01": 1076,
+      "02": 578,
+      "03": 327,
+      "04": 338
+    },
+    "珠海市": {
+      "01": 160,
+      "02": 48,
+      "03": 39,
+      "04": 31
+    },
+    "佛山市": {
+      "01": 76,
+      "02": 39,
+      "03": 23,
+      "04": 30
+    },
+    "东莞市": {
+      "01": 163,
+      "02": 95,
+      "03": 59,
+      "04": 37
+    },
+    "中山市": {
+      "01": 55,
+      "02": 31,
+      "03": 15,
+      "04": 24
+    },
+    "惠州市": {
+      "01": 61,
+      "02": 53,
+      "03": 23,
+      "04": 48
+    },
+    "江门市": {
+      "01": 24,
+      "02": 17,
+      "03": 11,
+      "04": 8
+    },
+    "肇庆市": {
+      "01": 13,
+      "02": 35,
+      "03": 2,
+      "04": 10
+    }
+  },
+  "classification": {
+    "available": true,
+    "source": "03_珠三角九市企业国标分类总表.xlsx",
+    "sourceFolder": "企业分类映射成果",
+    "standard": "01_国家65小类标准分类映射表.xlsx",
+    "standardReference": "国家发展改革委《低空经济及其核心产业统计分类（试行）》（发改低空〔2025〕1676号）",
+    "ruleBasis": "仅使用原始经营范围中可识别的具体产品或业务活动作为证据；企业名称、第三方关键词字段与工商行业分类不作为分类依据。",
+    "confidenceMeaning": "置信度反映经营范围文本到国家小类的匹配强度，不代表经营规模、产品低空用途或运营状态已经核实。",
+    "labelCoverage": {
+      "labeledEnterprises": 3142,
+      "pendingEnterprises": 12600,
+      "coverage": 0.19959344428916276,
+      "links": 5489,
+      "linkedMinors": 29,
+      "catalogMinors": 65,
+      "averageLabelsPerLabeled": 1.75,
+      "confidence": {
+        "高": 192,
+        "中": 1906,
+        "低": 1044,
+        "待判定": 12600
+      }
+    },
+    "countingNote": "同一企业可命中多个小类、多个大类、核心与非核心、多个产业链环节，各类别企业数会重叠；未命中任何小类的企业计入待判定，不默认归入非核心产业。"
+  },
   "nationalEconomy": {
     "industry1": [
       {

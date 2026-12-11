@@ -10,8 +10,8 @@ The Python pipeline owns aggregation and validation. React reads the generated J
 | `overview.json` | One snapshot | Study-period totals, city totals, registration-year totals, current status, registration-capital tiers, official-size coverage, and taxonomy availability. |
 | `annual_statistics.json` | Year and available dimensions | 2000–2025 annual sample counts, cumulative sample records, growth rates, and pre-aggregated combinations of city, national-economy industry level 1, current status, and capital tier. |
 | `city_statistics.json` | City | Nine-city counts, shares, annual profiles, current status, national-economy industry profile, and capital tiers. |
-| `industry_statistics.json` | Existing taxonomy node or national-economy industry label | 4/23/65 taxonomy directory and core/chain attributes; current low-altitude-class counts are `null` until a matching association table is supplied. National-economy categories are separately aggregated from the source's industry fields. |
-| `chain_statistics.json` | Chain segment | Existing upstream/midstream/downstream mapping and counts only when entity associations are available. Otherwise counts are `null`, not zero. |
+| `industry_statistics.json` | Taxonomy node or national-economy industry label | 4/23/65 directory with core and chain attributes. `classification.labelCoverage` records labeled vs pending enterprises, matched minors, link count and confidence mix; `major` / `middle` / `minor` carry enterprise counts (deduplicated per node), and `annualMajor` / `cityMajor` carry year and city splits. National-economy categories are aggregated separately from the source's industry fields. |
+| `chain_statistics.json` | Chain segment | Upstream/midstream/downstream mapping with enterprise counts, `shareOfLabeled` and a city split (`byCity`). Counts are deduplicated by enterprise within a segment, so the three segments can exceed the labeled total. |
 | `methodology.json` | One snapshot | Grain, time meanings, city assignment, classification source, limitations, and publication policy. |
 | `data_quality_report.json` | One build | Reconciliation checks, warning counts, source metadata, and release status; no raw enterprise values. |
 
@@ -41,4 +41,6 @@ The file is ignored by Git. It is not part of `dist/` unless a public-list relea
 - Current status is a present-time field and is never converted into historical status.
 - Registration-capital bands follow the existing research output workbook and use ten-thousand RMB as the common unit only when the source value contains an explicit supported RMB unit.
 - Registration-capital bands are not official enterprise-size categories.
-- Low-altitude taxonomy and chain counts use enterprise-to-category associations; they may overlap. A missing association is unknown and is not reported as zero.
+- Low-altitude taxonomy and chain counts use enterprise-to-category associations; one enterprise may hold several labels, so node counts overlap. `major`, `core` and `nonCore` counts are deduplicated by enterprise inside each group; `minor` counts are enterprises per minor code. Shares of labeled enterprises therefore do not sum to 100%.
+- A minor code with no matched enterprise is `0`, which is a measured zero for the current sample, not a missing value. A missing association is unknown and is reported as `null` only when no classification workbook is supplied.
+- Confidence counts describe text-match strength from the registered business scope. They are not evidence of actual low-altitude operations and do not change any enterprise count.

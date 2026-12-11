@@ -14,7 +14,9 @@ Generate data without copying the source workbook into the repository:
 ```powershell
 python scripts/build_data.py `
   --source "D:\path\to\nine-city-enterprise-database.xlsx" `
-  --taxonomy-workbook "D:\path\to\existing-research-statistics.xlsx"
+  --taxonomy-workbook "D:\path\to\01_国家65小类标准分类映射表.xlsx" `
+  --chain-mapping "D:\path\to\02_产业链上中下游映射表.xlsx" `
+  --classification-workbook "D:\path\to\03_珠三角九市企业国标分类总表.xlsx"
 python scripts/validate_data.py
 python -m unittest discover -s tests -v
 pnpm dev
@@ -25,7 +27,7 @@ The enterprise detail preview is served only by the local Vite development serve
 ## Refresh procedure
 
 1. Confirm the chosen workbook and its update date.
-2. Run `scripts/build_data.py` against the local source and existing taxonomy workbook; pass `--association-file` only when the matching company-to-small-category file is available.
+2. Run `scripts/build_data.py` against the local source, the official 65-minor standard table, the chain mapping and the enterprise classification master table. The builder aborts if any minor code is outside the catalog, if enterprise-minor pairs repeat, if the declared link count does not reconcile, or if an enterprise's core attribute cannot be reproduced from its labels.
 3. Review `reports/data_quality_report.md` and `public/data/data_quality_report.json`.
 4. Run `scripts/validate_data.py` and the Python unit tests.
 5. Run `pnpm build`, inspect `dist/` for the absence of enterprise detail, and review the public fields before committing.

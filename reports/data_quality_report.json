@@ -48,13 +48,37 @@
       "上游": 20,
       "下游": 25
     },
+    "lateralMinorCount": 12,
     "matchesExpected": true
   },
   "associationData": {
-    "available": false,
-    "source": null,
-    "rowCount": null,
-    "matchedCompanies": 0
+    "available": true,
+    "source": "03_珠三角九市企业国标分类总表.xlsx",
+    "rowCount": 5513,
+    "matchedCompanies": 3164,
+    "labeledEnterprises": 3164,
+    "pendingEnterprises": 12643,
+    "links": 5513,
+    "linkedMinors": 29,
+    "unlinkedMinors": 36,
+    "averageLabelsPerLabeled": 1.74,
+    "confidenceCounts": {
+      "高": 194,
+      "中": 1919,
+      "低": 1051,
+      "待判定": 12643
+    },
+    "coreAttributeCounts": {
+      "核心产业": 2962,
+      "非核心产业": 202,
+      "待判定": 12643
+    },
+    "orphanAssociationRows": 0,
+    "reconciles": {
+      "minorCodesInsideCatalog": true,
+      "coreAttributeDerivable": true,
+      "declaredLinkCountMatches": true
+    }
   },
   "officialEnterpriseSize": {
     "coverage": 0,
@@ -66,8 +90,9 @@
     "65 records fall outside the 2000–2025 research window and are excluded from study statistics.",
     "6 rows share a company name; distinct unique codes are retained as separate legal-entity records.",
     "398 in-scope registration-capital values have no supported unit or could not be parsed; they remain unclassified.",
-    "No enterprise-to-65-minor-category association file was supplied; category, core/non-core, and chain counts remain unavailable rather than zero.",
-    "Headcount, operating revenue, total assets, and an official size result are absent; official large/medium/small/micro classification is undetermined for all in-scope records."
+    "Headcount, operating revenue, total assets, and an official size result are absent; official large/medium/small/micro classification is undetermined for all in-scope records.",
+    "12,600 in-scope enterprises carry no minor-category label and remain pending; category counts describe 3,142 labeled enterprises only.",
+    "36 of 65 minor categories have no matched enterprise in the current sample; their counts are zero, not unknown."
   ],
   "publishAllowed": true
 }

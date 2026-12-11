@@ -51,7 +51,7 @@ export function CityDetailPage() {
       <KpiCard label="研究期企业记录" value={summary.total.toLocaleString('zh-CN')} detail={`${filters.yearFrom}—${filters.yearTo} 年`} />
       <KpiCard label="当前存续 / 在业" value={['存续', '在业', '开业', '正常'].reduce((sum, status) => sum + (summary.statuses.get(status) ?? 0), 0).toLocaleString('zh-CN')} detail="当前登记状态快照" accent="teal" />
       <KpiCard label="一级行业类别" value={String(summary.industries.size)} detail="来源国民经济行业字段" accent="violet" />
-      <KpiCard label="低空国标类别关联" value={data.industry.taxonomyAssignmentsAvailable ? '已接入' : '待接入'} detail="不从工商行业字段推断" accent="amber" />
+      <KpiCard label="低空国标类别关联" value={data.industry.taxonomyAssignmentsAvailable ? '已接入' : '未生成'} detail="九市汇总口径 · 不从工商行业字段推断" accent="amber" />
     </div>
     <div className="twoChartGrid cityDetailCharts">
       <ChartCard title="年度登记样本" eyebrow="REGISTRATION YEAR" note="显示当前企业数据库中的注册年份分布。"><Chart option={horizontalBarOption(annualYears.map(String), annualValues)} ariaLabel={`${activeCity}年度登记样本`} /></ChartCard>

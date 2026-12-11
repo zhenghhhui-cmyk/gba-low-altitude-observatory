@@ -12,9 +12,17 @@ Annual counts show registration-year cohorts observed in the current candidate d
 
 ## Industrial classifications
 
-The low-altitude-economy national statistical classification (4 major, 23 middle, 65 minor categories) is distinct from the source workbook's national-economy industry levels 1–3. The 4/23/65 directory, core flags, and 20/20/25 chain mapping are extracted from the existing research statistics workbook, which was generated from the formal crosswalks described in the previous research scripts. Current enterprise counts require a matching enterprise-to-minor-category association file. No such file was found in the supplied source directory, so the site shows the taxonomy and marks its current counts as pending.
+The low-altitude-economy national statistical classification is the standard table issued with 发改低空〔2025〕1676号: 4 major, 23 middle and 65 minor categories, with 36 core minor categories marked "★". It is distinct from the source workbook's national-economy industry levels 1–3, which are reported separately and never mapped onto it.
 
-Core and non-core groups can overlap where one entity has multiple minor-category associations. Upstream, midstream, and downstream values also follow the existing association rule; the 12 horizontal-support labels in the prior methodology are not represented as a fourth exclusive chain stage.
+Enterprise labels come from the rule-based classification master table in `企业分类映射成果/`:
+
+- **Evidence rule.** Only specific products or business activities written in the registered business scope are used. Company names, the source's low-altitude keyword field and the registry industry code are not evidence.
+- **Label structure.** Each enterprise may receive a primary minor category plus secondary ones. The site aggregates all assigned minor codes, not just the primary.
+- **Coverage.** 3,164 of 15,807 source subjects (3,142 within the 2000–2025 study period) received at least one minor label; the remaining 12,600 are 待判定. They are never assigned to a residual or non-core group. 29 of the 65 minor categories have at least one matched enterprise; the other 36 are reported as zero for this sample.
+- **Confidence.** 高 / 中 / 低 / 待判定 reflect how strongly the business-scope text supports the label. They do not confirm that the enterprise actually operates in low-altitude activity, and all labels still require manual review before publication as findings.
+- **Overlap.** Major, core/non-core and chain counts are deduplicated by enterprise inside each group. Because one enterprise can hold labels in several majors or chain segments, group counts overlap and their shares do not sum to 100%. Core and non-core overlap where an enterprise holds both a core and a non-core minor label.
+- **Chain.** The 20/20/25 upstream/midstream/downstream mapping is a research mapping, not part of the official classification. The 12 horizontal-support categories (insurance, testing, exhibition, etc.) are marked in addition to a chain position, not as a fourth exclusive stage.
+- **Time dimension.** The classification was performed once on the current database, so category counts describe the whole study period. Annual series by major (`annualMajor`) attribute labeled enterprises to their registration year; they are not a re-classification of each cohort.
 
 ## Enterprise attributes
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.3 — 2026-12-11
+
+- Connected the enterprise classification results (`企业分类映射成果/`) to the builder. New inputs: the official 65-minor standard table, the 20/20/25 chain mapping and the one-row-per-enterprise classification master table.
+- `build_data.py` now validates the classification before writing anything: every minor code must exist in the 65-category catalog, enterprise-minor pairs must be unique, the declared link count must reconcile, and each enterprise's core attribute must be reproducible from its mapped minor codes.
+- Industry structure page carries real counts: 3,142 labeled enterprises (20.0% of the study period), 12,600 pending, 29 of 65 minor categories matched, 1.75 average labels per labeled enterprise. Four major categories, core/non-core split (2,943 / 900 with 701 overlapping), 20/20/25 chain structure and per-minor counts are now populated instead of "待接入".
+- Added coverage KPIs, a drill-down treemap (major → middle → minor), a top-10 minor ranking, core/non-core composition bar, city × chain and city × major stacked charts, a confidence distribution, and a per-minor share column. Empty categories show `0`, distinct from a missing association.
+- Home, cities, evolution and methodology pages no longer claim the association data is missing; evolution gained a four-major annual line chart and current core/non-core and chain counts.
+- `validate_data.py` now reconciles labeled + pending to the study-period total, confidence counts, minor counts to the link total, and the major/core/chain floor.
+- Added four classification tests (header variants, label parsing, unknown code rejection, core-attribute reconciliation); 15 tests pass.
+
 ## 0.1.2 — 2026-12-11
 
 - Integrated the nine-city administrative boundaries exported from Tianditu (EPSG:4490 / CGCS2000) and supplied by the research team. New builder `scripts/build_maps.py` merges the nine per-city files, checks the `gb` code against each city, computes spherical area and an area-weighted centroid, and cross-checks the result against published municipal land areas (max deviation 4.5%, Zhuhai).

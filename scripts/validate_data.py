@@ -59,6 +59,31 @@ def main() -> int:
         errors.append("Official enterprise size coverage must remain zero until official inputs exist.")
     if quality.get("hardErrors"):
         errors.append("Data quality report contains hard errors.")
+    industry = data["industry_statistics.json"]
+    if isinstance(industry, dict) and industry.get("taxonomyAssignmentsAvailable"):
+        coverage = industry.get("classification", {}).get("labelCoverage") or {}
+        labeled = coverage.get("labeledEnterprises", 0)
+        pending = coverage.get("pendingEnterprises", 0)
+        if labeled + pending != overview.get("studyPeriodCount"):
+            errors.append("Labeled and pending enterprises do not reconcile to the study-period total.")
+        if sum((coverage.get("confidence") or {}).values()) != overview.get("studyPeriodCount"):
+            errors.append("Classification confidence counts do not reconcile to the study-period total.")
+        if coverage.get("linkedMinors", 0) > coverage.get("catalogMinors", 0):
+            errors.append("Linked minor categories exceed the catalog size.")
+        minor_sum = sum(int(node.get("enterpriseCount") or 0) for node in industry.get("minor", []))
+        if minor_sum != coverage.get("links"):
+            errors.append("Minor-category enterprise counts do not reconcile to the enterprise-minor link total.")
+        major_sum = sum(int(node.get("enterpriseCategoryPairs") or 0) for node in industry.get("major", []))
+        if major_sum < labeled:
+            errors.append("Major-category counts are lower than the labeled enterprise total, which is impossible with multi-label counting.")
+        core = int((industry.get("core") or {}).get("enterpriseCount") or 0)
+        non_core = int((industry.get("nonCore") or {}).get("enterpriseCount") or 0)
+        if core + non_core < labeled:
+            errors.append("Core and non-core counts cannot sum to less than the labeled enterprise total.")
+        chain = data["chain_statistics.json"]
+        chain_sum = sum(int(segment.get("enterpriseCount") or 0) for segment in chain.get("segments", [])) if isinstance(chain, dict) else 0
+        if chain_sum < labeled:
+            errors.append("Chain segment counts cannot sum to less than the labeled enterprise total.")
     for filename in REQUIRED:
         payload = data.get(filename)
         if isinstance(payload, (dict, list)) and has_forbidden_key(payload):

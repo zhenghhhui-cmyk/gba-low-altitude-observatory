@@ -7,10 +7,36 @@ export type IndustryNode = {
   middleName?: string
   isCore?: boolean
   chain?: string
+  lateralSupport?: boolean
+  lateralType?: string
   color?: string
   enterpriseCount?: number | null
   enterpriseCategoryPairs?: number | null
   shareOfMajorCategoryPairs?: number | null
+  shareOfLabeled?: number | null
+}
+
+export type LabelCoverage = {
+  labeledEnterprises: number
+  pendingEnterprises: number
+  coverage: number
+  links: number
+  linkedMinors: number
+  catalogMinors: number
+  averageLabelsPerLabeled: number | null
+  confidence: Record<string, number> | null
+}
+
+export type ClassificationMeta = {
+  available: boolean
+  source: string | null
+  sourceFolder: string | null
+  standard: string | null
+  standardReference: string
+  ruleBasis: string
+  confidenceMeaning: string
+  labelCoverage: LabelCoverage | null
+  countingNote: string
 }
 
 export type BreakdownRow = {
@@ -77,11 +103,12 @@ export type ObservatoryData = {
     taxonomy: { available: boolean; source: string | null; major: IndustryNode[]; middle: IndustryNode[]; minor: IndustryNode[]; validation: Record<string, unknown> }
     taxonomyAssignmentsAvailable: boolean
     taxonomyStatus: { status: string; reason: string | null; taxonomySource: string | null }
+    classification: ClassificationMeta
     major: IndustryNode[]
     middle: IndustryNode[]
     minor: IndustryNode[]
-    core: { enterpriseCount: number | null; coverage: number | null }
-    nonCore: { enterpriseCount: number | null; coverage: number | null }
+    core: { enterpriseCount: number | null; coverage: number | null; shareOfLabeled?: number | null }
+    nonCore: { enterpriseCount: number | null; coverage: number | null; shareOfLabeled?: number | null }
     annualMajor: Record<string, Array<{ year: number; count: number }>> | null
     cityMajor: Record<string, Record<string, number>> | null
     nationalEconomy: Record<string, IndustryMetric[]>
@@ -90,7 +117,7 @@ export type ObservatoryData = {
   chain: {
     mappingAvailable: boolean
     associationDataAvailable: boolean
-    segments: Array<{ name: string; minorCount: number; enterpriseCount: number | null; share?: number | null }>
+    segments: Array<{ name: string; minorCount: number; enterpriseCount: number | null; share?: number | null; shareOfLabeled?: number | null }>
     byCity: Record<string, Record<string, number>> | null
     annual: unknown
     note: string

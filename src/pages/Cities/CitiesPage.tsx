@@ -29,7 +29,7 @@ export function CitiesPage() {
       <KpiCard label="筛选后样本记录" value={summary.total.toLocaleString('zh-CN')} detail={`${filters.yearFrom}—${filters.yearTo} 年`} />
       <KpiCard label="当前城市筛选" value={filters.city === 'all' ? '九市合计' : filters.city.replace(/市$/, '')} detail="登记城市口径" accent="teal" />
       <KpiCard label="当前存续 / 在业" value={[...activeByCity.values()].reduce((sum, value) => sum + value, 0).toLocaleString('zh-CN')} detail="选定年份企业的当前状态" accent="violet" />
-      <KpiCard label="国标分类关联覆盖" value={data.industry.taxonomyAssignmentsAvailable ? `${Math.round((data.industry.core.coverage ?? 0) * 100)}%` : '待接入'} detail="小类关联表缺失" accent="amber" />
+      <KpiCard label="国标分类关联覆盖" value={data.industry.taxonomyAssignmentsAvailable ? `${((data.industry.classification.labelCoverage?.coverage ?? 0) * 100).toFixed(1)}%` : '待接入'} detail="有标签企业占研究期样本" accent="amber" />
     </div>
     <ChartCard title="九市企业样本记录排名" eyebrow="CITY COMPARISON" note={`${filters.yearFrom}—${filters.yearTo} · 按全局行业、状态和资本筛选结果统计`} className="citiesRanking">
       <Chart option={option} ariaLabel="九市企业样本记录比较" />
