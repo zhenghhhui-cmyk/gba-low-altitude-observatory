@@ -945,38 +945,47 @@
     "reason": null,
     "taxonomySource": "01_国家65小类标准分类映射表.xlsx"
   },
+  "caliber": "strict",
   "major": [
     {
       "code": "01",
       "name": "低空制造业",
       "color": "#2F80ED",
-      "enterpriseCategoryPairs": 2361,
-      "shareOfMajorCategoryPairs": 0.5055674518201285,
-      "shareOfLabeled": 0.7514322087842139
+      "enterpriseCount": 3462,
+      "enterpriseCategoryPairs": 3462,
+      "shareOfLabeled": 0.6379215035931454,
+      "looseEnterpriseCount": 3735,
+      "looseShareOfLabeled": 0.38311621704790233
     },
     {
       "code": "02",
       "name": "低空运营业",
       "color": "#12A889",
-      "enterpriseCategoryPairs": 1035,
-      "shareOfMajorCategoryPairs": 0.22162740899357602,
-      "shareOfLabeled": 0.3294080203691916
+      "enterpriseCount": 1432,
+      "enterpriseCategoryPairs": 1432,
+      "shareOfLabeled": 0.2638658559056569,
+      "looseEnterpriseCount": 1525,
+      "looseShareOfLabeled": 0.15642630013334702
     },
     {
       "code": "03",
       "name": "低空基建与信息服务业",
       "color": "#8B70D6",
-      "enterpriseCategoryPairs": 632,
-      "shareOfMajorCategoryPairs": 0.13533190578158458,
-      "shareOfLabeled": 0.2011457670273711
+      "enterpriseCount": 247,
+      "enterpriseCategoryPairs": 247,
+      "shareOfLabeled": 0.0455131748664087,
+      "looseEnterpriseCount": 454,
+      "looseShareOfLabeled": 0.046568878859370194
     },
     {
       "code": "04",
       "name": "低空配套业",
       "color": "#E7973D",
-      "enterpriseCategoryPairs": 642,
-      "shareOfMajorCategoryPairs": 0.13747323340471093,
-      "shareOfLabeled": 0.20432845321451304
+      "enterpriseCount": 2378,
+      "enterpriseCategoryPairs": 2378,
+      "shareOfLabeled": 0.43817947300534366,
+      "looseEnterpriseCount": 6184,
+      "looseShareOfLabeled": 0.6343214688686019
     }
   ],
   "middle": [
@@ -984,139 +993,162 @@
       "code": "0101",
       "name": "低空航空器整机制造",
       "majorCode": "01",
-      "enterpriseCount": 2110
+      "enterpriseCount": 2559,
+      "looseEnterpriseCount": 2574
     },
     {
       "code": "0102",
       "name": "低空航空器器材及零部件制造",
       "majorCode": "01",
-      "enterpriseCount": 187
+      "enterpriseCount": 792,
+      "looseEnterpriseCount": 949
     },
     {
       "code": "0103",
       "name": "低空航空器材料制造",
       "majorCode": "01",
-      "enterpriseCount": 4
+      "enterpriseCount": 41,
+      "looseEnterpriseCount": 47
     },
     {
       "code": "0104",
       "name": "低空航空器及相关装备维修",
       "majorCode": "01",
-      "enterpriseCount": 459
+      "enterpriseCount": 648,
+      "looseEnterpriseCount": 710
     },
     {
       "code": "0105",
       "name": "低空专用设施设备制造",
       "majorCode": "01",
-      "enterpriseCount": 43
+      "enterpriseCount": 231,
+      "looseEnterpriseCount": 288
     },
     {
       "code": "0201",
       "name": "低空生产作业",
       "majorCode": "02",
-      "enterpriseCount": 256
+      "enterpriseCount": 368,
+      "looseEnterpriseCount": 382
     },
     {
       "code": "0202",
       "name": "低空公共服务",
       "majorCode": "02",
-      "enterpriseCount": 6
+      "enterpriseCount": 126,
+      "looseEnterpriseCount": 170
     },
     {
       "code": "0203",
       "name": "低空运输",
       "majorCode": "02",
-      "enterpriseCount": 0
+      "enterpriseCount": 83,
+      "looseEnterpriseCount": 87
     },
     {
       "code": "0204",
       "name": "低空消费",
       "majorCode": "02",
-      "enterpriseCount": 123
+      "enterpriseCount": 606,
+      "looseEnterpriseCount": 638
     },
     {
       "code": "0205",
       "name": "其他低空运营服务",
       "majorCode": "02",
-      "enterpriseCount": 723
+      "enterpriseCount": 537,
+      "looseEnterpriseCount": 542
     },
     {
       "code": "0301",
       "name": "低空基础设施建设",
       "majorCode": "03",
-      "enterpriseCount": 0
+      "enterpriseCount": 4,
+      "looseEnterpriseCount": 19
     },
     {
       "code": "0302",
       "name": "低空基础设施配套建设",
       "majorCode": "03",
-      "enterpriseCount": 0
+      "enterpriseCount": 7,
+      "looseEnterpriseCount": 18
     },
     {
       "code": "0303",
       "name": "低空工程技术与设计服务",
       "majorCode": "03",
-      "enterpriseCount": 0
+      "enterpriseCount": 8,
+      "looseEnterpriseCount": 8
     },
     {
       "code": "0304",
       "name": "低空信息技术服务",
       "majorCode": "03",
-      "enterpriseCount": 0
+      "enterpriseCount": 53,
+      "looseEnterpriseCount": 224
     },
     {
       "code": "0305",
       "name": "低空飞行辅助活动",
       "majorCode": "03",
-      "enterpriseCount": 632
+      "enterpriseCount": 180,
+      "looseEnterpriseCount": 192
     },
     {
       "code": "0401",
       "name": "低空科学研究和技术服务",
       "majorCode": "04",
-      "enterpriseCount": 63
+      "enterpriseCount": 1772,
+      "looseEnterpriseCount": 5531
     },
     {
       "code": "0402",
       "name": "低空装备检测服务",
       "majorCode": "04",
-      "enterpriseCount": 0
+      "enterpriseCount": 103,
+      "looseEnterpriseCount": 125
     },
     {
       "code": "0403",
       "name": "低空工业产品设计服务",
       "majorCode": "04",
-      "enterpriseCount": 0
+      "enterpriseCount": 1,
+      "looseEnterpriseCount": 2
     },
     {
       "code": "0404",
       "name": "低空人才教育培训",
       "majorCode": "04",
-      "enterpriseCount": 582
+      "enterpriseCount": 604,
+      "looseEnterpriseCount": 610
     },
     {
       "code": "0405",
       "name": "低空装卸搬运和仓储服务",
       "majorCode": "04",
-      "enterpriseCount": 0
+      "enterpriseCount": 0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "0406",
       "name": "低空金融服务",
       "majorCode": "04",
-      "enterpriseCount": 0
+      "enterpriseCount": 0,
+      "looseEnterpriseCount": 6
     },
     {
       "code": "0407",
       "name": "低空保险服务",
       "majorCode": "04",
-      "enterpriseCount": 0
+      "enterpriseCount": 0,
+      "looseEnterpriseCount": 12
     },
     {
       "code": "0408",
       "name": "低空会展服务",
       "majorCode": "04",
-      "enterpriseCount": 0
+      "enterpriseCount": 43,
+      "looseEnterpriseCount": 47
     }
   ],
   "minor": [
@@ -1131,8 +1163,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 10,
-      "shareOfLabeled": 0.003182686187141948
+      "enterpriseCount": 12,
+      "shareOfLabeled": 0.002211166390270868,
+      "looseEnterpriseCount": 21
     },
     {
       "code": "010102",
@@ -1145,8 +1178,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 2101,
-      "shareOfLabeled": 0.6686823679185232
+      "enterpriseCount": 2547,
+      "shareOfLabeled": 0.4693200663349917,
+      "looseEnterpriseCount": 2553
     },
     {
       "code": "010201",
@@ -1159,8 +1193,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 7,
-      "shareOfLabeled": 0.0022278803309993636
+      "enterpriseCount": 28,
+      "shareOfLabeled": 0.005159388243965358,
+      "looseEnterpriseCount": 47
     },
     {
       "code": "010202",
@@ -1173,8 +1208,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 4,
-      "shareOfLabeled": 0.001273074474856779
+      "enterpriseCount": 46,
+      "shareOfLabeled": 0.00847613782937166,
+      "looseEnterpriseCount": 105
     },
     {
       "code": "010203",
@@ -1187,8 +1223,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 166,
-      "shareOfLabeled": 0.05283259070655633
+      "enterpriseCount": 323,
+      "shareOfLabeled": 0.05951722867145753,
+      "looseEnterpriseCount": 339
     },
     {
       "code": "010204",
@@ -1201,8 +1238,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 3,
-      "shareOfLabeled": 0.0009548058561425843
+      "enterpriseCount": 57,
+      "shareOfLabeled": 0.010503040353786623,
+      "looseEnterpriseCount": 67
     },
     {
       "code": "010205",
@@ -1215,8 +1253,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 6,
-      "shareOfLabeled": 0.0019096117122851686
+      "enterpriseCount": 133,
+      "shareOfLabeled": 0.024507094158835452,
+      "looseEnterpriseCount": 153
     },
     {
       "code": "010206",
@@ -1229,8 +1268,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 165,
-      "shareOfLabeled": 0.05251432208784214
+      "enterpriseCount": 159,
+      "shareOfLabeled": 0.029297954671088998,
+      "looseEnterpriseCount": 169
     },
     {
       "code": "010207",
@@ -1243,8 +1283,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 1,
-      "shareOfLabeled": 0.00031826861871419476
+      "enterpriseCount": 46,
+      "shareOfLabeled": 0.00847613782937166,
+      "looseEnterpriseCount": 69
     },
     {
       "code": "010208",
@@ -1258,7 +1299,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "010301",
@@ -1271,8 +1313,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 2,
-      "shareOfLabeled": 0.0006365372374283895
+      "enterpriseCount": 40,
+      "shareOfLabeled": 0.0073705546342362266,
+      "looseEnterpriseCount": 44
     },
     {
       "code": "010302",
@@ -1285,8 +1328,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 1,
-      "shareOfLabeled": 0.00031826861871419476
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "010303",
@@ -1300,7 +1344,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "010304",
@@ -1314,7 +1359,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "010305",
@@ -1327,8 +1373,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 1,
-      "shareOfLabeled": 0.00031826861871419476
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "010306",
@@ -1341,8 +1388,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 1,
-      "shareOfLabeled": 0.00031826861871419476
+      "enterpriseCount": 0,
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "010307",
@@ -1356,7 +1404,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "010308",
@@ -1370,7 +1419,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "010309",
@@ -1383,8 +1433,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 1,
+      "shareOfLabeled": 0.00018426386585590566,
+      "looseEnterpriseCount": 3
     },
     {
       "code": "010401",
@@ -1397,8 +1448,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 459,
-      "shareOfLabeled": 0.1460852959898154
+      "enterpriseCount": 648,
+      "shareOfLabeled": 0.11940298507462686,
+      "looseEnterpriseCount": 710
     },
     {
       "code": "010501",
@@ -1411,8 +1463,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 2,
+      "shareOfLabeled": 0.0003685277317118113,
+      "looseEnterpriseCount": 4
     },
     {
       "code": "010502",
@@ -1425,8 +1478,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 1,
+      "shareOfLabeled": 0.00018426386585590566,
+      "looseEnterpriseCount": 1
     },
     {
       "code": "010503",
@@ -1439,8 +1493,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 43,
-      "shareOfLabeled": 0.013685550604710375
+      "enterpriseCount": 228,
+      "shareOfLabeled": 0.04201216141514649,
+      "looseEnterpriseCount": 264
     },
     {
       "code": "010504",
@@ -1454,7 +1509,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 11
     },
     {
       "code": "010505",
@@ -1468,7 +1524,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 8
     },
     {
       "code": "020101",
@@ -1481,8 +1538,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 76,
-      "shareOfLabeled": 0.0241884150222788
+      "enterpriseCount": 97,
+      "shareOfLabeled": 0.017873594988022847,
+      "looseEnterpriseCount": 101
     },
     {
       "code": "020102",
@@ -1495,8 +1553,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 204,
-      "shareOfLabeled": 0.06492679821769573
+      "enterpriseCount": 271,
+      "shareOfLabeled": 0.049935507646950435,
+      "looseEnterpriseCount": 281
     },
     {
       "code": "020201",
@@ -1510,7 +1569,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 4,
-      "shareOfLabeled": 0.001273074474856779
+      "shareOfLabeled": 0.0007370554634236226,
+      "looseEnterpriseCount": 9
     },
     {
       "code": "020202",
@@ -1523,8 +1583,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 1,
-      "shareOfLabeled": 0.00031826861871419476
+      "enterpriseCount": 4,
+      "shareOfLabeled": 0.0007370554634236226,
+      "looseEnterpriseCount": 5
     },
     {
       "code": "020203",
@@ -1537,8 +1598,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 1,
-      "shareOfLabeled": 0.00031826861871419476
+      "enterpriseCount": 47,
+      "shareOfLabeled": 0.008660401695227566,
+      "looseEnterpriseCount": 85
     },
     {
       "code": "020204",
@@ -1551,8 +1613,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 71,
+      "shareOfLabeled": 0.013082734475769301,
+      "looseEnterpriseCount": 71
     },
     {
       "code": "020301",
@@ -1565,8 +1628,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 48,
+      "shareOfLabeled": 0.008844665561083471,
+      "looseEnterpriseCount": 52
     },
     {
       "code": "020302",
@@ -1579,8 +1643,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 35,
+      "shareOfLabeled": 0.006449235304956698,
+      "looseEnterpriseCount": 35
     },
     {
       "code": "020401",
@@ -1593,8 +1658,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 5,
-      "shareOfLabeled": 0.001591343093570974
+      "enterpriseCount": 27,
+      "shareOfLabeled": 0.004975124378109453,
+      "looseEnterpriseCount": 31
     },
     {
       "code": "020402",
@@ -1607,8 +1673,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 114,
-      "shareOfLabeled": 0.036282622533418206
+      "enterpriseCount": 504,
+      "shareOfLabeled": 0.09286898839137644,
+      "looseEnterpriseCount": 517
     },
     {
       "code": "020403",
@@ -1621,8 +1688,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 10,
-      "shareOfLabeled": 0.003182686187141948
+      "enterpriseCount": 75,
+      "shareOfLabeled": 0.013819789939192924,
+      "looseEnterpriseCount": 90
     },
     {
       "code": "020501",
@@ -1635,8 +1703,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 723,
-      "shareOfLabeled": 0.23010821133036283
+      "enterpriseCount": 537,
+      "shareOfLabeled": 0.09894969596462133,
+      "looseEnterpriseCount": 542
     },
     {
       "code": "030101",
@@ -1649,8 +1718,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 4,
+      "shareOfLabeled": 0.0007370554634236226,
+      "looseEnterpriseCount": 4
     },
     {
       "code": "030102",
@@ -1664,7 +1734,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "030103",
@@ -1678,7 +1749,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 3
     },
     {
       "code": "030104",
@@ -1692,7 +1764,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "030105",
@@ -1706,7 +1779,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 12
     },
     {
       "code": "030201",
@@ -1719,8 +1793,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 4,
+      "shareOfLabeled": 0.0007370554634236226,
+      "looseEnterpriseCount": 15
     },
     {
       "code": "030202",
@@ -1733,8 +1808,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 3,
+      "shareOfLabeled": 0.000552791597567717,
+      "looseEnterpriseCount": 3
     },
     {
       "code": "030301",
@@ -1747,8 +1823,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 8,
+      "shareOfLabeled": 0.0014741109268472453,
+      "looseEnterpriseCount": 8
     },
     {
       "code": "030401",
@@ -1762,7 +1839,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 62
     },
     {
       "code": "030402",
@@ -1776,7 +1854,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 3
     },
     {
       "code": "030403",
@@ -1789,8 +1868,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 53,
+      "shareOfLabeled": 0.009765984890363,
+      "looseEnterpriseCount": 159
     },
     {
       "code": "030501",
@@ -1804,7 +1884,8 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "030502",
@@ -1817,8 +1898,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 5,
+      "shareOfLabeled": 0.0009213193292795283,
+      "looseEnterpriseCount": 5
     },
     {
       "code": "030503",
@@ -1831,8 +1913,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 16,
-      "shareOfLabeled": 0.005092297899427116
+      "enterpriseCount": 26,
+      "shareOfLabeled": 0.004790860512253547,
+      "looseEnterpriseCount": 31
     },
     {
       "code": "030504",
@@ -1845,8 +1928,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 620,
-      "shareOfLabeled": 0.19732654360280077
+      "enterpriseCount": 149,
+      "shareOfLabeled": 0.027455316012529943,
+      "looseEnterpriseCount": 156
     },
     {
       "code": "040101",
@@ -1860,7 +1944,8 @@
       "lateralSupport": true,
       "lateralType": "科研",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 3
     },
     {
       "code": "040102",
@@ -1873,8 +1958,9 @@
       "chain": "上游",
       "lateralSupport": true,
       "lateralType": "工程技术研究",
-      "enterpriseCount": 63,
-      "shareOfLabeled": 0.02005092297899427
+      "enterpriseCount": 1772,
+      "shareOfLabeled": 0.32651557029666484,
+      "looseEnterpriseCount": 5528
     },
     {
       "code": "040201",
@@ -1887,8 +1973,9 @@
       "chain": "中游",
       "lateralSupport": true,
       "lateralType": "检测",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 103,
+      "shareOfLabeled": 0.018979178183158283,
+      "looseEnterpriseCount": 125
     },
     {
       "code": "040301",
@@ -1901,8 +1988,9 @@
       "chain": "上游",
       "lateralSupport": true,
       "lateralType": "工业产品设计",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 1,
+      "shareOfLabeled": 0.00018426386585590566,
+      "looseEnterpriseCount": 2
     },
     {
       "code": "040401",
@@ -1915,8 +2003,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 558,
-      "shareOfLabeled": 0.17759388924252067
+      "enterpriseCount": 561,
+      "shareOfLabeled": 0.10337202874516307,
+      "looseEnterpriseCount": 563
     },
     {
       "code": "040402",
@@ -1929,8 +2018,9 @@
       "chain": "下游",
       "lateralSupport": true,
       "lateralType": "教育及专业技能培训",
-      "enterpriseCount": 124,
-      "shareOfLabeled": 0.03946530872056015
+      "enterpriseCount": 43,
+      "shareOfLabeled": 0.007923346231803944,
+      "looseEnterpriseCount": 47
     },
     {
       "code": "040501",
@@ -1944,7 +2034,8 @@
       "lateralSupport": true,
       "lateralType": "装卸搬运",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "040502",
@@ -1958,7 +2049,8 @@
       "lateralSupport": true,
       "lateralType": "仓储",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "040601",
@@ -1972,7 +2064,8 @@
       "lateralSupport": true,
       "lateralType": "金融",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 6
     },
     {
       "code": "040701",
@@ -1986,7 +2079,8 @@
       "lateralSupport": true,
       "lateralType": "保险",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 0
     },
     {
       "code": "040702",
@@ -2000,7 +2094,8 @@
       "lateralSupport": true,
       "lateralType": "保险",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 1
     },
     {
       "code": "040703",
@@ -2014,7 +2109,8 @@
       "lateralSupport": true,
       "lateralType": "保险",
       "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "shareOfLabeled": 0.0,
+      "looseEnterpriseCount": 11
     },
     {
       "code": "040801",
@@ -2027,25 +2123,64 @@
       "chain": "下游",
       "lateralSupport": true,
       "lateralType": "会展",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0
+      "enterpriseCount": 43,
+      "shareOfLabeled": 0.007923346231803944,
+      "looseEnterpriseCount": 47
     }
   ],
   "core": {
-    "enterpriseCount": 2943,
-    "coverage": 0.18695210265531698,
-    "shareOfLabeled": 0.9366645448758752
+    "enterpriseCount": 4172,
+    "coverage": 0.2650235040020328,
+    "shareOfLabeled": 0.7687488483508385,
+    "looseEnterpriseCount": 4469
   },
   "nonCore": {
-    "enterpriseCount": 900,
-    "coverage": 0.05717189683648838,
-    "shareOfLabeled": 0.2864417568427753
+    "enterpriseCount": 2734,
+    "coverage": 0.17367551772328801,
+    "shareOfLabeled": 0.5037774092500461,
+    "looseEnterpriseCount": 6788
   },
+  "overlap": {
+    "both": 1479,
+    "looseBoth": 1508
+  },
+  "segments": [
+    {
+      "key": "制造",
+      "name": "制造",
+      "enterpriseCount": 3125,
+      "looseEnterpriseCount": 0
+    },
+    {
+      "key": "运营服务",
+      "name": "运营服务",
+      "enterpriseCount": 845,
+      "looseEnterpriseCount": 0
+    },
+    {
+      "key": "基础设施与信息服务",
+      "name": "基础设施与信息服务",
+      "enterpriseCount": 78,
+      "looseEnterpriseCount": 0
+    },
+    {
+      "key": "配套服务",
+      "name": "配套服务",
+      "enterpriseCount": 1201,
+      "looseEnterpriseCount": 0
+    },
+    {
+      "key": "维修保障",
+      "name": "维修保障",
+      "enterpriseCount": 178,
+      "looseEnterpriseCount": 0
+    }
+  ],
   "annualMajor": {
     "01": [
       {
         "year": 2000,
-        "count": 7
+        "count": 8
       },
       {
         "year": 2001,
@@ -2053,105 +2188,105 @@
       },
       {
         "year": 2002,
-        "count": 6
+        "count": 8
       },
       {
         "year": 2003,
-        "count": 6
+        "count": 8
       },
       {
         "year": 2004,
-        "count": 11
+        "count": 15
       },
       {
         "year": 2005,
-        "count": 16
+        "count": 17
       },
       {
         "year": 2006,
-        "count": 12
-      },
-      {
-        "year": 2007,
-        "count": 18
-      },
-      {
-        "year": 2008,
         "count": 19
       },
       {
+        "year": 2007,
+        "count": 27
+      },
+      {
+        "year": 2008,
+        "count": 26
+      },
+      {
         "year": 2009,
-        "count": 10
+        "count": 21
       },
       {
         "year": 2010,
-        "count": 23
-      },
-      {
-        "year": 2011,
-        "count": 31
-      },
-      {
-        "year": 2012,
-        "count": 30
-      },
-      {
-        "year": 2013,
         "count": 35
       },
       {
-        "year": 2014,
+        "year": 2011,
+        "count": 38
+      },
+      {
+        "year": 2012,
+        "count": 46
+      },
+      {
+        "year": 2013,
         "count": 70
       },
       {
-        "year": 2015,
-        "count": 80
-      },
-      {
-        "year": 2016,
+        "year": 2014,
         "count": 108
       },
       {
+        "year": 2015,
+        "count": 162
+      },
+      {
+        "year": 2016,
+        "count": 262
+      },
+      {
         "year": 2017,
-        "count": 115
+        "count": 240
       },
       {
         "year": 2018,
-        "count": 131
+        "count": 245
       },
       {
         "year": 2019,
-        "count": 140
+        "count": 367
       },
       {
         "year": 2020,
-        "count": 114
+        "count": 310
       },
       {
         "year": 2021,
-        "count": 114
+        "count": 149
       },
       {
         "year": 2022,
-        "count": 132
+        "count": 128
       },
       {
         "year": 2023,
-        "count": 154
+        "count": 156
       },
       {
         "year": 2024,
-        "count": 315
+        "count": 321
       },
       {
         "year": 2025,
-        "count": 657
+        "count": 669
       }
     ],
     "02": [
       {
         "year": 2000,
-        "count": 0
+        "count": 1
       },
       {
         "year": 2001,
@@ -2159,99 +2294,99 @@
       },
       {
         "year": 2002,
-        "count": 2
+        "count": 3
       },
       {
         "year": 2003,
-        "count": 3
-      },
-      {
-        "year": 2004,
-        "count": 0
-      },
-      {
-        "year": 2005,
-        "count": 2
-      },
-      {
-        "year": 2006,
-        "count": 2
-      },
-      {
-        "year": 2007,
         "count": 4
       },
       {
-        "year": 2008,
+        "year": 2004,
+        "count": 1
+      },
+      {
+        "year": 2005,
+        "count": 5
+      },
+      {
+        "year": 2006,
         "count": 3
       },
       {
-        "year": 2009,
-        "count": 0
-      },
-      {
-        "year": 2010,
+        "year": 2007,
         "count": 6
       },
       {
-        "year": 2011,
-        "count": 9
-      },
-      {
-        "year": 2012,
+        "year": 2008,
         "count": 8
       },
       {
-        "year": 2013,
+        "year": 2009,
+        "count": 5
+      },
+      {
+        "year": 2010,
+        "count": 10
+      },
+      {
+        "year": 2011,
         "count": 12
       },
       {
+        "year": 2012,
+        "count": 16
+      },
+      {
+        "year": 2013,
+        "count": 29
+      },
+      {
         "year": 2014,
-        "count": 8
+        "count": 34
       },
       {
         "year": 2015,
-        "count": 35
+        "count": 96
       },
       {
         "year": 2016,
-        "count": 70
+        "count": 159
       },
       {
         "year": 2017,
-        "count": 57
+        "count": 140
       },
       {
         "year": 2018,
-        "count": 56
+        "count": 111
       },
       {
         "year": 2019,
-        "count": 60
+        "count": 124
       },
       {
         "year": 2020,
-        "count": 94
+        "count": 184
       },
       {
         "year": 2021,
-        "count": 45
+        "count": 73
       },
       {
         "year": 2022,
-        "count": 26
+        "count": 23
       },
       {
         "year": 2023,
-        "count": 38
+        "count": 26
       },
       {
         "year": 2024,
-        "count": 116
+        "count": 81
       },
       {
         "year": 2025,
-        "count": 378
+        "count": 277
       }
     ],
     "03": [
@@ -2261,27 +2396,27 @@
       },
       {
         "year": 2001,
-        "count": 1
-      },
-      {
-        "year": 2002,
         "count": 0
       },
       {
+        "year": 2002,
+        "count": 1
+      },
+      {
         "year": 2003,
-        "count": 2
+        "count": 1
       },
       {
         "year": 2004,
-        "count": 1
+        "count": 0
       },
       {
         "year": 2005,
-        "count": 1
+        "count": 0
       },
       {
         "year": 2006,
-        "count": 1
+        "count": 2
       },
       {
         "year": 2007,
@@ -2293,19 +2428,19 @@
       },
       {
         "year": 2009,
-        "count": 2
+        "count": 1
       },
       {
         "year": 2010,
-        "count": 2
+        "count": 1
       },
       {
         "year": 2011,
-        "count": 4
+        "count": 1
       },
       {
         "year": 2012,
-        "count": 5
+        "count": 3
       },
       {
         "year": 2013,
@@ -2313,113 +2448,7 @@
       },
       {
         "year": 2014,
-        "count": 4
-      },
-      {
-        "year": 2015,
-        "count": 18
-      },
-      {
-        "year": 2016,
-        "count": 22
-      },
-      {
-        "year": 2017,
-        "count": 15
-      },
-      {
-        "year": 2018,
-        "count": 13
-      },
-      {
-        "year": 2019,
-        "count": 20
-      },
-      {
-        "year": 2020,
-        "count": 16
-      },
-      {
-        "year": 2021,
-        "count": 20
-      },
-      {
-        "year": 2022,
-        "count": 18
-      },
-      {
-        "year": 2023,
-        "count": 28
-      },
-      {
-        "year": 2024,
-        "count": 127
-      },
-      {
-        "year": 2025,
-        "count": 302
-      }
-    ],
-    "04": [
-      {
-        "year": 2000,
-        "count": 0
-      },
-      {
-        "year": 2001,
-        "count": 0
-      },
-      {
-        "year": 2002,
-        "count": 2
-      },
-      {
-        "year": 2003,
-        "count": 1
-      },
-      {
-        "year": 2004,
-        "count": 1
-      },
-      {
-        "year": 2005,
-        "count": 2
-      },
-      {
-        "year": 2006,
-        "count": 2
-      },
-      {
-        "year": 2007,
-        "count": 0
-      },
-      {
-        "year": 2008,
-        "count": 3
-      },
-      {
-        "year": 2009,
-        "count": 1
-      },
-      {
-        "year": 2010,
-        "count": 3
-      },
-      {
-        "year": 2011,
-        "count": 5
-      },
-      {
-        "year": 2012,
-        "count": 5
-      },
-      {
-        "year": 2013,
-        "count": 4
-      },
-      {
-        "year": 2014,
-        "count": 11
+        "count": 7
       },
       {
         "year": 2015,
@@ -2427,31 +2456,137 @@
       },
       {
         "year": 2016,
-        "count": 27
-      },
-      {
-        "year": 2017,
-        "count": 25
-      },
-      {
-        "year": 2018,
-        "count": 38
-      },
-      {
-        "year": 2019,
-        "count": 18
-      },
-      {
-        "year": 2020,
         "count": 30
       },
       {
+        "year": 2017,
+        "count": 33
+      },
+      {
+        "year": 2018,
+        "count": 22
+      },
+      {
+        "year": 2019,
+        "count": 22
+      },
+      {
+        "year": 2020,
+        "count": 38
+      },
+      {
         "year": 2021,
-        "count": 23
+        "count": 17
       },
       {
         "year": 2022,
-        "count": 15
+        "count": 1
+      },
+      {
+        "year": 2023,
+        "count": 2
+      },
+      {
+        "year": 2024,
+        "count": 7
+      },
+      {
+        "year": 2025,
+        "count": 29
+      }
+    ],
+    "04": [
+      {
+        "year": 2000,
+        "count": 1
+      },
+      {
+        "year": 2001,
+        "count": 1
+      },
+      {
+        "year": 2002,
+        "count": 3
+      },
+      {
+        "year": 2003,
+        "count": 5
+      },
+      {
+        "year": 2004,
+        "count": 8
+      },
+      {
+        "year": 2005,
+        "count": 6
+      },
+      {
+        "year": 2006,
+        "count": 10
+      },
+      {
+        "year": 2007,
+        "count": 9
+      },
+      {
+        "year": 2008,
+        "count": 12
+      },
+      {
+        "year": 2009,
+        "count": 13
+      },
+      {
+        "year": 2010,
+        "count": 19
+      },
+      {
+        "year": 2011,
+        "count": 24
+      },
+      {
+        "year": 2012,
+        "count": 33
+      },
+      {
+        "year": 2013,
+        "count": 67
+      },
+      {
+        "year": 2014,
+        "count": 87
+      },
+      {
+        "year": 2015,
+        "count": 182
+      },
+      {
+        "year": 2016,
+        "count": 335
+      },
+      {
+        "year": 2017,
+        "count": 254
+      },
+      {
+        "year": 2018,
+        "count": 249
+      },
+      {
+        "year": 2019,
+        "count": 238
+      },
+      {
+        "year": 2020,
+        "count": 318
+      },
+      {
+        "year": 2021,
+        "count": 110
+      },
+      {
+        "year": 2022,
+        "count": 17
       },
       {
         "year": 2023,
@@ -2459,199 +2594,199 @@
       },
       {
         "year": 2024,
-        "count": 91
+        "count": 84
       },
       {
         "year": 2025,
-        "count": 300
+        "count": 277
       }
     ]
   },
   "cityMajor": {
     "广州市": {
-      "01": 733,
-      "02": 139,
-      "03": 133,
-      "04": 116
+      "01": 1051,
+      "02": 216,
+      "03": 12,
+      "04": 185
     },
     "深圳市": {
-      "01": 1076,
-      "02": 578,
-      "03": 327,
-      "04": 338
+      "01": 1627,
+      "02": 833,
+      "03": 183,
+      "04": 1687
     },
     "珠海市": {
-      "01": 160,
-      "02": 48,
-      "03": 39,
-      "04": 31
+      "01": 195,
+      "02": 67,
+      "03": 10,
+      "04": 81
     },
     "佛山市": {
-      "01": 76,
-      "02": 39,
-      "03": 23,
-      "04": 30
+      "01": 92,
+      "02": 54,
+      "03": 9,
+      "04": 78
     },
     "东莞市": {
-      "01": 163,
-      "02": 95,
-      "03": 59,
-      "04": 37
+      "01": 267,
+      "02": 110,
+      "03": 23,
+      "04": 167
     },
     "中山市": {
-      "01": 55,
-      "02": 31,
-      "03": 15,
-      "04": 24
+      "01": 66,
+      "02": 30,
+      "03": 1,
+      "04": 36
     },
     "惠州市": {
-      "01": 61,
-      "02": 53,
-      "03": 23,
-      "04": 48
+      "01": 104,
+      "02": 61,
+      "03": 5,
+      "04": 88
     },
     "江门市": {
-      "01": 24,
-      "02": 17,
-      "03": 11,
-      "04": 8
+      "01": 39,
+      "02": 20,
+      "03": 2,
+      "04": 27
     },
     "肇庆市": {
-      "01": 13,
-      "02": 35,
+      "01": 21,
+      "02": 41,
       "03": 2,
-      "04": 10
+      "04": 29
     }
   },
   "annualLabeled": [
     {
       "year": 2000,
-      "labeled": 8,
+      "labeled": 9,
       "total": 21
     },
     {
       "year": 2001,
-      "labeled": 8,
+      "labeled": 9,
       "total": 20
     },
     {
       "year": 2002,
-      "labeled": 9,
+      "labeled": 12,
       "total": 29
     },
     {
       "year": 2003,
-      "labeled": 8,
+      "labeled": 14,
       "total": 40
     },
     {
       "year": 2004,
-      "labeled": 12,
+      "labeled": 19,
       "total": 39
     },
     {
       "year": 2005,
-      "labeled": 17,
+      "labeled": 22,
       "total": 54
     },
     {
       "year": 2006,
-      "labeled": 15,
+      "labeled": 25,
       "total": 50
     },
     {
       "year": 2007,
-      "labeled": 21,
+      "labeled": 33,
       "total": 60
     },
     {
       "year": 2008,
-      "labeled": 23,
+      "labeled": 35,
       "total": 82
     },
     {
       "year": 2009,
-      "labeled": 11,
+      "labeled": 32,
       "total": 98
     },
     {
       "year": 2010,
-      "labeled": 26,
+      "labeled": 50,
       "total": 107
     },
     {
       "year": 2011,
-      "labeled": 36,
+      "labeled": 56,
       "total": 140
     },
     {
       "year": 2012,
-      "labeled": 35,
+      "labeled": 70,
       "total": 187
     },
     {
       "year": 2013,
-      "labeled": 46,
+      "labeled": 117,
       "total": 283
     },
     {
       "year": 2014,
-      "labeled": 79,
+      "labeled": 184,
       "total": 407
     },
     {
       "year": 2015,
-      "labeled": 122,
+      "labeled": 333,
       "total": 709
     },
     {
       "year": 2016,
-      "labeled": 186,
+      "labeled": 544,
       "total": 1377
     },
     {
       "year": 2017,
-      "labeled": 166,
+      "labeled": 490,
       "total": 2017
     },
     {
       "year": 2018,
-      "labeled": 212,
+      "labeled": 486,
       "total": 2116
     },
     {
       "year": 2019,
-      "labeled": 202,
+      "labeled": 596,
       "total": 2149
     },
     {
       "year": 2020,
-      "labeled": 206,
+      "labeled": 586,
       "total": 1683
     },
     {
       "year": 2021,
-      "labeled": 160,
+      "labeled": 263,
       "total": 780
     },
     {
       "year": 2022,
-      "labeled": 146,
+      "labeled": 142,
       "total": 467
     },
     {
       "year": 2023,
-      "labeled": 172,
+      "labeled": 168,
       "total": 661
     },
     {
       "year": 2024,
-      "labeled": 374,
+      "labeled": 350,
       "total": 805
     },
     {
       "year": 2025,
-      "labeled": 842,
+      "labeled": 782,
       "total": 1361
     }
   ],
@@ -2667,11 +2802,117 @@
       },
       {
         "year": 2002,
-        "count": 7
+        "count": 10
       },
       {
         "year": 2003,
-        "count": 8
+        "count": 11
+      },
+      {
+        "year": 2004,
+        "count": 14
+      },
+      {
+        "year": 2005,
+        "count": 20
+      },
+      {
+        "year": 2006,
+        "count": 19
+      },
+      {
+        "year": 2007,
+        "count": 28
+      },
+      {
+        "year": 2008,
+        "count": 28
+      },
+      {
+        "year": 2009,
+        "count": 24
+      },
+      {
+        "year": 2010,
+        "count": 40
+      },
+      {
+        "year": 2011,
+        "count": 44
+      },
+      {
+        "year": 2012,
+        "count": 54
+      },
+      {
+        "year": 2013,
+        "count": 87
+      },
+      {
+        "year": 2014,
+        "count": 131
+      },
+      {
+        "year": 2015,
+        "count": 226
+      },
+      {
+        "year": 2016,
+        "count": 363
+      },
+      {
+        "year": 2017,
+        "count": 326
+      },
+      {
+        "year": 2018,
+        "count": 313
+      },
+      {
+        "year": 2019,
+        "count": 449
+      },
+      {
+        "year": 2020,
+        "count": 416
+      },
+      {
+        "year": 2021,
+        "count": 204
+      },
+      {
+        "year": 2022,
+        "count": 135
+      },
+      {
+        "year": 2023,
+        "count": 161
+      },
+      {
+        "year": 2024,
+        "count": 332
+      },
+      {
+        "year": 2025,
+        "count": 722
+      }
+    ],
+    "nonCore": [
+      {
+        "year": 2000,
+        "count": 3
+      },
+      {
+        "year": 2001,
+        "count": 1
+      },
+      {
+        "year": 2002,
+        "count": 4
+      },
+      {
+        "year": 2003,
+        "count": 6
       },
       {
         "year": 2004,
@@ -2679,185 +2920,79 @@
       },
       {
         "year": 2005,
-        "count": 17
+        "count": 8
       },
       {
         "year": 2006,
-        "count": 12
+        "count": 14
       },
       {
         "year": 2007,
+        "count": 11
+      },
+      {
+        "year": 2008,
+        "count": 18
+      },
+      {
+        "year": 2009,
+        "count": 13
+      },
+      {
+        "year": 2010,
         "count": 21
       },
       {
-        "year": 2008,
-        "count": 20
+        "year": 2011,
+        "count": 26
       },
       {
-        "year": 2009,
-        "count": 10
+        "year": 2012,
+        "count": 37
       },
       {
-        "year": 2010,
+        "year": 2013,
+        "count": 72
+      },
+      {
+        "year": 2014,
+        "count": 99
+      },
+      {
+        "year": 2015,
+        "count": 200
+      },
+      {
+        "year": 2016,
+        "count": 359
+      },
+      {
+        "year": 2017,
+        "count": 295
+      },
+      {
+        "year": 2018,
+        "count": 289
+      },
+      {
+        "year": 2019,
+        "count": 269
+      },
+      {
+        "year": 2020,
+        "count": 356
+      },
+      {
+        "year": 2021,
+        "count": 121
+      },
+      {
+        "year": 2022,
         "count": 25
       },
       {
-        "year": 2011,
-        "count": 35
-      },
-      {
-        "year": 2012,
-        "count": 34
-      },
-      {
-        "year": 2013,
-        "count": 44
-      },
-      {
-        "year": 2014,
-        "count": 73
-      },
-      {
-        "year": 2015,
-        "count": 112
-      },
-      {
-        "year": 2016,
-        "count": 168
-      },
-      {
-        "year": 2017,
-        "count": 146
-      },
-      {
-        "year": 2018,
-        "count": 168
-      },
-      {
-        "year": 2019,
-        "count": 181
-      },
-      {
-        "year": 2020,
-        "count": 184
-      },
-      {
-        "year": 2021,
-        "count": 153
-      },
-      {
-        "year": 2022,
-        "count": 144
-      },
-      {
         "year": 2023,
-        "count": 170
-      },
-      {
-        "year": 2024,
-        "count": 366
-      },
-      {
-        "year": 2025,
-        "count": 819
-      }
-    ],
-    "nonCore": [
-      {
-        "year": 2000,
-        "count": 2
-      },
-      {
-        "year": 2001,
-        "count": 0
-      },
-      {
-        "year": 2002,
-        "count": 3
-      },
-      {
-        "year": 2003,
-        "count": 2
-      },
-      {
-        "year": 2004,
-        "count": 4
-      },
-      {
-        "year": 2005,
-        "count": 4
-      },
-      {
-        "year": 2006,
-        "count": 5
-      },
-      {
-        "year": 2007,
-        "count": 1
-      },
-      {
-        "year": 2008,
-        "count": 7
-      },
-      {
-        "year": 2009,
-        "count": 1
-      },
-      {
-        "year": 2010,
-        "count": 5
-      },
-      {
-        "year": 2011,
-        "count": 6
-      },
-      {
-        "year": 2012,
-        "count": 7
-      },
-      {
-        "year": 2013,
-        "count": 6
-      },
-      {
-        "year": 2014,
-        "count": 17
-      },
-      {
-        "year": 2015,
-        "count": 30
-      },
-      {
-        "year": 2016,
-        "count": 40
-      },
-      {
-        "year": 2017,
-        "count": 51
-      },
-      {
-        "year": 2018,
-        "count": 73
-      },
-      {
-        "year": 2019,
-        "count": 43
-      },
-      {
-        "year": 2020,
-        "count": 57
-      },
-      {
-        "year": 2021,
-        "count": 29
-      },
-      {
-        "year": 2022,
-        "count": 22
-      },
-      {
-        "year": 2023,
-        "count": 29
+        "count": 33
       },
       {
         "year": 2024,
@@ -2865,7 +3000,7 @@
       },
       {
         "year": 2025,
-        "count": 345
+        "count": 332
       }
     ],
     "both": [
@@ -2879,99 +3014,99 @@
       },
       {
         "year": 2002,
-        "count": 1
+        "count": 2
       },
       {
         "year": 2003,
-        "count": 2
-      },
-      {
-        "year": 2004,
         "count": 3
       },
       {
-        "year": 2005,
-        "count": 4
-      },
-      {
-        "year": 2006,
-        "count": 2
-      },
-      {
-        "year": 2007,
-        "count": 1
-      },
-      {
-        "year": 2008,
-        "count": 4
-      },
-      {
-        "year": 2009,
-        "count": 0
-      },
-      {
-        "year": 2010,
-        "count": 4
-      },
-      {
-        "year": 2011,
-        "count": 5
-      },
-      {
-        "year": 2012,
+        "year": 2004,
         "count": 6
       },
       {
-        "year": 2013,
-        "count": 4
+        "year": 2005,
+        "count": 6
       },
       {
-        "year": 2014,
+        "year": 2006,
+        "count": 8
+      },
+      {
+        "year": 2007,
+        "count": 6
+      },
+      {
+        "year": 2008,
         "count": 11
       },
       {
+        "year": 2009,
+        "count": 5
+      },
+      {
+        "year": 2010,
+        "count": 11
+      },
+      {
+        "year": 2011,
+        "count": 14
+      },
+      {
+        "year": 2012,
+        "count": 21
+      },
+      {
+        "year": 2013,
+        "count": 42
+      },
+      {
+        "year": 2014,
+        "count": 46
+      },
+      {
         "year": 2015,
-        "count": 20
+        "count": 93
       },
       {
         "year": 2016,
-        "count": 22
+        "count": 178
       },
       {
         "year": 2017,
-        "count": 31
+        "count": 131
       },
       {
         "year": 2018,
-        "count": 29
+        "count": 116
       },
       {
         "year": 2019,
-        "count": 22
+        "count": 122
       },
       {
         "year": 2020,
-        "count": 35
+        "count": 186
       },
       {
         "year": 2021,
-        "count": 22
+        "count": 62
       },
       {
         "year": 2022,
-        "count": 20
+        "count": 18
       },
       {
         "year": 2023,
-        "count": 27
+        "count": 26
       },
       {
         "year": 2024,
-        "count": 103
+        "count": 93
       },
       {
         "year": 2025,
-        "count": 322
+        "count": 272
       }
     ]
   },
@@ -2979,149 +3114,43 @@
     "上游": [
       {
         "year": 2000,
-        "count": 0
+        "count": 1
       },
       {
         "year": 2001,
-        "count": 0
+        "count": 1
       },
       {
         "year": 2002,
-        "count": 0
-      },
-      {
-        "year": 2003,
-        "count": 0
-      },
-      {
-        "year": 2004,
-        "count": 1
-      },
-      {
-        "year": 2005,
-        "count": 1
-      },
-      {
-        "year": 2006,
-        "count": 0
-      },
-      {
-        "year": 2007,
-        "count": 1
-      },
-      {
-        "year": 2008,
-        "count": 3
-      },
-      {
-        "year": 2009,
-        "count": 0
-      },
-      {
-        "year": 2010,
-        "count": 3
-      },
-      {
-        "year": 2011,
-        "count": 5
-      },
-      {
-        "year": 2012,
         "count": 2
       },
       {
-        "year": 2013,
+        "year": 2003,
         "count": 4
       },
       {
-        "year": 2014,
-        "count": 5
-      },
-      {
-        "year": 2015,
-        "count": 12
-      },
-      {
-        "year": 2016,
-        "count": 14
-      },
-      {
-        "year": 2017,
-        "count": 14
-      },
-      {
-        "year": 2018,
-        "count": 24
-      },
-      {
-        "year": 2019,
-        "count": 11
-      },
-      {
-        "year": 2020,
-        "count": 22
-      },
-      {
-        "year": 2021,
-        "count": 17
-      },
-      {
-        "year": 2022,
-        "count": 10
-      },
-      {
-        "year": 2023,
-        "count": 13
-      },
-      {
-        "year": 2024,
-        "count": 31
-      },
-      {
-        "year": 2025,
-        "count": 61
-      }
-    ],
-    "中游": [
-      {
-        "year": 2000,
-        "count": 7
-      },
-      {
-        "year": 2001,
-        "count": 7
-      },
-      {
-        "year": 2002,
-        "count": 6
-      },
-      {
-        "year": 2003,
-        "count": 6
-      },
-      {
         "year": 2004,
-        "count": 11
+        "count": 7
       },
       {
         "year": 2005,
-        "count": 16
+        "count": 6
       },
       {
         "year": 2006,
-        "count": 12
+        "count": 8
       },
       {
         "year": 2007,
-        "count": 18
+        "count": 12
       },
       {
         "year": 2008,
-        "count": 19
+        "count": 13
       },
       {
         "year": 2009,
-        "count": 10
+        "count": 13
       },
       {
         "year": 2010,
@@ -3129,81 +3158,187 @@
       },
       {
         "year": 2011,
-        "count": 30
+        "count": 24
       },
       {
         "year": 2012,
-        "count": 28
+        "count": 32
       },
       {
         "year": 2013,
-        "count": 35
+        "count": 65
       },
       {
         "year": 2014,
-        "count": 69
+        "count": 87
       },
       {
         "year": 2015,
-        "count": 77
+        "count": 180
       },
       {
         "year": 2016,
-        "count": 105
+        "count": 340
       },
       {
         "year": 2017,
-        "count": 111
+        "count": 261
       },
       {
         "year": 2018,
-        "count": 127
+        "count": 270
       },
       {
         "year": 2019,
-        "count": 138
+        "count": 395
       },
       {
         "year": 2020,
-        "count": 110
+        "count": 322
       },
       {
         "year": 2021,
-        "count": 113
+        "count": 101
       },
       {
         "year": 2022,
-        "count": 132
+        "count": 11
       },
       {
         "year": 2023,
-        "count": 154
+        "count": 16
       },
       {
         "year": 2024,
-        "count": 314
+        "count": 34
       },
       {
         "year": 2025,
-        "count": 653
+        "count": 56
+      }
+    ],
+    "中游": [
+      {
+        "year": 2000,
+        "count": 9
+      },
+      {
+        "year": 2001,
+        "count": 7
+      },
+      {
+        "year": 2002,
+        "count": 7
+      },
+      {
+        "year": 2003,
+        "count": 8
+      },
+      {
+        "year": 2004,
+        "count": 16
+      },
+      {
+        "year": 2005,
+        "count": 16
+      },
+      {
+        "year": 2006,
+        "count": 19
+      },
+      {
+        "year": 2007,
+        "count": 26
+      },
+      {
+        "year": 2008,
+        "count": 24
+      },
+      {
+        "year": 2009,
+        "count": 19
+      },
+      {
+        "year": 2010,
+        "count": 33
+      },
+      {
+        "year": 2011,
+        "count": 35
+      },
+      {
+        "year": 2012,
+        "count": 45
+      },
+      {
+        "year": 2013,
+        "count": 64
+      },
+      {
+        "year": 2014,
+        "count": 100
+      },
+      {
+        "year": 2015,
+        "count": 154
+      },
+      {
+        "year": 2016,
+        "count": 236
+      },
+      {
+        "year": 2017,
+        "count": 218
+      },
+      {
+        "year": 2018,
+        "count": 209
+      },
+      {
+        "year": 2019,
+        "count": 247
+      },
+      {
+        "year": 2020,
+        "count": 289
+      },
+      {
+        "year": 2021,
+        "count": 146
+      },
+      {
+        "year": 2022,
+        "count": 127
+      },
+      {
+        "year": 2023,
+        "count": 153
+      },
+      {
+        "year": 2024,
+        "count": 318
+      },
+      {
+        "year": 2025,
+        "count": 672
       }
     ],
     "下游": [
       {
         "year": 2000,
-        "count": 2
+        "count": 1
       },
       {
         "year": 2001,
-        "count": 2
+        "count": 1
       },
       {
         "year": 2002,
-        "count": 3
+        "count": 5
       },
       {
         "year": 2003,
-        "count": 4
+        "count": 5
       },
       {
         "year": 2004,
@@ -3211,87 +3346,87 @@
       },
       {
         "year": 2005,
-        "count": 4
+        "count": 5
       },
       {
         "year": 2006,
-        "count": 3
+        "count": 6
       },
       {
         "year": 2007,
-        "count": 5
+        "count": 7
       },
       {
         "year": 2008,
-        "count": 5
+        "count": 9
       },
       {
         "year": 2009,
-        "count": 3
+        "count": 6
       },
       {
         "year": 2010,
-        "count": 8
+        "count": 11
       },
       {
         "year": 2011,
-        "count": 12
-      },
-      {
-        "year": 2012,
-        "count": 13
-      },
-      {
-        "year": 2013,
         "count": 15
       },
       {
+        "year": 2012,
+        "count": 20
+      },
+      {
+        "year": 2013,
+        "count": 33
+      },
+      {
         "year": 2014,
-        "count": 17
+        "count": 46
       },
       {
         "year": 2015,
-        "count": 55
+        "count": 118
       },
       {
         "year": 2016,
-        "count": 95
+        "count": 190
       },
       {
         "year": 2017,
-        "count": 70
+        "count": 168
       },
       {
         "year": 2018,
-        "count": 81
+        "count": 144
       },
       {
         "year": 2019,
-        "count": 80
+        "count": 144
       },
       {
         "year": 2020,
-        "count": 112
+        "count": 206
       },
       {
         "year": 2021,
-        "count": 61
+        "count": 88
       },
       {
         "year": 2022,
-        "count": 44
+        "count": 32
       },
       {
         "year": 2023,
-        "count": 62
+        "count": 33
       },
       {
         "year": 2024,
-        "count": 195
+        "count": 114
       },
       {
         "year": 2025,
-        "count": 536
+        "count": 393
       }
     ]
   },
@@ -3299,7 +3434,7 @@
     "广州市": [
       {
         "year": 2000,
-        "labeled": 4,
+        "labeled": 5,
         "total": 12
       },
       {
@@ -3309,12 +3444,12 @@
       },
       {
         "year": 2002,
-        "labeled": 3,
+        "labeled": 5,
         "total": 15
       },
       {
         "year": 2003,
-        "labeled": 2,
+        "labeled": 4,
         "total": 19
       },
       {
@@ -3324,92 +3459,92 @@
       },
       {
         "year": 2005,
-        "labeled": 4,
+        "labeled": 5,
         "total": 16
       },
       {
         "year": 2006,
-        "labeled": 6,
+        "labeled": 5,
         "total": 14
       },
       {
         "year": 2007,
-        "labeled": 4,
+        "labeled": 6,
         "total": 18
       },
       {
         "year": 2008,
-        "labeled": 10,
+        "labeled": 12,
         "total": 37
       },
       {
         "year": 2009,
-        "labeled": 2,
+        "labeled": 5,
         "total": 37
       },
       {
         "year": 2010,
-        "labeled": 12,
+        "labeled": 15,
         "total": 40
       },
       {
         "year": 2011,
-        "labeled": 10,
+        "labeled": 13,
         "total": 63
       },
       {
         "year": 2012,
-        "labeled": 8,
+        "labeled": 14,
         "total": 77
       },
       {
         "year": 2013,
-        "labeled": 9,
+        "labeled": 13,
         "total": 70
       },
       {
         "year": 2014,
-        "labeled": 16,
+        "labeled": 22,
         "total": 116
       },
       {
         "year": 2015,
-        "labeled": 27,
+        "labeled": 41,
         "total": 162
       },
       {
         "year": 2016,
-        "labeled": 30,
+        "labeled": 36,
         "total": 373
       },
       {
         "year": 2017,
-        "labeled": 51,
+        "labeled": 80,
         "total": 1162
       },
       {
         "year": 2018,
-        "labeled": 77,
+        "labeled": 112,
         "total": 1290
       },
       {
         "year": 2019,
-        "labeled": 86,
+        "labeled": 233,
         "total": 1306
       },
       {
         "year": 2020,
-        "labeled": 55,
+        "labeled": 134,
         "total": 704
       },
       {
         "year": 2021,
-        "labeled": 35,
+        "labeled": 34,
         "total": 203
       },
       {
         "year": 2022,
-        "labeled": 50,
+        "labeled": 49,
         "total": 208
       },
       {
@@ -3419,12 +3554,12 @@
       },
       {
         "year": 2024,
-        "labeled": 99,
+        "labeled": 95,
         "total": 314
       },
       {
         "year": 2025,
-        "labeled": 171,
+        "labeled": 157,
         "total": 414
       }
     ],
@@ -3436,127 +3571,127 @@
       },
       {
         "year": 2001,
-        "labeled": 2,
+        "labeled": 3,
         "total": 6
       },
       {
         "year": 2002,
-        "labeled": 2,
+        "labeled": 3,
         "total": 7
       },
       {
         "year": 2003,
-        "labeled": 5,
+        "labeled": 8,
         "total": 17
       },
       {
         "year": 2004,
-        "labeled": 4,
+        "labeled": 9,
         "total": 19
       },
       {
         "year": 2005,
-        "labeled": 10,
+        "labeled": 13,
         "total": 27
       },
       {
         "year": 2006,
-        "labeled": 3,
+        "labeled": 12,
         "total": 24
       },
       {
         "year": 2007,
-        "labeled": 10,
+        "labeled": 17,
         "total": 28
       },
       {
         "year": 2008,
-        "labeled": 7,
+        "labeled": 17,
         "total": 35
       },
       {
         "year": 2009,
-        "labeled": 6,
+        "labeled": 22,
         "total": 49
       },
       {
         "year": 2010,
-        "labeled": 8,
+        "labeled": 26,
         "total": 50
       },
       {
         "year": 2011,
-        "labeled": 17,
+        "labeled": 31,
         "total": 59
       },
       {
         "year": 2012,
-        "labeled": 23,
+        "labeled": 49,
         "total": 90
       },
       {
         "year": 2013,
-        "labeled": 26,
+        "labeled": 84,
         "total": 171
       },
       {
         "year": 2014,
-        "labeled": 46,
+        "labeled": 130,
         "total": 238
       },
       {
         "year": 2015,
-        "labeled": 75,
+        "labeled": 244,
         "total": 464
       },
       {
         "year": 2016,
-        "labeled": 106,
+        "labeled": 406,
         "total": 833
       },
       {
         "year": 2017,
-        "labeled": 84,
+        "labeled": 314,
         "total": 656
       },
       {
         "year": 2018,
-        "labeled": 100,
+        "labeled": 266,
         "total": 574
       },
       {
         "year": 2019,
-        "labeled": 88,
+        "labeled": 285,
         "total": 613
       },
       {
         "year": 2020,
-        "labeled": 99,
+        "labeled": 304,
         "total": 668
       },
       {
         "year": 2021,
-        "labeled": 87,
+        "labeled": 167,
         "total": 414
       },
       {
         "year": 2022,
-        "labeled": 52,
+        "labeled": 47,
         "total": 157
       },
       {
         "year": 2023,
-        "labeled": 78,
+        "labeled": 74,
         "total": 220
       },
       {
         "year": 2024,
-        "labeled": 170,
+        "labeled": 156,
         "total": 301
       },
       {
         "year": 2025,
-        "labeled": 416,
+        "labeled": 388,
         "total": 578
       }
     ],
@@ -3578,12 +3713,12 @@
       },
       {
         "year": 2003,
-        "labeled": 0,
+        "labeled": 1,
         "total": 3
       },
       {
         "year": 2004,
-        "labeled": 1,
+        "labeled": 2,
         "total": 3
       },
       {
@@ -3593,12 +3728,12 @@
       },
       {
         "year": 2006,
-        "labeled": 1,
+        "labeled": 2,
         "total": 2
       },
       {
         "year": 2007,
-        "labeled": 2,
+        "labeled": 3,
         "total": 4
       },
       {
@@ -3623,62 +3758,62 @@
       },
       {
         "year": 2012,
-        "labeled": 1,
+        "labeled": 2,
         "total": 5
       },
       {
         "year": 2013,
-        "labeled": 8,
+        "labeled": 11,
         "total": 17
       },
       {
         "year": 2014,
-        "labeled": 3,
+        "labeled": 7,
         "total": 15
       },
       {
         "year": 2015,
-        "labeled": 5,
+        "labeled": 13,
         "total": 20
       },
       {
         "year": 2016,
-        "labeled": 15,
+        "labeled": 25,
         "total": 37
       },
       {
         "year": 2017,
-        "labeled": 8,
+        "labeled": 14,
         "total": 29
       },
       {
         "year": 2018,
-        "labeled": 8,
+        "labeled": 16,
         "total": 33
       },
       {
         "year": 2019,
-        "labeled": 6,
+        "labeled": 16,
         "total": 29
       },
       {
         "year": 2020,
-        "labeled": 4,
+        "labeled": 14,
         "total": 28
       },
       {
         "year": 2021,
-        "labeled": 11,
+        "labeled": 14,
         "total": 25
       },
       {
         "year": 2022,
-        "labeled": 15,
+        "labeled": 16,
         "total": 33
       },
       {
         "year": 2023,
-        "labeled": 22,
+        "labeled": 21,
         "total": 44
       },
       {
@@ -3688,7 +3823,7 @@
       },
       {
         "year": 2025,
-        "labeled": 34,
+        "labeled": 32,
         "total": 51
       }
     ],
@@ -3715,7 +3850,7 @@
       },
       {
         "year": 2004,
-        "labeled": 0,
+        "labeled": 1,
         "total": 1
       },
       {
@@ -3725,7 +3860,7 @@
       },
       {
         "year": 2006,
-        "labeled": 1,
+        "labeled": 2,
         "total": 4
       },
       {
@@ -3765,42 +3900,42 @@
       },
       {
         "year": 2014,
-        "labeled": 4,
+        "labeled": 8,
         "total": 8
       },
       {
         "year": 2015,
-        "labeled": 3,
+        "labeled": 5,
         "total": 9
       },
       {
         "year": 2016,
-        "labeled": 6,
+        "labeled": 10,
         "total": 18
       },
       {
         "year": 2017,
-        "labeled": 5,
+        "labeled": 14,
         "total": 34
       },
       {
         "year": 2018,
-        "labeled": 10,
+        "labeled": 21,
         "total": 47
       },
       {
         "year": 2019,
-        "labeled": 5,
+        "labeled": 11,
         "total": 33
       },
       {
         "year": 2020,
-        "labeled": 8,
+        "labeled": 20,
         "total": 38
       },
       {
         "year": 2021,
-        "labeled": 3,
+        "labeled": 4,
         "total": 17
       },
       {
@@ -3815,12 +3950,12 @@
       },
       {
         "year": 2024,
-        "labeled": 9,
+        "labeled": 7,
         "total": 21
       },
       {
         "year": 2025,
-        "labeled": 34,
+        "labeled": 33,
         "total": 57
       }
     ],
@@ -3862,82 +3997,82 @@
       },
       {
         "year": 2007,
-        "labeled": 2,
+        "labeled": 3,
         "total": 4
       },
       {
         "year": 2008,
-        "labeled": 1,
+        "labeled": 2,
         "total": 2
       },
       {
         "year": 2009,
-        "labeled": 3,
+        "labeled": 5,
         "total": 8
       },
       {
         "year": 2010,
-        "labeled": 5,
+        "labeled": 8,
         "total": 12
       },
       {
         "year": 2011,
-        "labeled": 4,
+        "labeled": 6,
         "total": 7
       },
       {
         "year": 2012,
-        "labeled": 1,
+        "labeled": 2,
         "total": 9
       },
       {
         "year": 2013,
-        "labeled": 2,
+        "labeled": 6,
         "total": 15
       },
       {
         "year": 2014,
-        "labeled": 7,
+        "labeled": 12,
         "total": 17
       },
       {
         "year": 2015,
-        "labeled": 6,
+        "labeled": 17,
         "total": 34
       },
       {
         "year": 2016,
-        "labeled": 16,
+        "labeled": 45,
         "total": 74
       },
       {
         "year": 2017,
-        "labeled": 11,
+        "labeled": 34,
         "total": 87
       },
       {
         "year": 2018,
-        "labeled": 9,
+        "labeled": 38,
         "total": 107
       },
       {
         "year": 2019,
-        "labeled": 7,
+        "labeled": 28,
         "total": 107
       },
       {
         "year": 2020,
-        "labeled": 11,
+        "labeled": 48,
         "total": 140
       },
       {
         "year": 2021,
-        "labeled": 8,
+        "labeled": 21,
         "total": 72
       },
       {
         "year": 2022,
-        "labeled": 13,
+        "labeled": 12,
         "total": 17
       },
       {
@@ -3947,12 +4082,12 @@
       },
       {
         "year": 2024,
-        "labeled": 35,
+        "labeled": 32,
         "total": 46
       },
       {
         "year": 2025,
-        "labeled": 82,
+        "labeled": 76,
         "total": 110
       }
     ],
@@ -3994,7 +4129,7 @@
       },
       {
         "year": 2007,
-        "labeled": 1,
+        "labeled": 2,
         "total": 2
       },
       {
@@ -4029,7 +4164,7 @@
       },
       {
         "year": 2014,
-        "labeled": 2,
+        "labeled": 1,
         "total": 5
       },
       {
@@ -4039,27 +4174,27 @@
       },
       {
         "year": 2016,
-        "labeled": 5,
+        "labeled": 7,
         "total": 12
       },
       {
         "year": 2017,
-        "labeled": 1,
+        "labeled": 5,
         "total": 11
       },
       {
         "year": 2018,
-        "labeled": 3,
+        "labeled": 11,
         "total": 17
       },
       {
         "year": 2019,
-        "labeled": 0,
+        "labeled": 1,
         "total": 10
       },
       {
         "year": 2020,
-        "labeled": 4,
+        "labeled": 8,
         "total": 20
       },
       {
@@ -4079,12 +4214,12 @@
       },
       {
         "year": 2024,
-        "labeled": 13,
+        "labeled": 12,
         "total": 22
       },
       {
         "year": 2025,
-        "labeled": 32,
+        "labeled": 31,
         "total": 45
       }
     ],
@@ -4116,7 +4251,7 @@
       },
       {
         "year": 2005,
-        "labeled": 0,
+        "labeled": 1,
         "total": 1
       },
       {
@@ -4131,7 +4266,7 @@
       },
       {
         "year": 2008,
-        "labeled": 3,
+        "labeled": 2,
         "total": 3
       },
       {
@@ -4146,7 +4281,7 @@
       },
       {
         "year": 2011,
-        "labeled": 0,
+        "labeled": 1,
         "total": 2
       },
       {
@@ -4156,57 +4291,57 @@
       },
       {
         "year": 2013,
-        "labeled": 0,
+        "labeled": 2,
         "total": 2
       },
       {
         "year": 2014,
-        "labeled": 1,
+        "labeled": 2,
         "total": 4
       },
       {
         "year": 2015,
-        "labeled": 2,
+        "labeled": 8,
         "total": 13
       },
       {
         "year": 2016,
-        "labeled": 1,
+        "labeled": 7,
         "total": 14
       },
       {
         "year": 2017,
-        "labeled": 1,
+        "labeled": 11,
         "total": 17
       },
       {
         "year": 2018,
-        "labeled": 3,
+        "labeled": 16,
         "total": 36
       },
       {
         "year": 2019,
-        "labeled": 3,
+        "labeled": 11,
         "total": 32
       },
       {
         "year": 2020,
-        "labeled": 12,
+        "labeled": 29,
         "total": 48
       },
       {
         "year": 2021,
-        "labeled": 10,
+        "labeled": 13,
         "total": 26
       },
       {
         "year": 2022,
-        "labeled": 3,
+        "labeled": 5,
         "total": 16
       },
       {
         "year": 2023,
-        "labeled": 2,
+        "labeled": 3,
         "total": 12
       },
       {
@@ -4216,7 +4351,7 @@
       },
       {
         "year": 2025,
-        "labeled": 52,
+        "labeled": 44,
         "total": 78
       }
     ],
@@ -4283,7 +4418,7 @@
       },
       {
         "year": 2012,
-        "labeled": 0,
+        "labeled": 1,
         "total": 2
       },
       {
@@ -4293,27 +4428,27 @@
       },
       {
         "year": 2014,
-        "labeled": 0,
+        "labeled": 2,
         "total": 2
       },
       {
         "year": 2015,
-        "labeled": 1,
+        "labeled": 2,
         "total": 2
       },
       {
         "year": 2016,
-        "labeled": 2,
+        "labeled": 4,
         "total": 8
       },
       {
         "year": 2017,
-        "labeled": 1,
+        "labeled": 9,
         "total": 10
       },
       {
         "year": 2018,
-        "labeled": 0,
+        "labeled": 2,
         "total": 3
       },
       {
@@ -4323,12 +4458,12 @@
       },
       {
         "year": 2020,
-        "labeled": 3,
+        "labeled": 11,
         "total": 15
       },
       {
         "year": 2021,
-        "labeled": 5,
+        "labeled": 7,
         "total": 11
       },
       {
@@ -4435,32 +4570,32 @@
       },
       {
         "year": 2016,
-        "labeled": 5,
+        "labeled": 4,
         "total": 8
       },
       {
         "year": 2017,
-        "labeled": 4,
+        "labeled": 9,
         "total": 11
       },
       {
         "year": 2018,
-        "labeled": 2,
+        "labeled": 4,
         "total": 9
       },
       {
         "year": 2019,
-        "labeled": 6,
+        "labeled": 10,
         "total": 16
       },
       {
         "year": 2020,
-        "labeled": 10,
+        "labeled": 18,
         "total": 22
       },
       {
         "year": 2021,
-        "labeled": 0,
+        "labeled": 2,
         "total": 5
       },
       {
@@ -4485,31 +4620,225 @@
       }
     ]
   },
+  "calibers": {
+    "strict": {
+      "label": "严格口径",
+      "definition": "只采信经营范围中写明具体产品或业务活动的证据，排除登记模板表述与目录式罗列。",
+      "labeled": 5427,
+      "labeledCorpus": 5463,
+      "coverage": 0.3447465379240249,
+      "core": 4172,
+      "nonCore": 2734,
+      "both": 1479,
+      "chainMain": {
+        "上游": 1292,
+        "中游": 2995,
+        "下游": 1140
+      },
+      "chainPresence": {
+        "上游": 2284,
+        "中游": 3197,
+        "下游": 1801
+      },
+      "major": {
+        "01": 3462,
+        "02": 1432,
+        "04": 2378,
+        "03": 247
+      },
+      "averageLabelsPerLabeled": 1.62,
+      "linkedMinors": 41,
+      "confidence": {
+        "高": 3144,
+        "中": 2283,
+        "低": 0,
+        "待判定": 10315
+      },
+      "sales": 8188,
+      "lateral": 976
+    },
+    "loose": {
+      "label": "宽松口径",
+      "definition": "在严格口径之上，同时采信登记模板表述（如「无人机软硬件的技术开发、应用」）与目录式罗列中的低空条目。",
+      "labeled": 9749,
+      "labeledCorpus": 9790,
+      "coverage": 0.6192986913988058,
+      "core": 4469,
+      "nonCore": 6788,
+      "both": 1508,
+      "chainMain": {
+        "上游": 5182,
+        "中游": 3320,
+        "下游": 1247
+      },
+      "chainPresence": {
+        "上游": 6576,
+        "中游": 3865,
+        "下游": 1964
+      },
+      "major": {
+        "01": 3735,
+        "02": 1525,
+        "04": 6184,
+        "03": 454
+      },
+      "averageLabelsPerLabeled": 1.35,
+      "linkedMinors": 51,
+      "confidence": {
+        "高": 3144,
+        "中": 2283,
+        "低": 4322,
+        "待判定": 5993
+      },
+      "sales": 8188,
+      "lateral": 976
+    }
+  },
+  "cityCaliber": {
+    "广州市": {
+      "sample": 7001,
+      "strictLabeled": 1147,
+      "looseLabeled": 4474,
+      "strictCore": 1079
+    },
+    "深圳市": {
+      "sample": 6303,
+      "strictLabeled": 3077,
+      "looseLabeled": 3838,
+      "strictCore": 2128
+    },
+    "珠海市": {
+      "sample": 447,
+      "strictLabeled": 251,
+      "looseLabeled": 271,
+      "strictCore": 218
+    },
+    "佛山市": {
+      "sample": 344,
+      "strictLabeled": 156,
+      "looseLabeled": 193,
+      "strictCore": 118
+    },
+    "东莞市": {
+      "sample": 919,
+      "strictLabeled": 412,
+      "looseLabeled": 519,
+      "strictCore": 327
+    },
+    "中山市": {
+      "sample": 185,
+      "strictLabeled": 89,
+      "looseLabeled": 102,
+      "strictCore": 77
+    },
+    "惠州市": {
+      "sample": 351,
+      "strictLabeled": 172,
+      "looseLabeled": 209,
+      "strictCore": 129
+    },
+    "江门市": {
+      "sample": 92,
+      "strictLabeled": 63,
+      "looseLabeled": 70,
+      "strictCore": 43
+    },
+    "肇庆市": {
+      "sample": 100,
+      "strictLabeled": 60,
+      "looseLabeled": 73,
+      "strictCore": 53
+    }
+  },
+  "citySegments": {
+    "广州市": {
+      "制造": 963,
+      "配套服务": 44,
+      "运营服务": 84,
+      "维修保障": 56
+    },
+    "深圳市": {
+      "制造": 1474,
+      "运营服务": 552,
+      "配套服务": 915,
+      "维修保障": 69,
+      "基础设施与信息服务": 67
+    },
+    "珠海市": {
+      "制造": 183,
+      "运营服务": 30,
+      "配套服务": 29,
+      "维修保障": 7,
+      "基础设施与信息服务": 2
+    },
+    "佛山市": {
+      "维修保障": 7,
+      "运营服务": 25,
+      "制造": 78,
+      "配套服务": 46
+    },
+    "东莞市": {
+      "制造": 241,
+      "配套服务": 82,
+      "维修保障": 15,
+      "运营服务": 66,
+      "基础设施与信息服务": 8
+    },
+    "中山市": {
+      "制造": 59,
+      "配套服务": 14,
+      "运营服务": 13,
+      "维修保障": 3
+    },
+    "惠州市": {
+      "制造": 80,
+      "运营服务": 32,
+      "配套服务": 50,
+      "维修保障": 10
+    },
+    "江门市": {
+      "制造": 28,
+      "配套服务": 15,
+      "运营服务": 10,
+      "维修保障": 10
+    },
+    "肇庆市": {
+      "制造": 19,
+      "配套服务": 6,
+      "运营服务": 33,
+      "基础设施与信息服务": 1,
+      "维修保障": 1
+    }
+  },
   "classification": {
     "available": true,
-    "source": "03_珠三角九市企业国标分类总表.xlsx",
-    "sourceFolder": "企业分类映射成果",
+    "source": "01_企业产业链分类表.xlsx / 02_企业国家四大类分类表.xlsx / 03_企业核心产业属性表.xlsx",
+    "sourceFolder": "二次分类成果",
     "standard": "01_国家65小类标准分类映射表.xlsx",
     "standardReference": "国家发展改革委《低空经济及其核心产业统计分类（试行）》（发改低空〔2025〕1676号）",
     "ruleBasis": "仅使用原始经营范围中可识别的具体产品或业务活动作为证据；企业名称、第三方关键词字段与工商行业分类不作为分类依据。",
-    "confidenceMeaning": "置信度反映经营范围文本到国家小类的匹配强度，不代表经营规模、产品低空用途或运营状态已经核实。",
+    "confidenceMeaning": "证据等级反映经营范围文本到国家小类的匹配强度，不代表经营规模、产品低空用途或运营状态已经核实。",
     "labelCoverage": {
-      "labeledEnterprises": 3142,
-      "pendingEnterprises": 12600,
-      "coverage": 0.19959344428916276,
-      "links": 5489,
-      "linkedMinors": 29,
+      "labeledEnterprises": 5427,
+      "pendingEnterprises": 10315,
+      "coverage": 0.3447465379240249,
+      "links": 8766,
+      "linkedMinors": 41,
       "catalogMinors": 65,
-      "averageLabelsPerLabeled": 1.75,
+      "averageLabelsPerLabeled": 1.62,
       "confidence": {
-        "高": 192,
-        "中": 1906,
-        "低": 1044,
-        "待判定": 12600
-      }
+        "高": 3144,
+        "中": 2283,
+        "低": 0,
+        "待判定": 10315
+      },
+      "looseLabeledEnterprises": 9749,
+      "looseCoverage": 0.6192986913988058
     },
-    "countingNote": "同一企业可命中多个小类、多个大类、核心与非核心、多个产业链环节，各类别企业数会重叠；未命中任何小类的企业计入待判定，不默认归入非核心产业。"
+    "countingNote": "同一企业可命中多个小类、多个大类、核心与非核心、多个产业链环节，各类别企业数会重叠；未命中任何小类的企业计入待判定，不默认归入非核心产业。",
+    "coreLooseDrift": 24
   },
+  "note": "国民经济行业分类来自原数据库一级/二级/三级行业字段；它与国家低空经济四大类、23中类、65小类分类是两套体系。",
   "nationalEconomy": {
     "industry1": [
       {
@@ -6227,6 +6556,5 @@
         "share": 6.352432981832041e-05
       }
     ]
-  },
-  "note": "国民经济行业分类来自原数据库一级/二级/三级行业字段；它与国家低空经济四大类、23中类、65小类分类是两套体系。"
+  }
 }

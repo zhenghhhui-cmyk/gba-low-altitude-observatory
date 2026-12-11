@@ -53,26 +53,29 @@
   },
   "associationData": {
     "available": true,
-    "source": "03_珠三角九市企业国标分类总表.xlsx",
-    "rowCount": 5513,
-    "matchedCompanies": 3164,
-    "labeledEnterprises": 3164,
-    "pendingEnterprises": 12643,
-    "links": 5513,
-    "linkedMinors": 29,
-    "unlinkedMinors": 36,
-    "averageLabelsPerLabeled": 1.74,
+    "source": "01_企业产业链分类表.xlsx / 02_企业国家四大类分类表.xlsx / 03_企业核心产业属性表.xlsx",
+    "rowCount": 8820,
+    "matchedCompanies": 5427,
+    "labeledEnterprises": 5427,
+    "pendingEnterprises": 10315,
+    "links": 8766,
+    "linkedMinors": 41,
+    "unlinkedMinors": 24,
+    "averageLabelsPerLabeled": 1.62,
     "confidenceCounts": {
-      "高": 194,
-      "中": 1919,
-      "低": 1051,
-      "待判定": 12643
+      "高": 3144,
+      "中": 2283,
+      "低": 0,
+      "待判定": 10315
     },
     "coreAttributeCounts": {
-      "核心产业": 2962,
-      "非核心产业": 202,
-      "待判定": 12643
+      "核心产业": 4172,
+      "非核心产业": 2734,
+      "待判定": 10315
     },
+    "looseLabeledEnterprises": 9749,
+    "looseCoverage": 0.6192986913988058,
+    "coreLooseDrift": 24,
     "orphanAssociationRows": 0,
     "reconciles": {
       "minorCodesInsideCatalog": true,
@@ -91,8 +94,9 @@
     "6 rows share a company name; distinct unique codes are retained as separate legal-entity records.",
     "398 in-scope registration-capital values have no supported unit or could not be parsed; they remain unclassified.",
     "Headcount, operating revenue, total assets, and an official size result are absent; official large/medium/small/micro classification is undetermined for all in-scope records.",
-    "12,600 in-scope enterprises carry no minor-category label and remain pending; category counts describe 3,142 labeled enterprises only.",
-    "36 of 65 minor categories have no matched enterprise in the current sample; their counts are zero, not unknown."
+    "严格口径下 10,315 家研究期企业没有具体业务证据，计数只描述 5,427 家有标签企业；宽松口径另有 4,322 家仅靠登记模板或目录式表述获得标签。",
+    "严格口径下 24 个 of 65 小类在本轮样本中没有命中企业；计数为 0 而非未知。",
+    "来源表 03 有 24 家企业的宽松口径核心属性与其命中小类不一致；本站按小类代码复算核心属性，差异已记录在 industry_cube.json 与校验报告中。"
   ],
   "publishAllowed": true
 }

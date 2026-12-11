@@ -341,3 +341,127 @@ h1, h2, h3, p { margin-top: 0; }
 
 /* Innovation module: screening rule table balance */
 .screeningRules .dataTable { min-width: 760px; table-layout: fixed; }.screeningRules .dataTable th:nth-child(1), .screeningRules .dataTable td:nth-child(1) { width: 16%; }.screeningRules .dataTable th:nth-child(2), .screeningRules .dataTable td:nth-child(2) { width: 44%; }.screeningRules .dataTable th:nth-child(3), .screeningRules .dataTable td:nth-child(3) { width: 40%; }.screeningRules .dataTable td { vertical-align: top; line-height: 1.6; }
+
+/* ---------- Industry page: caliber × city × year slice ---------- */
+.sliceBar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; background: #fff; border: 1px solid #e2e9ef; border-radius: 9px; padding: 12px 14px; margin: 15px 0 4px; box-shadow: 0 1px 2px rgba(23, 42, 61, .04); }
+.sliceBar > * { flex: 0 0 auto; }
+.sliceField { flex: 0 0 138px; }
+.sliceReadout { flex: 1 1 240px; justify-content: flex-end; }
+.sliceDefinition { flex: 1 1 100%; }
+.sliceReset { margin-left: auto; }
+.industryKpis { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+.sliceHeading { display: flex; align-items: center; gap: 8px; min-width: 132px; }
+.sliceHeading .sliceIcon { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #eef5fb; color: #2f6fb0; font-size: 11px; }
+.sliceHeading div { display: grid; gap: 1px; }
+.sliceHeading strong { font-size: 10px; color: #34506a; }
+.sliceHeading small { font-size: 7px; color: #94a3b0; }
+.sliceCaliber { display: flex; gap: 3px; background: #f1f5f8; border-radius: 6px; padding: 3px; }
+.sliceCaliberButton { border: 0; background: transparent; border-radius: 4px; padding: 5px 10px; font-size: 9px; color: #64798c; display: grid; gap: 0; line-height: 1.35; }
+.sliceCaliberButton small { font-size: 7px; color: #94a3b0; }
+.sliceCaliberButton.active { background: #fff; color: #1d4f74; box-shadow: 0 1px 3px rgba(23, 42, 61, .12); }
+.sliceCaliberButton.active small { color: #2f6fb0; }
+.sliceField { display: grid; gap: 4px; }
+.sliceField > span { font-size: 8px; color: #8494a0; }
+.sliceField select { border: 1px solid #dfe6ec; border-radius: 5px; padding: 6px 8px; font-size: 9px; background: #fff; color: #34506a; }
+.sliceYears { display: flex; align-items: center; gap: 6px; }
+.sliceYears input { width: 100%; min-width: 0; border: 1px solid #dfe6ec; border-radius: 5px; padding: 6px 8px; font-size: 9px; background: #fff; color: #34506a; }
+.sliceYears i { color: #a8b4be; font-style: normal; font-size: 9px; }
+.slicePresets { display: flex; flex-wrap: wrap; gap: 4px; }
+.slicePreset { border: 1px solid #e0e7ed; background: #fbfcfd; border-radius: 4px; padding: 4px 8px; font-size: 8px; color: #6b7f90; }
+.slicePreset.active { background: #eef5fb; border-color: #b9d4ea; color: #1d4f74; }
+.sliceReadout { display: flex; flex-wrap: wrap; gap: 12px; font-size: 8px; color: #7c8d9b; }
+.sliceReadout b { color: #1d4f74; font-size: 11px; font-weight: 600; font-family: 'DM Mono', monospace; margin-left: 3px; }
+.sliceReset { border: 1px solid #e0e7ed; background: #fff; border-radius: 5px; padding: 6px 11px; font-size: 8px; color: #6b7f90; }
+.sliceReset:hover { color: #0f8c76; border-color: #b6dfd6; }
+.sliceDefinition { margin: 0; padding-top: 8px; border-top: 1px dashed #eef2f5; font-size: 8px; line-height: 1.7; color: #93a0aa; }
+
+.cityStructureCharts { margin-top: 12px; }
+.cityStructureCharts .chartCanvas { height: 300px; }
+.cityStructureTable { margin-top: 12px; overflow-x: auto; }
+.cityStructureTable .dataTable { min-width: 900px; }
+.cityStructureTable .dataTable tbody tr { cursor: pointer; }
+.cityStructureTable .dataTable tbody tr:hover { background: #f6fafd; }
+.activeCityRow { background: #eef7f5 !important; }
+.activeCityRow td { color: #125f57; }
+.sliceTag { display: inline-block; margin-left: 6px; padding: 1px 5px; border-radius: 3px; background: #0b9f92; color: #fff; font-size: 7px; vertical-align: 1px; }
+
+.profileHeading { margin: 22px 0 10px; padding-left: 10px; border-left: 3px solid #0b9f92; }
+.profileHeading h3 { margin: 0 0 3px; font-size: 13px; color: #2b4459; }
+.profileHeading p { margin: 0; font-size: 8px; color: #8b99a4; }
+.cityProfileGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cityProfileGrid .chartCanvas { height: 220px; }
+
+.smallMultiplesGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
+.smallMultiplePanel { background: #fff; border: 1px solid #e3e9ee; border-radius: 8px; padding: 9px 10px 6px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.smallMultiplePanel:hover { border-color: #b9d4ea; }
+.smallMultiplePanel.active { border-color: #0b9f92; box-shadow: 0 0 0 1px rgba(11, 159, 146, .35) inset; }
+.smallMultiplePanel header { display: flex; align-items: baseline; gap: 6px; }
+.smallMultiplePanel header strong { font-size: 10px; color: #2b4459; }
+.smallMultiplePanel header span { font-size: 7px; color: #94a3b0; flex: 1; }
+.smallMultiplePanel header b { font-size: 10px; color: #31506a; font-family: 'DM Mono', monospace; font-weight: 600; }
+.smallMultipleTrack { height: 3px; border-radius: 2px; background: #eef2f5; overflow: hidden; margin: 5px 0 3px; }
+.smallMultipleTrack i { display: block; height: 100%; background: #3b4a5a; }
+.smallMultipleChart { height: 112px !important; }
+.smallMultipleEmpty { height: 112px; display: flex; align-items: center; justify-content: center; color: #a8b4be; font-size: 8px; }
+.smallMultipleNote { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.coreDarkSwatch, .coreLightSwatch { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: #3b4a5a; margin-right: 3px; vertical-align: -1px; }
+.coreLightSwatch { background: #b9c6d2; margin-left: 6px; }
+
+.radarLayout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 12px; align-items: stretch; }
+.radarMain { height: 340px !important; }
+.radarSide { display: grid; gap: 10px; align-content: start; background: #fff; border: 1px solid #e3e9ee; border-radius: 8px; padding: 14px; }
+.radarDimensionList { display: grid; gap: 9px; }
+.radarDimensionList > div { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding-bottom: 8px; border-bottom: 1px dashed #edf1f4; }
+.radarDimensionList > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.radarDimensionList span { display: grid; gap: 2px; }
+.radarDimensionList b { font-size: 9px; color: #34506a; }
+.radarDimensionList small { font-size: 7px; color: #94a3b0; line-height: 1.6; }
+.radarDimensionList em { font-size: 8px; color: #2f6fb0; font-style: normal; font-family: 'DM Mono', monospace; }
+.radarFormula { margin: 0; padding-top: 9px; border-top: 1px solid #edf1f4; font-size: 8px; line-height: 1.7; color: #93a0aa; }
+.radarGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
+.radarCard { background: #fff; border: 1px solid #e3e9ee; border-radius: 8px; padding: 8px 10px 7px; cursor: pointer; }
+.radarCard:hover { border-color: #b9d4ea; }
+.radarCard.active { border-color: #0b9f92; box-shadow: 0 0 0 1px rgba(11, 159, 146, .3) inset; }
+.radarCard header { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.radarCard header strong { font-size: 10px; color: #2b4459; }
+.radarCard header span { font-size: 7px; color: #8b99a4; }
+.radarMini { height: 150px !important; }
+.radarCard footer { display: flex; align-items: center; justify-content: space-between; }
+.radarCard footer span { font-size: 7px; color: #1d4f74; background: #eef5fb; border-radius: 3px; padding: 2px 5px; }
+.radarCard footer em { font-size: 7px; color: #94a3b0; font-style: normal; }
+.cityScoreTable { margin-top: 12px; overflow-x: auto; }
+.cityScoreTable .dataTable { min-width: 720px; }
+.cityScoreTable .dataTable tbody tr { cursor: pointer; }
+.cityScoreTable .dataTable tbody tr:hover { background: #f6fafd; }
+.rankBadge { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #eff3f6; color: #6b7f90; font-size: 8px; font-family: 'DM Mono', monospace; }
+.rankBadge.top { background: #0b9f92; color: #fff; }
+
+.evidenceRows { display: grid; gap: 11px; padding: 8px 0 4px; }
+.limitsGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.limitsGrid article { background: #fff; border: 1px solid #e3e9ee; border-radius: 8px; padding: 13px; }
+.limitsGrid h3 { margin: 0 0 7px; font-size: 10px; color: #2b4459; }
+.limitsGrid p { margin: 0; font-size: 8px; line-height: 1.85; color: #7c8d9b; }
+.chainDirectoryFootNote { color: #8b98a2; font-size: 8px; padding-bottom: 2px; }
+
+@media (max-width: 900px) {
+  .sliceBar { gap: 9px; }
+  .sliceReadout { flex: 1 1 100%; justify-content: flex-start; }
+  .industryKpis { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .cityProfileGrid { grid-template-columns: 1fr 1fr; }
+  .smallMultiplesGrid, .radarGrid, .limitsGrid { grid-template-columns: 1fr 1fr; }
+  .radarLayout { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .cityProfileGrid, .smallMultiplesGrid, .radarGrid, .limitsGrid { grid-template-columns: 1fr; }
+  .sliceField { flex: 1 1 100%; }
+  .sliceReadout { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .industryKpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .cityStructureCharts .chartCanvas, .radarMain { height: 280px !important; }
+}
+
+/* Render failure surface */
+.moduleError { max-width: 760px; margin: 48px auto; background: #fff; border: 1px solid #f0d3cd; border-radius: 10px; padding: 26px 28px; }
+.moduleError h2 { margin: 0 0 8px; font-size: 16px; color: #9d3b2b; }
+.moduleError p { margin: 0 0 12px; font-size: 11px; color: #7c8d9b; }
+.moduleError code { display: block; background: #fbf4f2; border: 1px solid #f0d3cd; border-radius: 6px; padding: 12px; font-size: 11px; color: #8a3a2c; white-space: pre-wrap; }
+.moduleError button { margin-top: 14px; border: 1px solid #e0e7ed; background: #fff; border-radius: 6px; padding: 7px 14px; font-size: 10px; color: #4b6478; }

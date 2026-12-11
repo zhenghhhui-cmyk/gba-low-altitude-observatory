@@ -10,10 +10,39 @@ The Python pipeline owns aggregation and validation. React reads the generated J
 | `overview.json` | One snapshot | Study-period totals, city totals, registration-year totals, current status, registration-capital tiers, official-size coverage, and taxonomy availability. |
 | `annual_statistics.json` | Year and available dimensions | 2000–2025 annual sample counts, cumulative sample records, growth rates, and pre-aggregated combinations of city, national-economy industry level 1, current status, and capital tier. |
 | `city_statistics.json` | City | Nine-city counts, shares, annual profiles, current status, national-economy industry profile, and capital tiers. |
-| `industry_statistics.json` | Taxonomy node or national-economy industry label | 4/23/65 directory with core and chain attributes. `classification.labelCoverage` records labeled vs pending enterprises, matched minors, link count and confidence mix; `major` / `middle` / `minor` carry enterprise counts (deduplicated per node), and `annualMajor` / `cityMajor` carry year and city splits. `annualLabeled` holds labeled enterprises and in-scope records per registration year, `annualCore` and `annualChain` split core/non-core/both and upstream/midstream/downstream by year, and `cityYearLabeled` holds a city × year matrix of labeled and in-scope counts. Every annual and city slice is full-sample and does not follow the top-bar filters. National-economy categories are aggregated separately from the source's industry fields. |
+| `industry_statistics.json` | Taxonomy node or national-economy industry label | 4/23/65 directory with core and chain attributes. `calibers.strict` / `calibers.loose` hold the two re-classification calibers (definition, in-scope vs corpus labeled counts, core/non-core/both group counts, main and presence chain counts, major presence counts, confidence mix, sales-trade and lateral-support counts). `cityCaliber` gives each city's sample, strict/loose labeled and strict core; `citySegments` gives each city's business-segment split; `overlap` repeats the core/non-core intersection. `major` / `middle` / `minor` carry enterprise counts (deduplicated per node), and `annualMajor` / `cityMajor` carry year and city splits. `annualLabeled` holds labeled enterprises and in-scope records per registration year, `annualCore` and `annualChain` split core/non-core/both and upstream/midstream/downstream by year, and `cityYearLabeled` holds a city × year matrix of labeled and in-scope counts. These annual and city slices are full-sample and do not follow the industry slice bar. National-economy categories are aggregated separately from the source's industry fields. |
+| `industry_cube.json` | City × registration year (234 cells) | Pre-aggregated slice cube for the Industry page. `layout` lists 222 measure keys, `cells` is a row-major `number[][]` (26 years per city, cities in `cities` order) so a slice is a plain sum; `taxonomy`, `segments`, `chains`, `evidenceLevels` and `calibers` describe the measures; `headline` reconciles the cube against the aggregate payload; `countingNote` states the multi-label rule. |
 | `chain_statistics.json` | Chain segment | Upstream/midstream/downstream mapping with enterprise counts, `shareOfLabeled` and a city split (`byCity`). Counts are deduplicated by enterprise within a segment, so the three segments can exceed the labeled total. |
 | `methodology.json` | One snapshot | Grain, time meanings, city assignment, classification source, limitations, and publication policy. |
 | `data_quality_report.json` | One build | Reconciliation checks, warning counts, source metadata, and release status; no raw enterprise values. |
+
+## Industry slice cube (`industry_cube.json`)
+
+Built by `scripts/build_industry_cube.py` from the three 二次分类 workbooks plus the 65-minor taxonomy; verified by `scripts/validate_industry_cube.py` (75 checks) and `tests/test_industry_cube.py`.
+
+Why a cube rather than front-end aggregation: each enterprise belongs to exactly one city and one registration year, so cells are additive. Summing the selected cells reproduces every figure the page shows, while per-cell de-duplication keeps the counting rules intact inside each category group. Aggregating in the browser instead would require shipping 15,742 enterprise rows.
+
+| Element | Contents |
+|---|---|
+| `years` / `cities` | `2000–2025` and the nine cities in display order. `cells[row]` belongs to `cities[row // 26]` at `years[row % 26]`. |
+| `layout` | 222 measure keys; `cells` rows follow this order. |
+| `calibers` | `strict` / `loose` with `label`, `definition`, `labeledInScope`, `labeledCorpus`, `averageLabelsPerLabeled`, `linkedMinors`, and an optional `note`. |
+| `taxonomy` | `majors` (4), `middles` (23), `minors` (65, with `isCore`, `chain`, `lateralSupport`), `chainMinorCounts`, `lateralMinorCount`. |
+| `segments` / `chains` / `evidenceLevels` | Business segments (`制造` / `运营服务` / `基础设施与信息服务` / `配套服务` / `维修保障`), chains (`上游` / `中游` / `下游`), evidence levels (`高` / `中`). |
+| `headline` | Corpus and in-scope totals, per-caliber core/non-core/both, main chain and main major splits, sales and lateral counts, `cityTotals`, and `coreLooseDrift` with its disclosure note. |
+| `countingNote` | One-paragraph statement of the multi-label rule and of the fact that cells are additive. |
+
+Measure keys:
+
+- `sample`, `sales`, `strict.lateral`;
+- `{strict|loose}.{labeled,core,nonCore,both,multiChain,multiMajor}`;
+- `{strict|loose}.minor.<code>` (65), `.middle.<code>` (23), `.majorPresence.<code>` (4);
+- `strict.mainMajor.<code>` (4, exclusive split summing to `strict.labeled`);
+- `{strict|loose}.chainMain.<chain>` (exclusive, sums to `labeled`) and `.chainPresence.<chain>`;
+- `strict.segment.<name>` (5, exclusive, sums to `strict.labeled`);
+- `strict.confidence.高` / `.中`.
+
+Invariants enforced per cell: `core + nonCore − both = labeled`; main-major, main-chain and segment sums each equal `labeled`; a middle is between its largest minor and the sum of its minors; presence counts are ≥ main counts; `loose ≥ strict`; every count ≤ `sample`.
 
 ## Innovation output payload (`public/data/innovation/`)
 
@@ -64,3 +93,6 @@ The file is ignored by Git. It is not part of `dist/` unless a public-list relea
 - Low-altitude taxonomy and chain counts use enterprise-to-category associations; one enterprise may hold several labels, so node counts overlap. `major`, `core` and `nonCore` counts are deduplicated by enterprise inside each group; `minor` counts are enterprises per minor code. Shares of labeled enterprises therefore do not sum to 100%.
 - A minor code with no matched enterprise is `0`, which is a measured zero for the current sample, not a missing value. A missing association is unknown and is reported as `null` only when no classification workbook is supplied.
 - Confidence counts describe text-match strength from the registered business scope. They are not evidence of actual low-altitude operations and do not change any enterprise count.
+- The strict caliber accepts only business-activity evidence written into the scope (a concrete product or service). The loose caliber additionally accepts registration-template phrasing and catalogue-style enumeration. Both are published side by side; neither is a correction of the other.
+- A `labeledCorpus` figure covers all 15,807 source records, while `labeledInScope` covers the 15,742 records inside 2000–2025. Documentation totals refer to the corpus, the website to the in-scope cohort; the 65 pre-2000 records are reported as `excludedBefore2000`.
+

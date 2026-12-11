@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { Link, NavLink, Outlet, Route, Routes, useLocation } from 'react-router'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { GlobalFilterBar } from './components/GlobalFilterBar'
 import { useObservatoryData } from './services/data'
 
@@ -28,9 +29,10 @@ function AppLayout() {
   const location = useLocation()
   const { data, loading, error } = useObservatoryData()
   const isHome = location.pathname === '/'
-  // The innovation module runs on an independent patent sample, so the
-  // enterprise-level filters have nothing to act on there.
-  const showFilters = location.pathname !== '/innovation'
+  // The innovation module runs on an independent patent sample and the industry
+  // page carries its own caliber × city × year slice bar, so the enterprise-level
+  // global filter bar would only duplicate or contradict those controls.
+  const showFilters = location.pathname !== '/innovation' && location.pathname !== '/industry'
   return (
     <div className={`appFrame ${isHome ? 'appHome' : 'appAnalysis'}`}>
       <header className="topbar">
@@ -47,7 +49,7 @@ function AppLayout() {
       </header>
       {showFilters && <GlobalFilterBar />}
       {error && <div className="dataLoadError">数据文件加载失败：{error}</div>}
-      <main className="routeMain"><Outlet /></main>
+      <main className="routeMain"><ErrorBoundary><Outlet /></ErrorBoundary></main>
       <footer className="siteFooter">
         <div><strong>GBA Low-Altitude Economy Observatory</strong><span>粤港澳大湾区低空经济产业观测平台</span></div>
         <p>研究对象：珠三角九市 · 研究期：2000—2025 · 数据口径与限制见研究方法</p>

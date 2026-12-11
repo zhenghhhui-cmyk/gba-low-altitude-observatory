@@ -113,14 +113,14 @@
     "majorCount": 4,
     "middleCount": 23,
     "minorCount": 65,
-    "assignmentCoverage": 0.19959344428916276
+    "assignmentCoverage": 0.3447465379240249
   },
-  "coreCount": 2943,
-  "nonCoreCount": 900,
+  "coreCount": 4172,
+  "nonCoreCount": 2734,
   "chainCounts": {
-    "上游": 254,
-    "中游": 2331,
-    "下游": 1488
+    "上游": 2284,
+    "中游": 3197,
+    "下游": 1801
   },
   "dataMeaning": "Counts describe unique enterprises in the selected candidate database with registration years in 2000–2025; they are not an official census of all low-altitude-economy businesses."
 }

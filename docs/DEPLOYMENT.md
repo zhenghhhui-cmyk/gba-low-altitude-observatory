@@ -16,20 +16,26 @@ python scripts/build_data.py `
   --source "D:\path\to\nine-city-enterprise-database.xlsx" `
   --taxonomy-workbook "D:\path\to\01_国家65小类标准分类映射表.xlsx" `
   --chain-mapping "D:\path\to\02_产业链上中下游映射表.xlsx" `
-  --classification-workbook "D:\path\to\03_珠三角九市企业国标分类总表.xlsx"
+  --reclass-folder "D:\path\to\二次分类成果"
+python scripts/build_maps.py --source "D:\path\to\boundaries"
+python scripts/build_innovation_data.py --source "D:\path\to\patents.xlsx"
 python scripts/validate_data.py
+python scripts/validate_industry_cube.py
+python scripts/validate_innovation_data.py
 python -m unittest discover -s tests -v
 pnpm dev
 ```
+
+`build_data.py` writes both the aggregate payloads and the city × year cube (`public/data/industry_cube.json`); there is no separate step for the cube.
 
 The enterprise detail preview is served only by the local Vite development server. `pnpm build` does not run the private-data builder and does not include `.local-data/`.
 
 ## Refresh procedure
 
 1. Confirm the chosen workbook and its update date.
-2. Run `scripts/build_data.py` against the local source, the official 65-minor standard table, the chain mapping and the enterprise classification master table. The builder aborts if any minor code is outside the catalog, if enterprise-minor pairs repeat, if the declared link count does not reconcile, or if an enterprise's core attribute cannot be reproduced from its labels.
-3. Review `reports/data_quality_report.md` and `public/data/data_quality_report.json`.
-4. Run `scripts/validate_data.py` and the Python unit tests.
+2. Run `scripts/build_data.py` against the local source, the official 65-minor standard table, the chain mapping and the 二次分类成果 folder. The builder aborts if the three re-classification workbooks disagree on the enterprise set, if an identifier repeats or is blank, if a city or minor code falls outside the catalog, if a registration year cannot be parsed, or if a strict-caliber core label contradicts its hit minor codes.
+3. Review `reports/data_quality_report.md`, `public/data/data_quality_report.json` and `reports/INDUSTRY_CUBE_CHECK.md`.
+4. Run `scripts/validate_data.py`, `scripts/validate_industry_cube.py` and the Python unit tests.
 5. Run `pnpm build`, inspect `dist/` for the absence of enterprise detail, and review the public fields before committing.
 6. Commit the reviewed aggregates and source code. Netlify's Git-connected build uses `pnpm build` and publishes `dist/`.
 

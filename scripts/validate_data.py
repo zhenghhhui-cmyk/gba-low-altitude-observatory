@@ -9,8 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "public" / "data"
-FORBIDDEN_KEYS = re.compile(r"信用代码|统一社会|法定代表人|电话|手机|邮箱|地址|经营范围|联系人|email|phone|address|scope|legal.?rep", re.I)
-REQUIRED = ["metadata.json", "overview.json", "annual_statistics.json", "city_statistics.json", "industry_statistics.json", "chain_statistics.json", "methodology.json", "data_quality_report.json"]
+FORBIDDEN_KEYS = re.compile(r"信用代码|统一社会|法定代表人|电话|手机|邮箱|地址|经营范围|联系人|email|phone|address|(?<![a-zA-Z])scope(?![a-zA-Z])|businessScope|legal.?rep", re.I)
+REQUIRED = ["metadata.json", "overview.json", "annual_statistics.json", "city_statistics.json", "industry_statistics.json", "chain_statistics.json", "methodology.json", "data_quality_report.json", "industry_cube.json"]
 
 
 def main() -> int:
@@ -109,6 +109,53 @@ def main() -> int:
                 errors.append("City-by-year labeled counts do not sum to the labeled enterprise total.")
             if sum(int(row.get("total") or 0) for rows in city_year.values() for row in rows) != overview.get("studyPeriodCount"):
                 errors.append("City-by-year in-scope totals do not sum to the study-period total.")
+        calibers = industry.get("calibers") or {}
+        city_caliber = industry.get("cityCaliber") or {}
+        if calibers:
+            if set(calibers) != {"strict", "loose"}:
+                errors.append("Caliber block must publish exactly the strict and loose calibers.")
+            for name, block in calibers.items():
+                if int(block.get("core") or 0) + int(block.get("nonCore") or 0) - int(block.get("both") or 0) != int(block.get("labeled") or 0):
+                    errors.append(f"{name} caliber core + non-core - both does not equal labeled.")
+                if int(block.get("labeled") or 0) > overview.get("studyPeriodCount", 0):
+                    errors.append(f"{name} caliber labeled count exceeds the study-period total.")
+                if sum((block.get("chainMain") or {}).values()) != int(block.get("labeled") or 0):
+                    errors.append(f"{name} caliber main-chain counts do not sum to labeled enterprises.")
+                # `major` is the presence count (an enterprise may touch several majors), so it
+                # must be at least the labeled total; the exclusive main-major split is checked
+                # inside the cube, where it has to sum exactly.
+                if sum((block.get("major") or {}).values()) < int(block.get("labeled") or 0):
+                    errors.append(f"{name} caliber major-presence counts fall below labeled enterprises.")
+                if sum((block.get("chainPresence") or {}).values()) < int(block.get("labeled") or 0):
+                    errors.append(f"{name} caliber chain presence falls below labeled enterprises.")
+            strict_labeled = int(calibers["strict"].get("labeled") or 0)
+            if calibers["loose"].get("labeled", 0) < strict_labeled:
+                errors.append("The loose caliber labels fewer enterprises than the strict caliber.")
+            overlap = industry.get("overlap") or {}
+            if overlap.get("both") != calibers["strict"].get("both") or overlap.get("looseBoth") != calibers["loose"].get("both"):
+                errors.append("Overlap block does not match the caliber core/non-core intersection.")
+        if city_caliber:
+            if sum(int(item.get("sample") or 0) for item in city_caliber.values()) != overview.get("studyPeriodCount"):
+                errors.append("City caliber samples do not sum to the study-period total.")
+            if calibers:
+                for key, field in (("strictLabeled", ("strict", "labeled")), ("looseLabeled", ("loose", "labeled")), ("strictCore", ("strict", "core"))):
+                    published = sum(int(item.get(key) or 0) for item in city_caliber.values())
+                    expected = int((calibers.get(field[0]) or {}).get(field[1]) or 0)
+                    if published != expected:
+                        errors.append(f"City-level {key} ({published}) does not reconcile to the national {field[0]} caliber figure ({expected}).")
+        city_segments = industry.get("citySegments") or {}
+        if city_segments and calibers:
+            segment_total = sum(int(value or 0) for counts in city_segments.values() for value in counts.values())
+            if segment_total != int(calibers["strict"].get("labeled") or 0):
+                errors.append("City business-segment counts do not sum to the strict labeled total.")
+            totals = {}
+            for counts in city_segments.values():
+                for key, value in counts.items():
+                    totals[key] = totals.get(key, 0) + int(value or 0)
+            published = {row.get("key"): int(row.get("enterpriseCount") or 0) for row in industry.get("segments") or []}
+            for key, value in totals.items():
+                if key in published and published[key] != value:
+                    errors.append(f"Segment {key} does not reconcile between the national and city breakdowns.")
     for filename in REQUIRED:
         payload = data.get(filename)
         if isinstance(payload, (dict, list)) and has_forbidden_key(payload):

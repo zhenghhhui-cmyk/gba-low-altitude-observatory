@@ -1,73 +1,403 @@
 {
   "mappingAvailable": true,
   "associationDataAvailable": true,
+  "caliber": "strict",
   "segments": [
     {
       "name": "上游",
-      "enterpriseCount": 254,
       "minorCount": 20,
-      "shareOfLabeled": 0.08084022915340547
+      "enterpriseCount": 2284,
+      "mainEnterpriseCount": 1292,
+      "shareOfLabeled": 0.42085866961488855,
+      "looseEnterpriseCount": 6576,
+      "looseMainEnterpriseCount": 5182
     },
     {
       "name": "中游",
-      "enterpriseCount": 2331,
       "minorCount": 20,
-      "shareOfLabeled": 0.7418841502227881
+      "enterpriseCount": 3197,
+      "mainEnterpriseCount": 2995,
+      "shareOfLabeled": 0.5890915791413304,
+      "looseEnterpriseCount": 3865,
+      "looseMainEnterpriseCount": 3320
     },
     {
       "name": "下游",
-      "enterpriseCount": 1488,
       "minorCount": 25,
-      "shareOfLabeled": 0.47358370464672184
+      "enterpriseCount": 1801,
+      "mainEnterpriseCount": 1140,
+      "shareOfLabeled": 0.3318592224064861,
+      "looseEnterpriseCount": 1964,
+      "looseMainEnterpriseCount": 1247
     }
   ],
   "byCity": {
     "广州市": {
-      "上游": 40,
-      "中游": 728,
-      "下游": 240
+      "上游": 355,
+      "中游": 870,
+      "下游": 247
     },
     "深圳市": {
-      "上游": 135,
-      "中游": 1059,
-      "下游": 831
+      "上游": 1518,
+      "中游": 1564,
+      "下游": 1090
     },
     "珠海市": {
-      "上游": 27,
-      "中游": 159,
-      "下游": 77
+      "上游": 82,
+      "中游": 190,
+      "下游": 86
     },
     "佛山市": {
-      "上游": 7,
-      "中游": 74,
-      "下游": 53
+      "上游": 50,
+      "中游": 95,
+      "下游": 66
     },
     "东莞市": {
-      "上游": 24,
-      "中游": 159,
-      "下游": 119
+      "上游": 153,
+      "中游": 260,
+      "下游": 132
     },
     "中山市": {
-      "上游": 7,
-      "中游": 54,
-      "下游": 38
+      "上游": 27,
+      "中游": 61,
+      "下游": 36
     },
     "惠州市": {
-      "上游": 8,
-      "中游": 61,
-      "下游": 70
+      "上游": 53,
+      "中游": 97,
+      "下游": 79
     },
     "江门市": {
-      "上游": 4,
-      "中游": 24,
-      "下游": 25
+      "上游": 23,
+      "中游": 38,
+      "下游": 21
     },
     "肇庆市": {
-      "上游": 2,
-      "中游": 13,
-      "下游": 35
+      "上游": 23,
+      "中游": 22,
+      "下游": 44
     }
   },
-  "annual": null,
-  "note": "产业链企业数量来自企业—小类关联表，按现有研究映射统计。多标签主体在各环节分别计数，因此三段之和大于有标签企业数。"
+  "annual": {
+    "上游": [
+      {
+        "year": 2000,
+        "count": 1
+      },
+      {
+        "year": 2001,
+        "count": 1
+      },
+      {
+        "year": 2002,
+        "count": 2
+      },
+      {
+        "year": 2003,
+        "count": 4
+      },
+      {
+        "year": 2004,
+        "count": 7
+      },
+      {
+        "year": 2005,
+        "count": 6
+      },
+      {
+        "year": 2006,
+        "count": 8
+      },
+      {
+        "year": 2007,
+        "count": 12
+      },
+      {
+        "year": 2008,
+        "count": 13
+      },
+      {
+        "year": 2009,
+        "count": 13
+      },
+      {
+        "year": 2010,
+        "count": 23
+      },
+      {
+        "year": 2011,
+        "count": 24
+      },
+      {
+        "year": 2012,
+        "count": 32
+      },
+      {
+        "year": 2013,
+        "count": 65
+      },
+      {
+        "year": 2014,
+        "count": 87
+      },
+      {
+        "year": 2015,
+        "count": 180
+      },
+      {
+        "year": 2016,
+        "count": 340
+      },
+      {
+        "year": 2017,
+        "count": 261
+      },
+      {
+        "year": 2018,
+        "count": 270
+      },
+      {
+        "year": 2019,
+        "count": 395
+      },
+      {
+        "year": 2020,
+        "count": 322
+      },
+      {
+        "year": 2021,
+        "count": 101
+      },
+      {
+        "year": 2022,
+        "count": 11
+      },
+      {
+        "year": 2023,
+        "count": 16
+      },
+      {
+        "year": 2024,
+        "count": 34
+      },
+      {
+        "year": 2025,
+        "count": 56
+      }
+    ],
+    "中游": [
+      {
+        "year": 2000,
+        "count": 9
+      },
+      {
+        "year": 2001,
+        "count": 7
+      },
+      {
+        "year": 2002,
+        "count": 7
+      },
+      {
+        "year": 2003,
+        "count": 8
+      },
+      {
+        "year": 2004,
+        "count": 16
+      },
+      {
+        "year": 2005,
+        "count": 16
+      },
+      {
+        "year": 2006,
+        "count": 19
+      },
+      {
+        "year": 2007,
+        "count": 26
+      },
+      {
+        "year": 2008,
+        "count": 24
+      },
+      {
+        "year": 2009,
+        "count": 19
+      },
+      {
+        "year": 2010,
+        "count": 33
+      },
+      {
+        "year": 2011,
+        "count": 35
+      },
+      {
+        "year": 2012,
+        "count": 45
+      },
+      {
+        "year": 2013,
+        "count": 64
+      },
+      {
+        "year": 2014,
+        "count": 100
+      },
+      {
+        "year": 2015,
+        "count": 154
+      },
+      {
+        "year": 2016,
+        "count": 236
+      },
+      {
+        "year": 2017,
+        "count": 218
+      },
+      {
+        "year": 2018,
+        "count": 209
+      },
+      {
+        "year": 2019,
+        "count": 247
+      },
+      {
+        "year": 2020,
+        "count": 289
+      },
+      {
+        "year": 2021,
+        "count": 146
+      },
+      {
+        "year": 2022,
+        "count": 127
+      },
+      {
+        "year": 2023,
+        "count": 153
+      },
+      {
+        "year": 2024,
+        "count": 318
+      },
+      {
+        "year": 2025,
+        "count": 672
+      }
+    ],
+    "下游": [
+      {
+        "year": 2000,
+        "count": 1
+      },
+      {
+        "year": 2001,
+        "count": 1
+      },
+      {
+        "year": 2002,
+        "count": 5
+      },
+      {
+        "year": 2003,
+        "count": 5
+      },
+      {
+        "year": 2004,
+        "count": 1
+      },
+      {
+        "year": 2005,
+        "count": 5
+      },
+      {
+        "year": 2006,
+        "count": 6
+      },
+      {
+        "year": 2007,
+        "count": 7
+      },
+      {
+        "year": 2008,
+        "count": 9
+      },
+      {
+        "year": 2009,
+        "count": 6
+      },
+      {
+        "year": 2010,
+        "count": 11
+      },
+      {
+        "year": 2011,
+        "count": 15
+      },
+      {
+        "year": 2012,
+        "count": 20
+      },
+      {
+        "year": 2013,
+        "count": 33
+      },
+      {
+        "year": 2014,
+        "count": 46
+      },
+      {
+        "year": 2015,
+        "count": 118
+      },
+      {
+        "year": 2016,
+        "count": 190
+      },
+      {
+        "year": 2017,
+        "count": 168
+      },
+      {
+        "year": 2018,
+        "count": 144
+      },
+      {
+        "year": 2019,
+        "count": 144
+      },
+      {
+        "year": 2020,
+        "count": 206
+      },
+      {
+        "year": 2021,
+        "count": 88
+      },
+      {
+        "year": 2022,
+        "count": 32
+      },
+      {
+        "year": 2023,
+        "count": 33
+      },
+      {
+        "year": 2024,
+        "count": 114
+      },
+      {
+        "year": 2025,
+        "count": 393
+      }
+    ]
+  },
+  "byCityLoose": null,
+  "note": "产业链企业数按企业去重：同一企业跨环节时在各段分别计入，三段之和大于有标签企业数。严格口径与宽松口径不可混用。"
 }
