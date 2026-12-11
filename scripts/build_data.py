@@ -567,6 +567,41 @@ def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None,
         noncore_codes = {item["code"] for item in taxonomy["minor"] if not item["isCore"]}
         noncore_set = set(joined.loc[joined["minorCode"].isin(noncore_codes), "code"]) if not joined.empty else set()
         labeled_count = int(joined["code"].nunique()) if not joined.empty else 0
+        annual_labeled = [
+            {
+                "year": year,
+                "labeled": int(joined.loc[joined["year"] == year, "code"].nunique()) if not joined.empty else 0,
+                "total": int(in_scope["year"].eq(year).sum()),
+            }
+            for year in YEARS
+        ]
+        annual_core: dict[str, list[dict[str, int]]] = {"core": [], "nonCore": [], "both": []}
+        for year in YEARS:
+            year_rows = joined[joined["year"] == year] if not joined.empty else joined
+            year_core = set(year_rows.loc[year_rows["minorCode"].isin(core_codes), "code"]) if not joined.empty else set()
+            year_noncore = set(year_rows.loc[year_rows["minorCode"].isin(noncore_codes), "code"]) if not joined.empty else set()
+            annual_core["core"].append({"year": year, "count": len(year_core)})
+            annual_core["nonCore"].append({"year": year, "count": len(year_noncore)})
+            annual_core["both"].append({"year": year, "count": len(year_core & year_noncore)})
+        annual_chain = {
+            chain: [
+                {"year": year, "count": int(joined.loc[(joined["chain"] == chain) & (joined["year"] == year), "code"].nunique()) if not joined.empty else 0}
+                for year in YEARS
+            ]
+            for chain in ("上游", "中游", "下游")
+        }
+        city_year_labeled = {}
+        for city in CITIES:
+            city_rows = joined[joined["city"] == city] if not joined.empty else joined
+            city_scope = in_scope[in_scope["city"] == city]
+            city_year_labeled[city] = [
+                {
+                    "year": year,
+                    "labeled": int(city_rows.loc[city_rows["year"] == year, "code"].nunique()) if not joined.empty else 0,
+                    "total": int(city_scope["year"].eq(year).sum()),
+                }
+                for year in YEARS
+            ]
         scoped_confidence = None
         if classification_entities is not None:
             scoped_entities = classification_entities[classification_entities["code"].isin(set(in_scope["code"]))]
@@ -602,6 +637,10 @@ def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None,
                 city: {chain: int(joined.loc[(joined["city"] == city) & (joined["chain"] == chain), "code"].nunique()) if not joined.empty else 0 for chain in ("上游", "中游", "下游")}
                 for city in CITIES
             },
+            "annualLabeled": annual_labeled,
+            "annualCore": annual_core,
+            "annualChain": annual_chain,
+            "cityYearLabeled": city_year_labeled,
             "countingNote": "One company can be linked to multiple minor categories, major categories, core/non-core groups, and chain segments. Category enterprise counts therefore overlap; category-pair shares are separately labeled.",
         }
         if classification_entities is not None:
@@ -644,6 +683,10 @@ def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None,
         "nonCore": association_statistics["nonCore"] if category_available else {"enterpriseCount": None, "coverage": None},
         "annualMajor": association_statistics["annualMajor"] if category_available else None,
         "cityMajor": association_statistics["cityMajor"] if category_available else None,
+        "annualLabeled": association_statistics["annualLabeled"] if category_available else None,
+        "annualCore": association_statistics["annualCore"] if category_available else None,
+        "annualChain": association_statistics["annualChain"] if category_available else None,
+        "cityYearLabeled": association_statistics["cityYearLabeled"] if category_available else None,
         "classification": {
             "available": classification_entities is not None,
             "source": association_meta.get("source"),

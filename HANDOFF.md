@@ -18,7 +18,7 @@ This document describes the current state of the project.
 - Python ETL and validation: `scripts/build_data.py`, `scripts/validate_data.py`, `scripts/build_maps.py` (boundary merge, area/centroid computation, area cross-check).
 - Boundary payload in `public/maps/`: `gba-nine-cities.geojson`, `city_geometry.json`, `sources.json`.
 - Spatial page: ECharts choropleth with a record-count / density / active-share switch, hover read-out, click-through to city pages, enterprise barycentre and yearly displacement, plus area / density / distance columns in the city matrix.
-- Industry page: coverage KPIs, four-major counts, drill-down treemap, top-10 minor ranking, core/non-core composition, 20/20/25 chain cards and city×chain chart, confidence distribution, city×major chart and the full 65-minor table with enterprise counts.
+- Industry page: coverage KPIs, four-major counts, drill-down treemap, top-10 minor ranking, four-major composition by registration year, core/non-core split with its annual trend, 20/20/25 chain cards with annual and city×chain charts, confidence distribution, and a 九市与年度 section (nine-city annual lines, city × year heatmap with a piecewise scale, city×major stacked bars) plus the full 65-minor table with enterprise counts.
 - Evolution page: four-major annual labeled-enterprise lines plus current core/non-core and chain counts.
 - Methodology page: boundary provenance card with a per-city area reconciliation table; classification limitation text updated.
 - Public aggregate JSON under `public/data/`; private local enterprise preview under `.local-data/enterprise_master.json`.

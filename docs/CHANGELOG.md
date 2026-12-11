@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.4 — 2026-12-11
+
+- Added the year and city slices the industry module was missing. `build_data.py` now emits `annualLabeled` (labeled enterprises and in-scope records per registration year), `annualCore` (core / non-core / both-count by year), `annualChain` (upstream / midstream / downstream by year) and `cityYearLabeled` (a nine-city × 26-year matrix of labeled and in-scope counts). All slices are computed from the same enterprise-minor joins, so they reconcile with the existing totals.
+- Industry page gained four charts: 四大业态年度构成 (stacked label counts per year with the unique labeled-enterprise count as a dashed reference line), 核心与非核心年度走势, 产业链环节年度走势, and a 九市与年度 section with a nine-city annual line chart plus a city × year heatmap. Section F is now 「九市与年度分布」.
+- The heatmap uses a piecewise colour scale (0 / 1–9 / 10–49 / 50–99 / 100–199 / 200+) because labelled counts are heavily skewed; a linear scale made every cell but Shenzhen look empty.
+- The 待判定 series is deliberately excluded from the core trend chart: at 12,600 it is an order of magnitude above the core/non-core lines and flattened them. The note states how to derive it per year instead.
+- `validate_data.py` now asserts that annual labeled counts sum to the labeled total, annual in-scope totals sum to the study-period count, core + non-core − both reconciles per year, annual chain counts never fall below the labeled count, and the city × year matrix sums to both totals.
+- Registered `HeatmapChart` and `VisualMapComponent`; the shared charts chunk grows from 263 kB to 301 kB.
+- 15 tests pass; `tsc -b` and `vite build` clean.
+
 ## 0.1.3 — 2026-12-11
 
 - Connected the enterprise classification results (`企业分类映射成果/`) to the builder. New inputs: the official 65-minor standard table, the 20/20/25 chain mapping and the one-row-per-enterprise classification master table.

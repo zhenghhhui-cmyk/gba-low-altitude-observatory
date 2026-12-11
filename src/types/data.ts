@@ -111,6 +111,10 @@ export type ObservatoryData = {
     nonCore: { enterpriseCount: number | null; coverage: number | null; shareOfLabeled?: number | null }
     annualMajor: Record<string, Array<{ year: number; count: number }>> | null
     cityMajor: Record<string, Record<string, number>> | null
+    annualLabeled: Array<{ year: number; labeled: number; total: number }> | null
+    annualCore: Record<'core' | 'nonCore' | 'both', Array<{ year: number; count: number }>> | null
+    annualChain: Record<string, Array<{ year: number; count: number }>> | null
+    cityYearLabeled: Record<string, Array<{ year: number; labeled: number; total: number }>> | null
     nationalEconomy: Record<string, IndustryMetric[]>
     note: string
   }

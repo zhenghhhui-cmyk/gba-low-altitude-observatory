@@ -84,6 +84,31 @@ def main() -> int:
         chain_sum = sum(int(segment.get("enterpriseCount") or 0) for segment in chain.get("segments", [])) if isinstance(chain, dict) else 0
         if chain_sum < labeled:
             errors.append("Chain segment counts cannot sum to less than the labeled enterprise total.")
+        annual_labeled = industry.get("annualLabeled") or []
+        if annual_labeled:
+            if sum(int(row.get("labeled") or 0) for row in annual_labeled) != labeled:
+                errors.append("Annual labeled counts do not sum to the labeled enterprise total.")
+            if sum(int(row.get("total") or 0) for row in annual_labeled) != overview.get("studyPeriodCount"):
+                errors.append("Annual in-scope totals do not sum to the study-period total.")
+            annual_core = industry.get("annualCore") or {}
+            for core_row, non_core_row, both_row, labeled_row in zip(
+                annual_core.get("core") or [], annual_core.get("nonCore") or [],
+                annual_core.get("both") or [], annual_labeled,
+            ):
+                if int(core_row.get("count") or 0) + int(non_core_row.get("count") or 0) - int(both_row.get("count") or 0) != int(labeled_row.get("labeled") or 0):
+                    errors.append(f"Annual core/non-core counts do not reconcile for {labeled_row.get('year')}.")
+            annual_chain = industry.get("annualChain") or {}
+            for index, labeled_row in enumerate(annual_labeled):
+                segment_sum = sum(int((values or [])[index].get("count") or 0) for values in annual_chain.values() if len(values or []) > index)
+                if segment_sum < int(labeled_row.get("labeled") or 0):
+                    errors.append(f"Annual chain counts fall below labeled enterprises for {labeled_row.get('year')}.")
+        city_year = industry.get("cityYearLabeled") or {}
+        if city_year:
+            city_labeled_sum = sum(int(row.get("labeled") or 0) for rows in city_year.values() for row in rows)
+            if city_labeled_sum != labeled:
+                errors.append("City-by-year labeled counts do not sum to the labeled enterprise total.")
+            if sum(int(row.get("total") or 0) for rows in city_year.values() for row in rows) != overview.get("studyPeriodCount"):
+                errors.append("City-by-year in-scope totals do not sum to the study-period total.")
     for filename in REQUIRED:
         payload = data.get(filename)
         if isinstance(payload, (dict, list)) and has_forbidden_key(payload):
