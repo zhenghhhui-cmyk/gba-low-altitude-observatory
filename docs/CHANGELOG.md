@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 — 2026-12-11
+
+- **The five-dimension city evaluation no longer has a yearly variant.** Removed the "综合得分逐年走势" chart from section F on request: a yearly composite had to re-score each year inside a rolling five-year window, so the curve was not the same thing as the snapshot radar and invited comparisons between two different normalisations on one section. Section F now presents one cross-section only — the radar for the selected city against the nine-city average, the nine mini radars, and the ranked table — all scored inside the current 「城市 × 年份区间」 slice.
+- Dropped `cityScoreTrend` / `ScoreTrendPoint` / `SCORE_MAX` from `src/services/industryCube.ts`; nothing else imported them. Section notes and the 「逐年口径」 limitation card now state that the five-dimension score is a cross-section, is **not** broken down by year, and that scores from different slices are not directly comparable.
+- All other year-by-year blocks are unchanged: A 逐年已分类与核心占比, B 九市逐年堆叠, C 四大业态与业务环节逐年, D 核心/非核心逐年, E 链条逐年, H 国民经济一级行业逐年.
+
 ## 0.2.1 — 2026-12-11
 
 - **Renamed the site to PRD珠三角** (`PRD珠三角 · 低空经济产业观测平台`). Updated the document title, header brand, footer, home hero (`PRD 珠三角 / Pearl River Delta`), the coverage card label (`PRD · 9 CITIES`), `metadata.project` and the docs. Repository and Netlify site ids are unchanged.

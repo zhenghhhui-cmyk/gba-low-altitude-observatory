@@ -9,7 +9,6 @@ import { Notice } from '../../components/Notice'
 import { PageTitle } from '../../components/PageTitle'
 import {
   cityScores,
-  cityScoreTrend,
   cityTotals,
   makeReader,
   sliceTotals,
@@ -55,8 +54,6 @@ export function IndustryPage() {
   const rows = useMemo(() => (cube ? cityTotals(cube, slice) : []), [cube, slice])
   const annual = useMemo(() => (cube ? yearTotals(cube, slice) : []), [cube, slice])
   const scores = useMemo(() => (cube ? cityScores(cube, slice) : []), [cube, slice])
-  const trend = useMemo(() => (cube ? cityScoreTrend(cube, slice, slice.city) : []), [cube, slice])
-  const trendMean = useMemo(() => (cube && slice.city !== 'all' ? cityScoreTrend(cube, slice, 'all') : []), [cube, slice])
   const read = useMemo(() => (cube ? makeReader(cube) : () => 0), [cube])
   // ---- H. national economy (slice-driven, sample field) ----
   // Deep links such as /industry#radar must scroll after the lazily loaded cube
@@ -250,39 +247,6 @@ export function IndustryPage() {
     })),
   }
 
-  const trendYears = trend.map((point) => point.year)
-  const trendSeries: EChartsOption['series'] = [
-    {
-      name: slice.city === 'all' ? '九市均值' : scopeLabel,
-      type: 'line',
-      smooth: 0.3,
-      symbol: 'circle',
-      symbolSize: 4,
-      lineStyle: { width: 2.6 },
-      areaStyle: { opacity: 0.1 },
-      itemStyle: { color: '#0B9F92' },
-      data: trend.map((point) => point.composite),
-    },
-  ]
-  if (slice.city !== 'all') {
-    trendSeries.push({
-      name: '九市均值',
-      type: 'line',
-      smooth: 0.3,
-      symbol: 'none',
-      lineStyle: { width: 1.8, type: 'dashed' },
-      itemStyle: { color: '#8794A8' },
-      data: trendMean.map((point) => point.composite),
-    })
-  }
-  const trendOption: EChartsOption = {
-    grid: { left: 34, right: 22, top: 30, bottom: 24, containLabel: true },
-    tooltip: { trigger: 'axis', valueFormatter: (value) => `${Number(value).toFixed(1)} 分` },
-    legend: { top: 0, textStyle: { color: '#607080', fontSize: 10 }, itemWidth: 10, itemHeight: 10 },
-    xAxis: { type: 'category', boundaryGap: false, data: trendYears, axisLabel: { color: '#607080', fontSize: 9, interval: Math.max(0, Math.ceil(trendYears.length / 7) - 1) }, axisLine: { lineStyle: { color: '#E8EDF2' } }, axisTick: { show: false } },
-    yAxis: { type: 'value', min: 0, max: 100, axisLabel: { color: '#607080', fontSize: 9 }, splitLine: { lineStyle: { color: '#E8EDF2' } } },
-    series: trendSeries,
-  }
   const majorAnnualOption: EChartsOption = {
     color: [...majors.map((major) => major.color), '#1F2A36'],
     grid: { left: 44, right: 20, top: 34, bottom: 30, containLabel: true },
@@ -454,7 +418,7 @@ export function IndustryPage() {
     <PageTitle
       kicker="03 / INDUSTRIAL STRUCTURE"
       title="产业结构分析"
-      description="只统计已分类企业：以经营范围中可识别的具体业务为证据，未被识别的企业不进入任何分母。四大业态、核心属性、产业链、业务环节、城市结构与五维评价都给出逐年序列，并把「口径 × 城市 × 年份」预聚合成切面，选定城市与年份区间后本页所有图同步切换。"
+      description="只统计已分类企业：以经营范围中可识别的具体业务为证据，未被识别的企业不进入任何分母。四大业态、核心属性、产业链、业务环节与城市结构都给出逐年序列，并把「口径 × 城市 × 年份」预聚合成切面，选定城市与年份区间后本页所有图同步切换。五维评价不做逐年拆解，只给出当前切片的一张横截面打分。"
       tag="4 大类 · 23 中类 · 65 小类"
     />
 
@@ -565,9 +529,6 @@ export function IndustryPage() {
     <div className="analysisSection" id="radar">
       <div className="sectionTitle"><div><span className="sectionIndex">F</span><div><h2>城市五维评价</h2><p>规模、核心、链条、制造、动能的相对位置与综合得分</p></div></div><span>{slice.from}—{slice.to} · {caliberMeta.label}</span></div>
       <CityRadar cube={cube} scores={scores} selectedCity={slice.city} onSelectCity={(city) => change({ city })} />
-      <ChartCard title="综合得分逐年走势" className="annualCard" eyebrow="COMPOSITE SCORE BY YEAR" note={`每年以该年结束的滚动五年窗口重新计算五维得分（同一窗口内九市归一，最强为 100），再等权合成。${slice.city === 'all' ? '当前为九市平均综合分。' : '实线为所选城市，虚线为九市均值。'}早期年份样本少，分数波动大，应结合当年已分类企业数阅读。`}>
-        <Chart option={trendOption} ariaLabel="城市五维综合得分逐年走势" />
-      </ChartCard>
     </div>
 
     <div className="analysisSection taxonomyExplorer" id="taxonomy">
@@ -614,7 +575,7 @@ export function IndustryPage() {
         <article><h3>宽松口径的集中度</h3><p>宽松口径新增的标签高度集中在「040102 低空工程技术研究和试验」，该小类同时属上游与横向支撑，会把研发类登记模板计入上游，因此宽松口径下上游占比明显偏高。</p></article>
         <article><h3>核心属性的 24 家修正</h3><p>来源表 03 有 {drift} 家企业的宽松口径核心属性与其命中小类不一致（标为核心但全部小类非核心）。本站按小类代码复算，并在此披露差异；全库宽松口径核心/非核心由 4,523 / 5,267 调整为 4,499 / 5,291。</p></article>
         <article><h3>纯销售不等于低空核心</h3><p>当前切片有 {COUNT.format(sales)} 家已分类企业（占已分类 {pct(labeled ? sales / labeled : 0)}）经营范围同时含销售/贸易表述，但国家 65 小类中没有「销售」类目，因此不会被判为核心产业。若要研究流通环节，应把这一列单独作为下游流通层。</p></article>
-        <article><h3>逐年口径</h3><p>所有年度图按注册年份归属，区间内每一年都给出数值（早期年份可能为 0，是实测零值而非缺测），不插值也不合并年份。城市五维的逐年曲线使用以该年结束的滚动五年窗口，因此与单点雷达的分数不逐点相等。</p></article>
+        <article><h3>逐年口径</h3><p>所有年度图按注册年份归属，区间内每一年都给出数值（早期年份可能为 0，是实测零值而非缺测），不插值也不合并年份。五维评价是横截面打分：只对当前「城市 × 年份区间」这一个切片归一，不做逐年拆解，换区间后五个维度整体重算，因此不同切片下的分数不可直接比较。</p></article>
         <article><h3>五维得分是相对位置</h3><p>雷达与综合分都以同一窗口内九市归一化，最弱为 0、最强为 100；它描述结构差异，不是经济体量、产值或创新能力的绝对评价。</p></article>
       </div>
       <p className="inlineDataNote">{cube.countingNote}</p>
