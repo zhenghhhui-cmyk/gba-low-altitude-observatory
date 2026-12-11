@@ -70,7 +70,7 @@ Note: the unit tests import `numpy`; install `requirements.txt` first in whichev
 ## GitHub state (done)
 
 - Repository: `https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory`, public.
-- `main` HEAD: `908e782f84d2a6e3b5174bdf18cb367907423860` — 7 commits, 59 tracked files. Verified with `git rev-parse HEAD` against `git ls-remote origin`.
+- `main` HEAD: `3e1608ce7bf4986e518c2c722c5c504955a7c968` — 10 commits, 67 tracked files. Verified with `git rev-parse HEAD` against `git ls-remote origin`.
 - Pushed as `zhenghhhui-cmyk` after switching the GitHub connector account; the previously connected read-only account (`Nansonyeung`) is not used and has no access role. Do not connect it again.
 - Local history was rewritten so all six commits carry `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>` as author and committer. The pre-rewrite tip is preserved in the local branch `backup-pre-identity` and in `refs/original/`.
 - Git Credential Manager now stores a credential for `zhenghhhui-cmyk`, so later pushes need no new login.
@@ -81,8 +81,8 @@ Note: the unit tests import `numpy`; install `requirements.txt` first in whichev
 
 - Site: `https://gba-low-altitude-observatory.netlify.app`; site ID `4023e5a4-e1db-462f-99b1-82bd5f8572ec`; account `huihui-zheng`.
 - Linked to `https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory`, branch `main`, GitHub App installation `191336881`. Build command and publish directory come from `netlify.toml`.
-- Published production deploy: `6b1ace16ad782863072f39a8` (commit `908e782`, Git-sourced, `pnpm build`, `state: ready`, published 2026-12-10T16:06:57Z). Earlier Git-sourced deploy `6b1acdfae897d6451de0615a` built commit `f20cfa1`.
-- `sso_login` is off again. Anonymous checks after the Git-built deploy: `/`, `/evolution`, `/spatial`, `/industry`, `/cities`, `/cities/深圳市`, `/enterprises`, `/methodology`, `/data/overview.json` all return HTTP 200; live entry bundle `assets/index-Cujzdiz7.js` matches the local build.
+- Latest production deploy is the Git-sourced build of `3e1608c` (pushed 2026-12-11, ready within about 20 seconds). Earlier deploys: `6b1ace16ad782863072f39a8` for `908e782`, `6b1acdfae897d6451de0615a` for `f20cfa1`; `e44195e` was built the same way without a separate record.
+- `sso_login` is off again. Anonymous checks after the `3e1608c` deploy: `/`, `/evolution`, `/spatial`, `/industry`, `/cities`, `/cities/深圳市`, `/enterprises`, `/methodology`, `/data/industry_statistics.json`, `/data/overview.json` all return HTTP 200. Live entry bundle `assets/index-DxE03vTK.js` and chunks `IndustryPage-jLNH6dDJ.js`, `MethodologyPage-BQjWI65l.js`, `EvolutionPage-BzXctPyJ.js` match the local build filenames exactly, which proves production serves the current `dist/`.
 
 ## Remaining work
 
@@ -94,5 +94,5 @@ Optional cleanups:
 
 - Delete the local `backup-pre-identity` branch and `refs/original/` once the pushed history is confirmed good.
 - Consider pinning `packageManager` in `package.json` if a future Netlify build image ships a pnpm version incompatible with `pnpm-lock.yaml` (lockfileVersion 9.0). Current builds pass without it.
-- Keep the enterprise-list publication gate closed until the association file and field review exist.
+- Keep the enterprise-list publication gate closed. The enterprise-minor associations exist now, but they deliberately stay out of `public/data/`: the site publishes only the aggregate industry module, and `EnterprisesPage` states that enterprise-level labels are not released.
 - If the boundary source ever changes (different provider or vintage), re-run `build_maps.py` and re-check the area table on the methodology page; `sources.json` must be updated in the same commit.
