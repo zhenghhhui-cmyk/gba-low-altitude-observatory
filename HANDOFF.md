@@ -88,7 +88,7 @@ Note: the unit tests import `numpy`; install `requirements.txt` first in whichev
 ## GitHub state (done)
 
 - Repository: `https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory`, public.
-- `main` HEAD: `de7a45bcdf9f793ceef50ffa9b40061514742ffb` — 16 commits, 103 tracked files. Verified with `git rev-parse HEAD` against `git ls-remote origin`.
+- Deployed commit: `de7a45bcdf9f793ceef50ffa9b40061514742ffb` — 17 commits, 103 tracked files. The commits after it only update documentation and this handoff, so the deployed bundle still corresponds to `de7a45b`. Verified with `git rev-parse HEAD` against `git ls-remote origin`.
 - Pushed as `zhenghhhui-cmyk` after switching the GitHub connector account; the previously connected read-only account (`Nansonyeung`) is not used and has no access role. Do not connect it again.
 - Local history was rewritten so all six commits carry `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>` as author and committer. The pre-rewrite tip is preserved in the local branch `backup-pre-identity` and in `refs/original/`.
 - Git Credential Manager now stores a credential for `zhenghhhui-cmyk`, so later pushes need no new login.

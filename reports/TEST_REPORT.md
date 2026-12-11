@@ -63,7 +63,7 @@
 
 更新于 2026-12-11（二次分类口径、城市 × 年份立方体与五维雷达上线后）。
 
-- **GitHub 推送**：`zhenghhhui-cmyk/gba-low-altitude-observatory` 为公开仓库；`main` 已推送至 `de7a45b`（二次分类 + 立方体 + 雷达），共 16 个提交、103 个文件，与本地 `HEAD` 及 `git ls-remote` 完全一致。提交作者与提交者统一为 `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>`。
+- **GitHub 推送**：`zhenghhhui-cmyk/gba-low-altitude-observatory` 为公开仓库；`main` 上部署提交为 `de7a45b`（二次分类 + 立方体 + 雷达），共 17 个提交、103 个文件，与 `git ls-remote` 一致；其后的提交只更新文档与发布记录，不改变线上产物。提交作者与提交者统一为 `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>`。
 - **Netlify 线上**：`https://gba-low-altitude-observatory.netlify.app`。Git 连通部署在推送后约 1 分钟生效；线上入口 `assets/index-DxBz482k.js`、产业结构页分块 `assets/IndustryPage-DaGjEQQU.js` 与本地构建文件名完全一致，`/data/industry_cube.json` 返回 134,879 字节且可匿名访问，可确认线上即当前构建。
 - **线上联动实测**：`/industry?city=深圳市&from=2015&to=2025#radar` 打开后直接落在雷达段，主雷达为深圳 2015—2025 切片对九市均值，九张小雷达显示该切片下的排名与综合分（珠海 87.4、广州 85.8、深圳 74.4…），证明切片参数、城市切换与立方体加载在线上均生效。
 - **连续部署**：已启用，推送 `main` 即构建发布；此前的 `6b1acdfae897d6451de0615a`（`f20cfa1`）与 `6b1ace16ad782863072f39a8`（`908e782`）为最早两次 Git 构建，`6b1ac8664f6ff764a0caa0e2` 因远端分支为空失败且已被取代。
