@@ -64,11 +64,13 @@
 
 ## 发布状态
 
-更新于 2026-12-11（二次分类口径、城市 × 年份立方体与五维雷达上线后）。
+更新于 2026-12-11（站点更名 PRD珠三角、只统计已分类企业、各结构区块补齐逐年序列后）。
 
-- **GitHub 推送**：`zhenghhhui-cmyk/gba-low-altitude-observatory` 为公开仓库；`main` 上部署提交为 `de7a45b`（二次分类 + 立方体 + 雷达），共 17 个提交、103 个文件，与 `git ls-remote` 一致；其后的提交只更新文档与发布记录，不改变线上产物。提交作者与提交者统一为 `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>`。
-- **Netlify 线上**：`https://gba-low-altitude-observatory.netlify.app`。Git 连通部署在推送后约 1 分钟生效；线上入口 `assets/index-DxBz482k.js`、产业结构页分块 `assets/IndustryPage-DaGjEQQU.js` 与本地构建文件名完全一致，`/data/industry_cube.json` 返回 134,879 字节且可匿名访问，可确认线上即当前构建。
-- **线上联动实测**：`/industry?city=深圳市&from=2015&to=2025#radar` 打开后直接落在雷达段，主雷达为深圳 2015—2025 切片对九市均值，九张小雷达显示该切片下的排名与综合分（珠海 87.4、广州 85.8、深圳 74.4…），证明切片参数、城市切换与立方体加载在线上均生效。
+- **GitHub 推送**：`zhenghhhui-cmyk/gba-low-altitude-observatory` 为公开仓库；`main` 上部署提交为 `11b2d08`（更名 + 已分类口径 + 逐年序列），共 19 个提交、103 个文件，与 `git ls-remote` 一致；其后的提交只更新文档与发布记录，不改变线上产物。提交作者与提交者统一为 `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>`。
+- **Netlify 线上**：`https://gba-low-altitude-observatory.netlify.app`。Git 连通部署在推送后约 1 分钟生效；线上入口 `assets/index-dqBZNKuw.js`、产业结构页分块 `assets/IndustryPage-ClwVK50a.js` 与本地构建文件名完全一致，`/data/industry_cube.json` 返回 135,998 字节（234 个切面 × 224 个度量）且可匿名访问，可确认线上即当前构建。
+- **更名核验**：线上文档标题 `PRD珠三角 · 低空经济产业观测平台`，页头链接 `aria-label="PRD珠三角 首页"`，页脚 `PRD 珠三角 · 低空经济产业观测平台`，源码与产物中已无 `GBA …` 字样。
+- **线上逐年序列实测**：`/industry?from=2015&to=2025` 打开后 A 段（逐年已分类企业与核心占比）、B 段（九市逐年已分类堆叠 + 城市内部结构）、C 段（四大业态逐年 + 业务环节逐年）、D 段（核心/非核心逐年走势）、F 段（五维雷达 + 综合得分逐年走势）、G 段（分类目录）、H 段（国民经济一级行业逐年构成 + 证据等级）均已渲染；切片读数为已分类 4,740 / 核心 3,647（76.9%）。
+- **口径自洽复核**：以 `industry_cube.json` 独立复算，F 段综合分与排名完全复现（珠海 87.4 第 1、广州 85.8 第 2、中山 82.9 第 3、深圳 74.4 第 8、肇庆 66.7 第 9）；证据等级高 2,717（57.3%）+ 中 2,023（42.7%）= 4,740，与已分类数严格相等；广州 2015—2025 已分类 1,014、深圳 2,651 与页面城市卡一致，各城市主链位之和等于该市已分类数。
 - **连续部署**：已启用，推送 `main` 即构建发布；此前的 `6b1acdfae897d6451de0615a`（`f20cfa1`）与 `6b1ace16ad782863072f39a8`（`908e782`）为最早两次 Git 构建，`6b1ac8664f6ff764a0caa0e2` 因远端分支为空失败且已被取代。
 - **访问控制修复**：站点此前被置为 `sso_login=true`，所有路由返回 HTTP 401 并跳转 Netlify 登录页。经 Netlify API 关闭后，`/`、`/evolution`、`/spatial`、`/industry`、`/cities`、`/cities/深圳市`、`/enterprises`、`/methodology`、`/data/overview.json` 均恢复 HTTP 200 的匿名访问，此后每次部署后复查仍为 200。
 - 企业名单仍仅在本机开发预览中使用，未进入公开仓库或线上产物。

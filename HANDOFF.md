@@ -88,7 +88,7 @@ Note: the unit tests import `numpy`; install `requirements.txt` first in whichev
 ## GitHub state (done)
 
 - Repository: `https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory`, public.
-- Deployed commit: `de7a45bcdf9f793ceef50ffa9b40061514742ffb` — 17 commits, 103 tracked files. The commits after it only update documentation and this handoff, so the deployed bundle still corresponds to `de7a45b`. Verified with `git rev-parse HEAD` against `git ls-remote origin`.
+- Deployed commit: `11b2d08` — 19 commits, 103 tracked files. The commits after it only update documentation and this handoff, so the deployed bundle still corresponds to `11b2d08`. Verified with `git rev-parse HEAD` against `git ls-remote origin`.
 - Pushed as `zhenghhhui-cmyk` after switching the GitHub connector account; the previously connected read-only account (`Nansonyeung`) is not used and has no access role. Do not connect it again.
 - Local history was rewritten so all six commits carry `zhenghhhui-cmyk <367409527+zhenghhhui-cmyk@users.noreply.github.com>` as author and committer. The pre-rewrite tip is preserved in the local branch `backup-pre-identity` and in `refs/original/`.
 - Git Credential Manager now stores a credential for `zhenghhhui-cmyk`, so later pushes need no new login.
@@ -99,8 +99,8 @@ Note: the unit tests import `numpy`; install `requirements.txt` first in whichev
 
 - Site: `https://gba-low-altitude-observatory.netlify.app`; site ID `4023e5a4-e1db-462f-99b1-82bd5f8572ec`; account `huihui-zheng`.
 - Linked to `https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory`, branch `main`, GitHub App installation `191336881`. Build command and publish directory come from `netlify.toml`.
-- Latest production deploy is the Git-sourced build of `de7a45b` (pushed 2026-12-11, ready in about a minute). Earlier deploys: `547ff96` (innovation module), `6b1ace16ad782863072f39a8` for `908e782`, `6b1acdfae897d6451de0615a` for `f20cfa1`; `e44195e` was built the same way without a separate record.
-- `sso_login` is off. Anonymous checks after the `de7a45b` deploy: `/`, `/industry`, `/innovation`, `/methodology`, `/data/industry_cube.json` (134,879 bytes) and `/data/industry_statistics.json` all return HTTP 200. Live entry bundle `assets/index-DxBz482k.js` and industry chunk `IndustryPage-DaGjEQQU.js` match the local build filenames exactly, which proves production serves the current `dist/`. A live render of `/industry?city=深圳市&from=2015&to=2025#radar` showed the 2015–2025 slice with Shenzhen's radar against the nine-city average, which confirms the slice bar, the city switch and the cube all work from the deployed bundle.
+- Latest production deploy is the Git-sourced build of `11b2d08` (pushed 2026-12-11, ready in about a minute). Earlier deploys: `de7a45b` (second-round classification, cube, radar), `547ff96` (innovation module), `6b1ace16ad782863072f39a8` for `908e782`, `6b1acdfae897d6451de0615a` for `f20cfa1`; `e44195e` was built the same way without a separate record.
+- `sso_login` is off. Anonymous checks after the `11b2d08` deploy: `/`, `/industry`, `/innovation`, `/methodology`, `/data/industry_cube.json` (135,998 bytes) and `/data/industry_statistics.json` all return HTTP 200. Live entry bundle `assets/index-dqBZNKuw.js` and industry chunk `IndustryPage-ClwVK50a.js` match the local build filenames exactly, which proves production serves the current `dist/`. Live renders of `/industry?from=2015&to=2025` showed the 2015–2025 slice with 4,740 classified enterprises, the year-by-year charts in sections A/B/C/D/F/G/H and the 深圳 card at 2,651 classified; the composites in the section F table (珠海 87.4 #1, 广州 85.8 #2, 深圳 74.4 #8, 肇庆 66.7 #9) were reproduced independently from `industry_cube.json`, and 高/中 evidence (2,717 · 57.3% and 2,023 · 42.7%) sums to exactly 4,740.
 
 ## Remaining work
 
