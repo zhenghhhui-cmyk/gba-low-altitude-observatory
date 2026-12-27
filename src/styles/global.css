@@ -480,6 +480,84 @@ h1, h2, h3, p { margin-top: 0; }
   .pairChart, .annualPair.single .pairChart { height: 290px !important; }
 }
 
+/* ---------- Industry boards: overview scroll page + C/D/E/F tabs ---------- */
+.noticeFold { flex-wrap: wrap; }
+.noticeFold > div { flex: 1 1 420px; min-width: 0; }
+.noticeSummaryLine { margin: 0; font-size: 10px; line-height: 1.7; color: #426277; }
+.noticeSummaryLine b { color: #1d4f74; font-family: 'DM Mono', monospace; font-weight: 600; }
+.noticeActions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 5px; }
+.noticeToggle, .noticeJump { border: 1px solid #cfe3ee; background: #fff; color: #2f6fb0; border-radius: 4px; padding: 4px 9px; font-size: 9px; }
+.noticeJump { border-color: transparent; background: transparent; color: #147e99; padding-left: 2px; }
+.noticeToggle:hover, .noticeJump:hover { color: #1d4f74; text-decoration: underline; }
+.noticeBody { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cfe3ee; font-size: 10px; line-height: 1.75; color: #426277; }
+.sectionTabsWrap { display: flex; align-items: center; gap: 10px; margin: 13px 0 0; padding: 7px 11px; background: rgba(255, 255, 255, .96); border: 1px solid #e2e9ef; border-radius: 9px; box-shadow: 0 1px 2px rgba(23, 42, 61, .04); }
+.sectionTabs { display: flex; gap: 4px; background: #f1f5f8; border-radius: 7px; padding: 3px; overflow-x: auto; scrollbar-width: none; max-width: 100%; min-width: 0; }
+.sectionTabs::-webkit-scrollbar { display: none; }
+.sectionTab { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; border-radius: 5px; padding: 7px 12px; font-size: 10px; color: #5b7086; white-space: nowrap; flex: 0 0 auto; }
+.sectionTab:hover { color: #1d4f74; }
+.sectionTab.active { background: #fff; color: #1d4f74; box-shadow: 0 1px 3px rgba(23, 42, 61, .14); font-weight: 600; }
+.sectionTab:focus-visible { outline: 2px solid #2f80ed; outline-offset: 1px; }
+.sectionTabIndex { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 4px; background: #e8f0f7; color: #2f6fb0; font-size: 9px; font-weight: 600; }
+.sectionTab.active .sectionTabIndex { background: #1d4f74; color: #fff; }
+.sectionTabsCount { margin-left: auto; font-family: 'DM Mono', monospace; font-size: 9px; color: #93a0aa; white-space: nowrap; }
+.sectionBoard { min-width: 0; padding-top: 2px; }
+.sectionBoard[role='tabpanel']:focus { outline: none; }
+.sectionBoard[role='tabpanel']:focus-visible { outline: 2px solid #b9d4ea; outline-offset: 4px; border-radius: 6px; }
+.sectionPager { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 26px 0 6px; padding-top: 14px; border-top: 1px dashed #e2e9ef; }
+.sectionPagerButton { border: 1px solid #d9e4ec; background: #fff; border-radius: 6px; padding: 8px 13px; font-size: 10px; color: #34506a; }
+.sectionPagerButton:hover { border-color: #9cc7de; color: #1d4f74; }
+.boardIntro { display: flex; align-items: flex-start; gap: 12px; margin: 22px 0 4px; padding: 13px 15px; background: #fff; border: 1px solid #e3e9ee; border-left: 3px solid #2f6fb0; border-radius: 8px; }
+.boardIntro h2 { margin: 1px 0 4px; font-size: 16px; color: #22384c; }
+.boardIntro p { margin: 0; font-size: 9px; line-height: 1.7; color: #8391a0; }
+@media (min-width: 1024px) {
+  .sectionTabsWrap { position: sticky; top: 74px; z-index: 20; }
+}
+
+/* F board: enterprise scale & life cycle */
+.scaleSummary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 9px; margin: 10px 0 12px; }
+.scaleSummary article { display: flex; align-items: center; gap: 9px; background: #fff; border: 1px solid #e3e9ee; border-radius: 8px; padding: 10px 11px; min-width: 0; }
+.scaleSummary article > div { display: grid; gap: 2px; min-width: 0; }
+.scaleSummary small { font-size: 8px; color: #8494a0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scaleSummary b { font-size: 14px; color: #1d3b54; font-family: 'DM Mono', monospace; }
+.scaleSummary em { margin-left: auto; font-style: normal; font-size: 9px; color: #2f6fb0; white-space: nowrap; }
+.scaleDot { width: 8px; height: 8px; border-radius: 2px; flex: 0 0 auto; }
+.scaleSummaryWide { grid-column: span 2; }
+.scaleSummaryLabel { margin: 14px 0 0; font-size: 9px; color: #5b7086; font-weight: 600; }
+.scaleSwitch { display: inline-flex; gap: 3px; background: #f1f5f8; border-radius: 6px; padding: 3px; margin: 4px 0 8px; }
+.scaleSwitchButton { border: 0; background: transparent; border-radius: 4px; padding: 6px 11px; font-size: 9px; color: #64798c; white-space: nowrap; }
+.scaleSwitchButton.active { background: #fff; color: #1d4f74; box-shadow: 0 1px 3px rgba(23, 42, 61, .12); }
+.scaleSwitchButton:hover { color: #1d4f74; }
+.scaleChart { height: 360px !important; }
+.lifecycleCohortChart { height: 340px !important; }
+.lifecycleGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 4px; }
+.lifecycleChart { height: 300px !important; }
+.scaleTable .dataTable { min-width: 900px; }
+.scaleTable .dataTable th, .scaleTable .dataTable td { text-align: right; white-space: nowrap; }
+.scaleTable .dataTable th:first-child, .scaleTable .dataTable td:first-child { text-align: left; }
+.scaleCellCount { display: block; font-weight: 500; color: #2b4459; }
+.scaleCellShare { display: block; font-size: 8px; color: #8494a0; }
+
+@media (max-width: 900px) {
+  .scaleSummary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scaleSummaryWide { grid-column: span 2; }
+  .lifecycleGrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .sectionTabsWrap { padding: 7px 9px; gap: 6px; }
+  .sectionTab { padding: 6px 9px; font-size: 9px; }
+  .sectionTabsCount { display: none; }
+  .noticeFold > div { flex-basis: 100%; }
+  .scaleChart { height: 320px !important; }
+  .lifecycleCohortChart { height: 300px !important; }
+  .lifecycleChart { height: 270px !important; }
+  .scaleSummary { gap: 7px; }
+  .scaleSummary article { padding: 8px 9px; gap: 7px; }
+  .scaleSummary b { font-size: 12px; }
+  .boardIntro { padding: 11px 12px; }
+  .sectionPager { flex-direction: column; align-items: stretch; }
+  .sectionPagerButton { width: 100%; text-align: center; }
+}
+
 /* Render failure surface */
 .moduleError { max-width: 760px; margin: 48px auto; background: #fff; border: 1px solid #f0d3cd; border-radius: 10px; padding: 26px 28px; }
 .moduleError h2 { margin: 0 0 8px; font-size: 16px; color: #9d3b2b; }

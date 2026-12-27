@@ -32,13 +32,30 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from industry_reclass import (  # noqa: E402
+    AGE_GROUP_ORDER,
     CHAIN_VALUES,
     CITIES,
+    INSURED_GROUP_ORDER,
     SEGMENT_KEYS,
+    SIZE_GROUP_ORDER,
+    STATUS_GROUP_ORDER,
     ReclassError,
     load_enterprises,
     load_taxonomy,
 )
+
+# Chinese labels used as keys in headline / lifecycle blocks.
+SIZE_LABELS = {"large": "大型", "medium": "中型", "small": "小型", "micro": "微型", "unknown": "未标注"}
+INSURED_LABELS = {
+    "zero": "0人", "1_9": "1—9人", "10_99": "10—99人",
+    "100_299": "100—299人", "300plus": "300人及以上", "missing": "数据缺失",
+}
+AGE_LABELS = {"0_3": "0—3年", "4_5": "4—5年", "6_10": "6—10年", "11plus": "11年及以上"}
+STATUS_LABELS = {"active": "存续/在业", "dereg": "注销", "revoked": "吊销", "cancelled": "撤销", "other": "其他或未知"}
+EXIT_TYPE_GROUPS = {"dereg": "注销", "revoked": "吊销", "cancelled": "撤销"}
+EXIT_TYPES = ("注销", "吊销", "撤销")
+EXIT_DURATION_MAX = 21
+LIFECYCLE_BASE_DATE = "2025-12-31"
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_DATA = ROOT / "public" / "data"
@@ -72,6 +89,10 @@ def measure_layout(taxonomy: dict[str, Any]) -> list[str]:
     layout += [f"broad.middle.{code}" for code in middles]
     layout += [f"broad.minor.{code}" for code in minors]
     layout += [f"broad.segment.{name}" for name in SEGMENT_KEYS]
+    layout += [f"broad.size.{key}" for key in SIZE_GROUP_ORDER]
+    layout += [f"broad.insured.{key}" for key in INSURED_GROUP_ORDER]
+    layout += [f"broad.age.{key}" for key in AGE_GROUP_ORDER]
+    layout += [f"broad.status.{key}" for key in STATUS_GROUP_ORDER]
     layout += [
         "exact.labeled", "exact.core", "exact.nonCore", "exact.both",
         "exact.multiChain", "exact.multiMajor", "exact.lateral",
@@ -83,6 +104,10 @@ def measure_layout(taxonomy: dict[str, Any]) -> list[str]:
     layout += [f"exact.middle.{code}" for code in middles]
     layout += [f"exact.minor.{code}" for code in minors]
     layout += [f"exact.segment.{name}" for name in SEGMENT_KEYS]
+    layout += [f"exact.size.{key}" for key in SIZE_GROUP_ORDER]
+    layout += [f"exact.insured.{key}" for key in INSURED_GROUP_ORDER]
+    layout += [f"exact.age.{key}" for key in AGE_GROUP_ORDER]
+    layout += [f"exact.status.{key}" for key in STATUS_GROUP_ORDER]
     return layout
 
 
@@ -104,6 +129,10 @@ def _add_for_caliber(
     lateral: bool,
     segment: str,
     minor_middle: dict[str, str],
+    size_group: str,
+    insured_group: str,
+    age_group: str,
+    status_group: str,
 ) -> None:
     if not labeled:
         return
@@ -141,6 +170,11 @@ def _add_for_caliber(
         cell[f"{prefix}.middle.{middle}"] += 1
     if segment:
         cell[f"{prefix}.segment.{segment}"] += 1
+    # Subject-attribute dimensions (2025 snapshot): each group closes to labeled.
+    cell[f"{prefix}.size.{size_group}"] += 1
+    cell[f"{prefix}.insured.{insured_group}"] += 1
+    cell[f"{prefix}.age.{age_group}"] += 1
+    cell[f"{prefix}.status.{status_group}"] += 1
 
 
 def add_record(cell: dict[str, int], record: Any, minor_middle: dict[str, str]) -> None:
@@ -160,6 +194,10 @@ def add_record(cell: dict[str, int], record: Any, minor_middle: dict[str, str]) 
         lateral=record.broad_lateral,
         segment=record.broad_segment,
         minor_middle=minor_middle,
+        size_group=record.size_group,
+        insured_group=record.insured_group,
+        age_group=record.age_group,
+        status_group=record.status_group,
     )
     _add_for_caliber(
         cell, "exact",
@@ -173,6 +211,10 @@ def add_record(cell: dict[str, int], record: Any, minor_middle: dict[str, str]) 
         lateral=record.exact_lateral,
         segment=record.broad_segment,
         minor_middle=minor_middle,
+        size_group=record.size_group,
+        insured_group=record.insured_group,
+        age_group=record.age_group,
+        status_group=record.status_group,
     )
 
 
@@ -231,6 +273,12 @@ def check_cubes(cells: dict[tuple[str, int], dict[str, int]], layout: list[str],
                 errors.append(f"{city} {year}: multi-major/chain count exceeds labeled enterprises.")
             if cell[f"{prefix}.lateral"] > cell[f"{prefix}.labeled"]:
                 errors.append(f"{city} {year}: lateral-support count exceeds labeled enterprises.")
+            for group, keys in (
+                ("size", SIZE_GROUP_ORDER), ("insured", INSURED_GROUP_ORDER),
+                ("age", AGE_GROUP_ORDER), ("status", STATUS_GROUP_ORDER),
+            ):
+                if sum(cell[f"{prefix}.{group}.{key}"] for key in keys) != cell[f"{prefix}.labeled"]:
+                    errors.append(f"{city} {year}: {prefix}.{group} groups do not sum to labeled enterprises.")
             for code in minors:
                 if cell[f"{prefix}.minor.{code}"] > cell[f"{prefix}.labeled"]:
                     errors.append(f"{city} {year}: {prefix} minor {code} exceeds labeled enterprises.")
@@ -248,6 +296,73 @@ def check_cubes(cells: dict[tuple[str, int], dict[str, int]], layout: list[str],
                 if cell[f"{prefix}.majorPresence.{major}"] > sum(cell[f"{prefix}.minor.{minor}"] for minor in members):
                     errors.append(f"{city} {year}: {prefix} major {major} exceeds the sum of its minors.")
     return errors
+
+
+def build_lifecycle(in_scope: list[Any]) -> dict[str, Any]:
+    """Exit records (registration-date resolvable) per caliber, outside the cells.
+
+    Kept out of the city × year cells because exit year is a second time axis;
+    registering it would turn the additive cube into a 城市 × 注册年 × 退出年 table.
+    """
+    exit_year_values = sorted({r.exit_year for r in in_scope if r.exit_year is not None})
+    if not exit_year_values or exit_year_values[0] < 2013 or exit_year_values[-1] > 2025:
+        raise CubeError(f"Unexpected exit-year range: {exit_year_values[:1]}…{exit_year_values[-1:]}")
+
+    by_caliber: dict[str, Any] = {}
+    for caliber, flag in (("broad", "broad_labeled"), ("exact", "exact_labeled")):
+        records = [r for r in in_scope if getattr(r, flag)]
+        with_exit = [r for r in records if r.exit_year is not None]
+        non_active = sum(1 for r in records if r.status_group != "active")
+
+        exits_by_year = {str(year): {name: 0 for name in EXIT_TYPES} for year in range(2013, 2026)}
+        exits_by_city: dict[str, dict[str, dict[str, int]]] = {city: {} for city in CITIES}
+        duration_year = [0] * (EXIT_DURATION_MAX + 1)
+        duration_city = {city: [0] * (EXIT_DURATION_MAX + 1) for city in CITIES}
+        for record in with_exit:
+            label = EXIT_TYPE_GROUPS.get(record.status_group)
+            if label is None:
+                raise CubeError(f"Exit year on a record with status {record.status_group!r}.")
+            year_key = str(record.exit_year)
+            exits_by_year[year_key][label] += 1
+            per_city = exits_by_city[record.city]
+            per_city.setdefault(year_key, {name: 0 for name in EXIT_TYPES})[label] += 1
+            years = record.exit_year - record.year
+            if years > EXIT_DURATION_MAX:
+                raise CubeError(f"Exit duration {years} years exceeds {EXIT_DURATION_MAX}: {record.city} {record.year}.")
+            bucket = max(0, years)
+            duration_year[bucket] += 1
+            duration_city[record.city][bucket] += 1
+
+        if sum(sum(row.values()) for row in exits_by_year.values()) != len(with_exit):
+            raise CubeError(f"{caliber}: exitsByYear does not sum to withExitDate.")
+        if sum(sum(sum(row.values()) for row in years.values()) for years in exits_by_city.values()) != len(with_exit):
+            raise CubeError(f"{caliber}: exitsByCity does not sum to withExitDate.")
+        if sum(duration_year) != len(with_exit):
+            raise CubeError(f"{caliber}: durationByYear does not sum to withExitDate.")
+        if sum(sum(counts) for counts in duration_city.values()) != len(with_exit):
+            raise CubeError(f"{caliber}: durationByCity does not sum to withExitDate.")
+        if non_active < len(with_exit):
+            raise CubeError(f"{caliber}: exit-dated enterprises exceed non-active enterprises.")
+
+        by_caliber[caliber] = {
+            "withExitDate": len(with_exit),
+            "nonActive": non_active,
+            "withoutExitDate": non_active - len(with_exit),
+            "exitsByYear": exits_by_year,
+            "exitsByCity": {city: years for city, years in exits_by_city.items() if years},
+            "durationByYear": [{"years": index, "count": count} for index, count in enumerate(duration_year)],
+            "durationByCity": {
+                city: [{"years": index, "count": count} for index, count in enumerate(counts)]
+                for city, counts in duration_city.items()
+            },
+        }
+
+    return {
+        "baseDate": LIFECYCLE_BASE_DATE,
+        "exitTypes": list(EXIT_TYPES),
+        "byCaliber": by_caliber,
+        "note": "退出记录仅含可从登记状态解析出日期的退出企业（注销/吊销/撤销）；早期退出存在名录覆盖不足，不作为存活分析。",
+    }
 
 
 def build(workbook_path: Path, output: Path, report: Path) -> dict[str, Any]:
@@ -284,6 +399,40 @@ def build(workbook_path: Path, output: Path, report: Path) -> dict[str, Any]:
     for key, value in expected.items():
         if total[key] != value:
             raise CubeError(f"Cube total for {key} is {total[key]}, direct recomputation gives {value}.")
+
+    # Subject-attribute groups (2025 snapshot): hard figures from the V3 wide table.
+    documented_groups: dict[str, dict[str, dict[str, int]]] = {
+        "broad": {
+            "size": {"large": 36, "medium": 818, "small": 4431, "micro": 10049, "unknown": 24},
+            "insured": {"zero": 6281, "1_9": 3863, "10_99": 910, "100_299": 135, "300plus": 61, "missing": 4108},
+            "age": {"0_3": 3222, "4_5": 2367, "6_10": 8178, "11plus": 1591},
+            "status": {"active": 11031, "dereg": 3603, "revoked": 637, "cancelled": 79, "other": 8},
+        },
+        "exact": {
+            "size": {"large": 32, "medium": 488, "small": 2190, "micro": 4184, "unknown": 4},
+            "insured": {"zero": 2728, "1_9": 1710, "10_99": 562, "100_299": 112, "300plus": 51, "missing": 1735},
+            "age": {"0_3": 1486, "4_5": 1048, "6_10": 3453, "11plus": 911},
+            "status": {"active": 5231, "dereg": 1443, "revoked": 204, "cancelled": 17, "other": 3},
+        },
+    }
+    for prefix, groups in documented_groups.items():
+        for group, expected_groups in groups.items():
+            for key, expected_value in expected_groups.items():
+                actual = total[f"{prefix}.{group}.{key}"]
+                if actual != expected_value:
+                    raise CubeError(f"{prefix}.{group}.{key} = {actual}, the wide table gives {expected_value}.")
+
+    def labeled_map(prefix: str, group: str, keys: tuple[str, ...], labels: dict[str, str]) -> dict[str, int]:
+        return {labels[key]: total[f"{prefix}.{group}.{key}"] for key in keys}
+
+    lifecycle = build_lifecycle(in_scope)
+    for prefix in ("broad", "exact"):
+        block = lifecycle["byCaliber"][prefix]
+        expected_non_active = total[f"{prefix}.labeled"] - total[f"{prefix}.status.active"]
+        if block["nonActive"] != expected_non_active:
+            raise CubeError(f"{prefix}: lifecycle.nonActive {block['nonActive']} != labeled - active {expected_non_active}.")
+        if block["withExitDate"] > block["nonActive"]:
+            raise CubeError(f"{prefix}: exit-dated records exceed non-active records.")
 
     for city in CITIES:
         city_records = [record for record in in_scope if record.city == city]
@@ -412,11 +561,31 @@ def build(workbook_path: Path, output: Path, report: Path) -> dict[str, Any]:
         "headline": {
             **check_against_documentation,
             "cityTotals": city_totals,
+            "broadSize": labeled_map("broad", "size", SIZE_GROUP_ORDER, SIZE_LABELS),
+            "exactSize": labeled_map("exact", "size", SIZE_GROUP_ORDER, SIZE_LABELS),
+            "broadInsured": labeled_map("broad", "insured", INSURED_GROUP_ORDER, INSURED_LABELS),
+            "exactInsured": labeled_map("exact", "insured", INSURED_GROUP_ORDER, INSURED_LABELS),
+            "broadAge": labeled_map("broad", "age", AGE_GROUP_ORDER, AGE_LABELS),
+            "exactAge": labeled_map("exact", "age", AGE_GROUP_ORDER, AGE_LABELS),
+            "broadStatus": labeled_map("broad", "status", STATUS_GROUP_ORDER, STATUS_LABELS),
+            "exactStatus": labeled_map("exact", "status", STATUS_GROUP_ORDER, STATUS_LABELS),
+            "lifecycleSummary": {
+                prefix: {
+                    "withExitDate": lifecycle["byCaliber"][prefix]["withExitDate"],
+                    "nonActive": lifecycle["byCaliber"][prefix]["nonActive"],
+                    "withoutExitDate": lifecycle["byCaliber"][prefix]["withoutExitDate"],
+                }
+                for prefix in ("broad", "exact")
+            },
         },
+        "lifecycle": lifecycle,
         "countingNote": (
             "同一企业可命中多个小类、多个大类、多个产业链环节，因此小类/中类/大类/链位计数会重叠；"
             "本立方体按城市 × 年份预聚合，每个企业内部按类别去重，城市与年份之间可加。"
             "宽口径为全样本描述性分类（含兜底与产品归属推断），官方精确对应为其高可信子集。"
+            "企业主体属性（规模、参保人数、登记年龄、当前状态）为 2025 年快照：规模分组是数据提供方原始标签，"
+            "不是统计口径划型；参保人数分组仅作人员规模代理（年份不一、缺失约 26.7%）；"
+            "登记年龄 = 2025 − 注册年份，不是低空业务年限；退出记录只含可解析退出日期的企业，不作为存活分析。"
         ),
     }
 
@@ -459,6 +628,47 @@ def build(workbook_path: Path, output: Path, report: Path) -> dict[str, Any]:
         f"| 横向支撑（主营） | {total['broad.chainMain.横向支撑']:,} | {total['exact.chainMain.横向支撑']:,} |",
         f"| 跨链位企业 | {total['broad.multiChain']:,} | {total['exact.multiChain']:,} |",
         "",
+        "## Subject attributes (2025 snapshot)",
+        "",
+        "| 分组 | 类别 | 宽口径 | 官方精确对应 |",
+        "|---|---|---|---|",
+    ]
+    for group, group_name, keys, labels in (
+        ("size", "规模分组（提供方原始标签）", SIZE_GROUP_ORDER, SIZE_LABELS),
+        ("insured", "参保人数分组（人员规模代理）", INSURED_GROUP_ORDER, INSURED_LABELS),
+        ("age", "登记年龄（2025 − 注册年份）", AGE_GROUP_ORDER, AGE_LABELS),
+        ("status", "当前登记状态（2025 快照）", STATUS_GROUP_ORDER, STATUS_LABELS),
+    ):
+        for key in keys:
+            lines.append(
+                f"| {group_name} | {labels[key]} | {total[f'broad.{group}.{key}']:,} | {total[f'exact.{group}.{key}']:,} |"
+            )
+    broad_lifecycle = lifecycle["byCaliber"]["broad"]
+    exact_lifecycle = lifecycle["byCaliber"]["exact"]
+    lines += [
+        "",
+        "## Exit records (lifecycle)",
+        "",
+        "| 指标 | 宽口径 | 官方精确对应 |",
+        "|---|---|---|",
+        f"| 有退出日期 | {broad_lifecycle['withExitDate']:,} | {exact_lifecycle['withExitDate']:,} |",
+        f"| 非存续 | {broad_lifecycle['nonActive']:,} | {exact_lifecycle['nonActive']:,} |",
+        f"| 非存续但无日期 | {broad_lifecycle['withoutExitDate']:,} | {exact_lifecycle['withoutExitDate']:,} |",
+        "",
+        "退出年份分布（宽口径，注销 / 吊销 / 撤销）：",
+        "",
+        "| 退出年份 | 注销 | 吊销 | 撤销 | 合计 |",
+        "|---|---|---|---|---|",
+    ]
+    for year, exit_row in broad_lifecycle["exitsByYear"].items():
+        if sum(exit_row.values()) == 0:
+            continue
+        lines.append(
+            f"| {year} | {exit_row['注销']:,} | {exit_row['吊销']:,} | {exit_row['撤销']:,} | {sum(exit_row.values()):,} |"
+        )
+    peak = max(broad_lifecycle["durationByYear"], key=lambda item: item["count"])
+    lines += ["", f"退出时存续时长峰值：{peak['years']} 年（{peak['count']:,} 家，宽口径）。", ""]
+    lines += [
         "## City totals (broad)",
         "",
         "| 城市 | 样本 | 有标签 | 官方精确对应 | 核心产业 |",

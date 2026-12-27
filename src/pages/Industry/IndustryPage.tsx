@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
-import type { CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { CSSProperties, MouseEvent as ReactMouseEvent } from 'react'
 import type { EChartsOption, XAXisComponentOption, YAXisComponentOption } from 'echarts'
-import { useSearchParams } from 'react-router'
+import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import { Chart } from '../../components/Chart'
 import { ChartCard } from '../../components/ChartCard'
 import { KpiCard } from '../../components/KpiCard'
-import { Notice } from '../../components/Notice'
 import { PageTitle } from '../../components/PageTitle'
 import {
   cityScores,
@@ -19,13 +18,18 @@ import {
 import { useObservatoryData } from '../../services/data'
 import { COLORS } from '../../utils/constants'
 import type { BreakdownRow } from '../../types/data'
-import type { AnnualView, CubeCaliber, CubeSlice, RadarView } from '../../types/industry'
+import type { AnnualView, CubeCaliber, CubeSlice, RadarView, ScaleView } from '../../types/industry'
 import { AnnualPair } from './AnnualPair'
 import { CityStructure } from './CityStructure'
 import { CityProfile } from './CityProfile'
 import { CityCoreSplit } from './CityCoreSplit'
 import { CityRadar } from './CityRadar'
+import { EnterpriseLifecycle } from './EnterpriseLifecycle'
+import { EnterpriseScale } from './EnterpriseScale'
 import { IndustrySliceBar } from './IndustrySliceBar'
+import { SectionPager, SectionTabs } from './IndustryTabs'
+import { parseTab } from './sectionTabs'
+import type { SectionKey } from './sectionTabs'
 
 const COUNT = new Intl.NumberFormat('zh-CN')
 const pct = (value: number | null | undefined, digits = 1) => value == null ? '—' : `${(value * 100).toFixed(digits)}%`
@@ -73,11 +77,19 @@ export function IndustryPage() {
   const { cube, error: cubeError, loading: cubeLoading } = useIndustryCube()
   const { data } = useObservatoryData()
   const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const navigate = useNavigate()
   const slice = parseSlice(params)
   const mode = parseAnnualView(params)
   const radarView = parseRadarView(params)
+  const tabInfo = parseTab(params, location.hash)
+  const activeTab = tabInfo.tab
+  const scrollAnchor = tabInfo.anchor
   const [majorCode, setMajorCode] = useState('all')
   const [search, setSearch] = useState('')
+  const [noticeOpen, setNoticeOpen] = useState(false)
+  const [scaleView, setScaleView] = useState<ScaleView>('size')
+  const pendingTabScroll = useRef(false)
 
   const totals = useMemo(() => (cube ? sliceTotals(cube, slice) : {}), [cube, slice])
   const rows = useMemo(() => (cube ? cityTotals(cube, slice) : []), [cube, slice])
@@ -112,23 +124,40 @@ export function IndustryPage() {
     })
   }, [cube, slice, read])
   // ---- H. national economy (slice-driven, sample field) ----
-  // Deep links such as /industry#radar must scroll after the lazily loaded cube
-  // renders; the browser tries to jump before the sections exist.
+  // Deep links such as /industry#radar or /industry#core must scroll after the
+  // lazily loaded cube and the active board render; the browser tries to jump
+  // before the sections exist. Targets that are already fully visible are left
+  // alone so that toggling a view (e.g. radar=overlay on the overview board)
+  // does not move the page.
   useEffect(() => {
-    if (!cube) return
-    const jump = () => {
-      const id = window.location.hash.slice(1)
-      if (!id) return
-      document.getElementById(id)?.scrollIntoView()
-    }
-    // Two frames: the first lets the sections mount, the second waits for charts.
-    const first = window.requestAnimationFrame(() => window.requestAnimationFrame(jump))
-    window.addEventListener('hashchange', jump)
+    if (!cube || !scrollAnchor) return
+    let second = 0
+    const first = window.requestAnimationFrame(() => {
+      second = window.requestAnimationFrame(() => {
+        const target = document.getElementById(scrollAnchor)
+        if (!target) return
+        const rect = target.getBoundingClientRect()
+        if (rect.top >= 0 && rect.bottom <= window.innerHeight) return
+        target.scrollIntoView()
+      })
+    })
     return () => {
       window.cancelAnimationFrame(first)
-      window.removeEventListener('hashchange', jump)
+      window.cancelAnimationFrame(second)
     }
-  }, [cube])
+  }, [cube, scrollAnchor, activeTab])
+
+  // Switching boards: if the tab bar is already stuck (the reader is past the
+  // top of the page), land on the top of the new board; otherwise keep the
+  // current scroll position.
+  useEffect(() => {
+    if (!pendingTabScroll.current) return
+    pendingTabScroll.current = false
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(`panel-${activeTab}`)?.scrollIntoView({ block: 'start' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [activeTab])
 
   const nationalIndustry = useMemo(() => {
     if (!data) return []
@@ -167,6 +196,41 @@ export function IndustryPage() {
     const next = new URLSearchParams(params)
     for (const key of ['caliber', 'city', 'from', 'to', 'mode', 'radar']) next.delete(key)
     setParams(next, { replace: true })
+  }
+
+  const searchOf = (next: URLSearchParams) => {
+    const value = next.toString()
+    return value ? `?${value}` : ''
+  }
+
+  function onTabChange(key: SectionKey) {
+    if (key === activeTab) return
+    const bar = document.getElementById('industryTabs')
+    pendingTabScroll.current = Boolean(bar && bar.getBoundingClientRect().top <= 78)
+    const next = new URLSearchParams(params)
+    if (key === 'overview') next.delete('tab')
+    else next.set('tab', key)
+    navigate({ pathname: location.pathname, search: searchOf(next), hash: '' })
+  }
+
+  function jumpToAnchor(event: ReactMouseEvent<HTMLAnchorElement>, id: string) {
+    event.preventDefault()
+    document.getElementById(id)?.scrollIntoView()
+    const next = new URLSearchParams(params)
+    next.delete('tab')
+    navigate({ pathname: location.pathname, search: searchOf(next), hash: `#${id}` }, { replace: true })
+  }
+
+  function goNotes() {
+    if (activeTab === 'overview') {
+      document.getElementById('notes')?.scrollIntoView()
+      const next = new URLSearchParams(params)
+      navigate({ pathname: location.pathname, search: searchOf(next), hash: '#notes' }, { replace: true })
+      return
+    }
+    const next = new URLSearchParams(params)
+    next.delete('tab')
+    navigate({ pathname: location.pathname, search: searchOf(next), hash: '#notes' })
   }
 
   const caliber: CubeCaliber = slice.caliber
@@ -822,32 +886,50 @@ export function IndustryPage() {
     <PageTitle
       kicker="03 / INDUSTRIAL STRUCTURE"
       title="产业结构分析"
-      description="只统计已分类企业：以宽口径为默认主口径，按官方 65 小类为每家企业归类（含产品归属、登记模板与行业/名称兜底），并可切换「官方精确对应」观察高可信子集。四大业态、核心属性、产业链与城市结构都给出年度序列，年度图默认把「逐年新增」与「累计总量」并排对照（左新增、右累计），并可切换为只看其中一种；截面图标注「截面（当前切片）」。五维评价支持单市对比与九市叠加。"
+      description="只统计已分类企业：默认宽口径（15,358 家），可切「官方精确对应」高可信子集（6,898 家）。年度图默认把「逐年新增」与「累计总量」并排（左新增、右累计），可切换为只看其中一种；截面图标注「截面（当前切片）」。总览页含概览、城市结构、五维评价与目录来源；四大业态、核心与非核心、产业链、规模与生命周期见上方板块标签。"
       tag="4 大类 · 23 中类 · 65 小类"
     />
 
     <IndustrySliceBar cube={cube} slice={slice} mode={mode} totals={totals} read={read} onChange={change} onReset={reset} />
 
-    <Notice tone="info" title="统计口径">
-      数据源为 <strong>{cube.source.folder}</strong>（{cube.source.files.join('、')}），分类标准为《低空经济及其核心产业统计分类（试行）》（发改低空〔2025〕1676号）。
-      九市 2000—2025 原始主体 {COUNT.format(rawStudyCount)} 家中，纳入统计 {COUNT.format(cube.headline.inScopeEnterpriseCount)} 家；结构性排除 {COUNT.format(excludedCount)} 家（{excludedDetail}），不进入任何分母。
-      研究期内：宽口径 <strong>{COUNT.format(cube.calibers.broad.labeledInScope)}</strong> 家（100% 归类，含兜底与产品归属推断），其中官方精确对应 <strong>{COUNT.format(cube.calibers.exact.labeledInScope)}</strong> 家（{pct(cube.calibers.exact.labeledInScope / cube.calibers.broad.labeledInScope)}）；本页以宽口径为默认主口径。
-      当前切片：<strong>{scopeLabel} · {slice.from}—{slice.to} · {caliberMeta.label}</strong>，已分类企业 {COUNT.format(labeled)} 家。
-      累计总量为<strong>按注册年份的队列累计</strong>（自切片起始年累计至该年），不是历史存续/在业存量，未扣除注销、迁出、吊销。
-    </Notice>
+    <aside className="notice notice-info noticeFold">
+      <strong>统计口径</strong>
+      <div>
+        <p className="noticeSummaryLine">
+          宽口径 <b>{COUNT.format(cube.calibers.broad.labeledInScope)}</b> 家（默认）/ 官方精确对应 <b>{COUNT.format(cube.calibers.exact.labeledInScope)}</b> 家 · 当前切片 {COUNT.format(labeled)} 家已分类 · 累计为注册队列累计（非历史存量）
+        </p>
+        <div className="noticeActions">
+          <button type="button" className="noticeToggle" aria-expanded={noticeOpen} aria-controls="industryNoticeBody" onClick={() => setNoticeOpen((value) => !value)}>
+            {noticeOpen ? '收起全文' : '展开全文'}
+          </button>
+          <button type="button" className="noticeJump" onClick={goNotes}>查看口径与局限 →</button>
+        </div>
+        {noticeOpen && (
+          <div className="noticeBody" id="industryNoticeBody">
+            数据源为 <strong>{cube.source.folder}</strong>（{cube.source.files.join('、')}），分类标准为《低空经济及其核心产业统计分类（试行）》（发改低空〔2025〕1676号）。
+            九市 2000—2025 原始主体 {COUNT.format(rawStudyCount)} 家中，纳入统计 {COUNT.format(cube.headline.inScopeEnterpriseCount)} 家；结构性排除 {COUNT.format(excludedCount)} 家（{excludedDetail}），不进入任何分母。
+            研究期内：宽口径 <strong>{COUNT.format(cube.calibers.broad.labeledInScope)}</strong> 家（100% 归类，含兜底与产品归属推断），其中官方精确对应 <strong>{COUNT.format(cube.calibers.exact.labeledInScope)}</strong> 家（{pct(cube.calibers.exact.labeledInScope / cube.calibers.broad.labeledInScope)}）；本页以宽口径为默认主口径。
+            当前切片：<strong>{scopeLabel} · {slice.from}—{slice.to} · {caliberMeta.label}</strong>，已分类企业 {COUNT.format(labeled)} 家。
+            累计总量为<strong>按注册年份的队列累计</strong>（自切片起始年累计至该年），不是历史存续/在业存量，未扣除注销、迁出、吊销。
+          </div>
+        )}
+      </div>
+    </aside>
 
-    <div className="subnav">
-      <a href="#overview">A. 切片概览</a>
-      <a href="#city">B. 城市内部结构</a>
-      <a href="#major">C. 四大业态</a>
-      <a href="#core">D. 核心产业</a>
-      <a href="#chain">E. 产业链</a>
-      <a href="#radar">F. 五维评价</a>
-      <a href="#taxonomy">G. 分类目录</a>
-      <a href="#source">H. 来源字段</a>
-    </div>
+    <SectionTabs active={activeTab} onChange={onTabChange} />
 
-    <div className="analysisSection" id="overview">
+    {activeTab === 'overview' && (
+      <div className="sectionBoard" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" tabIndex={0}>
+      <div className="subnav">
+        <a href="#overview" onClick={(event) => jumpToAnchor(event, 'overview')}>A. 切片概览</a>
+        <a href="#city" onClick={(event) => jumpToAnchor(event, 'city')}>B. 城市内部结构</a>
+        <a href="#radar" onClick={(event) => jumpToAnchor(event, 'radar')}>G. 五维评价</a>
+        <a href="#taxonomy" onClick={(event) => jumpToAnchor(event, 'taxonomy')}>H. 分类目录</a>
+        <a href="#source" onClick={(event) => jumpToAnchor(event, 'source')}>I. 来源字段</a>
+        <a href="#notes" onClick={(event) => jumpToAnchor(event, 'notes')}>! 口径与局限</a>
+      </div>
+
+      <div className="analysisSection" id="overview">
       <div className="sectionTitle"><div><span className="sectionIndex">A</span><div><h2>切片概览</h2><p>{scopeLabel} · {slice.from}—{slice.to} · {caliberMeta.label} · 只计已分类企业</p></div></div><span>{COUNT.format(labeled)} 家已分类</span></div>
       <section className="kpiGrid industryKpis">
         <KpiCard label="已分类企业" value={COUNT.format(labeled)} detail={`${scopeLabel} · ${slice.from}—${slice.to} 注册`} accent="teal" hint="按官方 65 小类归类、按企业唯一主体去重的企业；宽口径下全样本归类。" />
@@ -873,6 +955,79 @@ export function IndustryPage() {
       <CityProfile cube={cube} slice={slice} totals={totals} read={read} />
     </div>
 
+    <div className="analysisSection" id="radar">
+      <div className="sectionTitle"><div><span className="sectionIndex">G</span><div><h2>城市五维评价</h2><p>规模、核心、链条、制造、动能的相对位置与综合得分</p></div></div><span>{slice.from}—{slice.to} · {caliberMeta.label}</span></div>
+      <CityRadar
+        cube={cube}
+        slice={slice}
+        scores={scores}
+        selectedCity={slice.city}
+        view={radarView}
+        onChangeView={(view) => change({ radar: view })}
+        onSelectCity={(city) => change({ city })}
+      />
+    </div>
+
+    <div className="analysisSection taxonomyExplorer" id="taxonomy">
+      <div className="sectionTitle"><div><span className="sectionIndex">H</span><div><h2>国家低空经济分类目录</h2><p>浏览中类、小类、核心属性、产业链映射及当前切片命中企业数</p></div></div><span>{BADGE} {taxonomyNodes.length} / {cube.taxonomy.minors.length} 个小类</span></div>
+      <div className="taxonomyControls">
+        <label><span>按大类筛选</span><select value={majorCode} onChange={(event) => setMajorCode(event.target.value)}><option value="all">全部四大类</option>{cube.taxonomy.majors.map((item) => <option value={item.code} key={item.code}>{item.name}</option>)}</select></label>
+        <label className="taxonomySearch"><span>检索分类名称或代码</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="输入分类代码或关键词" /></label>
+      </div>
+      <div className="taxonomyTableWrap"><table className="dataTable"><thead><tr><th>小类代码</th><th>小类名称</th><th>中类</th><th>大类</th><th>核心属性</th><th>产业链</th><th>企业数</th><th>占已分类企业</th></tr></thead><tbody>{taxonomyNodes.map((node) => <tr key={node.code}>
+        <td className="codeCell">{node.code}</td>
+        <td><strong>{node.name}</strong>{node.lateralSupport && <span className="lateralTag">横向</span>}</td>
+        <td>{node.middleName}</td>
+        <td>{node.majorName}</td>
+        <td>{node.isCore ? <span className="coreTag">核心</span> : '非核心标记'}</td>
+        <td><span className="chainTag">{node.chain || '—'}</span></td>
+        <td>{(() => { const value = read(totals, `${caliber}.minor.${node.code}`); return value === 0 ? <span className="mutedValue">0</span> : COUNT.format(value) })()}</td>
+        <td>{(() => { const value = read(totals, `${caliber}.minor.${node.code}`); return value ? pct(value / labeled) : '—' })()}</td>
+      </tr>)}</tbody></table></div>
+    </div>
+
+    <div className="analysisSection" id="source">
+      <div className="sectionTitle"><div><span className="sectionIndex">I</span><div><h2>国民经济行业来源字段</h2><p>来自九市企业主表的工商行业字段，跟随同一城市与年份切片</p></div></div><span>与低空国标分类分开</span></div>
+      <ChartCard
+        title="国民经济一级行业分布"
+        eyebrow="SOURCE INDUSTRY FIELD"
+        note={withScope(`截面（当前切片）：${scopeLabel} · ${slice.from}—${slice.to} · 样本记录（不受口径影响）；按样本记录数降序取前 12 个一级行业，其余未列出。`)}
+        action={BADGE}
+      >
+        <Chart option={nationalOption} ariaLabel="国民经济一级行业来源字段分布" />
+      </ChartCard>
+      <AnnualPair
+        mode={mode}
+        title="国民经济一级行业逐年构成"
+        eyebrow="SOURCE INDUSTRY BY YEAR"
+        ariaLabel="国民经济一级行业逐年构成"
+        addOption={nationalAnnualOption('add')}
+        cumOption={nationalAnnualOption('cum')}
+        note={withScope('按注册年份堆叠：当前切片内样本数前 6 的国民经济一级行业 + “其他行业（其余合计）”，堆叠合计 = 全部样本记录（不受口径影响，单位为条）。左为当年新增，右为自切片起始年累计至该年；累计为注册队列累计，不是历史存续存量。左右纵轴量级不同，不可按柱高直接比较。')}
+      />
+    </div>
+
+    <div className="analysisSection industryLimits" id="notes">
+      <div className="sectionTitle"><div><span className="sectionIndex">!</span><div><h2>口径说明与已知局限</h2><p>引用本站数字前请先读这一节</p></div></div><span>数据源与算法</span></div>
+      <div className="limitsGrid">
+        <article><h3>只统计纳入九市主体</h3><p>九市 2000—2025 原始主体 {COUNT.format(rawStudyCount)} 家中，纳入统计 {COUNT.format(cube.headline.inScopeEnterpriseCount)} 家（结构性排除 {COUNT.format(excludedCount)} 家：{excludedDetail}）。其中宽口径 {COUNT.format(cube.calibers.broad.labeledInScope)} 家（100%）获得官方 65 小类归类，官方精确对应 {COUNT.format(cube.calibers.exact.labeledInScope)} 家（{pct(cube.calibers.exact.labeledInScope / cube.calibers.broad.labeledInScope)}）。本页所有占比、构成、雷达与排名都以已分类集合为分母。</p></article>
+        <article><h3>宽口径是描述性分类</h3><p>宽口径在直接业务证据之外，还采信产品归属、登记模板表述与行业/名称兜底，因此「已分类」不等于「有实证低空业务」。官方精确对应率 44.9%，即约一半企业的归类是推断而非直接证据；引用时请用「官方精确对应」口径观察高可信子集。</p></article>
+        <article><h3>两个口径不能混用</h3><p>宽口径用于企业全景与城市/年度比较，官方精确对应用于高可信结构。两者分母不同（15,358 对 6,898），同一张图上的数字不可跨口径比较。</p></article>
+        <article><h3>销售经销不等于制造</h3><p>仅有无人机销售经销的企业按产品归属归入制造小类，但业务角色标记为「销售经销」、官方精确对应=否，不能解读为实际制造活动。宽口径下上游占比偏高，部分即来源于此。</p></article>
+        <article><h3>经营范围是登记行为</h3><p>登记≠实际经营，存在「登记了不做」「做了没登记」两类偏差；分公司与关联企业未做集团合并，本成果不构成企业主营业务调查结论。</p></article>
+        <article><h3>企业规模（提供方标签）</h3><p>企业规模分组来自数据提供方「企业规模」原始标签（大型 / 中型 / 小型 / 微型 / 未标注），不是国统字〔2017〕213号统计口径划型——统计口径划型需同年从业人员、营业收入、资产总额，当前 0 家可判定；参保人数分组为社保参保快照（年份不一、缺失 26.7%），仅作人员规模代理，不等于从业人员；注册资本不用于规模划型。</p></article>
+        <article><h3>企业生命周期（登记年龄与当前状态快照）</h3><p>登记年龄 = 2025 − 注册年份（2025-12-31 基准），不是低空业务经营年限（低空业务开始年份未知）；当前登记状态为 2025 年快照，不是逐年状态序列；退出记录只含可解析日期的 4,018 家（非存续 4,327 家），2017 年及以前仅 58 家，存在名录覆盖不足与存续者偏差，只作描述、不做生存分析。</p></article>
+        <article><h3>年度图：逐年新增与累计总量</h3><p>所有年度图按注册年份归属，区间内每一年都给出数值（早期年份可能为 0，是实测零值而非缺测），不插值也不合并年份。逐年新增 = 该注册年当年企业数；累计总量 = 自当前切片起始年（from）累计至该年，末年累计等于切片总量，把起始年设为 2000 即从 2000 起累计。累计是「按注册年份的队列累计」，不是历史存续/在业存量，未扣除注销、迁出、吊销；注册年份分布也不代表全量工商年度新增注册。</p></article>
+        <article><h3>五维评价与雷达</h3><p>五维评价是横截面打分：只对当前「城市 × 年份区间 × 口径」这一个切片，在九市之间归一化（最弱为 0、最强为 100），不做逐年拆解，换切片后五个维度整体重算，因此不同切片下的分数不可直接比较。雷达的「九市叠加」把九个城市画在同一坐标系，仅用于比较当前切片内的相对结构，不是经济体量、产值或创新能力的绝对评价。</p></article>
+      </div>
+      <p className="inlineDataNote">{cube.countingNote}</p>
+    </div>
+      <SectionPager active="overview" onChange={onTabChange} />
+    </div>
+    )}
+
+    {activeTab === 'major' && (
+      <div className="sectionBoard" id="panel-major" role="tabpanel" aria-labelledby="tab-major" tabIndex={0}>
     <div className="analysisSection" id="major">
       <div className="sectionTitle"><div><span className="sectionIndex">C</span><div><h2>国标四大业态</h2><p>按主营大类统计，四类互斥、之和等于已分类企业数</p></div></div><span>{COUNT.format(labeled)} 家已分类企业</span></div>
       <div className="majorDirectoryGrid">{majors.map((major, index) => <article className="majorDirectoryCard" key={major.code} style={{ '--major-color': major.color } as CSSProperties}>
@@ -900,6 +1055,12 @@ export function IndustryPage() {
       />
     </div>
 
+        <SectionPager active="major" onChange={onTabChange} />
+      </div>
+    )}
+
+    {activeTab === 'core' && (
+      <div className="sectionBoard" id="panel-core" role="tabpanel" aria-labelledby="tab-core" tabIndex={0}>
     <div className="analysisSection" id="core">
       <div className="sectionTitle"><div><span className="sectionIndex">D</span><div><h2>核心与非核心产业</h2><p>核心属性来自国标文件 36 个“★”小类，按企业主营小类判定，互斥且覆盖全部已分类企业</p></div></div><span>核心 {COUNT.format(core)} · 非核心 {COUNT.format(nonCore)}</span></div>
       <div className="coreTripleCards">
@@ -940,6 +1101,12 @@ export function IndustryPage() {
       />
     </div>
 
+        <SectionPager active="core" onChange={onTabChange} />
+      </div>
+    )}
+
+    {activeTab === 'chain' && (
+      <div className="sectionBoard" id="panel-chain" role="tabpanel" aria-labelledby="tab-chain" tabIndex={0}>
     <div className="analysisSection" id="chain">
       <div className="sectionTitle"><div><span className="sectionIndex">E</span><div><h2>产业链结构</h2><p>上中下游与横向支撑为研究分析映射，不是国家四大类的替代</p></div></div><span>上游24 · 中游12 · 下游12 · 横向支撑17</span></div>
       <div className="chainDirectoryGrid">{chainCards.map((card, index) => <article className="chainDirectoryCard" key={card.name} style={{ '--stage-color': card.color } as CSSProperties}>
@@ -970,71 +1137,47 @@ export function IndustryPage() {
       </ChartCard>
     </div>
 
-    <div className="analysisSection" id="radar">
-      <div className="sectionTitle"><div><span className="sectionIndex">F</span><div><h2>城市五维评价</h2><p>规模、核心、链条、制造、动能的相对位置与综合得分</p></div></div><span>{slice.from}—{slice.to} · {caliberMeta.label}</span></div>
-      <CityRadar
-        cube={cube}
-        slice={slice}
-        scores={scores}
-        selectedCity={slice.city}
-        view={radarView}
-        onChangeView={(view) => change({ radar: view })}
-        onSelectCity={(city) => change({ city })}
-      />
-    </div>
-
-    <div className="analysisSection taxonomyExplorer" id="taxonomy">
-      <div className="sectionTitle"><div><span className="sectionIndex">G</span><div><h2>国家低空经济分类目录</h2><p>浏览中类、小类、核心属性、产业链映射及当前切片命中企业数</p></div></div><span>{BADGE} {taxonomyNodes.length} / {cube.taxonomy.minors.length} 个小类</span></div>
-      <div className="taxonomyControls">
-        <label><span>按大类筛选</span><select value={majorCode} onChange={(event) => setMajorCode(event.target.value)}><option value="all">全部四大类</option>{cube.taxonomy.majors.map((item) => <option value={item.code} key={item.code}>{item.name}</option>)}</select></label>
-        <label className="taxonomySearch"><span>检索分类名称或代码</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="输入分类代码或关键词" /></label>
+        <SectionPager active="chain" onChange={onTabChange} />
       </div>
-      <div className="taxonomyTableWrap"><table className="dataTable"><thead><tr><th>小类代码</th><th>小类名称</th><th>中类</th><th>大类</th><th>核心属性</th><th>产业链</th><th>企业数</th><th>占已分类企业</th></tr></thead><tbody>{taxonomyNodes.map((node) => <tr key={node.code}>
-        <td className="codeCell">{node.code}</td>
-        <td><strong>{node.name}</strong>{node.lateralSupport && <span className="lateralTag">横向</span>}</td>
-        <td>{node.middleName}</td>
-        <td>{node.majorName}</td>
-        <td>{node.isCore ? <span className="coreTag">核心</span> : '非核心标记'}</td>
-        <td><span className="chainTag">{node.chain || '—'}</span></td>
-        <td>{(() => { const value = read(totals, `${caliber}.minor.${node.code}`); return value === 0 ? <span className="mutedValue">0</span> : COUNT.format(value) })()}</td>
-        <td>{(() => { const value = read(totals, `${caliber}.minor.${node.code}`); return value ? pct(value / labeled) : '—' })()}</td>
-      </tr>)}</tbody></table></div>
-    </div>
+    )}
 
-    <div className="analysisSection" id="source">
-      <div className="sectionTitle"><div><span className="sectionIndex">H</span><div><h2>国民经济行业来源字段</h2><p>来自九市企业主表的工商行业字段，跟随同一城市与年份切片</p></div></div><span>与低空国标分类分开</span></div>
-      <ChartCard
-        title="国民经济一级行业分布"
-        eyebrow="SOURCE INDUSTRY FIELD"
-        note={withScope(`截面（当前切片）：${scopeLabel} · ${slice.from}—${slice.to} · 样本记录（不受口径影响）；按样本记录数降序取前 12 个一级行业，其余未列出。`)}
-        action={BADGE}
-      >
-        <Chart option={nationalOption} ariaLabel="国民经济一级行业来源字段分布" />
-      </ChartCard>
-      <AnnualPair
-        mode={mode}
-        title="国民经济一级行业逐年构成"
-        eyebrow="SOURCE INDUSTRY BY YEAR"
-        ariaLabel="国民经济一级行业逐年构成"
-        addOption={nationalAnnualOption('add')}
-        cumOption={nationalAnnualOption('cum')}
-        note={withScope('按注册年份堆叠：当前切片内样本数前 6 的国民经济一级行业 + “其他行业（其余合计）”，堆叠合计 = 全部样本记录（不受口径影响，单位为条）。左为当年新增，右为自切片起始年累计至该年；累计为注册队列累计，不是历史存续存量。左右纵轴量级不同，不可按柱高直接比较。')}
-      />
-    </div>
-
-    <div className="analysisSection industryLimits">
-      <div className="sectionTitle"><div><span className="sectionIndex">!</span><div><h2>口径说明与已知局限</h2><p>引用本站数字前请先读这一节</p></div></div><span>数据源与算法</span></div>
-      <div className="limitsGrid">
-        <article><h3>只统计纳入九市主体</h3><p>九市 2000—2025 原始主体 {COUNT.format(rawStudyCount)} 家中，纳入统计 {COUNT.format(cube.headline.inScopeEnterpriseCount)} 家（结构性排除 {COUNT.format(excludedCount)} 家：{excludedDetail}）。其中宽口径 {COUNT.format(cube.calibers.broad.labeledInScope)} 家（100%）获得官方 65 小类归类，官方精确对应 {COUNT.format(cube.calibers.exact.labeledInScope)} 家（{pct(cube.calibers.exact.labeledInScope / cube.calibers.broad.labeledInScope)}）。本页所有占比、构成、雷达与排名都以已分类集合为分母。</p></article>
-        <article><h3>宽口径是描述性分类</h3><p>宽口径在直接业务证据之外，还采信产品归属、登记模板表述与行业/名称兜底，因此「已分类」不等于「有实证低空业务」。官方精确对应率 44.9%，即约一半企业的归类是推断而非直接证据；引用时请用「官方精确对应」口径观察高可信子集。</p></article>
-        <article><h3>两个口径不能混用</h3><p>宽口径用于企业全景与城市/年度比较，官方精确对应用于高可信结构。两者分母不同（15,358 对 6,898），同一张图上的数字不可跨口径比较。</p></article>
-        <article><h3>销售经销不等于制造</h3><p>仅有无人机销售经销的企业按产品归属归入制造小类，但业务角色标记为「销售经销」、官方精确对应=否，不能解读为实际制造活动。宽口径下上游占比偏高，部分即来源于此。</p></article>
-        <article><h3>经营范围是登记行为</h3><p>登记≠实际经营，存在「登记了不做」「做了没登记」两类偏差；分公司与关联企业未做集团合并，本成果不构成企业主营业务调查结论。</p></article>
-        <article><h3>规模划型与历史存量待补</h3><p>统计口径规模划型需同年从业人员、营业收入、资产总额，当前 0 家；历史存量分析缺注销/迁出时间与低空业务开始年份，存在存续者偏差。</p></article>
-        <article><h3>年度图：逐年新增与累计总量</h3><p>所有年度图按注册年份归属，区间内每一年都给出数值（早期年份可能为 0，是实测零值而非缺测），不插值也不合并年份。逐年新增 = 该注册年当年企业数；累计总量 = 自当前切片起始年（from）累计至该年，末年累计等于切片总量，把起始年设为 2000 即从 2000 起累计。累计是「按注册年份的队列累计」，不是历史存续/在业存量，未扣除注销、迁出、吊销；注册年份分布也不代表全量工商年度新增注册。</p></article>
-        <article><h3>五维评价与雷达</h3><p>五维评价是横截面打分：只对当前「城市 × 年份区间 × 口径」这一个切片，在九市之间归一化（最弱为 0、最强为 100），不做逐年拆解，换切片后五个维度整体重算，因此不同切片下的分数不可直接比较。雷达的「九市叠加」把九个城市画在同一坐标系，仅用于比较当前切片内的相对结构，不是经济体量、产值或创新能力的绝对评价。</p></article>
+    {activeTab === 'scale' && (
+      <div className="sectionBoard" id="panel-scale" role="tabpanel" aria-labelledby="tab-scale" tabIndex={0}>
+        <div className="boardIntro">
+          <span className="sectionIndex">F</span>
+          <div>
+            <h2>规模与生命周期</h2>
+            <p>企业主体属性维度：规模分组（提供方标签）、参保人数代理、登记年龄与当前登记状态；均为 2025 年快照口径，不是低空业务经营年限</p>
+          </div>
+        </div>
+        <EnterpriseScale
+          cube={cube}
+          slice={slice}
+          mode={mode}
+          totals={totals}
+          rows={rows}
+          annual={annual}
+          annualCum={annualCum}
+          read={read}
+          withScope={withScope}
+          scopeLabel={scopeLabel}
+          view={scaleView}
+          onViewChange={setScaleView}
+          onSelectCity={(city) => change({ city })}
+        />
+        <EnterpriseLifecycle
+          cube={cube}
+          slice={slice}
+          totals={totals}
+          rows={rows}
+          annual={annual}
+          read={read}
+          withScope={withScope}
+          scopeLabel={scopeLabel}
+        />
+        <SectionPager active="scale" onChange={onTabChange} />
       </div>
-      <p className="inlineDataNote">{cube.countingNote}</p>
-    </div>
+    )}
+
   </div>
 }

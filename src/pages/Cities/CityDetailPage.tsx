@@ -2,7 +2,6 @@ import { useEffect, useMemo } from 'react'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router'
 import { Chart } from '../../components/Chart'
 import { ChartCard } from '../../components/ChartCard'
-import { DataPending } from '../../components/DataPending'
 import { KpiCard } from '../../components/KpiCard'
 import { PageTitle } from '../../components/PageTitle'
 import { useFilteredStats } from '../../hooks/useFilteredStats'
@@ -64,7 +63,10 @@ export function CityDetailPage() {
         <strong>核心 / 非核心及上中下游城市结构</strong>
         <span>低空国标分类已接入：查看 {activeCity} 的核心与非核心构成、产业链环节、四大业态与五维评价 →</span>
       </Link>
-      <DataPending title="官方大中小微企业划型" description="本表缺少从业人员、营业收入、资产总额等划型数据，不能用注册资本替代。" compact />
+      <Link className="cityIndustryLink" to={`/industry?tab=scale&city=${encodeURIComponent(activeCity)}`}>
+        <strong>企业规模与生命周期（{activeCity}）</strong>
+        <span>已接入提供方原始规模标签、参保人数分组、登记年龄与当前状态；统计口径划型（国统字〔2017〕213号）仍因缺同年从业人员、营业收入、资产总额而不可判定（0 家），不用注册资本替代 →</span>
+      </Link>
     </div>
   </div>
 }

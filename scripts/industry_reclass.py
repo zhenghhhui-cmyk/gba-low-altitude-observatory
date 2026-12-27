@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -35,6 +36,32 @@ from openpyxl import load_workbook
 CITIES = ["广州市", "深圳市", "珠海市", "佛山市", "东莞市", "中山市", "惠州市", "江门市", "肇庆市"]
 CHAIN_VALUES = ("上游", "中游", "下游", "横向支撑")
 SEGMENT_KEYS = ("制造", "运营服务", "基础设施与信息服务", "配套服务", "维修保障")
+
+# --- subject-attribute dimension (企业主体属性维度, 2025 snapshot) ---
+# Provider labels are normalised to stable English keys so the cube builder can
+# map them without touching the workbook text again. Values that are not in
+# these tables raise ReclassError (never silently treated as 0 / unknown).
+SIZE_GROUP_KEYS = {
+    "大型": "large", "中型": "medium", "小型": "small", "微型": "micro",
+    "-": "unknown", "数据缺失": "unknown", "": "unknown",
+}
+INSURED_GROUP_KEYS = {
+    "0人": "zero", "1—9人": "1_9", "10—99人": "10_99",
+    "100—299人": "100_299", "300人及以上": "300plus",
+    "数据缺失": "missing", "-": "missing", "": "missing",
+}
+AGE_GROUP_KEYS = {
+    "0—3年": "0_3", "4—5年": "4_5", "6—10年": "6_10", "11年及以上": "11plus",
+}
+STATUS_GROUP_KEYS = {
+    "存续": "active", "在业": "active", "注销": "dereg", "吊销": "revoked",
+    "撤销": "cancelled", "其他或未知": "other", "迁出": "other",
+}
+EXIT_STATUS_GROUPS = {"注销", "吊销", "撤销"}
+SIZE_GROUP_ORDER = ("large", "medium", "small", "micro", "unknown")
+INSURED_GROUP_ORDER = ("zero", "1_9", "10_99", "100_299", "300plus", "missing")
+AGE_GROUP_ORDER = ("0_3", "4_5", "6_10", "11plus")
+STATUS_GROUP_ORDER = ("active", "dereg", "revoked", "cancelled", "other")
 MAJOR_NAMES = {
     "01": "低空制造业",
     "02": "低空运营业",
@@ -62,6 +89,31 @@ def _split_multi(value: Any) -> list[str]:
     if not text:
         return []
     return [part.strip() for part in _SPLIT.split(text) if part.strip()]
+
+
+def _group_key(value: Any, table: dict[str, str], field: str, code: str) -> str:
+    """Map a provider label to its normalised key; unknown labels are fatal."""
+    text = _clean(value).replace("–", "—").replace("−", "—")
+    key = table.get(text)
+    if key is None:
+        raise ReclassError(f"Enterprise {code}: unrecognised {field} label {value!r}.")
+    return key
+
+
+def _exit_year(value: Any, status_group: str, code: str) -> int | None:
+    """Year of the exit registration date, only for 注销 / 吊销 / 撤销."""
+    if status_group not in {"dereg", "revoked", "cancelled"}:
+        return None
+    text = _clean(value)
+    if not text:
+        return None
+    match = re.search(r"((?:19|20)\d{2})", text)
+    if not match:
+        raise ReclassError(f"Enterprise {code}: unparsable exit date {value!r}.")
+    year = int(match.group(1))
+    if not 1990 <= year <= 2026:
+        raise ReclassError(f"Enterprise {code}: exit year {year} out of range.")
+    return year
 
 
 def load_taxonomy(workbook_path: Path) -> dict[str, Any]:
@@ -166,6 +218,12 @@ class EnterpriseRecord:
     exact_chains: frozenset[str]
     exact_lateral: bool
     exact_path: str
+    # --- subject attributes (2025 snapshot; same for both calibers) ---
+    size_group: str
+    insured_group: str
+    age_group: str
+    status_group: str
+    exit_year: int | None
 
 
 def load_enterprises(workbook_path: Path, taxonomy: dict[str, Any]) -> dict[str, Any]:
@@ -182,11 +240,19 @@ def load_enterprises(workbook_path: Path, taxonomy: dict[str, Any]) -> dict[str,
             "企业ID", "城市", "注册年份", "纳入九市主体", "排除原因",
             "宽口径_主小类", "宽口径_大类代码", "宽口径_核心属性", "宽口径_产业链位置",
             "宽口径_横向支撑", "宽口径_官方精确对应", "宽口径_归类路径", "宽口径_业务角色", "宽口径_次小类",
+            # subject-attribute dimension (企业主体属性)
+            "参保人数分组", "年龄组_2025", "状态归组", "退出状态日期",
         ]
+        # 原始规模 is the provider's own size label; 宽口径_规模分组 carries the same
+        # values with 数据缺失 instead of "-". Accept either, require at least one.
+        size_col = "原始规模" if "原始规模" in header else ("宽口径_规模分组" if "宽口径_规模分组" in header else None)
+        if size_col is None:
+            raise ReclassError("Wide table is missing columns: ['原始规模' / '宽口径_规模分组']")
         missing = [name for name in needed if name not in header]
         if missing:
             raise ReclassError(f"Wide table is missing columns: {missing}")
         idx = {name: header.index(name) for name in needed}
+        idx["_size"] = header.index(size_col)
 
         records: list[EnterpriseRecord] = []
         unknown_city: set[str] = set()
@@ -194,6 +260,9 @@ def load_enterprises(workbook_path: Path, taxonomy: dict[str, Any]) -> dict[str,
         unknown_minor: set[str] = set()
         excluded_count = 0
         excluded_reasons: dict[str, int] = {}
+        group_counts: dict[str, Counter[str]] = {
+            "size": Counter(), "insured": Counter(), "age": Counter(), "status": Counter(),
+        }
 
         core_codes = set(taxonomy["coreCodes"])
 
@@ -258,6 +327,17 @@ def load_enterprises(workbook_path: Path, taxonomy: dict[str, Any]) -> dict[str,
                 # 兜底：从主小类反推
                 main_major = minor_meta.get(main_minor, {}).get("majorCode", "")
 
+            size_group = _group_key(row[idx["_size"]], SIZE_GROUP_KEYS, "原始规模", code)
+            insured_group = _group_key(row[idx["参保人数分组"]], INSURED_GROUP_KEYS, "参保人数分组", code)
+            age_group = _group_key(row[idx["年龄组_2025"]], AGE_GROUP_KEYS, "年龄组_2025", code)
+            raw_status = _clean(row[idx["状态归组"]])
+            status_group = _group_key(raw_status, STATUS_GROUP_KEYS, "状态归组", code)
+            exit_year = _exit_year(row[idx["退出状态日期"]], status_group, code)
+            group_counts["size"][size_group] += 1
+            group_counts["insured"][insured_group] += 1
+            group_counts["age"][age_group] += 1
+            group_counts["status"][status_group] += 1
+
             records.append(EnterpriseRecord(
                 code=code,
                 city=city,
@@ -284,6 +364,11 @@ def load_enterprises(workbook_path: Path, taxonomy: dict[str, Any]) -> dict[str,
                 exact_chains=broad_chains if exact_flag else frozenset(),
                 exact_lateral=lateral_flag if exact_flag else False,
                 exact_path=path if exact_flag else "",
+                size_group=size_group,
+                insured_group=insured_group,
+                age_group=age_group,
+                status_group=status_group,
+                exit_year=exit_year,
             ))
     finally:
         workbook.close()
@@ -294,6 +379,17 @@ def load_enterprises(workbook_path: Path, taxonomy: dict[str, Any]) -> dict[str,
         raise ReclassError(f"{len(bad_year)} enterprises have no parsable registration year.")
     if unknown_minor:
         raise ReclassError(f"Wide table references minor codes outside the 65-code catalog: {sorted(unknown_minor)[:10]}")
+    for field, allowed in (
+        ("size", SIZE_GROUP_ORDER), ("insured", INSURED_GROUP_ORDER),
+        ("age", AGE_GROUP_ORDER), ("status", STATUS_GROUP_ORDER),
+    ):
+        unexpected = set(group_counts[field]) - set(allowed)
+        if unexpected:
+            raise ReclassError(f"Subject-attribute field {field} has unexpected groups: {sorted(unexpected)}")
+        if sum(group_counts[field].values()) != len(records):
+            raise ReclassError(f"Subject-attribute field {field} does not sum to the in-scope count.")
+        if sum(group_counts[field][key] for key in allowed) != len(records):
+            raise ReclassError(f"Subject-attribute field {field} is not closed over its groups.")
 
     exact_count = sum(1 for record in records if record.exact_labeled)
     meta = {

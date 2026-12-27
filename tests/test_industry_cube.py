@@ -58,6 +58,78 @@ class CubeShapeTests(unittest.TestCase):
         self.assertTrue(required <= set(self.layout), sorted(required - set(self.layout)))
         self.assertFalse(any(name.endswith(".sales") or name == "sales" for name in self.layout))
         self.assertEqual(self.cube["cells"][0].__len__(), len(self.layout))
+        groups = {
+            "size": ("large", "medium", "small", "micro", "unknown"),
+            "insured": ("zero", "1_9", "10_99", "100_299", "300plus", "missing"),
+            "age": ("0_3", "4_5", "6_10", "11plus"),
+            "status": ("active", "dereg", "revoked", "cancelled", "other"),
+        }
+        group_required = {
+            f"{caliber}.{group}.{key}"
+            for caliber in ("broad", "exact") for group, keys in groups.items() for key in keys
+        }
+        self.assertTrue(group_required <= set(self.layout), sorted(group_required - set(self.layout)))
+        self.assertEqual(len(self.layout), 274)
+
+    def test_subject_attribute_groups_close_to_labeled(self) -> None:
+        groups = {
+            "size": ("large", "medium", "small", "micro", "unknown"),
+            "insured": ("zero", "1_9", "10_99", "100_299", "300plus", "missing"),
+            "age": ("0_3", "4_5", "6_10", "11plus"),
+            "status": ("active", "dereg", "revoked", "cancelled", "other"),
+        }
+        for cell in self.cells:
+            for caliber in ("broad", "exact"):
+                for group, keys in groups.items():
+                    self.assertEqual(
+                        sum(cell[f"{caliber}.{group}.{key}"] for key in keys),
+                        cell[f"{caliber}.labeled"],
+                        f"{caliber}.{group}",
+                    )
+        total = lambda measure: sum(cell[measure] for cell in self.cells)  # noqa: E731
+        headline = self.cube["headline"]
+        self.assertEqual([total(f"broad.size.{key}") for key in groups["size"]], [36, 818, 4431, 10049, 24])
+        self.assertEqual([total(f"broad.insured.{key}") for key in groups["insured"]],
+                         [6281, 3863, 910, 135, 61, 4108])
+        self.assertEqual([total(f"broad.age.{key}") for key in groups["age"]], [3222, 2367, 8178, 1591])
+        self.assertEqual([total(f"broad.status.{key}") for key in groups["status"]], [11031, 3603, 637, 79, 8])
+        self.assertEqual([total(f"exact.size.{key}") for key in groups["size"]], [32, 488, 2190, 4184, 4])
+        self.assertEqual([total(f"exact.status.{key}") for key in groups["status"]], [5231, 1443, 204, 17, 3])
+        self.assertEqual(headline["broadSize"],
+                         {"大型": 36, "中型": 818, "小型": 4431, "微型": 10049, "未标注": 24})
+        self.assertEqual(headline["broadAge"], {"0—3年": 3222, "4—5年": 2367, "6—10年": 8178, "11年及以上": 1591})
+        self.assertEqual(headline["broadStatus"],
+                         {"存续/在业": 11031, "注销": 3603, "吊销": 637, "撤销": 79, "其他或未知": 8})
+        self.assertEqual(headline["exactInsured"]["数据缺失"], 1735)
+        self.assertEqual(sum(headline["broadInsured"].values()), 15358)
+        self.assertEqual(sum(headline["exactSize"].values()), 6898)
+
+    def test_lifecycle_exit_records_reconcile(self) -> None:
+        lifecycle = self.cube["lifecycle"]
+        self.assertEqual(lifecycle["baseDate"], "2025-12-31")
+        self.assertEqual(lifecycle["exitTypes"], ["注销", "吊销", "撤销"])
+        self.assertEqual(lifecycle["byCaliber"]["broad"]["withExitDate"], 4018)
+        self.assertEqual(lifecycle["byCaliber"]["broad"]["nonActive"], 4327)
+        self.assertEqual(lifecycle["byCaliber"]["broad"]["withoutExitDate"], 309)
+        self.assertEqual(lifecycle["byCaliber"]["exact"]["withExitDate"], 1510)
+        self.assertEqual(lifecycle["byCaliber"]["exact"]["nonActive"], 1667)
+        self.assertEqual(lifecycle["byCaliber"]["exact"]["withoutExitDate"], 157)
+        for caliber, block in lifecycle["byCaliber"].items():
+            year_total = sum(sum(row.values()) for row in block["exitsByYear"].values())
+            city_total = sum(sum(sum(row.values()) for row in years.values()) for years in block["exitsByCity"].values())
+            duration_total = sum(item["count"] for item in block["durationByYear"])
+            city_duration = sum(item["count"] for counts in block["durationByCity"].values() for item in counts)
+            self.assertEqual(year_total, block["withExitDate"], caliber)
+            self.assertEqual(city_total, block["withExitDate"], caliber)
+            self.assertEqual(duration_total, block["withExitDate"], caliber)
+            self.assertEqual(city_duration, block["withExitDate"], caliber)
+            self.assertEqual(block["nonActive"] - block["withExitDate"], block["withoutExitDate"], caliber)
+            self.assertEqual(len(block["durationByYear"]), 22, caliber)
+        broad = lifecycle["byCaliber"]["broad"]
+        self.assertEqual(sum(broad["exitsByYear"]["2021"].values()), 853)
+        self.assertEqual(max(broad["durationByYear"], key=lambda item: item["count"]), {"years": 2, "count": 881})
+        self.assertEqual(self.cube["headline"]["lifecycleSummary"]["broad"]["withExitDate"], 4018)
+        self.assertEqual(self.cube["headline"]["lifecycleSummary"]["exact"]["withExitDate"], 1510)
 
     def test_every_cell_is_internally_consistent(self) -> None:
         majors = [item["code"] for item in self.cube["taxonomy"]["majors"]]
