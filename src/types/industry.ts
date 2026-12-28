@@ -1,4 +1,4 @@
-export type CubeCaliber = 'strict' | 'loose'
+export type CubeCaliber = 'broad' | 'exact'
 
 export type CubeMajor = { code: string; name: string; color: string }
 export type CubeMiddle = { code: string; name: string; majorCode: string }
@@ -48,22 +48,19 @@ export type IndustryCube = {
     corpusEnterpriseCount: number
     inScopeEnterpriseCount: number
     excludedBefore2000: number
-    labeledStrictCorpus: number
-    labeledLooseCorpus: number
-    labeledStrictInScope: number
-    labeledLooseInScope: number
-    strictCore: number
-    strictNonCore: number
-    strictBoth: number
-    looseCore: number
-    looseNonCore: number
-    looseBoth: number
-    salesEnterprises: number
+    labeledBroadCorpus: number
+    labeledExactCorpus: number
+    labeledBroadInScope: number
+    labeledExactInScope: number
+    broadCore: number
+    broadNonCore: number
+    broadBoth: number
+    exactCore: number
+    exactNonCore: number
+    exactBoth: number
     lateralEnterprises: number
-    strictConfidence: Record<string, number>
-    cityTotals: Record<string, { sample: number; strictLabeled: number; looseLabeled: number; strictCore: number }>
-    coreLooseDrift: number
-    coreLooseDriftNote: string | null
+    exactEnterprises: number
+    cityTotals: Record<string, { sample: number; broadLabeled: number; exactLabeled: number; broadCore: number }>
   }
   countingNote: string
 }

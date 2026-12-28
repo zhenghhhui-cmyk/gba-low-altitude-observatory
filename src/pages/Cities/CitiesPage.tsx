@@ -22,6 +22,10 @@ export function CitiesPage() {
   const sortedCities = cityEntries.filter((item) => item.count > 0)
   const option = horizontalBarOption(sortedCities.map((item) => item.city.replace(/市$/, '')), sortedCities.map((item) => item.count), sortedCities.map((_, index) => COLORS.cities[index % COLORS.cities.length]))
   const query = location.search
+  const labelCoverage = data.industry.classification.labelCoverage
+  const labeledCount = labelCoverage?.labeledEnterprises ?? 0
+  const exactCount = labelCoverage?.looseLabeledEnterprises ?? 0
+  const exactShare = labeledCount ? `${(exactCount / labeledCount * 100).toFixed(1)}%` : '—'
 
   return <div className="analysisPage">
     <PageTitle kicker="04 / CITY PROFILES" title="珠三角九市分析" description="使用统一的城市模板比较样本规模、当前登记状态、国民经济行业结构与年度登记队列。城市为来源企业的注册地址城市。" tag="九市并列比较" />
@@ -29,7 +33,7 @@ export function CitiesPage() {
       <KpiCard label="筛选后样本记录" value={summary.total.toLocaleString('zh-CN')} detail={`${filters.yearFrom}—${filters.yearTo} 年`} />
       <KpiCard label="当前城市筛选" value={filters.city === 'all' ? '九市合计' : filters.city.replace(/市$/, '')} detail="登记城市口径" accent="teal" />
       <KpiCard label="当前存续 / 在业" value={[...activeByCity.values()].reduce((sum, value) => sum + value, 0).toLocaleString('zh-CN')} detail="选定年份企业的当前状态" accent="violet" />
-      <KpiCard label="国标分类关联覆盖" value={data.industry.taxonomyAssignmentsAvailable ? `${((data.industry.classification.labelCoverage?.coverage ?? 0) * 100).toFixed(1)}%` : '待接入'} detail="已分类企业占研究期样本" accent="amber" />
+      <KpiCard label="国标分类关联覆盖" value={data.industry.taxonomyAssignmentsAvailable ? `${((labelCoverage?.coverage ?? 0) * 100).toFixed(1)}%` : '待接入'} detail={`宽口径 ${labeledCount.toLocaleString('zh-CN')} 家 · 官方精确对应 ${exactShare}`} accent="amber" />
     </div>
     <ChartCard title="九市企业样本记录排名" eyebrow="CITY COMPARISON" note={`${filters.yearFrom}—${filters.yearTo} · 按全局行业、状态和资本筛选结果统计`} className="citiesRanking">
       <Chart option={option} ariaLabel="九市企业样本记录比较" />

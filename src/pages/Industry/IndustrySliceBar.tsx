@@ -38,7 +38,7 @@ export function IndustrySliceBar({ cube, slice, totals, read, onChange, onReset 
         <div><strong>切片</strong><small>口径 × 城市 × 年份区间 · 全页联动</small></div>
       </div>
       <div className="sliceCaliber" role="group" aria-label="判定口径">
-        {(['strict', 'loose'] as CubeCaliber[]).map((key) => (
+        {(['broad', 'exact'] as CubeCaliber[]).map((key) => (
           <button
             key={key}
             type="button"
@@ -79,7 +79,7 @@ export function IndustrySliceBar({ cube, slice, totals, read, onChange, onReset 
         <span>核心产业 <b>{COUNT.format(core)}</b>（{pct(labeled ? core / labeled : 0)}）</span>
         <span>{slice.from === slice.to ? `${slice.to} 年` : `${slice.from}—${slice.to}`}</span>
       </div>
-      <button type="button" className="sliceReset" onClick={onReset} title="恢复九市合计、2000—2025、严格口径">重置</button>
+      <button type="button" className="sliceReset" onClick={onReset} title="恢复九市合计、2000—2025、宽口径">重置</button>
       <p className="sliceDefinition">{caliberMeta.definition}{caliberMeta.note ? ` ${caliberMeta.note}` : ''}</p>
     </div>
   )

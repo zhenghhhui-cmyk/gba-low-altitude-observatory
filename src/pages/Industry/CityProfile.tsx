@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 import type { EChartsOption } from 'echarts'
 import { Chart } from '../../components/Chart'
 import { ChartCard } from '../../components/ChartCard'
-import { COLORS } from '../../utils/constants'
 import type { CubeSlice, IndustryCube, Totals } from '../../types/industry'
 
 const COUNT = new Intl.NumberFormat('zh-CN')
@@ -70,30 +69,6 @@ export function CityProfile({ cube, slice, totals, read }: Props) {
     }
   }, [middleRank, labeled])
 
-  const segmentOption: EChartsOption = useMemo(() => {
-    const segments = cube.segments.map((segment) => ({ name: segment.name, count: read(totals, `strict.segment.${segment.key}`) }))
-    return {
-      grid: { left: 6, right: 36, top: 10, bottom: 14, containLabel: true },
-      tooltip: {
-        trigger: 'axis',
-        axisPointer: { type: 'shadow' },
-        formatter: (params: unknown) => {
-          const list = (Array.isArray(params) ? params : [params]) as Array<{ dataIndex: number; value: number }>
-          const item = segments[list[0]?.dataIndex ?? 0]
-          return `<b>${item.name}</b><br/>关联企业 ${COUNT.format(item.count)}<br/>占已分类企业 ${pct(labeled ? item.count / labeled : 0)}`
-        },
-      },
-      xAxis: { type: 'value', splitNumber: 3, axisLabel: { color: '#607080', fontSize: 8, formatter: (value: number) => value >= 1000 ? `${(value / 1000).toFixed(1)}k` : `${value}` }, splitLine: { lineStyle: { color: '#E8EDF2' } } },
-      yAxis: { type: 'category', inverse: true, data: segments.map((item) => item.name), axisLabel: { color: '#607080', fontSize: 9 }, axisLine: { show: false }, axisTick: { show: false } },
-      series: [{
-        type: 'bar',
-        barMaxWidth: 13,
-        data: segments.map((item, index) => ({ value: item.count, itemStyle: { color: COLORS.chain[index] ?? '#1687E8', borderRadius: [0, 4, 4, 0] } })),
-        label: { show: true, position: 'right', color: '#607080', fontSize: 8, formatter: (params: any) => COUNT.format(Number(params.value ?? 0)) },
-      }],
-    }
-  }, [cube.segments, totals, labeled, read])
-
   const chainOption: EChartsOption = useMemo(() => {
     const chains = cube.chains
     return {
@@ -119,10 +94,7 @@ export function CityProfile({ cube, slice, totals, read }: Props) {
       <ChartCard title="中类 Top 8" eyebrow="TOP MIDDLE CATEGORIES" note="按关联企业数排序；颜色对应所属大类，同一企业可命中多个中类，占比以已分类企业为分母。">
         <Chart option={middleOption} ariaLabel={`${scopeLabel}中类排名`} />
       </ChartCard>
-      <ChartCard title="主营业务环节" eyebrow="BUSINESS SEGMENT" note={caliber === 'strict' ? '五类互斥，五段之和等于已分类企业数。' : '业务环节为严格口径的分组字段，宽松口径不改变主营环节，因此仍按严格口径展示。'}>
-        <Chart option={segmentOption} ariaLabel={`${scopeLabel}主营业务环节构成`} />
-      </ChartCard>
-      <ChartCard title="产业链位置" eyebrow="CHAIN POSITION" note="主营链位三段之和 = 已分类企业数；涉及链位为多标签计数，会超过已分类企业数。">
+      <ChartCard title="产业链位置" eyebrow="CHAIN POSITION" note="主营链位四段之和 = 已分类企业数；涉及链位为多标签计数，会超过已分类企业数。">
         <Chart option={chainOption} ariaLabel={`${scopeLabel}产业链位置对比`} />
       </ChartCard>
     </div>

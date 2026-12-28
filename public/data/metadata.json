@@ -1,8 +1,8 @@
 {
   "project": "PRD珠三角 · 低空经济产业观测平台",
-  "generatedAt": "2026-12-11T12:35:34+08:00",
+  "generatedAt": "2026-12-28T12:03:50+08:00",
   "sourceFileName": "广东珠三角九市-低空经济企业数据库1966-2025年.xlsx",
-  "sourceFileLastModified": "2026-12-10T19:16:08+08:00",
+  "sourceFileLastModified": "2026-12-11T14:02:39+08:00",
   "sourceRecordCount": 15807,
   "studyPeriod": {
     "startYear": 2000,
@@ -12,6 +12,30 @@
   "aggregateOnly": true,
   "enterpriseListPublic": false,
   "taxonomyAssignmentsAvailable": true,
+  "studyPeriodCount": 15358,
+  "rawStudyPeriodCount": 15742,
+  "excludedInScope": {
+    "count": 384,
+    "breakdown": [
+      {
+        "reason": "分支机构",
+        "label": "分支机构",
+        "count": 339
+      },
+      {
+        "reason": "已核实不属于研究范围（反低空/玩具模型）",
+        "label": "反低空/玩具模型",
+        "count": 38
+      },
+      {
+        "reason": "城市不在九市",
+        "label": "非九市",
+        "count": 7
+      }
+    ]
+  },
+  "classificationSource": "企业分类结果.xlsx",
+  "classificationSourceFolder": "企业分类成果3",
   "officialSizeClassificationAvailable": false,
   "mapBoundaryAvailable": true,
   "evidenceLabel": "候选企业数据库记录（当前数据库是否低空经济企业字段在本次表中为统一单值；尚无逐家业务证据核验表）"

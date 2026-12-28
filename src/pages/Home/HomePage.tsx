@@ -30,6 +30,11 @@ export function HomePage() {
   const activeShare = summary.total ? `${(activeCount / summary.total * 100).toFixed(1)}%` : '—'
   const query = params.toString()
   const linkTo = (path: string) => `${path}${query ? `?${query}` : ''}`
+  const labelCoverage = data.industry.classification.labelCoverage
+  const labeledCount = labelCoverage?.labeledEnterprises ?? 0
+  const exactCount = labelCoverage?.looseLabeledEnterprises ?? 0
+  const exactShare = labeledCount ? `${(exactCount / labeledCount * 100).toFixed(1)}%` : '—'
+  const excludedCount = data.overview.excludedInScope?.count ?? 0
 
   return <div className="homePage">
     <section className="homeHero">
@@ -55,14 +60,14 @@ export function HomePage() {
 
     <div className="homeBody">
       <Notice tone="dark" title="样本口径提示">
-        当前数值描述九市企业候选数据库中注册年份为2000—2025年的记录。数据库筛选标记尚无逐家业务证据核验表，年度曲线不代表全量工商注册或历史存量。
+        当前数值描述九市企业候选数据库中注册年份为2000—2025年的九市主体（{formatCount(data.overview.studyPeriodCount)} 家纳入统计，另有 {formatCount(excludedCount)} 家分支机构/反低空玩具模型/非九市主体结构性排除）。数据库筛选标记尚无逐家业务证据核验表，年度曲线不代表全量工商注册或历史存量。
       </Notice>
 
       <section className="kpiGrid homeKpis" aria-label="核心观测指标">
         <KpiCard label="研究期企业记录" value={formatCount(summary.total)} detail={`${filters.yearFrom}—${filters.yearTo} 年 · 当前筛选口径`} accent="blue" />
         <KpiCard label="当前存续 / 在业" value={formatCount(activeCount)} detail={`${activeShare} · 当前状态快照，不作历史回推`} accent="teal" />
         <KpiCard label="城市覆盖" value={`${cityEntries.filter((item) => item.count > 0).length} / 9`} detail={filters.city === 'all' ? '珠三角九市' : `${filters.city}筛选结果`} accent="violet" />
-        <KpiCard label="国标分类关联覆盖" value={data.industry.taxonomyAssignmentsAvailable ? `${((data.industry.classification.labelCoverage?.coverage ?? 0) * 100).toFixed(1)}%` : '待接入'} detail={`${formatCount(data.industry.classification.labelCoverage?.labeledEnterprises ?? 0)} 家已分类 · 其余未分类`} accent="amber" />
+        <KpiCard label="国标分类关联覆盖" value={data.industry.taxonomyAssignmentsAvailable ? `${((labelCoverage?.coverage ?? 0) * 100).toFixed(1)}%` : '待接入'} detail={`宽口径 ${formatCount(labeledCount)} 家（100%）· 官方精确对应 ${exactShare}`} accent="amber" />
       </section>
 
       <div className="homeSectionHeading"><div><span className="eyebrow">OBSERVED PATTERNS</span><h2>产业全景一览</h2></div><span className="sectionPeriod">筛选样本 · {filters.yearFrom}—{filters.yearTo}</span></div>
@@ -78,7 +83,7 @@ export function HomePage() {
         </ChartCard>
         <section className="darkTaxonomyCard">
           <div className="taxonomyCardHeading"><div><span className="eyebrow">04 / NATIONAL TAXONOMY</span><h3>低空经济国标目录</h3></div><span className="taxonomyStatus">目录已载入</span></div>
-          <p>标签按二次分类成果接入：研究期 {formatCount(data.industry.classification.labelCoverage?.labeledEnterprises ?? 0)} 家获得至少一个小类，其余记录未获识别，不进入产业结构的任何占比。</p>
+          <p>标签按企业分类成果3（宽口径）接入：九市主体 {formatCount(labeledCount)} 家全部获得至少一个官方 65 小类归类（100%），其中官方精确对应 {formatCount(exactCount)} 家（{exactShare}）为高可信子集；另有 {formatCount(excludedCount)} 家结构性排除主体不进入统计。</p>
           <div className="majorPreviewList">{data.industry.major.map((major) => <div key={major.code}><i style={{ background: major.color }} /><span>{major.name}</span><b>{formatCount(major.enterpriseCategoryPairs ?? 0)}</b></div>)}</div>
           <div className="taxonomyFoot"><span>{data.industry.taxonomy.middle.length} 个中类</span><span>{data.industry.taxonomy.minor.length} 个小类</span><span>{data.industry.classification.labelCoverage?.linkedMinors ?? 0} 个小类有命中</span></div>
           <Link to={linkTo('/industry')} className="taxonomyLink">浏览分类目录 <span>→</span></Link>

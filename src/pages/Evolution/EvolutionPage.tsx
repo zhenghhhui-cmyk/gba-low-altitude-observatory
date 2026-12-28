@@ -34,6 +34,12 @@ export function EvolutionPage() {
   const major = data.industry.taxonomy.major
   const segments = data.chain.segments
   const annualMajor = data.industry.annualMajor
+  const labelCoverage = data.industry.classification.labelCoverage
+  const coreCount = data.industry.core.enterpriseCount ?? 0
+  const nonCoreCount = data.industry.nonCore.enterpriseCount ?? 0
+  const exactCount = labelCoverage?.looseLabeledEnterprises ?? 0
+  const exactShare = labelCoverage?.labeledEnterprises ? `${(exactCount / labelCoverage.labeledEnterprises * 100).toFixed(1)}%` : '—'
+  const excludedCount = data.overview.excludedInScope?.count ?? 0
   const majorYearOption: EChartsOption | null = annualMajor ? {
     color: major.map((item) => item.color ?? '#1687E8'),
     grid: { left: 46, right: 22, top: 40, bottom: 30, containLabel: true },
@@ -84,19 +90,19 @@ export function EvolutionPage() {
     </section>
 
     <section id="core" className="analysisSection">
-      <div className="sectionTitle"><div><span className="sectionIndex">C</span><div><h2>核心与非核心产业</h2><p>沿用国家分类文件对核心小类的“★”标记</p></div></div><span>{data.industry.core.enterpriseCount?.toLocaleString('zh-CN') ?? '—'} 家核心 / {data.industry.nonCore.enterpriseCount?.toLocaleString('zh-CN') ?? '—'} 家非核心</span></div>
+      <div className="sectionTitle"><div><span className="sectionIndex">C</span><div><h2>核心与非核心产业</h2><p>按「宽口径_核心属性」标签互斥划分</p></div></div><span>{coreCount.toLocaleString('zh-CN')} 家核心 / {nonCoreCount.toLocaleString('zh-CN')} 家非核心</span></div>
       <div className="chainStageGrid">
-        <div className="chainStage" style={{ '--stage-color': '#0B9F92' } as CSSProperties}><span>01</span><strong>核心产业</strong><b>36 个核心小类</b><small>覆盖 {((data.industry.core.coverage ?? 0) * 100).toFixed(1)}% 的研究期样本</small></div>
-        <div className="chainStage" style={{ '--stage-color': '#8794A8' } as CSSProperties}><span>02</span><strong>非核心关联</strong><b>29 个非核心小类</b><small>无任一核心小类命中</small></div>
-        <div className="chainStage" style={{ '--stage-color': '#C3CCD4' } as CSSProperties}><span>03</span><strong>未分类</strong><b>不计入</b><small>未获识别的记录不进入产业结构统计，也不归入非核心</small></div>
+        <div className="chainStage" style={{ '--stage-color': '#0B9F92' } as CSSProperties}><span>01</span><strong>核心产业</strong><b>36 个核心小类</b><small>覆盖 {((data.industry.core.shareOfLabeled ?? data.industry.core.coverage ?? 0) * 100).toFixed(1)}% 的已分类企业</small></div>
+        <div className="chainStage" style={{ '--stage-color': '#8794A8' } as CSSProperties}><span>02</span><strong>非核心产业</strong><b>29 个非核心小类</b><small>按宽口径_核心属性标签，与核心产业互斥</small></div>
+        <div className="chainStage" style={{ '--stage-color': '#C3CCD4' } as CSSProperties}><span>03</span><strong>宽口径闭合</strong><b>{((labelCoverage?.labeledEnterprises ?? 0)).toLocaleString('zh-CN')} 家已分类</b><small>核心 + 非核心合计等于已分类企业，另有 {excludedCount} 家结构性排除</small></div>
       </div>
-      <p className="inlineDataNote">核心与非核心存在重叠：{data.industry.core.enterpriseCount?.toLocaleString('zh-CN')} + {data.industry.nonCore.enterpriseCount?.toLocaleString('zh-CN')} 大于 {data.industry.classification.labelCoverage?.labeledEnterprises.toLocaleString('zh-CN')} 家已分类企业。逐年拆分见产业结构页的切面立方体。</p>
+      <p className="inlineDataNote">核心与非核心按「宽口径_核心属性」标签互斥划分：{coreCount.toLocaleString('zh-CN')} + {nonCoreCount.toLocaleString('zh-CN')} = {(coreCount + nonCoreCount).toLocaleString('zh-CN')} 家已分类企业，无交集；宽口径 100% 覆盖九市纳入统计主体，官方精确对应为 {exactCount.toLocaleString('zh-CN')} 家（{exactShare}）。逐年拆分见产业结构页的切面立方体。</p>
     </section>
 
     <section id="chain" className="analysisSection">
-      <div className="sectionTitle"><div><span className="sectionIndex">D</span><div><h2>产业链演化</h2><p>研究口径：上游20个、中游20个、下游25个小类</p></div></div><span>映射标签来自既有研究</span></div>
-      <div className="chainStageGrid">{segments.map((segment, index) => <div className="chainStage" key={segment.name} style={{ '--stage-color': COLORS.chain[index] } as CSSProperties}><span>0{index + 1}</span><strong>{segment.name}</strong><b>{segment.minorCount} 个小类</b><small>{segment.enterpriseCount?.toLocaleString('zh-CN') ?? '—'} 家关联企业 · 占已分类企业 {((segment.shareOfLabeled ?? 0) * 100).toFixed(1)}%</small></div>)}</div>
-      <p className="inlineDataNote">产业链年度序列尚未按年份拆分；当前截面与九市分布见产业结构页。同一企业可跨环节，三段之和大于已分类企业数。</p>
+      <div className="sectionTitle"><div><span className="sectionIndex">D</span><div><h2>产业链演化</h2><p>研究口径：上游24个、中游12个、下游12个、横向支撑17个小类</p></div></div><span>映射标签来自企业分类成果3</span></div>
+      <div className="chainStageGrid">{segments.map((segment, index) => <div className="chainStage" key={segment.name} style={{ '--stage-color': COLORS.chain[index] } as CSSProperties}><span>0{index + 1}</span><strong>{segment.name}</strong><b>{segment.minorCount} 个小类</b><small>{segment.enterpriseCount?.toLocaleString('zh-CN') ?? '—'} 家主营企业 · 占已分类企业 {((segment.shareOfLabeled ?? 0) * 100).toFixed(1)}%</small></div>)}</div>
+      <p className="inlineDataNote">产业链按主营链位（宽口径_产业链位置）唯一归属：上游／中游／下游／横向支撑四段互斥，合计等于已分类企业数；同一企业可命中多个小类，涉及链位（多标签）与年度序列见产业结构页。</p>
     </section>
   </div>
 }

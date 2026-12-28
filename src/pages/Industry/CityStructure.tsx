@@ -38,12 +38,10 @@ export function CityStructure({ cube, slice, rows, read, onSelectCity }: Props) 
     const sample = read(totals, 'sample')
     const labeled = read(totals, `${caliber}.labeled`)
     const core = read(totals, `${caliber}.core`)
-    const manufacturing = caliber === 'strict'
-      ? read(totals, 'strict.mainMajor.01')
-      : read(totals, 'loose.majorPresence.01')
+    const manufacturing = read(totals, `${caliber}.mainMajor.01`)
     const major: Record<string, number> = {}
     for (const item of cube.taxonomy.majors) {
-      major[item.code] = read(totals, caliber === 'strict' ? `strict.mainMajor.${item.code}` : `loose.majorPresence.${item.code}`)
+      major[item.code] = read(totals, `${caliber}.mainMajor.${item.code}`)
     }
     const recentLabeled = read(sliceTotals(cube, { ...slice, city, from: recentStart }), `${caliber}.labeled`)
     return {
@@ -131,7 +129,7 @@ export function CityStructure({ cube, slice, rows, read, onSelectCity }: Props) 
       <ChartCard
         title="九市内部结构：四大业态构成"
         eyebrow="MAJOR MIX INSIDE EACH CITY"
-        note="每一条是一个城市自身的已分类企业构成（100% 堆叠），横轴为占比；比较的是结构差异，不是城市规模。严格口径取主营大类，宽松口径取涉及大类的并集。"
+        note="每一条是一个城市自身的已分类企业构成（100% 堆叠），横轴为占比；比较的是结构差异，不是城市规模。按企业主营大类统计，四类之和等于已分类企业数。"
       >
         <Chart option={mixOption} ariaLabel="九市四大业态内部构成百分比堆叠" />
       </ChartCard>

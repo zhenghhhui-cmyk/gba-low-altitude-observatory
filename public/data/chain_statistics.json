@@ -1,294 +1,320 @@
 {
   "mappingAvailable": true,
   "associationDataAvailable": true,
-  "caliber": "strict",
+  "caliber": "broad",
   "segments": [
     {
       "name": "上游",
-      "minorCount": 20,
-      "enterpriseCount": 2284,
-      "mainEnterpriseCount": 1292,
-      "shareOfLabeled": 0.42085866961488855,
-      "looseEnterpriseCount": 6576,
-      "looseMainEnterpriseCount": 5182
+      "key": "上游",
+      "minorCount": 24,
+      "enterpriseCount": 8637,
+      "mainEnterpriseCount": 8637,
+      "presenceEnterpriseCount": 10579,
+      "shareOfLabeled": 0.5623779137908582,
+      "looseEnterpriseCount": 2594,
+      "loosePresenceEnterpriseCount": 4329
     },
     {
       "name": "中游",
-      "minorCount": 20,
-      "enterpriseCount": 3197,
-      "mainEnterpriseCount": 2995,
-      "shareOfLabeled": 0.5890915791413304,
-      "looseEnterpriseCount": 3865,
-      "looseMainEnterpriseCount": 3320
+      "key": "中游",
+      "minorCount": 12,
+      "enterpriseCount": 1286,
+      "mainEnterpriseCount": 1286,
+      "presenceEnterpriseCount": 3388,
+      "shareOfLabeled": 0.08373486131006641,
+      "looseEnterpriseCount": 444,
+      "loosePresenceEnterpriseCount": 1780
     },
     {
       "name": "下游",
-      "minorCount": 25,
-      "enterpriseCount": 1801,
-      "mainEnterpriseCount": 1140,
-      "shareOfLabeled": 0.3318592224064861,
-      "looseEnterpriseCount": 1964,
-      "looseMainEnterpriseCount": 1247
+      "key": "下游",
+      "minorCount": 12,
+      "enterpriseCount": 706,
+      "mainEnterpriseCount": 706,
+      "presenceEnterpriseCount": 1068,
+      "shareOfLabeled": 0.045969527282198205,
+      "looseEnterpriseCount": 637,
+      "loosePresenceEnterpriseCount": 949
+    },
+    {
+      "name": "横向支撑",
+      "key": "横向支撑",
+      "minorCount": 17,
+      "enterpriseCount": 4729,
+      "mainEnterpriseCount": 4729,
+      "presenceEnterpriseCount": 8267,
+      "shareOfLabeled": 0.3079176976168772,
+      "looseEnterpriseCount": 3223,
+      "loosePresenceEnterpriseCount": 5010
     }
   ],
   "byCity": {
     "广州市": {
-      "上游": 355,
-      "中游": 870,
-      "下游": 247
+      "上游": 4117,
+      "中游": 1419,
+      "下游": 170,
+      "横向支撑": 3989
     },
     "深圳市": {
-      "上游": 1518,
-      "中游": 1564,
-      "下游": 1090
+      "上游": 4656,
+      "中游": 1453,
+      "下游": 621,
+      "横向支撑": 3036
     },
     "珠海市": {
-      "上游": 82,
-      "中游": 190,
-      "下游": 86
+      "上游": 363,
+      "中游": 116,
+      "下游": 45,
+      "横向支撑": 248
     },
     "佛山市": {
-      "上游": 50,
-      "中游": 95,
-      "下游": 66
+      "上游": 227,
+      "中游": 76,
+      "下游": 31,
+      "横向支撑": 205
     },
     "东莞市": {
-      "上游": 153,
-      "中游": 260,
-      "下游": 132
+      "上游": 686,
+      "中游": 146,
+      "下游": 97,
+      "横向支撑": 413
     },
     "中山市": {
-      "上游": 27,
-      "中游": 61,
-      "下游": 36
+      "上游": 141,
+      "中游": 46,
+      "下游": 18,
+      "横向支撑": 105
     },
     "惠州市": {
-      "上游": 53,
-      "中游": 97,
-      "下游": 79
+      "上游": 264,
+      "中游": 85,
+      "下游": 40,
+      "横向支撑": 164
     },
     "江门市": {
-      "上游": 23,
-      "中游": 38,
-      "下游": 21
+      "上游": 69,
+      "中游": 28,
+      "下游": 9,
+      "横向支撑": 52
     },
     "肇庆市": {
-      "上游": 23,
-      "中游": 22,
-      "下游": 44
+      "上游": 56,
+      "中游": 19,
+      "下游": 37,
+      "横向支撑": 55
     }
   },
   "annual": {
     "上游": [
       {
         "year": 2000,
-        "count": 1
+        "count": 18
       },
       {
         "year": 2001,
-        "count": 1
+        "count": 17
       },
       {
         "year": 2002,
-        "count": 2
+        "count": 17
       },
       {
         "year": 2003,
-        "count": 4
+        "count": 33
       },
       {
         "year": 2004,
-        "count": 7
+        "count": 30
       },
       {
         "year": 2005,
-        "count": 6
+        "count": 44
       },
       {
         "year": 2006,
-        "count": 8
+        "count": 39
       },
       {
         "year": 2007,
-        "count": 12
+        "count": 51
       },
       {
         "year": 2008,
-        "count": 13
+        "count": 66
       },
       {
         "year": 2009,
-        "count": 13
+        "count": 73
       },
       {
         "year": 2010,
-        "count": 23
+        "count": 90
       },
       {
         "year": 2011,
-        "count": 24
+        "count": 107
       },
       {
         "year": 2012,
-        "count": 32
+        "count": 141
       },
       {
         "year": 2013,
-        "count": 65
+        "count": 209
       },
       {
         "year": 2014,
-        "count": 87
+        "count": 304
       },
       {
         "year": 2015,
-        "count": 180
+        "count": 473
       },
       {
         "year": 2016,
-        "count": 340
+        "count": 936
       },
       {
         "year": 2017,
-        "count": 261
+        "count": 1156
       },
       {
         "year": 2018,
-        "count": 270
+        "count": 990
       },
       {
         "year": 2019,
-        "count": 395
+        "count": 1125
       },
       {
         "year": 2020,
-        "count": 322
+        "count": 934
       },
       {
         "year": 2021,
-        "count": 101
+        "count": 622
       },
       {
         "year": 2022,
-        "count": 11
+        "count": 443
       },
       {
         "year": 2023,
-        "count": 16
+        "count": 633
       },
       {
         "year": 2024,
-        "count": 34
+        "count": 753
       },
       {
         "year": 2025,
-        "count": 56
+        "count": 1275
       }
     ],
     "中游": [
       {
         "year": 2000,
-        "count": 9
+        "count": 7
       },
       {
         "year": 2001,
-        "count": 7
+        "count": 4
       },
       {
         "year": 2002,
-        "count": 7
+        "count": 6
       },
       {
         "year": 2003,
-        "count": 8
+        "count": 12
       },
       {
         "year": 2004,
-        "count": 16
+        "count": 10
       },
       {
         "year": 2005,
-        "count": 16
+        "count": 10
       },
       {
         "year": 2006,
-        "count": 19
+        "count": 5
       },
       {
         "year": 2007,
-        "count": 26
+        "count": 7
       },
       {
         "year": 2008,
-        "count": 24
+        "count": 15
       },
       {
         "year": 2009,
-        "count": 19
+        "count": 15
       },
       {
         "year": 2010,
-        "count": 33
+        "count": 11
       },
       {
         "year": 2011,
-        "count": 35
+        "count": 26
       },
       {
         "year": 2012,
-        "count": 45
+        "count": 28
       },
       {
         "year": 2013,
-        "count": 64
+        "count": 48
       },
       {
         "year": 2014,
-        "count": 100
+        "count": 63
       },
       {
         "year": 2015,
-        "count": 154
+        "count": 147
       },
       {
         "year": 2016,
-        "count": 236
+        "count": 216
       },
       {
         "year": 2017,
-        "count": 218
+        "count": 328
       },
       {
         "year": 2018,
-        "count": 209
+        "count": 451
       },
       {
         "year": 2019,
-        "count": 247
+        "count": 408
       },
       {
         "year": 2020,
-        "count": 289
+        "count": 341
       },
       {
         "year": 2021,
-        "count": 146
+        "count": 162
       },
       {
         "year": 2022,
-        "count": 127
+        "count": 118
       },
       {
         "year": 2023,
-        "count": 153
+        "count": 151
       },
       {
         "year": 2024,
-        "count": 318
+        "count": 267
       },
       {
         "year": 2025,
-        "count": 672
+        "count": 532
       }
     ],
     "下游": [
@@ -302,23 +328,23 @@
       },
       {
         "year": 2002,
-        "count": 5
-      },
-      {
-        "year": 2003,
-        "count": 5
-      },
-      {
-        "year": 2004,
         "count": 1
       },
       {
+        "year": 2003,
+        "count": 1
+      },
+      {
+        "year": 2004,
+        "count": 2
+      },
+      {
         "year": 2005,
-        "count": 5
+        "count": 1
       },
       {
         "year": 2006,
-        "count": 6
+        "count": 1
       },
       {
         "year": 2007,
@@ -326,78 +352,184 @@
       },
       {
         "year": 2008,
-        "count": 9
-      },
-      {
-        "year": 2009,
         "count": 6
       },
       {
+        "year": 2009,
+        "count": 2
+      },
+      {
         "year": 2010,
-        "count": 11
+        "count": 7
       },
       {
         "year": 2011,
-        "count": 15
+        "count": 8
       },
       {
         "year": 2012,
-        "count": 20
+        "count": 13
       },
       {
         "year": 2013,
-        "count": 33
+        "count": 21
       },
       {
         "year": 2014,
-        "count": 46
+        "count": 35
       },
       {
         "year": 2015,
-        "count": 118
+        "count": 70
       },
       {
         "year": 2016,
-        "count": 190
+        "count": 109
       },
       {
         "year": 2017,
-        "count": 168
+        "count": 110
       },
       {
         "year": 2018,
-        "count": 144
+        "count": 117
       },
       {
         "year": 2019,
-        "count": 144
+        "count": 116
       },
       {
         "year": 2020,
-        "count": 206
+        "count": 146
       },
       {
         "year": 2021,
-        "count": 88
+        "count": 64
       },
       {
         "year": 2022,
-        "count": 32
+        "count": 15
       },
       {
         "year": 2023,
-        "count": 33
+        "count": 21
       },
       {
         "year": 2024,
-        "count": 114
+        "count": 55
       },
       {
         "year": 2025,
-        "count": 393
+        "count": 138
+      }
+    ],
+    "横向支撑": [
+      {
+        "year": 2000,
+        "count": 10
+      },
+      {
+        "year": 2001,
+        "count": 11
+      },
+      {
+        "year": 2002,
+        "count": 14
+      },
+      {
+        "year": 2003,
+        "count": 16
+      },
+      {
+        "year": 2004,
+        "count": 22
+      },
+      {
+        "year": 2005,
+        "count": 30
+      },
+      {
+        "year": 2006,
+        "count": 25
+      },
+      {
+        "year": 2007,
+        "count": 26
+      },
+      {
+        "year": 2008,
+        "count": 44
+      },
+      {
+        "year": 2009,
+        "count": 49
+      },
+      {
+        "year": 2010,
+        "count": 60
+      },
+      {
+        "year": 2011,
+        "count": 72
+      },
+      {
+        "year": 2012,
+        "count": 102
+      },
+      {
+        "year": 2013,
+        "count": 136
+      },
+      {
+        "year": 2014,
+        "count": 215
+      },
+      {
+        "year": 2015,
+        "count": 375
+      },
+      {
+        "year": 2016,
+        "count": 764
+      },
+      {
+        "year": 2017,
+        "count": 1136
+      },
+      {
+        "year": 2018,
+        "count": 1249
+      },
+      {
+        "year": 2019,
+        "count": 1145
+      },
+      {
+        "year": 2020,
+        "count": 891
+      },
+      {
+        "year": 2021,
+        "count": 336
+      },
+      {
+        "year": 2022,
+        "count": 192
+      },
+      {
+        "year": 2023,
+        "count": 237
+      },
+      {
+        "year": 2024,
+        "count": 383
+      },
+      {
+        "year": 2025,
+        "count": 727
       }
     ]
   },
   "byCityLoose": null,
-  "note": "产业链企业数按企业去重：同一企业跨环节时在各段分别计入，三段之和大于有标签企业数。严格口径与宽松口径不可混用。"
+  "note": "产业链企业数按主营链位（宽口径_产业链位置）唯一归属：上游/中游/下游/横向支撑四段互斥，合计等于已分类企业数（15,358）；涉及链位（多标签）另见 presenceEnterpriseCount。宽口径与官方精确对应不可混用。"
 }

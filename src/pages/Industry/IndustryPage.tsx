@@ -27,9 +27,7 @@ import { IndustrySliceBar } from './IndustrySliceBar'
 
 const COUNT = new Intl.NumberFormat('zh-CN')
 const pct = (value: number | null | undefined, digits = 1) => value == null ? '—' : `${(value * 100).toFixed(digits)}%`
-const DEFAULT_SLICE: CubeSlice = { city: 'all', from: 2000, to: 2025, caliber: 'strict' }
-const EVIDENCE_LABELS = ['高', '中']
-const EVIDENCE_COLORS = ['#0B9F92', '#4E8FCB']
+const DEFAULT_SLICE: CubeSlice = { city: 'all', from: 2000, to: 2025, caliber: 'broad' }
 
 function parseSlice(params: URLSearchParams): CubeSlice {
   const bound = (key: string, fallback: number) => {
@@ -38,7 +36,7 @@ function parseSlice(params: URLSearchParams): CubeSlice {
   }
   const from = bound('from', DEFAULT_SLICE.from)
   const to = bound('to', DEFAULT_SLICE.to)
-  const caliber = params.get('caliber') === 'loose' ? 'loose' : 'strict'
+  const caliber = params.get('caliber') === 'exact' ? 'exact' : 'broad'
   return { city: params.get('city') || 'all', from: Math.min(from, to), to: Math.max(from, to), caliber }
 }
 
@@ -111,15 +109,20 @@ export function IndustryPage() {
   const labeled = read(totals, `${caliber}.labeled`)
   const core = read(totals, `${caliber}.core`)
   const nonCore = read(totals, `${caliber}.nonCore`)
-  const both = read(totals, `${caliber}.both`)
-  const sales = read(totals, `${caliber}.sales`)
-  const manufacturing = read(totals, caliber === 'strict' ? 'strict.mainMajor.01' : 'loose.majorPresence.01')
+  const exactCount = read(totals, 'broad.exact')
+  const manufacturing = read(totals, `${caliber}.mainMajor.01`)
   const scopeLabel = slice.city === 'all' ? '九市合计' : slice.city
+  const excludedInfo = data?.overview?.excludedInScope
+  const excludedCount = excludedInfo?.count ?? 384
+  const excludedDetail = excludedInfo?.breakdown?.length
+    ? excludedInfo.breakdown.map((row) => `${row.label} ${COUNT.format(row.count)}`).join('、')
+    : '分支机构 339、反低空/玩具模型 38、非九市 7'
+  const rawStudyCount = data?.overview?.rawStudyPeriodCount ?? cube.headline.inScopeEnterpriseCount + excludedCount
 
   // ---- A. four major categories ----
   const majors = cube.taxonomy.majors.map((major) => ({
     ...major,
-    count: read(totals, caliber === 'strict' ? `strict.mainMajor.${major.code}` : `loose.majorPresence.${major.code}`),
+    count: read(totals, `${caliber}.mainMajor.${major.code}`),
     presence: read(totals, `${caliber}.majorPresence.${major.code}`),
     middleCount: cube.taxonomy.middles.filter((middle) => middle.majorCode === major.code).length,
     minorCount: cube.taxonomy.minors.filter((minor) => minor.majorCode === major.code).length,
@@ -223,30 +226,6 @@ export function IndustryPage() {
     ],
   }
 
-  const segmentAnnualOption: EChartsOption = {
-    color: ['#2F6FB0', '#4E8FCB', '#7FB2D8', '#9BC2DE', '#C3D6E6'],
-    grid: { left: 44, right: 20, top: 34, bottom: 30, containLabel: true },
-    tooltip: {
-      trigger: 'axis',
-      axisPointer: { type: 'shadow' },
-      formatter: (params: unknown) => {
-        const list = (Array.isArray(params) ? params : [params]) as Array<{ axisValue: string; marker: string; seriesName: string; value: number }>
-        const sum = list.reduce((total, item) => total + Number(item.value ?? 0), 0)
-        return `<b>${list[0]?.axisValue} 年</b><br/>${list.map((item) => `${item.marker}${item.seriesName}：${COUNT.format(item.value ?? 0)}`).join('<br/>')}<br/><span style="color:#607080">当年已分类企业 ${COUNT.format(sum)}（五段互斥）</span>`
-      },
-    },
-    legend: { top: 0, textStyle: { color: '#607080', fontSize: 10 }, itemWidth: 10, itemHeight: 10 },
-    xAxis: { type: 'category', data: annualYears, axisLabel: yearAxisLabel, axisLine: { lineStyle: { color: '#E8EDF2' } }, axisTick: { show: false } },
-    yAxis: { type: 'value', axisLabel: { color: '#607080', fontSize: 9 }, splitLine: { lineStyle: { color: '#E8EDF2' } } },
-    series: cube.segments.map((segment) => ({
-      name: segment.name,
-      type: 'bar' as const,
-      stack: 'segment',
-      barMaxWidth: 18,
-      data: annual.map((row) => read(row.totals, `strict.segment.${segment.key}`)),
-    })),
-  }
-
   const majorAnnualOption: EChartsOption = {
     color: [...majors.map((major) => major.color), '#1F2A36'],
     grid: { left: 44, right: 20, top: 34, bottom: 30, containLabel: true },
@@ -271,7 +250,7 @@ export function IndustryPage() {
         type: 'bar' as const,
         stack: 'major',
         barMaxWidth: 18,
-        data: annual.map((row) => read(row.totals, caliber === 'strict' ? `strict.mainMajor.${major.code}` : `loose.majorPresence.${major.code}`)),
+        data: annual.map((row) => read(row.totals, `${caliber}.mainMajor.${major.code}`)),
       })),
       {
         name: '当年已分类企业',
@@ -286,11 +265,11 @@ export function IndustryPage() {
     ],
   }
 
-  // ---- D. core / non-core ----
-  const coreOnly = Math.max(0, core - both)
-  const nonCoreOnly = Math.max(0, nonCore - both)
+  // ---- D. core / non-core (mutually exclusive labels) ----
+  const coreOnly = core
+  const nonCoreOnly = nonCore
   const coreAnnualOption: EChartsOption = {
-    color: ['#0B9F92', '#8794A8', '#9FB8AE'],
+    color: ['#0B9F92', '#8794A8'],
     grid: { left: 44, right: 20, top: 34, bottom: 30, containLabel: true },
     tooltip: { trigger: 'axis', valueFormatter: (value) => COUNT.format(Number(value)) },
     legend: { top: 0, textStyle: { color: '#607080', fontSize: 10 }, itemWidth: 10, itemHeight: 10 },
@@ -299,7 +278,6 @@ export function IndustryPage() {
     series: [
       { name: '核心产业', type: 'line', smooth: 0.25, symbol: 'circle', symbolSize: 4, lineStyle: { width: 2.4 }, data: annual.map((row) => read(row.totals, `${caliber}.core`)) },
       { name: '非核心关联', type: 'line', smooth: 0.25, symbol: 'circle', symbolSize: 4, lineStyle: { width: 2.4 }, data: annual.map((row) => read(row.totals, `${caliber}.nonCore`)) },
-      { name: '两类都命中', type: 'line', smooth: 0.25, symbol: 'circle', symbolSize: 3, lineStyle: { width: 1.6, type: 'dotted' }, data: annual.map((row) => read(row.totals, `${caliber}.both`)) },
     ],
   }
 
@@ -407,18 +385,11 @@ export function IndustryPage() {
     })),
   }
 
-  const evidence = EVIDENCE_LABELS.map((label) => ({
-    label: `${label}证据`,
-    count: read(totals, `strict.confidence.${label}`),
-  }))
-
-  const drift = cube.headline.coreLooseDrift
-
   return <div className="analysisPage industryPage">
     <PageTitle
       kicker="03 / INDUSTRIAL STRUCTURE"
       title="产业结构分析"
-      description="只统计已分类企业：以经营范围中可识别的具体业务为证据，未被识别的企业不进入任何分母。四大业态、核心属性、产业链、业务环节与城市结构都给出逐年序列，并把「口径 × 城市 × 年份」预聚合成切面，选定城市与年份区间后本页所有图同步切换。五维评价不做逐年拆解，只给出当前切片的一张横截面打分。"
+      description="只统计已分类企业：以宽口径为默认主口径，按官方 65 小类为每家企业归类（含产品归属、登记模板与行业/名称兜底），并可切换「官方精确对应」观察高可信子集。四大业态、核心属性、产业链与城市结构都给出逐年序列，并把「口径 × 城市 × 年份」预聚合成切面，选定城市与年份区间后本页所有图同步切换。五维评价不做逐年拆解，只给出当前切片的一张横截面打分。"
       tag="4 大类 · 23 中类 · 65 小类"
     />
 
@@ -426,8 +397,8 @@ export function IndustryPage() {
 
     <Notice tone="info" title="统计口径">
       数据源为 <strong>{cube.source.folder}</strong>（{cube.source.files.join('、')}），分类标准为《低空经济及其核心产业统计分类（试行）》（发改低空〔2025〕1676号）。
-      全库 {COUNT.format(cube.headline.corpusEnterpriseCount)} 家企业中，研究期（2000—2025）为 {COUNT.format(cube.headline.inScopeEnterpriseCount)} 家，{cube.headline.excludedBefore2000} 家早于 2000 年，不计入研究期统计。
-      研究期内获得分类的：严格口径 <strong>{COUNT.format(cube.calibers.strict.labeledInScope)}</strong> 家，宽松口径 <strong>{COUNT.format(cube.calibers.loose.labeledInScope)}</strong> 家；本页只用这个已分类集合计算，未被识别的企业不进入任何占比。
+      九市 2000—2025 原始主体 {COUNT.format(rawStudyCount)} 家中，纳入统计 {COUNT.format(cube.headline.inScopeEnterpriseCount)} 家；结构性排除 {COUNT.format(excludedCount)} 家（{excludedDetail}），不进入任何分母。
+      研究期内：宽口径 <strong>{COUNT.format(cube.calibers.broad.labeledInScope)}</strong> 家（100% 归类，含兜底与产品归属推断），其中官方精确对应 <strong>{COUNT.format(cube.calibers.exact.labeledInScope)}</strong> 家（{pct(cube.calibers.exact.labeledInScope / cube.calibers.broad.labeledInScope)}）；本页以宽口径为默认主口径。
       当前切片：<strong>{scopeLabel} · {slice.from}—{slice.to} · {caliberMeta.label}</strong>，已分类企业 {COUNT.format(labeled)} 家。
     </Notice>
 
@@ -445,11 +416,11 @@ export function IndustryPage() {
     <div className="analysisSection" id="overview">
       <div className="sectionTitle"><div><span className="sectionIndex">A</span><div><h2>切片概览</h2><p>{scopeLabel} · {slice.from}—{slice.to} · {caliberMeta.label} · 只计已分类企业</p></div></div><span>{COUNT.format(labeled)} 家已分类</span></div>
       <section className="kpiGrid industryKpis">
-        <KpiCard label="已分类企业" value={COUNT.format(labeled)} detail={`${scopeLabel} · ${slice.from}—${slice.to} 注册`} accent="teal" hint="至少命中一个国家小类的企业，按企业唯一主体去重；未获识别的企业不计入本页任何统计。" />
-        <KpiCard label="核心产业企业" value={COUNT.format(core)} detail={`占已分类 ${pct(labeled ? core / labeled : 0)}`} accent="violet" hint="命中 36 个核心小类中任意一个的企业，多标签时按企业去重。" />
-        <KpiCard label="主营制造" value={COUNT.format(manufacturing)} detail={`占已分类 ${pct(labeled ? manufacturing / labeled : 0)}`} accent="blue" hint="主营大类为低空制造业的企业（严格口径取主营大类，宽松口径取涉及大类）。" />
-        <KpiCard label="主营中游" value={COUNT.format(read(totals, `${caliber}.chainMain.中游`))} detail={`占已分类 ${pct(labeled ? read(totals, `${caliber}.chainMain.中游`) / labeled : 0)}`} accent="amber" hint="主营链位为中游（整机制造、设施建设与系统集成）的企业。" />
-        <KpiCard label="含销售/贸易环节" value={COUNT.format(sales)} detail={`占已分类 ${pct(labeled ? sales / labeled : 0)}`} accent="green" hint="已分类企业中经营范围出现销售、批发、零售、贸易、代理或进出口表述的部分；国家 65 小类中没有销售类目，因此不会被判为核心产业。" />
+        <KpiCard label="已分类企业" value={COUNT.format(labeled)} detail={`${scopeLabel} · ${slice.from}—${slice.to} 注册`} accent="teal" hint="按官方 65 小类归类、按企业唯一主体去重的企业；宽口径下全样本归类。" />
+        <KpiCard label="核心产业企业" value={COUNT.format(core)} detail={`占已分类 ${pct(labeled ? core / labeled : 0)}`} accent="violet" hint="主营小类命中 36 个 ★ 核心小类的企业。" />
+        <KpiCard label="主营制造" value={COUNT.format(manufacturing)} detail={`占已分类 ${pct(labeled ? manufacturing / labeled : 0)}`} accent="blue" hint="主营大类为低空制造业的企业。" />
+        <KpiCard label="主营中游" value={COUNT.format(read(totals, `${caliber}.chainMain.中游`))} detail={`占已分类 ${pct(labeled ? read(totals, `${caliber}.chainMain.中游`) / labeled : 0)}`} accent="amber" hint="主营链位为中游（设施建设、飞行保障与平台运行）的企业。" />
+        <KpiCard label="官方精确对应" value={COUNT.format(exactCount)} detail={`占已分类 ${pct(labeled ? exactCount / labeled : 0)}`} accent="green" hint="业务表述与官方 65 小类直接对应的企业，是宽口径的高可信子集。" />
       </section>
       <ChartCard title="逐年已分类企业与核心占比" className="annualCard" eyebrow="CLASSIFIED ENTERPRISES BY REGISTRATION YEAR" note="柱为当年注册且获得分类的企业，实线为其中核心产业企业，虚线为后者占当年已分类企业的比例。区间内的每一年都在轴上，不跳年、不插值。">
         <Chart option={overviewAnnualOption} ariaLabel="逐年已分类企业与核心产业占比" />
@@ -463,7 +434,7 @@ export function IndustryPage() {
     </div>
 
     <div className="analysisSection" id="major">
-      <div className="sectionTitle"><div><span className="sectionIndex">C</span><div><h2>国标四大业态</h2><p>{caliber === 'strict' ? '按主营大类统计，四类之和等于已分类企业数' : '按涉及大类统计，同一企业可落入多个大类'}</p></div></div><span>{COUNT.format(labeled)} 家已分类企业</span></div>
+      <div className="sectionTitle"><div><span className="sectionIndex">C</span><div><h2>国标四大业态</h2><p>按主营大类统计，四类之和等于已分类企业数</p></div></div><span>{COUNT.format(labeled)} 家已分类企业</span></div>
       <div className="majorDirectoryGrid">{majors.map((major, index) => <article className="majorDirectoryCard" key={major.code} style={{ '--major-color': major.color } as CSSProperties}>
         <div className="majorDirectoryTop"><span>{major.code}</span><b>{COUNT.format(major.count)}</b></div>
         <h3>{major.name}</h3>
@@ -478,38 +449,34 @@ export function IndustryPage() {
           <Chart option={minorRankOption} ariaLabel="企业标签数最多的小类排名" />
         </ChartCard>
       </div>
-      <ChartCard title="四大业态年度构成" className="annualCard" eyebrow="MAJOR MIX BY REGISTRATION YEAR" note={caliber === 'strict' ? '柱为当年各主营大类企业数，虚线为当年已分类企业数；四类之和等于虚线。' : '柱为当年各涉及大类企业数（多标签重复计入），虚线为当年已分类企业数；柱高合计大于虚线。'}>
+      <ChartCard title="四大业态年度构成" className="annualCard" eyebrow="MAJOR MIX BY REGISTRATION YEAR" note="柱为当年各主营大类企业数，虚线为当年已分类企业数；四类之和等于虚线。">
         <Chart option={majorAnnualOption} ariaLabel="四大业态年度构成" />
-      </ChartCard>
-      <ChartCard title="主营业务环节年度构成" className="annualCard" eyebrow="BUSINESS SEGMENT BY REGISTRATION YEAR" note="制造 / 运营服务 / 基础设施与信息服务 / 配套服务 / 维修保障为互斥分组，五段之和等于当年已分类企业数。该字段来自严格口径的「主营业务环节」，宽松口径下仍按同一分组展示。">
-        <Chart option={segmentAnnualOption} ariaLabel="主营业务环节年度构成" />
       </ChartCard>
     </div>
 
     <div className="analysisSection" id="core">
-      <div className="sectionTitle"><div><span className="sectionIndex">D</span><div><h2>核心与非核心产业</h2><p>核心标记来自国标文件的 36 个“★”小类；九格小图可点击切换城市</p></div></div><span>核心 {COUNT.format(core)} · 非核心 {COUNT.format(nonCore)}</span></div>
+      <div className="sectionTitle"><div><span className="sectionIndex">D</span><div><h2>核心与非核心产业</h2><p>核心属性来自国标文件 36 个“★”小类，按企业主营小类判定，互斥且覆盖全部已分类企业</p></div></div><span>核心 {COUNT.format(core)} · 非核心 {COUNT.format(nonCore)}</span></div>
       <div className="coreTripleCards">
-        <article><span className="coreSwatch" /><div><strong>核心产业企业</strong><small>占已分类 {pct(labeled ? core / labeled : 0)} · 命中至少一个 ★ 小类</small></div><b>{COUNT.format(core)}</b></article>
-        <article><span className="nonCoreSwatch" /><div><strong>非核心关联企业</strong><small>占已分类 {pct(labeled ? nonCore / labeled : 0)} · 命中非核心小类（含同时命中核心的）</small></div><b>{COUNT.format(nonCore)}</b></article>
-        <article><span className="bothSwatch" /><div><strong>两类都命中</strong><small>占已分类 {pct(labeled ? both / labeled : 0)} · 同时命中核心与非核心小类</small></div><b>{COUNT.format(both)}</b></article>
+        <article><span className="coreSwatch" /><div><strong>核心产业企业</strong><small>占已分类 {pct(labeled ? core / labeled : 0)} · 主营小类命中 ★ 核心小类</small></div><b>{COUNT.format(core)}</b></article>
+        <article><span className="nonCoreSwatch" /><div><strong>非核心关联企业</strong><small>占已分类 {pct(labeled ? nonCore / labeled : 0)} · 主营小类为非核心小类</small></div><b>{COUNT.format(nonCore)}</b></article>
+        <article><span className="bothSwatch" /><div><strong>官方精确对应</strong><small>占已分类 {pct(labeled ? read(totals, 'broad.exact') / labeled : 0)} · 业务表述与官方 65 小类直接对应</small></div><b>{COUNT.format(read(totals, 'broad.exact'))}</b></article>
       </div>
       <div className="labelSplitBar" role="img" aria-label="已分类企业的核心与非核心构成">
         <i style={{ width: `${labeled ? (coreOnly / labeled) * 100 : 0}%`, background: '#0B9F92' }} />
-        <i style={{ width: `${labeled ? (both / labeled) * 100 : 0}%`, background: '#5E9E96' }} />
         <i style={{ width: `${labeled ? (nonCoreOnly / labeled) * 100 : 0}%`, background: '#8794A8' }} />
       </div>
       <p className="inlineDataNote">
-        {COUNT.format(core)} + {COUNT.format(nonCore)} − {COUNT.format(both)} 家同时命中核心与非核心小类 = {COUNT.format(labeled)} 家已分类企业。
-        中段为两类都命中的企业，既计入核心也计入非核心，因此两张分母都不能与另一组相加得到全量。
+        核心与非核心为互斥标签：{COUNT.format(core)} + {COUNT.format(nonCore)} = {COUNT.format(labeled)} 家已分类企业，两者不重叠。
+        核心属性按企业主营小类判定；多标签的次小类仅用于业态与链位构成，不改变核心属性标签。
       </p>
       <CoreSmallMultiples cube={cube} slice={slice} rows={rows} read={read} onSelectCity={(city) => change({ city })} />
-      <ChartCard title="核心与非核心年度走势" className="annualCard" eyebrow="CORE SPLIT BY REGISTRATION YEAR" note="按注册年份统计。核心与非核心两条线之和大于当年已分类企业数，差额为两类都命中的企业；三条线覆盖当年全部已分类企业。">
+      <ChartCard title="核心与非核心年度走势" className="annualCard" eyebrow="CORE SPLIT BY REGISTRATION YEAR" note="按注册年份统计。核心与非核心为互斥标签，两条线之和等于当年已分类企业数。">
         <Chart option={coreAnnualOption} ariaLabel="核心与非核心企业年度走势" />
       </ChartCard>
     </div>
 
     <div className="analysisSection" id="chain">
-      <div className="sectionTitle"><div><span className="sectionIndex">E</span><div><h2>产业链结构</h2><p>上中下游为研究分析映射，不是国家四大类的替代</p></div></div><span>上游20 · 中游20 · 下游25</span></div>
+      <div className="sectionTitle"><div><span className="sectionIndex">E</span><div><h2>产业链结构</h2><p>上中下游与横向支撑为研究分析映射，不是国家四大类的替代</p></div></div><span>上游24 · 中游12 · 下游12 · 横向支撑17</span></div>
       <div className="chainDirectoryGrid">{chainCards.map((card, index) => <article className="chainDirectoryCard" key={card.name} style={{ '--stage-color': card.color } as CSSProperties}>
         <div className="chainDirectoryHead"><span>0{index + 1}</span><h3>{card.name}</h3><b>{card.minorCount} 个小类</b></div>
         <div className="chainCountRow"><b>{COUNT.format(card.presence)}</b><span>涉及企业 · 占已分类 {pct(labeled ? card.presence / labeled : 0)}</span></div>
@@ -517,7 +484,7 @@ export function IndustryPage() {
         <div className="chainDirectoryFootNote">主营链位 {COUNT.format(card.main)} 家</div>
         <div className="chainTagList">{cube.taxonomy.minors.filter((minor) => minor.chain === card.name).map((minor) => <span key={minor.code}>{minor.name}</span>)}</div>
       </article>)}</div>
-      <p className="inlineDataNote">同一企业可跨环节，三段涉及合计 {COUNT.format(chainTotal)} 大于 {COUNT.format(labeled)} 家已分类企业；其中 {cube.taxonomy.lateralMinorCount} 个小类同时属横向支撑（保险、检测、会展等）。</p>
+      <p className="inlineDataNote">同一企业可跨环节，四段涉及合计 {COUNT.format(chainTotal)} 大于 {COUNT.format(labeled)} 家已分类企业；横向支撑（{cube.taxonomy.lateralMinorCount} 个小类）单列为第四段，与上中下游并列。</p>
       <ChartCard title="产业链环节年度走势" className="annualCard" eyebrow="CHAIN BY REGISTRATION YEAR" note="按注册年份统计的涉及链位企业数；同一企业跨环节时在各段分别计入，堆叠高度不等于当年已分类企业数。">
         <Chart option={chainAnnualOption} ariaLabel="产业链上中下游关联企业年度走势" />
       </ChartCard>
@@ -557,24 +524,17 @@ export function IndustryPage() {
       <ChartCard title="国民经济一级行业逐年构成" className="annualCard" eyebrow="SOURCE INDUSTRY BY YEAR" note="取当前切片内企业数前 6 的一级行业，按注册年份堆叠；该字段来自工商登记，与低空国标分类相互独立。">
         <Chart option={nationalAnnualOption} ariaLabel="国民经济一级行业逐年构成" />
       </ChartCard>
-      <ChartCard title="证据等级分布" eyebrow="EVIDENCE LEVEL" note="证据等级只对严格口径有定义，分母为当前切片的已分类企业。宽松口径下另有仅靠模板表述获得标签的企业，未单列等级。">
-        <div className="evidenceRows">{evidence.map((item, index) => <div className="confidenceRow" key={item.label}>
-          <span className="confidenceLabel">{item.label}</span>
-          <div className="confidenceTrack"><i style={{ width: `${labeled ? (item.count / labeled) * 100 : 0}%`, background: EVIDENCE_COLORS[index] }} /></div>
-          <b>{COUNT.format(item.count)}</b><small>{pct(labeled ? item.count / labeled : 0)}</small>
-        </div>)}</div>
-      </ChartCard>
     </div>
 
     <div className="analysisSection industryLimits">
       <div className="sectionTitle"><div><span className="sectionIndex">!</span><div><h2>口径说明与已知局限</h2><p>引用本站数字前请先读这一节</p></div></div><span>数据源与算法</span></div>
       <div className="limitsGrid">
-        <article><h3>只统计已分类企业</h3><p>研究期 {COUNT.format(cube.headline.inScopeEnterpriseCount)} 家中，严格口径 {COUNT.format(cube.calibers.strict.labeledInScope)} 家、宽松口径 {COUNT.format(cube.calibers.loose.labeledInScope)} 家获得了小类标签。本页所有占比、构成、雷达与排名都以这个已分类集合为分母；未获识别的企业既不计入分子，也不进入分母，更不会被当成"非核心"。</p></article>
-        <article><h3>两个口径不能混用</h3><p>严格口径只采信具体业务活动，宽松口径另采信登记模板与目录式罗列。前者用于核心产业规模与结构，后者用于企业全景与线索排查；两者分母不同，同一张图上的数字不可跨口径比较。</p></article>
+        <article><h3>只统计纳入九市主体</h3><p>九市 2000—2025 原始主体 {COUNT.format(rawStudyCount)} 家中，纳入统计 {COUNT.format(cube.headline.inScopeEnterpriseCount)} 家（结构性排除 {COUNT.format(excludedCount)} 家：{excludedDetail}）。其中宽口径 {COUNT.format(cube.calibers.broad.labeledInScope)} 家（100%）获得官方 65 小类归类，官方精确对应 {COUNT.format(cube.calibers.exact.labeledInScope)} 家（{pct(cube.calibers.exact.labeledInScope / cube.calibers.broad.labeledInScope)}）。本页所有占比、构成、雷达与排名都以已分类集合为分母。</p></article>
+        <article><h3>宽口径是描述性分类</h3><p>宽口径在直接业务证据之外，还采信产品归属、登记模板表述与行业/名称兜底，因此「已分类」不等于「有实证低空业务」。官方精确对应率 44.9%，即约一半企业的归类是推断而非直接证据；引用时请用「官方精确对应」口径观察高可信子集。</p></article>
+        <article><h3>两个口径不能混用</h3><p>宽口径用于企业全景与城市/年度比较，官方精确对应用于高可信结构。两者分母不同（15,358 对 6,898），同一张图上的数字不可跨口径比较。</p></article>
+        <article><h3>销售经销不等于制造</h3><p>仅有无人机销售经销的企业按产品归属归入制造小类，但业务角色标记为「销售经销」、官方精确对应=否，不能解读为实际制造活动。宽口径下上游占比偏高，部分即来源于此。</p></article>
         <article><h3>经营范围是登记行为</h3><p>登记≠实际经营，存在「登记了不做」「做了没登记」两类偏差；分公司与关联企业未做集团合并，本成果不构成企业主营业务调查结论。</p></article>
-        <article><h3>宽松口径的集中度</h3><p>宽松口径新增的标签高度集中在「040102 低空工程技术研究和试验」，该小类同时属上游与横向支撑，会把研发类登记模板计入上游，因此宽松口径下上游占比明显偏高。</p></article>
-        <article><h3>核心属性的 24 家修正</h3><p>来源表 03 有 {drift} 家企业的宽松口径核心属性与其命中小类不一致（标为核心但全部小类非核心）。本站按小类代码复算，并在此披露差异；全库宽松口径核心/非核心由 4,523 / 5,267 调整为 4,499 / 5,291。</p></article>
-        <article><h3>纯销售不等于低空核心</h3><p>当前切片有 {COUNT.format(sales)} 家已分类企业（占已分类 {pct(labeled ? sales / labeled : 0)}）经营范围同时含销售/贸易表述，但国家 65 小类中没有「销售」类目，因此不会被判为核心产业。若要研究流通环节，应把这一列单独作为下游流通层。</p></article>
+        <article><h3>规模划型与历史存量待补</h3><p>统计口径规模划型需同年从业人员、营业收入、资产总额，当前 0 家；历史存量分析缺注销/迁出时间与低空业务开始年份，存在存续者偏差。</p></article>
         <article><h3>逐年口径</h3><p>所有年度图按注册年份归属，区间内每一年都给出数值（早期年份可能为 0，是实测零值而非缺测），不插值也不合并年份。五维评价是横截面打分：只对当前「城市 × 年份区间」这一个切片归一，不做逐年拆解，换区间后五个维度整体重算，因此不同切片下的分数不可直接比较。</p></article>
         <article><h3>五维得分是相对位置</h3><p>雷达与综合分都以同一窗口内九市归一化，最弱为 0、最强为 100；它描述结构差异，不是经济体量、产值或创新能力的绝对评价。</p></article>
       </div>

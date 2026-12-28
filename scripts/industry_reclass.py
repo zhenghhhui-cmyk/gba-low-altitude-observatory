@@ -1,50 +1,46 @@
 #!/usr/bin/env python3
-"""Load the re-classification results (二次分类成果) into per-enterprise records.
+"""Load the V3 four-dimension classification results (企业分类成果3) into
+per-enterprise records.
 
-Three workbooks describe the same 15,807 enterprises from different angles:
+The V3 workbook ``企业分类结果.xlsx`` supersedes the earlier ``二次分类成果``
+three workbooks. It describes the same 15,742 unique enterprises from four
+angles (业态 / 产业关联 / 产业链 / 主体属性) and publishes two calibers side by
+side:
 
-* ``01_企业产业链分类表.xlsx`` — industry-chain position and evidence text
-* ``02_企业国家四大类分类表.xlsx`` — national four-major-category assignment
-* ``03_企业核心产业属性表.xlsx`` — core / non-core attribute and business segment
+* **宽口径 (broad)** — every in-scope enterprise is classified (15,358 = 100%),
+  using the official 65-minor catalog. This is the site's default display
+  caliber. It is a *descriptive* classification: besides direct business
+  evidence it also accepts product-affiliation, registration-template wording
+  and industry/name fallbacks, so it must be read with the
+  ``宽口径_官方精确对应`` (official-exact match) flag.
 
-Every workbook carries a **strict** and a **loose** caliber. The strict caliber
-keeps only evidence that names a concrete product or business activity; the
-loose caliber additionally accepts registration-template wording
-(``无人机软硬件的技术开发、应用``) and long comma-separated catalogue clauses.
+* **官方精确对应 (exact)** — the subset of the broad caliber whose
+  ``宽口径_官方精确对应`` is ``是`` (6,898 = 44.9%). It is exposed as the
+  site's second switchable caliber.
 
-This module normalises both calibers into one record per enterprise so that the
-aggregate builders (``build_data.py``, ``build_industry_cube.py``) never
-re-read the spreadsheets themselves. No identifier, address or business-scope
-text leaves this module; only codes, city, year and classification labels are
-retained.
+The aggregate builders never re-read the spreadsheet; only codes, city, year and
+classification labels leave this module. No identifier, address or business-scope
+text is retained.
 """
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-import pandas as pd
 from openpyxl import load_workbook
 
 CITIES = ["广州市", "深圳市", "珠海市", "佛山市", "东莞市", "中山市", "惠州市", "江门市", "肇庆市"]
-CHAIN_VALUES = ("上游", "中游", "下游")
+CHAIN_VALUES = ("上游", "中游", "下游", "横向支撑")
 SEGMENT_KEYS = ("制造", "运营服务", "基础设施与信息服务", "配套服务", "维修保障")
-SEGMENT_ALIASES = {
-    "制造": "制造",
-    "运营服务": "运营服务",
-    "基础设施与信息服务": "基础设施与信息服务",
-    "配套服务": "配套服务",
-    "维修保障": "维修保障",
-}
 MAJOR_NAMES = {
     "01": "低空制造业",
     "02": "低空运营业",
     "03": "低空基建与信息服务业",
     "04": "低空配套业",
 }
-EVIDENCE_LEVELS = ("高", "中")
 
 _SPLIT = re.compile(r"[;；]")
 
@@ -61,32 +57,37 @@ def _clean(value: Any) -> str:
 
 
 def _split_multi(value: Any) -> list[str]:
-    """Split a multi-label cell on semicolons only.
-
-    Category names contain the Chinese enumeration comma （、）, so splitting on
-    、 would shred single labels such as ``低空航空器器材及零部件制造``.
-    """
+    """Split a multi-label cell on semicolons only (顿号 is part of names)."""
     text = _clean(value)
     if not text:
         return []
     return [part.strip() for part in _SPLIT.split(text) if part.strip()]
 
 
-def load_taxonomy(folder: Path) -> dict[str, Any]:
-    """Read the 65-minor national taxonomy plus the chain mapping."""
-    taxonomy_path = folder / "01_国家65小类标准分类映射表.xlsx"
-    chain_path = folder / "02_产业链上中下游映射表.xlsx"
-    if not taxonomy_path.exists():
-        raise ReclassError(f"Taxonomy workbook not found: {taxonomy_path}")
-    workbook = load_workbook(taxonomy_path, read_only=True, data_only=True)
+def load_taxonomy(workbook_path: Path) -> dict[str, Any]:
+    """Read the 65-minor taxonomy and the V3 chain mapping.
+
+    The taxonomy comes from the ``低空65小类字典`` sheet of the V3 workbook;
+    the chain position (上/中/下游 + 横向支撑) comes from the V3 rules
+    ``CHAIN_BY_CODE``, exported to ``scripts/chain_by_code_v3.json`` because the
+    V3 chain mapping is authoritative and differs from the older 02 workbook.
+    """
+    if not workbook_path.exists():
+        raise ReclassError(f"Classification workbook not found: {workbook_path}")
+    chain_map_path = Path(__file__).resolve().parent / "chain_by_code_v3.json"
+    if not chain_map_path.exists():
+        raise ReclassError(f"Chain mapping not found: {chain_map_path}")
+    chain_map = json.loads(chain_map_path.read_text(encoding="utf-8"))
+
+    workbook = load_workbook(workbook_path, read_only=True, data_only=True)
     try:
-        sheet = workbook.worksheets[0]
+        sheet = workbook["低空65小类字典"]
         headers = [_clean(value) for value in next(sheet.iter_rows(min_row=1, max_row=1, values_only=True))]
-        needed = {"大类代码", "大类名称", "中类代码", "中类名称", "小类代码", "小类名称"}
+        needed = {"大类代码", "大类名称", "中类代码", "中类名称", "小类代码", "小类名称", "国家文件核心标记"}
         if not needed.issubset(set(headers)):
-            raise ReclassError(f"Taxonomy workbook is missing columns: {sorted(needed - set(headers))}")
+            raise ReclassError(f"Taxonomy sheet is missing columns: {sorted(needed - set(headers))}")
         index = {name: headers.index(name) for name in needed}
-        core_col = headers.index("国家文件核心标记") if "国家文件核心标记" in headers else headers.index("核心产业小类")
+
         minors: dict[str, dict[str, Any]] = {}
         majors: dict[str, str] = {}
         middles: dict[str, dict[str, str]] = {}
@@ -96,7 +97,9 @@ def load_taxonomy(folder: Path) -> dict[str, Any]:
                 continue
             major_code = _clean(row[index["大类代码"]])
             middle_code = _clean(row[index["中类代码"]])
-            core_text = _clean(row[core_col])
+            core_text = _clean(row[index["国家文件核心标记"]])
+            chain = chain_map.get(code, {}).get("chain", "")
+            lateral = chain_map.get(code, {}).get("lateral", "否") == "是"
             minors[code] = {
                 "code": code,
                 "name": _clean(row[index["小类名称"]]),
@@ -105,8 +108,8 @@ def load_taxonomy(folder: Path) -> dict[str, Any]:
                 "middleCode": middle_code,
                 "middleName": _clean(row[index["中类名称"]]),
                 "isCore": core_text in {"是", "★"} or "★" in core_text,
-                "chain": "",
-                "lateralSupport": False,
+                "chain": chain,
+                "lateralSupport": lateral,
                 "lateralType": "",
             }
             majors[major_code] = _clean(row[index["大类名称"]])
@@ -114,29 +117,13 @@ def load_taxonomy(folder: Path) -> dict[str, Any]:
     finally:
         workbook.close()
 
-    if chain_path.exists():
-        chain_book = load_workbook(chain_path, read_only=True, data_only=True)
-        try:
-            for sheet in chain_book.worksheets:
-                headers = [_clean(value) for value in next(sheet.iter_rows(min_row=1, max_row=1, values_only=True), ())]
-                if "小类代码" not in headers or not ({"产业链位置", "产业链环节"} & set(headers)):
-                    continue
-                code_col = headers.index("小类代码")
-                chain_col = headers.index("产业链位置") if "产业链位置" in headers else headers.index("产业链环节")
-                lateral_col = headers.index("横向支撑属性") if "横向支撑属性" in headers else None
-                lateral_type_col = headers.index("横向支撑类型") if "横向支撑类型" in headers else None
-                for row in sheet.iter_rows(min_row=2, values_only=True):
-                    code = _clean(row[code_col])
-                    if code not in minors:
-                        continue
-                    minors[code]["chain"] = _clean(row[chain_col])
-                    minors[code]["lateralSupport"] = _clean(row[lateral_col]) == "是" if lateral_col is not None else False
-                    minors[code]["lateralType"] = _clean(row[lateral_type_col]) if lateral_type_col is not None else ""
-                break
-        finally:
-            chain_book.close()
+    if len(minors) != 65:
+        raise ReclassError(f"Taxonomy has {len(minors)} minors, expected 65.")
 
     core_codes = sorted(code for code, item in minors.items() if item["isCore"])
+    if len(core_codes) != 36:
+        raise ReclassError(f"Taxonomy has {len(core_codes)} core minors, expected 36.")
+
     return {
         "minors": minors,
         "majors": [{"code": code, "name": name} for code, name in sorted(majors.items())],
@@ -155,246 +142,178 @@ class EnterpriseRecord:
     code: str
     city: str
     year: int
-    strict_labeled: bool
-    strict_main_minor: str
-    strict_main_middle: str
-    strict_main_major: str
-    strict_main_chain: str
-    strict_core: str
-    strict_minors: frozenset[str]
-    strict_majors: frozenset[str]
-    strict_chains: frozenset[str]
-    strict_evidence: str
-    strict_segment: str
-    strict_lateral: bool
-    loose_labeled: bool
-    loose_core: str
-    loose_chain: str
-    loose_minors: frozenset[str]
-    loose_majors: frozenset[str]
-    loose_chains: frozenset[str]
-    sales: bool
+    # --- broad caliber (site default) ---
+    broad_labeled: bool
+    broad_main_minor: str
+    broad_main_major: str
+    broad_core: str
+    broad_chain: str
+    broad_minors: frozenset[str]
+    broad_majors: frozenset[str]
+    broad_chains: frozenset[str]
+    broad_lateral: bool
+    broad_exact: bool
+    broad_path: str
+    broad_role: str
+    broad_middle: str
+    broad_segment: str
+    # --- exact-match caliber (broad ∩ 官方精确对应=是) ---
+    exact_labeled: bool
+    exact_core: str
+    exact_chain: str
+    exact_minors: frozenset[str]
+    exact_majors: frozenset[str]
+    exact_chains: frozenset[str]
+    exact_lateral: bool
+    exact_path: str
 
 
-def load_enterprises(folder: Path, taxonomy: dict[str, Any]) -> dict[str, Any]:
-    """Read the three re-classification workbooks into normalised records."""
+def load_enterprises(workbook_path: Path, taxonomy: dict[str, Any]) -> dict[str, Any]:
+    """Read the V3 four-dimension wide table into normalised records."""
     minor_meta = taxonomy["minors"]
-    files = {
-        "chain": folder / "01_企业产业链分类表.xlsx",
-        "major": folder / "02_企业国家四大类分类表.xlsx",
-        "core": folder / "03_企业核心产业属性表.xlsx",
-    }
-    for label, path in files.items():
-        if not path.exists():
-            raise ReclassError(f"Re-classification workbook not found ({label}): {path}")
+    if not workbook_path.exists():
+        raise ReclassError(f"Classification workbook not found: {workbook_path}")
 
-    chain_sheet = pd.read_excel(
-        files["chain"],
-        sheet_name="企业产业链分类",
-        dtype=str,
-        keep_default_na=False,
-        usecols=[
-            "企业唯一标识", "所属城市", "注册年份",
-            "主营小类代码", "主营小类名称", "主营中类名称", "主营大类名称",
-            "产业链位置（严格口径）", "产业链位置（宽松口径）",
-            "涉及链位数（严格）", "涉及链位（严格）", "涉及链位（宽松）",
-            "横向支撑属性（主营）", "主营证据等级", "主营可信度",
-            "命中国家小类（严格）", "参考小类代码（宽松）", "含销售/贸易环节",
-        ],
-    )
-    major_sheet = pd.read_excel(
-        files["major"],
-        sheet_name="企业国家四大类分类",
-        dtype=str,
-        keep_default_na=False,
-        usecols=[
-            "企业唯一标识", "主营大类代码", "主营大类名称（严格口径）",
-            "涉及大类代码（严格）", "涉及大类名称（宽松）",
-        ],
-    )
-    core_sheet = pd.read_excel(
-        files["core"],
-        sheet_name="企业核心产业属性",
-        dtype=str,
-        keep_default_na=False,
-        usecols=[
-            "企业唯一标识", "是否核心产业（严格口径）", "是否核心产业（宽松口径）",
-            "核心产业小类代码", "非核心产业小类代码", "参考核心小类（宽松）", "主营业务环节",
-        ],
-    )
+    workbook = load_workbook(workbook_path, read_only=True, data_only=True)
+    try:
+        sheet = workbook["企业四维分类宽表"]
+        header = [_clean(value) for value in next(sheet.iter_rows(min_row=1, max_row=1, values_only=True))]
+        needed = [
+            "企业ID", "城市", "注册年份", "纳入九市主体", "排除原因",
+            "宽口径_主小类", "宽口径_大类代码", "宽口径_核心属性", "宽口径_产业链位置",
+            "宽口径_横向支撑", "宽口径_官方精确对应", "宽口径_归类路径", "宽口径_业务角色", "宽口径_次小类",
+        ]
+        missing = [name for name in needed if name not in header]
+        if missing:
+            raise ReclassError(f"Wide table is missing columns: {missing}")
+        idx = {name: header.index(name) for name in needed}
 
-    for label, frame in (("01", chain_sheet), ("02", major_sheet), ("03", core_sheet)):
-        if frame["企业唯一标识"].duplicated().any():
-            raise ReclassError(f"Workbook {label} repeats an enterprise identifier.")
-        if frame["企业唯一标识"].eq("").any():
-            raise ReclassError(f"Workbook {label} contains a blank enterprise identifier.")
-    if not (set(chain_sheet["企业唯一标识"]) == set(major_sheet["企业唯一标识"]) == set(core_sheet["企业唯一标识"])):
-        raise ReclassError("The three re-classification workbooks do not describe the same enterprise set.")
+        records: list[EnterpriseRecord] = []
+        unknown_city: set[str] = set()
+        bad_year: list[str] = []
+        unknown_minor: set[str] = set()
+        excluded_count = 0
+        excluded_reasons: dict[str, int] = {}
 
-    major_frames = major_sheet.set_index("企业唯一标识")
-    core_frames = core_sheet.set_index("企业唯一标识")
-
-    records: list[EnterpriseRecord] = []
-    unknown_city: set[str] = set()
-    bad_year: list[str] = []
-    unknown_minor: set[str] = set()
-    strict_label_drift: set[str] = set()
-    core_strict_drift = 0
-    core_loose_drift = 0
-    loose_chain_mismatch = 0
-
-    for row in chain_sheet.to_dict(orient="records"):
-        code = _clean(row["企业唯一标识"])
-        city = _clean(row["所属城市"])
-        if city not in CITIES:
-            unknown_city.add(city)
-            continue
-        year_text = _clean(row["注册年份"])
-        year_match = re.search(r"(?<!\d)((?:19|20)\d{2})(?!\d)", year_text)
-        if not year_match:
-            bad_year.append(code)
-            continue
-        year = int(year_match.group(1))
-
-        strict_minors = frozenset(code_ for code_ in _split_multi(row["命中国家小类（严格）"]) if code_)
-        core_row = core_frames.loc[code]
-        declared_strict = frozenset(
-            code_ for code_ in _split_multi(core_row["核心产业小类代码"]) + _split_multi(core_row["非核心产业小类代码"]) if code_
-        )
-        if declared_strict and declared_strict != strict_minors:
-            strict_label_drift.add(code)
-        refer_minors = frozenset(code_ for code_ in _split_multi(row["参考小类代码（宽松）"]) if code_)
-        refer_core_minors = frozenset(code_ for code_ in _split_multi(core_row["参考核心小类（宽松）"]) if code_)
-        loose_minors = strict_minors | refer_minors | refer_core_minors
-        unknown_minor.update(code_ for code_ in loose_minors if code_ not in minor_meta)
-
-        main_minor = _clean(row["主营小类代码"])
-        if main_minor and main_minor not in minor_meta:
-            unknown_minor.add(main_minor)
-        main_middle = minor_meta.get(main_minor, {}).get("middleCode", "")
-        major_row = major_frames.loc[code]
-        main_major = _clean(major_row["主营大类代码"])
-        if not main_major and main_minor in minor_meta:
-            main_major = minor_meta[main_minor]["majorCode"]
-
-        strict_chains = frozenset(_split_multi(row["涉及链位（严格）"]))
-        loose_chains = frozenset(_split_multi(row["涉及链位（宽松）"]))
-        strict_chains = frozenset(chain for chain in strict_chains if chain in CHAIN_VALUES)
-        loose_chains = frozenset(chain for chain in loose_chains if chain in CHAIN_VALUES)
-
-        strict_chain_main = _clean(row["产业链位置（严格口径）"])
-        loose_chain_main = _clean(row["产业链位置（宽松口径）"])
-        if strict_chain_main in CHAIN_VALUES:
-            strict_chains = strict_chains | {strict_chain_main}
-        if loose_chain_main in CHAIN_VALUES:
-            loose_chains = loose_chains | {loose_chain_main}
-        # A loose main chain that contradicts the loose presence set means the
-        # source table is inconsistent; count it and fail later rather than guess.
-        if loose_chain_main in CHAIN_VALUES and loose_chain_main not in loose_chains:
-            loose_chain_mismatch += 1
-
-        core_row = core_frames.loc[code]
-        strict_core = _clean(core_row["是否核心产业（严格口径）"])
-        loose_core = _clean(core_row["是否核心产业（宽松口径）"])
         core_codes = set(taxonomy["coreCodes"])
-        computed_strict = (
-            "核心产业" if strict_minors & core_codes
-            else ("非核心产业" if strict_minors else "待判定")
-        )
-        computed_loose = (
-            "核心产业" if loose_minors & core_codes
-            else ("非核心产业" if loose_minors else "待判定")
-        )
-        # The source workbooks describe core status twice: as a label and as the
-        # set of hit minor codes. Where the two disagree the label is unreliable,
-        # so the label set is recomputed from the codes and the drift is reported.
-        if strict_core != computed_strict:
-            core_strict_drift += 1
-        if loose_core != computed_loose:
-            core_loose_drift += 1
-        strict_core = computed_strict
-        loose_core = computed_loose
 
-        strict_majors = frozenset(
-            minor_meta[code_]["majorCode"] for code_ in strict_minors if code_ in minor_meta
-        )
-        loose_majors = frozenset(
-            minor_meta[code_]["majorCode"] for code_ in loose_minors if code_ in minor_meta
-        )
-        declared_majors = frozenset(_split_multi(major_row["涉及大类代码（严格）"]))
-        if declared_majors and declared_majors != strict_majors:
-            raise ReclassError(f"Enterprise {code} major list contradicts its minor labels.")
+        for row in sheet.iter_rows(min_row=2, values_only=True):
+            code = _clean(row[idx["企业ID"]])
+            if not code:
+                continue
 
-        segment_text = _clean(core_row["主营业务环节"])
-        segment = SEGMENT_ALIASES.get(segment_text, "")
+            in_scope = _clean(row[idx["纳入九市主体"]]) == "是"
+            if not in_scope:
+                excluded_count += 1
+                reason = _clean(row[idx["排除原因"]]) or "未注明"
+                excluded_reasons[reason] = excluded_reasons.get(reason, 0) + 1
+                continue
 
-        records.append(EnterpriseRecord(
-            code=code,
-            city=city,
-            year=year,
-            strict_labeled=bool(strict_minors),
-            strict_main_minor=main_minor,
-            strict_main_middle=main_middle,
-            strict_main_major=main_major,
-            strict_main_chain=strict_chain_main if strict_chain_main in CHAIN_VALUES else "待判定",
-            strict_core=strict_core,
-            strict_minors=strict_minors,
-            strict_majors=strict_majors,
-            strict_chains=strict_chains,
-            strict_evidence=_clean(row["主营证据等级"]),
-            strict_segment=segment,
-            strict_lateral=_clean(row["横向支撑属性（主营）"]) == "是",
-            loose_labeled=bool(loose_minors),
-            loose_core=loose_core,
-            loose_chain=loose_chain_main if loose_chain_main in CHAIN_VALUES else "待判定",
-            loose_minors=loose_minors,
-            loose_majors=loose_majors,
-            loose_chains=loose_chains,
-            sales=_clean(row["含销售/贸易环节"]) == "是",
-        ))
+            city = _clean(row[idx["城市"]])
+            if city not in CITIES:
+                unknown_city.add(city)
+                continue
+
+            year_text = _clean(row[idx["注册年份"]])
+            year_match = re.search(r"(?<!\d)((?:19|20)\d{2})(?!\d)", year_text)
+            if not year_match:
+                bad_year.append(code)
+                continue
+            year = int(year_match.group(1))
+
+            main_minor = _clean(row[idx["宽口径_主小类"]])
+            if main_minor and main_minor not in minor_meta:
+                unknown_minor.add(main_minor)
+
+            broad_minors = frozenset(code_ for code_ in _split_multi(row[idx["宽口径_次小类"]]) if code_)
+            broad_minors = broad_minors | ({main_minor} if main_minor else frozenset())
+            unknown_minor.update(code_ for code_ in broad_minors if code_ not in minor_meta)
+
+            exact_flag = _clean(row[idx["宽口径_官方精确对应"]]) == "是"
+            chain = _clean(row[idx["宽口径_产业链位置"]])
+            lateral_flag = _clean(row[idx["宽口径_横向支撑"]]) == "是"
+            path = _clean(row[idx["宽口径_归类路径"]])
+
+            broad_majors = frozenset(
+                minor_meta[code_]["majorCode"] for code_ in broad_minors if code_ in minor_meta
+            )
+            broad_chains = frozenset(
+                minor_meta[code_]["chain"] for code_ in broad_minors
+                if code_ in minor_meta and minor_meta[code_]["chain"] in CHAIN_VALUES
+            )
+
+            core_label = _clean(row[idx["宽口径_核心属性"]])
+            if core_label == "是":
+                broad_core = "核心产业"
+            elif core_label == "否":
+                broad_core = "非核心产业"
+            else:
+                broad_core = "待判定"
+
+            main_middle = minor_meta.get(main_minor, {}).get("middleCode", "")
+            main_major = _clean(row[idx["宽口径_大类代码"]]).split(" ")[0] if row[idx["宽口径_大类代码"]] else ""
+            if not main_major and main_minor in minor_meta:
+                main_major = minor_meta[main_minor]["majorCode"]
+            if main_major not in MAJOR_NAMES:
+                # 兜底：从主小类反推
+                main_major = minor_meta.get(main_minor, {}).get("majorCode", "")
+
+            records.append(EnterpriseRecord(
+                code=code,
+                city=city,
+                year=year,
+                broad_labeled=True,
+                broad_main_minor=main_minor,
+                broad_main_major=main_major,
+                broad_core=broad_core,
+                broad_chain=chain if chain in CHAIN_VALUES else "待判定",
+                broad_minors=broad_minors,
+                broad_majors=broad_majors,
+                broad_chains=broad_chains,
+                broad_lateral=lateral_flag,
+                broad_exact=exact_flag,
+                broad_path=path,
+                broad_role=_clean(row[idx["宽口径_业务角色"]]),
+                broad_middle=main_middle,
+                broad_segment="",
+                exact_labeled=exact_flag,
+                exact_core=broad_core if exact_flag else "待判定",
+                exact_chain=chain if exact_flag and chain in CHAIN_VALUES else "待判定",
+                exact_minors=broad_minors if exact_flag else frozenset(),
+                exact_majors=broad_majors if exact_flag else frozenset(),
+                exact_chains=broad_chains if exact_flag else frozenset(),
+                exact_lateral=lateral_flag if exact_flag else False,
+                exact_path=path if exact_flag else "",
+            ))
+    finally:
+        workbook.close()
 
     if unknown_city:
-        raise ReclassError(f"Re-classification workbook has unrecognised cities: {sorted(unknown_city)}")
+        raise ReclassError(f"Wide table has unrecognised cities: {sorted(unknown_city)}")
     if bad_year:
         raise ReclassError(f"{len(bad_year)} enterprises have no parsable registration year.")
     if unknown_minor:
-        raise ReclassError(f"Re-classification workbook references minor codes outside the 65-code catalog: {sorted(unknown_minor)[:10]}")
-    if strict_label_drift:
-        raise ReclassError(f"{len(strict_label_drift)} enterprises' strict minor labels contradict the core/non-core code columns.")
-    if core_strict_drift:
-        raise ReclassError(f"{core_strict_drift} enterprises' strict core label contradicts the hit minor codes.")
-    if loose_chain_mismatch:
-        raise ReclassError(f"{loose_chain_mismatch} enterprises' loose main chain contradicts their loose presence set.")
+        raise ReclassError(f"Wide table references minor codes outside the 65-code catalog: {sorted(unknown_minor)[:10]}")
 
-    minor_rows = [item for item in minor_meta.values()]
-    return {
-        "records": records,
-        "meta": {
-            "folder": folder.name,
-            "sources": [path.name for path in files.values()],
-            "corpusEnterpriseCount": len(records),
-            "linkCountStrict": int(sum(len(record.strict_minors) for record in records)),
-            "linkCountLoose": int(sum(len(record.loose_minors) for record in records)),
-            "labeledStrict": int(sum(1 for record in records if record.strict_labeled)),
-            "labeledLoose": int(sum(1 for record in records if record.loose_labeled)),
-            "linkedMinorsStrict": int(len(set().union(*(record.strict_minors for record in records)))) if records else 0,
-            "linkedMinorsLoose": int(len(set().union(*(record.loose_minors for record in records)))) if records else 0,
-            "catalogMinors": len(minor_rows),
-            "averageLabelsPerLabeledStrict": round(
-                sum(len(record.strict_minors) for record in records) / max(1, sum(1 for record in records if record.strict_labeled)), 2
-            ),
-            "averageLabelsPerLabeledLoose": round(
-                sum(len(record.loose_minors) for record in records) / max(1, sum(1 for record in records if record.loose_labeled)), 2
-            ),
-            "confidenceCountsStrict": {
-                level: int(sum(1 for record in records if record.strict_evidence == level)) for level in EVIDENCE_LEVELS
-            },
-            "unlabeledStrict": int(sum(1 for record in records if not record.strict_labeled)),
-            "coreLooseDrift": int(core_loose_drift),
-            "coreLooseDriftNote": (
-                "Source table 03 labels a few enterprises 核心产业 under the loose caliber although the "
-                "minor codes they carry are all non-core. The label is recomputed from the codes; the count "
-                "of such drift is reported rather than silently accepted."
-            ) if core_loose_drift else None,
-        },
+    exact_count = sum(1 for record in records if record.exact_labeled)
+    meta = {
+        "folder": workbook_path.parent.name,
+        "sources": [workbook_path.name],
+        "corpusEnterpriseCount": len(records),
+        "corpusAllRows": len(records) + excluded_count,
+        "excludedCount": excluded_count,
+        "excludedReasons": excluded_reasons,
+        "labeledBroad": len(records),
+        "labeledExact": exact_count,
+        "linkedMinorsBroad": int(len(set().union(*(record.broad_minors for record in records)))) if records else 0,
+        "linkedMinorsExact": int(len(set().union(*(record.exact_minors for record in records)))) if records else 0,
+        "catalogMinors": len(minor_meta),
+        "averageLabelsPerLabeledBroad": round(
+            sum(len(record.broad_minors) for record in records) / max(1, len(records)), 2
+        ),
+        "averageLabelsPerLabeledExact": round(
+            sum(len(record.exact_minors) for record in records) / max(1, exact_count), 2
+        ),
+        "exactRatio": round(exact_count / max(1, len(records)), 4),
     }
+    return {"records": records, "meta": meta}

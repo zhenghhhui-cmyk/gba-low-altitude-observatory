@@ -194,9 +194,7 @@ export function cityScores(cube: IndustryCube, slice: CubeSlice): CityScore[] {
     const recentSample = read(recent, 'sample')
     const coveredChains = cube.chains.filter((chain) => read(totals, `${caliber}.chainPresence.${chain}`) > 0).length
     const multiChain = read(totals, `${caliber}.multiChain`)
-    const manufacturing = caliber === 'strict'
-      ? read(totals, 'strict.mainMajor.01')
-      : read(totals, 'loose.majorPresence.01')
+    const manufacturing = read(totals, `${caliber}.mainMajor.01`)
     return {
       city,
       shortName: city.replace('市', ''),

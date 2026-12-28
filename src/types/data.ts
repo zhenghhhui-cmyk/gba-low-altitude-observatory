@@ -25,6 +25,14 @@ export type LabelCoverage = {
   catalogMinors: number
   averageLabelsPerLabeled: number | null
   confidence: Record<string, number> | null
+  /** Official-exact subset (官方精确对应) published as an alias of the exact caliber. */
+  looseLabeledEnterprises?: number
+  looseCoverage?: number
+}
+
+export type ExcludedInScope = {
+  count: number
+  breakdown: Array<{ reason: string; label: string; count: number }>
 }
 
 export type ClassificationMeta = {
@@ -68,6 +76,11 @@ export type ObservatoryData = {
     sourceFileLastModified: string
     sourceRecordCount: number
     studyPeriod: { startYear: number; endYear: number }
+    studyPeriodCount?: number
+    rawStudyPeriodCount?: number
+    excludedInScope?: ExcludedInScope
+    classificationSource?: string
+    classificationSourceFolder?: string
     cityCount: number
     aggregateOnly: boolean
     enterpriseListPublic: boolean
@@ -79,6 +92,8 @@ export type ObservatoryData = {
   overview: {
     sourceRecordCount: number
     studyPeriodCount: number
+    rawStudyPeriodCount?: number
+    excludedInScope?: ExcludedInScope
     currentActiveCount: number
     currentStatusDistribution: Record<string, number>
     cityCoverage: number
@@ -121,7 +136,7 @@ export type ObservatoryData = {
   chain: {
     mappingAvailable: boolean
     associationDataAvailable: boolean
-    segments: Array<{ name: string; minorCount: number; enterpriseCount: number | null; share?: number | null; shareOfLabeled?: number | null }>
+    segments: Array<{ name: string; key?: string; minorCount: number; enterpriseCount: number | null; mainEnterpriseCount?: number | null; presenceEnterpriseCount?: number | null; share?: number | null; shareOfLabeled?: number | null; looseEnterpriseCount?: number | null }>
     byCity: Record<string, Record<string, number>> | null
     annual: unknown
     note: string

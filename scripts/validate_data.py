@@ -55,6 +55,12 @@ def main() -> int:
         errors.append("Annual series must include every year from 2000 through 2025.")
     if sum(item.get("count", 0) for item in overview.get("capitalTiers", [])) != overview.get("studyPeriodCount"):
         errors.append("Registration-capital tier counts do not reconcile.")
+    excluded_block = overview.get("excludedInScope") or {}
+    raw_study = overview.get("rawStudyPeriodCount", overview.get("studyPeriodCount"))
+    if int(overview.get("studyPeriodCount") or 0) + int(excluded_block.get("count") or 0) != raw_study:
+        errors.append("Study-period count plus structurally excluded subjects does not equal the raw study-period total.")
+    if sum(int(row.get("count") or 0) for row in excluded_block.get("breakdown", [])) != int(excluded_block.get("count") or 0):
+        errors.append("Excluded-subject breakdown does not sum to the excluded count.")
     if overview.get("officialSize", {}).get("coverage") != 0:
         errors.append("Official enterprise size coverage must remain zero until official inputs exist.")
     if quality.get("hardErrors"):
@@ -66,8 +72,9 @@ def main() -> int:
         pending = coverage.get("pendingEnterprises", 0)
         if labeled + pending != overview.get("studyPeriodCount"):
             errors.append("Labeled and pending enterprises do not reconcile to the study-period total.")
-        if sum((coverage.get("confidence") or {}).values()) != overview.get("studyPeriodCount"):
-            errors.append("Classification confidence counts do not reconcile to the study-period total.")
+        exact_labeled = int(coverage.get("looseLabeledEnterprises") or 0)
+        if exact_labeled > labeled:
+            errors.append("Official-exact labeled enterprises exceed broad-caliber labeled enterprises.")
         if coverage.get("linkedMinors", 0) > coverage.get("catalogMinors", 0):
             errors.append("Linked minor categories exceed the catalog size.")
         minor_sum = sum(int(node.get("enterpriseCount") or 0) for node in industry.get("minor", []))
@@ -78,12 +85,15 @@ def main() -> int:
             errors.append("Major-category counts are lower than the labeled enterprise total, which is impossible with multi-label counting.")
         core = int((industry.get("core") or {}).get("enterpriseCount") or 0)
         non_core = int((industry.get("nonCore") or {}).get("enterpriseCount") or 0)
-        if core + non_core < labeled:
-            errors.append("Core and non-core counts cannot sum to less than the labeled enterprise total.")
+        if core + non_core != labeled:
+            errors.append("Core and non-core counts must sum exactly to the labeled enterprise total (mutually exclusive labels).")
         chain = data["chain_statistics.json"]
-        chain_sum = sum(int(segment.get("enterpriseCount") or 0) for segment in chain.get("segments", [])) if isinstance(chain, dict) else 0
-        if chain_sum < labeled:
-            errors.append("Chain segment counts cannot sum to less than the labeled enterprise total.")
+        chain_segments = chain.get("segments", []) if isinstance(chain, dict) else []
+        chain_sum = sum(int(segment.get("enterpriseCount") or 0) for segment in chain_segments)
+        if chain_sum != labeled:
+            errors.append("Main-chain segment counts must sum exactly to the labeled enterprise total.")
+        if any(int(segment.get("presenceEnterpriseCount") or 0) < int(segment.get("enterpriseCount") or 0) for segment in chain_segments):
+            errors.append("Chain presence counts cannot fall below main-chain counts.")
         annual_labeled = industry.get("annualLabeled") or []
         if annual_labeled:
             if sum(int(row.get("labeled") or 0) for row in annual_labeled) != labeled:
@@ -95,8 +105,11 @@ def main() -> int:
                 annual_core.get("core") or [], annual_core.get("nonCore") or [],
                 annual_core.get("both") or [], annual_labeled,
             ):
+                # both is always 0 under the mutually exclusive core-attribute label.
                 if int(core_row.get("count") or 0) + int(non_core_row.get("count") or 0) - int(both_row.get("count") or 0) != int(labeled_row.get("labeled") or 0):
                     errors.append(f"Annual core/non-core counts do not reconcile for {labeled_row.get('year')}.")
+                if int(both_row.get("count") or 0) != 0:
+                    errors.append(f"Annual core/non-core overlap must be zero for {labeled_row.get('year')}.")
             annual_chain = industry.get("annualChain") or {}
             for index, labeled_row in enumerate(annual_labeled):
                 segment_sum = sum(int((values or [])[index].get("count") or 0) for values in annual_chain.values() if len(values or []) > index)
@@ -112,11 +125,13 @@ def main() -> int:
         calibers = industry.get("calibers") or {}
         city_caliber = industry.get("cityCaliber") or {}
         if calibers:
-            if set(calibers) != {"strict", "loose"}:
-                errors.append("Caliber block must publish exactly the strict and loose calibers.")
+            if set(calibers) != {"broad", "exact"}:
+                errors.append("Caliber block must publish exactly the broad and exact calibers.")
             for name, block in calibers.items():
-                if int(block.get("core") or 0) + int(block.get("nonCore") or 0) - int(block.get("both") or 0) != int(block.get("labeled") or 0):
-                    errors.append(f"{name} caliber core + non-core - both does not equal labeled.")
+                if int(block.get("core") or 0) + int(block.get("nonCore") or 0) != int(block.get("labeled") or 0):
+                    errors.append(f"{name} caliber core + non-core does not equal labeled.")
+                if int(block.get("both") or 0) != 0:
+                    errors.append(f"{name} caliber core/non-core overlap must be zero.")
                 if int(block.get("labeled") or 0) > overview.get("studyPeriodCount", 0):
                     errors.append(f"{name} caliber labeled count exceeds the study-period total.")
                 if sum((block.get("chainMain") or {}).values()) != int(block.get("labeled") or 0):
@@ -128,17 +143,19 @@ def main() -> int:
                     errors.append(f"{name} caliber major-presence counts fall below labeled enterprises.")
                 if sum((block.get("chainPresence") or {}).values()) < int(block.get("labeled") or 0):
                     errors.append(f"{name} caliber chain presence falls below labeled enterprises.")
-            strict_labeled = int(calibers["strict"].get("labeled") or 0)
-            if calibers["loose"].get("labeled", 0) < strict_labeled:
-                errors.append("The loose caliber labels fewer enterprises than the strict caliber.")
+            broad_labeled = int(calibers["broad"].get("labeled") or 0)
+            if int(calibers["exact"].get("labeled") or 0) > broad_labeled:
+                errors.append("The exact caliber labels more enterprises than the broad caliber.")
             overlap = industry.get("overlap") or {}
-            if overlap.get("both") != calibers["strict"].get("both") or overlap.get("looseBoth") != calibers["loose"].get("both"):
+            if overlap.get("both") != calibers["broad"].get("both") or overlap.get("looseBoth") != calibers["exact"].get("both"):
                 errors.append("Overlap block does not match the caliber core/non-core intersection.")
+            if int((industry.get("classification", {}).get("labelCoverage") or {}).get("looseLabeledEnterprises") or 0) != int(calibers["exact"].get("labeled") or 0):
+                errors.append("Official-exact label coverage does not match the exact caliber labeled count.")
         if city_caliber:
             if sum(int(item.get("sample") or 0) for item in city_caliber.values()) != overview.get("studyPeriodCount"):
                 errors.append("City caliber samples do not sum to the study-period total.")
             if calibers:
-                for key, field in (("strictLabeled", ("strict", "labeled")), ("looseLabeled", ("loose", "labeled")), ("strictCore", ("strict", "core"))):
+                for key, field in (("broadLabeled", ("broad", "labeled")), ("exactLabeled", ("exact", "labeled")), ("broadCore", ("broad", "core"))):
                     published = sum(int(item.get(key) or 0) for item in city_caliber.values())
                     expected = int((calibers.get(field[0]) or {}).get(field[1]) or 0)
                     if published != expected:
@@ -146,8 +163,8 @@ def main() -> int:
         city_segments = industry.get("citySegments") or {}
         if city_segments and calibers:
             segment_total = sum(int(value or 0) for counts in city_segments.values() for value in counts.values())
-            if segment_total != int(calibers["strict"].get("labeled") or 0):
-                errors.append("City business-segment counts do not sum to the strict labeled total.")
+            if segment_total != int(calibers["broad"].get("labeled") or 0):
+                errors.append("City business-segment counts do not sum to the broad labeled total.")
             totals = {}
             for counts in city_segments.values():
                 for key, value in counts.items():

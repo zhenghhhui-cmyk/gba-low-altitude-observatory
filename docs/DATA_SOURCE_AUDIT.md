@@ -1,6 +1,6 @@
 # Data source and version audit
 
-Audit date: 2026-12-10. The files were inspected in place. No source workbook was modified or copied into this repository.
+Audit date: 2026-12-28 (updated for the 企业分类成果3 migration). The files were inspected in place. No source workbook was modified or copied into this repository.
 
 ## Enterprise database versions
 
@@ -18,18 +18,36 @@ The newest nine-city workbook is an exact field-level subset of the November nat
 
 The existing `企业总体特征统计结果.xlsx` was modified 2026-11-24 and describes a different sample of 100,750 enterprises, with 191,406 enterprise-to-minor-category associations. Its accompanying methodology says the underlying final-library source was stored under `E:\企业数据提取\低空经济企业识别成果_最终版\`; that path is not present on this machine. Those statistics do not reconcile to the current 15,807-row nine-city workbook and are not used as current counts.
 
-The prior statistics workbook does contain a taxonomy extract with 4 major classes, 23 middle classes, 65 minor classes, 36 core minor classes, and the existing 20/20/25 chain mapping. The site reuses those labels and assignments as a directory. It does not reuse counts from the old sample.
+The prior statistics workbook does contain a taxonomy extract with 4 major classes, 23 middle classes, 65 minor classes and 36 core minor classes. The site reuses those labels and assignments as a directory. It does not reuse counts from the old sample.
+
+## Classification source (企业分类成果3, V3)
+
+The controlling classification source is now `D:\huihui\Documents\低空经济产业研究\低空数据库\企业分类成果3\企业分类结果.xlsx` (modified 2026-12-28, 13 sheets, 35 MB):
+
+- `企业四维分类宽表`: one row per enterprise (15,742 raw rows), including `纳入九市主体`, `排除原因`, `宽口径_*` labels and `宽口径_官方精确对应`.
+- `低空65小类字典`: official 4/23/65 taxonomy with 36 core minor flags.
+- `排除及原因`: 384 structurally excluded subjects = 339 branches (`分支机构`) + 38 verified out-of-scope models (`已核实不属于研究范围（反低空/玩具模型）`) + 7 non-GBA (`城市不在九市`).
+- Chain positions: `scripts/chain_by_code_v3.json`, extracted from V3 `work_class3/broad_rules.py` `CHAIN_BY_CODE` (上游 24 / 中游 12 / 下游 12 / 横向支撑 17 minor categories). The older `02_产业链上中下游映射表.xlsx` (20/20/25 + 12 lateral types) is kept only as a historical reference and no longer drives the site.
+- The former `企业分类映射成果/二次分类成果/` three workbooks and the strict/loose calibers are retired; strict had only 18 A-grade verified subjects and is no longer published.
+
+Reconciled V3 figures used by the site: 15,742 raw = 15,358 included (100% broad-labeled) + 384 excluded; broad 15,358 / exact 6,898 (44.91%); core 10,412 / non-core 4,946 (mutually exclusive, both = 0); main chain 8,637 / 1,286 / 706 / 4,729; 63 of 65 minors matched.
+
+### Three material limitations of the classification source
+
+1. **Public business evidence is thin.** Only 18 subjects (0.12%) reach A-grade verified activity; the broad caliber's 100% coverage is a descriptive classification built from registered business scope, product affiliation, registration templates and industry/name fallbacks. The official-exact subset (6,898, 44.91%) is the high-confidence view; 175 enterprises still have unconfirmed identity and 252 have scope wording inconsistent with the latest registry text.
+2. **Official size classification is unavailable.** The source lacks same-year headcount, operating revenue and total assets in usable form; statistical size is undetermined for all 15,358 subjects. Registered capital (58 in-scope values unparseable) is not a substitute.
+3. **Historical dimensions are incomplete.** Low-altitude business start year, historical city attribution, year-by-year registration status, exit (deregistration/relocation) dates and subcontracting roles are not fully evidenced, so annual cohorts and cumulative lines carry survivor bias and are not a historical stock series.
 
 ## Selected scope and quality observations
 
 - Selected source rows: 15,807; unique unified credit codes: 15,807; duplicate code rows: 0.
 - Duplicate company-name rows: 6. These have different unified credit codes and are retained separately.
 - Registration years: 1984–2025; 65 records precede the 2000–2025 study window. No record with a valid year is later than 2025.
-- Study-period sample: 15,742; the nine city totals and 26 annual totals both reconcile to 15,742.
+- Study-period rows: 15,742 (nine cities, both totals reconcile). After the V3 纳入九市主体 filter: 15,358 included; 384 excluded (branches 339, anti-low-altitude/toy models 38, non-GBA 7). The nine-city and 26 annual totals both reconcile to 15,358.
 - The source's low-altitude-economy flag has a single value across the workbook. It is treated as a source screening label, not individual business verification.
-- Registration capital can be parsed only when its unit is explicit and supported. Other values remain in `缺失/无法解析`.
+- Registration capital can be parsed only when its unit is explicit and supported. Other values remain in `缺失/无法解析` (58 in-scope rows).
 - Current registration status is a snapshot field. It is not reconstructed as a historical status series.
-- No enterprise-to-65-category association table, official enterprise-size inputs, or reliable city-boundary GeoJSON was found in the supplied database directory.
+- Official enterprise-size inputs and a reliable city-boundary GeoJSON were supplied separately: official size remains unavailable, while the boundary layer comes from the Tianditu nine-city export (see `public/maps/sources.json`).
 
 ## Publication choice
 

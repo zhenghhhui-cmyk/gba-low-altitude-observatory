@@ -6,8 +6,10 @@ slice without breaking the counting identities the page relies on.
 
 The cube is only sound if every cell is additive: a selected city range and year range must
 equal the sum of its cells, and each cell must satisfy the same identities the builder
-enforced (core + non-core − both = labeled, main-major / main-chain / segment sums = labeled,
-middles between their largest minor and the sum of their minors).
+enforced under the V3 label caliber (core + non-core = labeled with both = 0, main-major /
+main-chain sums = labeled, middles between their largest minor and the sum of their minors).
+Two calibers are published: broad (宽口径, 15,358 = 100% of in-scope subjects) and exact
+(官方精确对应, 6,898 = broad ∩ 官方精确对应=是).
 
 Run:
     python scripts/validate_industry_cube.py
@@ -27,7 +29,7 @@ STATS_PATH = DATA / "industry_statistics.json"
 
 CITIES = ["广州市", "深圳市", "珠海市", "佛山市", "东莞市", "中山市", "惠州市", "江门市", "肇庆市"]
 YEARS = list(range(2000, 2026))
-CALIBERS = ("strict", "loose")
+CALIBERS = ("broad", "exact")
 FORBIDDEN_KEYS = ("企业ID", "统一社会信用代码", "信用代码", "法定代表人", "经营范围", "注册地址", "联系电话")
 
 errors: list[str] = []
@@ -86,16 +88,21 @@ def main() -> None:
     print("[2/5] 立方体结构")
     check("年份覆盖 2000—2025 共 26 年", cube["years"] == YEARS)
     check("城市为九市且顺序固定", cube["cities"] == CITIES)
-    check("两种口径均已备案", set(cube["calibers"]) == set(CALIBERS))
-    check("口径计数与正文一致",
-          cube["calibers"]["strict"]["labeledInScope"] == cube["headline"]["labeledStrictInScope"]
-          and cube["calibers"]["loose"]["labeledInScope"] == cube["headline"]["labeledLooseInScope"])
+    check("两种口径均已备案（宽口径 / 官方精确对应）", set(cube["calibers"]) == set(CALIBERS))
+    check("口径计数与 headline 一致",
+          cube["calibers"]["broad"]["labeledInScope"] == cube["headline"]["labeledBroadInScope"]
+          and cube["calibers"]["exact"]["labeledInScope"] == cube["headline"]["labeledExactInScope"])
     layout = cube["layout"]
     check("测度键唯一", len(layout) == len(set(layout)), f"{len(layout)} 个测度")
-    required = {"sample", "sales"}
+    required = {"sample"}
     required |= {f"{caliber}.{name}" for caliber in CALIBERS
-                 for name in ("labeled", "core", "nonCore", "both", "multiChain", "multiMajor", "sales")}
+                 for name in ("labeled", "core", "nonCore", "both", "multiChain", "multiMajor", "lateral")}
+    required |= {"broad.exact"}
+    for caliber in CALIBERS:
+        required |= {f"{caliber}.mainMajor.{code}" for code in ("01", "02", "03", "04")}
+        required |= {f"{caliber}.chainMain.{chain}" for chain in ("上游", "中游", "下游", "横向支撑")}
     check("必备测度齐全", required <= set(layout), f"缺失 {sorted(required - set(layout))}")
+    check("不含已下线的 sales 测度", not any(name.endswith(".sales") or name == "sales" for name in layout))
     check("单元格为 9 市 × 26 年 = 234 行", len(cube["cells"]) == 234)
     check("每行测度数与布局一致", all(len(row) == len(layout) for row in cube["cells"]))
     check("全部测度为非负整数",
@@ -103,44 +110,40 @@ def main() -> None:
 
     cells = as_cells(cube)
     all_keys = set(cells)
+    majors = [item["code"] for item in cube["taxonomy"]["majors"]]
+    chains = cube["chains"]
 
     print("[3/5] 单元格不变量")
     for key, cell in cells.items():
         city, year = key
         if any(not isinstance(value, int) or value < 0 for value in cell.values()):
             errors.append(f"{city} {year}: 存在非法测度值")
-        if cell["strict.labeled"] > cell["sample"] or cell["loose.labeled"] > cell["sample"]:
+        if cell["broad.labeled"] > cell["sample"] or cell["exact.labeled"] > cell["sample"]:
             errors.append(f"{city} {year}: 有标签企业超过样本量")
-        if cell["loose.labeled"] < cell["strict.labeled"]:
-            errors.append(f"{city} {year}: 宽松口径有标签数少于严格口径")
+        if cell["exact.labeled"] > cell["broad.labeled"]:
+            errors.append(f"{city} {year}: 官方精确对应企业数超过宽口径")
+        if cell["broad.exact"] != cell["exact.labeled"]:
+            errors.append(f"{city} {year}: broad.exact 与 exact.labeled 不一致")
         for caliber in CALIBERS:
-            if cell[f"{caliber}.core"] + cell[f"{caliber}.nonCore"] - cell[f"{caliber}.both"] != cell[f"{caliber}.labeled"]:
-                errors.append(f"{city} {year}: {caliber} 核心 + 非核心 − 兼有 ≠ 有标签")
+            if cell[f"{caliber}.core"] + cell[f"{caliber}.nonCore"] != cell[f"{caliber}.labeled"]:
+                errors.append(f"{city} {year}: {caliber} 核心 + 非核心 ≠ 有标签")
+            if cell[f"{caliber}.both"] != 0:
+                errors.append(f"{city} {year}: {caliber} 核心与非核心应互斥（both=0）")
             if cell[f"{caliber}.core"] > cell[f"{caliber}.labeled"] or cell[f"{caliber}.nonCore"] > cell[f"{caliber}.labeled"]:
                 errors.append(f"{city} {year}: {caliber} 核心/非核心分组超过有标签数")
-        if sum(cell[f"strict.mainMajor.{item['code']}"] for item in cube["taxonomy"]["majors"]) != cell["strict.labeled"]:
-            errors.append(f"{city} {year}: 主营业务大类合计 ≠ 严格口径有标签数")
-        for chain in cube["chains"]:
-            if cell[f"strict.chainMain.{chain}"] > cell[f"strict.chainPresence.{chain}"]:
-                errors.append(f"{city} {year}: 严格口径 {chain} 主营数超过涉及数")
-            if cell[f"loose.chainMain.{chain}"] > cell[f"loose.chainPresence.{chain}"]:
-                errors.append(f"{city} {year}: 宽松口径 {chain} 主营数超过涉及数")
-        if sum(cell[f"strict.chainMain.{chain}"] for chain in cube["chains"]) != cell["strict.labeled"]:
-            errors.append(f"{city} {year}: 严格口径主营链条合计 ≠ 有标签数")
-        if sum(cell[f"loose.chainMain.{chain}"] for chain in cube["chains"]) != cell["loose.labeled"]:
-            errors.append(f"{city} {year}: 宽松口径主营链条合计 ≠ 有标签数")
-        if sum(cell[f"strict.segment.{item['key']}"] for item in cube["segments"]) != cell["strict.labeled"]:
-            errors.append(f"{city} {year}: 业务环节合计 ≠ 严格口径有标签数")
-        for caliber in CALIBERS:
+            if sum(cell[f"{caliber}.mainMajor.{code}"] for code in majors) != cell[f"{caliber}.labeled"]:
+                errors.append(f"{city} {year}: {caliber} 主营业务大类合计 ≠ 有标签数")
+            for chain in chains:
+                if cell[f"{caliber}.chainMain.{chain}"] > cell[f"{caliber}.chainPresence.{chain}"]:
+                    errors.append(f"{city} {year}: {caliber} {chain} 主营数超过涉及数")
+            if sum(cell[f"{caliber}.chainMain.{chain}"] for chain in chains) != cell[f"{caliber}.labeled"]:
+                errors.append(f"{city} {year}: {caliber} 主营链位合计 ≠ 有标签数")
             if cell[f"{caliber}.multiMajor"] > cell[f"{caliber}.labeled"]:
                 errors.append(f"{city} {year}: {caliber} 多标签企业超过有标签数")
             if cell[f"{caliber}.multiChain"] > cell[f"{caliber}.labeled"]:
                 errors.append(f"{city} {year}: {caliber} 跨链条企业超过有标签数")
-        if cell["strict.lateral"] > cell["strict.labeled"]:
-            errors.append(f"{city} {year}: 横向配套企业超过有标签数")
-        for caliber in CALIBERS:
-            if cell[f"{caliber}.sales"] > cell[f"{caliber}.labeled"]:
-                errors.append(f"{city} {year}: {caliber} 含销售/贸易环节企业超过有标签数")
+            if cell[f"{caliber}.lateral"] > cell[f"{caliber}.labeled"]:
+                errors.append(f"{city} {year}: {caliber} 横向配套企业超过有标签数")
     check("234 个单元格全部满足计数恒等式", not errors, f"累计问题 {len(errors)} 条")
 
     middle_parent = {item["code"]: item["majorCode"] for item in cube["taxonomy"]["middles"]}
@@ -174,85 +177,82 @@ def main() -> None:
 
     print("[4/5] 与 headline、聚合表对账")
     headline = cube["headline"]
-    check("样本合计 = 库内口径记录", total(cells, all_keys, "sample") == headline["inScopeEnterpriseCount"],
+    check("样本合计 = 库内口径记录 = 15,358", total(cells, all_keys, "sample") == headline["inScopeEnterpriseCount"] == 15358,
           f"{total(cells, all_keys, 'sample'):,}")
-    check("样本合计 = overview 研究期企业数", total(cells, all_keys, "sample") + headline["excludedBefore2000"]
+    check("样本合计 + 早于 2000 年记录 = 全库", total(cells, all_keys, "sample") + headline["excludedBefore2000"]
           == headline["corpusEnterpriseCount"], f"全库 {headline['corpusEnterpriseCount']:,}")
-    check("严格口径有标签合计 = 5,427", total(cells, all_keys, "strict.labeled") == headline["labeledStrictInScope"])
-    check("宽松口径有标签合计 = 9,749", total(cells, all_keys, "loose.labeled") == headline["labeledLooseInScope"])
-    for caliber, prefix in (("strict", "strict"), ("loose", "loose")):
-        expected_core = headline[f"{prefix}Core"]
-        expected_non = headline[f"{prefix}NonCore"]
-        expected_both = headline[f"{prefix}Both"]
+    check("宽口径有标签合计 = 15,358", total(cells, all_keys, "broad.labeled") == headline["labeledBroadInScope"] == 15358)
+    check("官方精确对应有标签合计 = 6,898", total(cells, all_keys, "exact.labeled") == headline["labeledExactInScope"] == 6898)
+    check("broad.exact 合计 = 6,898", total(cells, all_keys, "broad.exact") == headline["exactEnterprises"] == 6898)
+    for caliber in CALIBERS:
+        expected_core = headline[f"{caliber}Core"]
+        expected_non = headline[f"{caliber}NonCore"]
+        expected_both = headline[f"{caliber}Both"]
         check(f"{caliber} 口径核心产业合计 = {expected_core:,}",
               total(cells, all_keys, f"{caliber}.core") == expected_core)
         check(f"{caliber} 口径非核心产业合计 = {expected_non:,}",
               total(cells, all_keys, f"{caliber}.nonCore") == expected_non)
-        check(f"{caliber} 口径兼有两类合计 = {expected_both:,}",
-              total(cells, all_keys, f"{caliber}.both") == expected_both)
+        check(f"{caliber} 口径核心+非核心 = 有标签", expected_core + expected_non == headline[
+            "labeledBroadInScope" if caliber == "broad" else "labeledExactInScope"])
+        check(f"{caliber} 口径兼有两类合计 = 0", total(cells, all_keys, f"{caliber}.both") == expected_both == 0)
         for chain in cube["chains"]:
             check(f"{caliber} 口径 {chain} 主营合计",
                   total(cells, all_keys, f"{caliber}.chainMain.{chain}") == headline[f"{caliber}MainChain"][chain],
                   f"{total(cells, all_keys, f'{caliber}.chainMain.{chain}'):,}")
-    check("含销售/贸易环节 = 8,188", total(cells, all_keys, "sales") == headline["salesEnterprises"])
-    check("已分类企业中的销售/贸易环节不超过已分类总量",
-          total(cells, all_keys, "strict.sales") <= total(cells, all_keys, "strict.labeled")
-          and total(cells, all_keys, "loose.sales") <= total(cells, all_keys, "loose.labeled"),
-          f"严格 {total(cells, all_keys, 'strict.sales'):,} / 宽松 {total(cells, all_keys, 'loose.sales'):,}")
-    check("横向配套 = 976", total(cells, all_keys, "strict.lateral") == headline["lateralEnterprises"])
-    for item in cube["segments"]:
-        key = f"strict.segment.{item['key']}"
-        segment_total = total(cells, all_keys, key)
-        published = next((row["enterpriseCount"] for row in stats["segments"] if row["key"] == item["key"]), None)
-        check(f"业务环节 {item['name']} 与聚合表一致", segment_total == published, f"{segment_total:,}")
+    check("主营链条宽口径 上游8,637/中游1,286/下游706/横向支撑4,729",
+          headline["broadMainChain"] == {"上游": 8637, "中游": 1286, "下游": 706, "横向支撑": 4729})
+    check("宽口径核心10,412 / 非核心4,946", headline["broadCore"] == 10412 and headline["broadNonCore"] == 4946)
+    check("横向配套 = 4,729", total(cells, all_keys, "broad.lateral") == headline["lateralEnterprises"] == 4729)
 
     for city, published in headline["cityTotals"].items():
         city_keys = {key for key in all_keys if key[0] == city}
-        check(f"{city} 三项城市口径与 headline 一致",
+        check(f"{city} 四项城市口径与 headline 一致",
               total(cells, city_keys, "sample") == published["sample"]
-              and total(cells, city_keys, "strict.labeled") == published["strictLabeled"]
-              and total(cells, city_keys, "loose.labeled") == published["looseLabeled"]
-              and total(cells, city_keys, "strict.core") == published["strictCore"],
+              and total(cells, city_keys, "broad.labeled") == published["broadLabeled"]
+              and total(cells, city_keys, "exact.labeled") == published["exactLabeled"]
+              and total(cells, city_keys, "broad.core") == published["broadCore"],
               f"样本 {published['sample']:,}")
+    check("九市样本合计 = 15,358", sum(item["sample"] for item in headline["cityTotals"].values()) == 15358)
 
     for city, published in stats["cityCaliber"].items():
         city_keys = {key for key in all_keys if key[0] == city}
         check(f"{city} 城市口径与 industry_statistics 一致",
               total(cells, city_keys, "sample") == published["sample"]
-              and total(cells, city_keys, "strict.labeled") == published["strictLabeled"]
-              and total(cells, city_keys, "loose.labeled") == published["looseLabeled"]
-              and total(cells, city_keys, "strict.core") == published["strictCore"],
-              f"严格 {published['strictLabeled']:,} / 宽松 {published['looseLabeled']:,}")
+              and total(cells, city_keys, "broad.labeled") == published["broadLabeled"]
+              and total(cells, city_keys, "exact.labeled") == published["exactLabeled"]
+              and total(cells, city_keys, "broad.core") == published["broadCore"],
+              f"宽口径 {published['broadLabeled']:,} / 精确 {published['exactLabeled']:,}")
 
-    for city, segments in stats["citySegments"].items():
-        city_keys = {key for key in all_keys if key[0] == city}
-        check(f"{city} 业务环节分布与聚合表一致",
-              all(total(cells, city_keys, f"strict.segment.{name}") == count for name, count in segments.items()))
-
-    for caliber, key in (("strict", "both"), ("loose", "looseBoth")):
-        check(f"{caliber} 口径兼有可回算", total(cells, all_keys, f"{caliber}.core")
+    for caliber, key in (("broad", "both"), ("exact", "looseBoth")):
+        check(f"{caliber} 口径核心+非核心可回算", total(cells, all_keys, f"{caliber}.core")
               + total(cells, all_keys, f"{caliber}.nonCore")
-              - total(cells, all_keys, f"{caliber}.both")
               == total(cells, all_keys, f"{caliber}.labeled"))
-        check(f"overlap.{key} 与立方体一致", stats["overlap"][key] == total(cells, all_keys, f"{caliber}.both"))
+        check(f"overlap.{key} 与立方体一致（恒 0）", stats["overlap"][key] == total(cells, all_keys, f"{caliber}.both") == 0)
+
+    check("industry_statistics 宽口径合计与立方体一致",
+          stats["calibers"]["broad"]["labeled"] == headline["labeledBroadInScope"]
+          and stats["calibers"]["broad"]["core"] == headline["broadCore"]
+          and stats["calibers"]["broad"]["nonCore"] == headline["broadNonCore"])
+    check("industry_statistics 官方精确对应合计与立方体一致",
+          stats["calibers"]["exact"]["labeled"] == headline["labeledExactInScope"]
+          and stats["calibers"]["exact"]["core"] == headline["exactCore"]
+          and stats["calibers"]["exact"]["nonCore"] == headline["exactNonCore"])
 
     # Additivity in the two directions the page slices on: summing city by city and summing
     # year by year must both land on the same grand total for every measure.
     by_city = sum(total(cells, {key for key in all_keys if key[0] == city}, measure)
-                  for city in CITIES for measure in ("strict.labeled", "loose.labeled", "sample"))
+                  for city in CITIES for measure in ("broad.labeled", "exact.labeled", "sample"))
     by_year = sum(total(cells, {key for key in all_keys if key[1] == year}, measure)
-                  for year in YEARS for measure in ("strict.labeled", "loose.labeled", "sample"))
+                  for year in YEARS for measure in ("broad.labeled", "exact.labeled", "sample"))
     check("按城市求和与按年份求和结果一致", by_city == by_year, f"Σ={by_city:,}")
     check("无零值年份被遗漏", all(total(cells, {key for key in all_keys if key[1] == year}, "sample") > 0
                                   for year in YEARS[-3:]))
 
     print("[5/5] 口径、隐私与可追溯")
     check("生成时间与来源已记录", bool(cube.get("generatedAt")) and bool(cube["source"]["folder"]))
-    check("来源文件清单非空", len(cube["source"]["files"]) >= 3, f"{len(cube['source']['files'])} 个文件")
+    check("来源文件清单非空", len(cube["source"]["files"]) >= 1, f"{len(cube['source']['files'])} 个文件")
+    check("链位映射记录为 V3", "chain_by_code_v3" in cube["source"].get("chainMapping", ""))
     check("计数说明覆盖多标签与去重", "去重" in cube["countingNote"] or "多标签" in cube["countingNote"])
-    check("口径漂移已披露", "coreLooseDrift" in headline and bool(headline.get("coreLooseDriftNote")),
-          f"{headline.get('coreLooseDrift')} 家")
-    check("证据等级目录非空", len(cube["evidenceLevels"]) >= 2, "、".join(cube["evidenceLevels"]))
     scan_keys(cube, "industry_cube")
     check("公开数据不含企业级敏感字段", not any("禁止字段" in item for item in errors))
 

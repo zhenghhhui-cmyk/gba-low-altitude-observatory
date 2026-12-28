@@ -9,11 +9,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build_data import (  # noqa: E402
     BuildError,
     capital_tier,
+    excluded_reason_rows,
     load_taxonomy,
     normalize_city,
     normalize_status,
     parse_capital_to_10k_yuan,
     parse_year,
+    resolve_classification_workbook,
 )
 
 
@@ -44,7 +46,7 @@ class BuildDataTests(unittest.TestCase):
 
 
 class ClassificationTests(unittest.TestCase):
-    """Taxonomy wiring only; per-enterprise labels now come from the 二次分类 workbooks."""
+    """Taxonomy wiring only; per-enterprise labels now come from the V3 企业分类成果3 workbook."""
 
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
@@ -86,6 +88,29 @@ class ClassificationTests(unittest.TestCase):
         taxonomy = load_taxonomy(self.root / "absent.xlsx", self.root / "absent-chain.xlsx")
         self.assertFalse(taxonomy["available"])
         self.assertEqual(taxonomy["minor"], [])
+
+
+class ClassificationWorkbookTests(unittest.TestCase):
+    def test_resolve_accepts_workbook_or_folder_and_rejects_missing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            workbook = root / "企业分类结果.xlsx"
+            workbook.write_bytes(b"placeholder")
+            self.assertEqual(resolve_classification_workbook(workbook), workbook)
+            self.assertEqual(resolve_classification_workbook(root), workbook)
+            with self.assertRaises(BuildError):
+                resolve_classification_workbook(root / "missing.xlsx")
+
+    def test_excluded_reason_rows_map_labels_and_sort_desc(self):
+        rows = excluded_reason_rows({
+            "excludedReasons": {
+                "分支机构": 339,
+                "已核实不属于研究范围（反低空/玩具模型）": 38,
+                "城市不在九市": 7,
+            }
+        })
+        self.assertEqual([(row["label"], row["count"]) for row in rows],
+                         [("分支机构", 339), ("反低空/玩具模型", 38), ("非九市", 7)])
 
 
 if __name__ == "__main__":

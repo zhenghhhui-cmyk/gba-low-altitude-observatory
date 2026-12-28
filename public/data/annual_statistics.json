@@ -14,147 +14,147 @@
     },
     {
       "year": 2002,
-      "count": 29,
-      "cumulativeSampleRecords": 70,
-      "yearOverYearGrowth": 0.45
+      "count": 27,
+      "cumulativeSampleRecords": 68,
+      "yearOverYearGrowth": 0.35
     },
     {
       "year": 2003,
       "count": 40,
-      "cumulativeSampleRecords": 110,
-      "yearOverYearGrowth": 0.3793103448275862
+      "cumulativeSampleRecords": 108,
+      "yearOverYearGrowth": 0.48148148148148145
     },
     {
       "year": 2004,
       "count": 39,
-      "cumulativeSampleRecords": 149,
+      "cumulativeSampleRecords": 147,
       "yearOverYearGrowth": -0.025
     },
     {
       "year": 2005,
       "count": 54,
-      "cumulativeSampleRecords": 203,
+      "cumulativeSampleRecords": 201,
       "yearOverYearGrowth": 0.38461538461538464
     },
     {
       "year": 2006,
-      "count": 50,
-      "cumulativeSampleRecords": 253,
-      "yearOverYearGrowth": -0.07407407407407407
+      "count": 49,
+      "cumulativeSampleRecords": 250,
+      "yearOverYearGrowth": -0.09259259259259259
     },
     {
       "year": 2007,
-      "count": 60,
-      "cumulativeSampleRecords": 313,
-      "yearOverYearGrowth": 0.2
+      "count": 59,
+      "cumulativeSampleRecords": 309,
+      "yearOverYearGrowth": 0.20408163265306123
     },
     {
       "year": 2008,
       "count": 82,
-      "cumulativeSampleRecords": 395,
-      "yearOverYearGrowth": 0.36666666666666664
+      "cumulativeSampleRecords": 391,
+      "yearOverYearGrowth": 0.3898305084745763
     },
     {
       "year": 2009,
-      "count": 98,
-      "cumulativeSampleRecords": 493,
-      "yearOverYearGrowth": 0.1951219512195122
+      "count": 95,
+      "cumulativeSampleRecords": 486,
+      "yearOverYearGrowth": 0.15853658536585366
     },
     {
       "year": 2010,
-      "count": 107,
-      "cumulativeSampleRecords": 600,
-      "yearOverYearGrowth": 0.09183673469387756
+      "count": 105,
+      "cumulativeSampleRecords": 591,
+      "yearOverYearGrowth": 0.10526315789473684
     },
     {
       "year": 2011,
-      "count": 140,
-      "cumulativeSampleRecords": 740,
-      "yearOverYearGrowth": 0.308411214953271
+      "count": 136,
+      "cumulativeSampleRecords": 727,
+      "yearOverYearGrowth": 0.29523809523809524
     },
     {
       "year": 2012,
-      "count": 187,
-      "cumulativeSampleRecords": 927,
-      "yearOverYearGrowth": 0.3357142857142857
+      "count": 185,
+      "cumulativeSampleRecords": 912,
+      "yearOverYearGrowth": 0.3602941176470588
     },
     {
       "year": 2013,
-      "count": 283,
-      "cumulativeSampleRecords": 1210,
-      "yearOverYearGrowth": 0.5133689839572193
+      "count": 278,
+      "cumulativeSampleRecords": 1190,
+      "yearOverYearGrowth": 0.5027027027027027
     },
     {
       "year": 2014,
-      "count": 407,
-      "cumulativeSampleRecords": 1617,
-      "yearOverYearGrowth": 0.4381625441696113
+      "count": 401,
+      "cumulativeSampleRecords": 1591,
+      "yearOverYearGrowth": 0.44244604316546765
     },
     {
       "year": 2015,
-      "count": 709,
-      "cumulativeSampleRecords": 2326,
-      "yearOverYearGrowth": 0.742014742014742
+      "count": 697,
+      "cumulativeSampleRecords": 2288,
+      "yearOverYearGrowth": 0.7381546134663342
     },
     {
       "year": 2016,
-      "count": 1377,
-      "cumulativeSampleRecords": 3703,
-      "yearOverYearGrowth": 0.9421720733427362
+      "count": 1349,
+      "cumulativeSampleRecords": 3637,
+      "yearOverYearGrowth": 0.9354375896700143
     },
     {
       "year": 2017,
-      "count": 2017,
-      "cumulativeSampleRecords": 5720,
-      "yearOverYearGrowth": 0.4647785039941903
+      "count": 1975,
+      "cumulativeSampleRecords": 5612,
+      "yearOverYearGrowth": 0.46404744255003705
     },
     {
       "year": 2018,
-      "count": 2116,
-      "cumulativeSampleRecords": 7836,
-      "yearOverYearGrowth": 0.04908279623202776
+      "count": 2064,
+      "cumulativeSampleRecords": 7676,
+      "yearOverYearGrowth": 0.045063291139240506
     },
     {
       "year": 2019,
-      "count": 2149,
-      "cumulativeSampleRecords": 9985,
-      "yearOverYearGrowth": 0.015595463137996219
+      "count": 2093,
+      "cumulativeSampleRecords": 9769,
+      "yearOverYearGrowth": 0.014050387596899225
     },
     {
       "year": 2020,
-      "count": 1683,
-      "cumulativeSampleRecords": 11668,
-      "yearOverYearGrowth": -0.21684504420660772
+      "count": 1614,
+      "cumulativeSampleRecords": 11383,
+      "yearOverYearGrowth": -0.2288580984233158
     },
     {
       "year": 2021,
-      "count": 780,
-      "cumulativeSampleRecords": 12448,
-      "yearOverYearGrowth": -0.5365418894830659
+      "count": 753,
+      "cumulativeSampleRecords": 12136,
+      "yearOverYearGrowth": -0.533457249070632
     },
     {
       "year": 2022,
-      "count": 467,
-      "cumulativeSampleRecords": 12915,
-      "yearOverYearGrowth": -0.4012820512820513
+      "count": 456,
+      "cumulativeSampleRecords": 12592,
+      "yearOverYearGrowth": -0.3944223107569721
     },
     {
       "year": 2023,
-      "count": 661,
-      "cumulativeSampleRecords": 13576,
-      "yearOverYearGrowth": 0.41541755888650966
+      "count": 643,
+      "cumulativeSampleRecords": 13235,
+      "yearOverYearGrowth": 0.4100877192982456
     },
     {
       "year": 2024,
-      "count": 805,
-      "cumulativeSampleRecords": 14381,
-      "yearOverYearGrowth": 0.2178517397881997
+      "count": 790,
+      "cumulativeSampleRecords": 14025,
+      "yearOverYearGrowth": 0.2286158631415241
     },
     {
       "year": 2025,
-      "count": 1361,
-      "cumulativeSampleRecords": 15742,
-      "yearOverYearGrowth": 0.6906832298136646
+      "count": 1333,
+      "cumulativeSampleRecords": 15358,
+      "yearOverYearGrowth": 0.6873417721518987
     }
   ],
   "byCity": {
@@ -169,7 +169,7 @@
       },
       {
         "year": 2002,
-        "count": 15
+        "count": 14
       },
       {
         "year": 2003,
@@ -205,7 +205,7 @@
       },
       {
         "year": 2011,
-        "count": 63
+        "count": 62
       },
       {
         "year": 2012,
@@ -221,47 +221,47 @@
       },
       {
         "year": 2015,
-        "count": 162
+        "count": 161
       },
       {
         "year": 2016,
-        "count": 373
+        "count": 369
       },
       {
         "year": 2017,
-        "count": 1162
+        "count": 1144
       },
       {
         "year": 2018,
-        "count": 1290
+        "count": 1275
       },
       {
         "year": 2019,
-        "count": 1306
+        "count": 1295
       },
       {
         "year": 2020,
-        "count": 704
+        "count": 693
       },
       {
         "year": 2021,
-        "count": 203
+        "count": 201
       },
       {
         "year": 2022,
-        "count": 208
+        "count": 204
       },
       {
         "year": 2023,
-        "count": 307
+        "count": 304
       },
       {
         "year": 2024,
-        "count": 314
+        "count": 307
       },
       {
         "year": 2025,
-        "count": 414
+        "count": 406
       }
     ],
     "深圳市": [
@@ -275,7 +275,7 @@
       },
       {
         "year": 2002,
-        "count": 7
+        "count": 6
       },
       {
         "year": 2003,
@@ -295,7 +295,7 @@
       },
       {
         "year": 2007,
-        "count": 28
+        "count": 27
       },
       {
         "year": 2008,
@@ -303,71 +303,71 @@
       },
       {
         "year": 2009,
-        "count": 49
+        "count": 46
       },
       {
         "year": 2010,
-        "count": 50
+        "count": 48
       },
       {
         "year": 2011,
-        "count": 59
+        "count": 56
       },
       {
         "year": 2012,
-        "count": 90
+        "count": 88
       },
       {
         "year": 2013,
-        "count": 171
+        "count": 167
       },
       {
         "year": 2014,
-        "count": 238
+        "count": 234
       },
       {
         "year": 2015,
-        "count": 464
+        "count": 456
       },
       {
         "year": 2016,
-        "count": 833
+        "count": 815
       },
       {
         "year": 2017,
-        "count": 656
+        "count": 642
       },
       {
         "year": 2018,
-        "count": 574
+        "count": 551
       },
       {
         "year": 2019,
-        "count": 613
+        "count": 589
       },
       {
         "year": 2020,
-        "count": 668
+        "count": 643
       },
       {
         "year": 2021,
-        "count": 414
+        "count": 403
       },
       {
         "year": 2022,
-        "count": 157
+        "count": 155
       },
       {
         "year": 2023,
-        "count": 220
+        "count": 213
       },
       {
         "year": 2024,
-        "count": 301
+        "count": 296
       },
       {
         "year": 2025,
-        "count": 578
+        "count": 567
       }
     ],
     "珠海市": [
@@ -381,7 +381,7 @@
       },
       {
         "year": 2002,
-        "count": 2
+        "count": 3
       },
       {
         "year": 2003,
@@ -429,7 +429,7 @@
       },
       {
         "year": 2014,
-        "count": 15
+        "count": 14
       },
       {
         "year": 2015,
@@ -437,27 +437,27 @@
       },
       {
         "year": 2016,
-        "count": 37
+        "count": 36
       },
       {
         "year": 2017,
-        "count": 29
-      },
-      {
-        "year": 2018,
-        "count": 33
-      },
-      {
-        "year": 2019,
-        "count": 29
-      },
-      {
-        "year": 2020,
         "count": 28
       },
       {
+        "year": 2018,
+        "count": 32
+      },
+      {
+        "year": 2019,
+        "count": 26
+      },
+      {
+        "year": 2020,
+        "count": 26
+      },
+      {
         "year": 2021,
-        "count": 25
+        "count": 22
       },
       {
         "year": 2022,
@@ -465,7 +465,7 @@
       },
       {
         "year": 2023,
-        "count": 44
+        "count": 41
       },
       {
         "year": 2024,
@@ -473,7 +473,7 @@
       },
       {
         "year": 2025,
-        "count": 51
+        "count": 50
       }
     ],
     "佛山市": [
@@ -503,7 +503,7 @@
       },
       {
         "year": 2006,
-        "count": 4
+        "count": 3
       },
       {
         "year": 2007,
@@ -539,15 +539,15 @@
       },
       {
         "year": 2015,
-        "count": 9
+        "count": 8
       },
       {
         "year": 2016,
-        "count": 18
+        "count": 16
       },
       {
         "year": 2017,
-        "count": 34
+        "count": 29
       },
       {
         "year": 2018,
@@ -555,23 +555,23 @@
       },
       {
         "year": 2019,
-        "count": 33
+        "count": 29
       },
       {
         "year": 2020,
-        "count": 38
+        "count": 27
       },
       {
         "year": 2021,
-        "count": 17
+        "count": 13
       },
       {
         "year": 2022,
-        "count": 18
+        "count": 17
       },
       {
         "year": 2023,
-        "count": 18
+        "count": 15
       },
       {
         "year": 2024,
@@ -579,7 +579,7 @@
       },
       {
         "year": 2025,
-        "count": 57
+        "count": 56
       }
     ],
     "东莞市": [
@@ -593,7 +593,7 @@
       },
       {
         "year": 2002,
-        "count": 1
+        "count": 0
       },
       {
         "year": 2003,
@@ -641,35 +641,35 @@
       },
       {
         "year": 2014,
-        "count": 17
+        "count": 16
       },
       {
         "year": 2015,
-        "count": 34
+        "count": 32
       },
       {
         "year": 2016,
-        "count": 74
+        "count": 73
       },
       {
         "year": 2017,
-        "count": 87
+        "count": 86
       },
       {
         "year": 2018,
-        "count": 107
+        "count": 102
       },
       {
         "year": 2019,
-        "count": 107
+        "count": 100
       },
       {
         "year": 2020,
-        "count": 140
+        "count": 133
       },
       {
         "year": 2021,
-        "count": 72
+        "count": 71
       },
       {
         "year": 2022,
@@ -677,15 +677,15 @@
       },
       {
         "year": 2023,
-        "count": 42
+        "count": 41
       },
       {
         "year": 2024,
-        "count": 46
+        "count": 45
       },
       {
         "year": 2025,
-        "count": 110
+        "count": 107
       }
     ],
     "中山市": [
@@ -755,7 +755,7 @@
       },
       {
         "year": 2016,
-        "count": 12
+        "count": 11
       },
       {
         "year": 2017,
@@ -767,11 +767,11 @@
       },
       {
         "year": 2019,
-        "count": 10
+        "count": 7
       },
       {
         "year": 2020,
-        "count": 20
+        "count": 19
       },
       {
         "year": 2021,
@@ -865,39 +865,39 @@
       },
       {
         "year": 2017,
-        "count": 17
-      },
-      {
-        "year": 2018,
-        "count": 36
-      },
-      {
-        "year": 2019,
-        "count": 32
-      },
-      {
-        "year": 2020,
-        "count": 48
-      },
-      {
-        "year": 2021,
-        "count": 26
-      },
-      {
-        "year": 2022,
         "count": 16
       },
       {
+        "year": 2018,
+        "count": 29
+      },
+      {
+        "year": 2019,
+        "count": 31
+      },
+      {
+        "year": 2020,
+        "count": 41
+      },
+      {
+        "year": 2021,
+        "count": 22
+      },
+      {
+        "year": 2022,
+        "count": 13
+      },
+      {
         "year": 2023,
-        "count": 12
+        "count": 11
       },
       {
         "year": 2024,
-        "count": 35
+        "count": 33
       },
       {
         "year": 2025,
-        "count": 78
+        "count": 76
       }
     ],
     "江门市": [
@@ -967,7 +967,7 @@
       },
       {
         "year": 2016,
-        "count": 8
+        "count": 7
       },
       {
         "year": 2017,
@@ -983,7 +983,7 @@
       },
       {
         "year": 2020,
-        "count": 15
+        "count": 13
       },
       {
         "year": 2021,
@@ -991,7 +991,7 @@
       },
       {
         "year": 2022,
-        "count": 7
+        "count": 6
       },
       {
         "year": 2023,
@@ -1003,7 +1003,7 @@
       },
       {
         "year": 2025,
-        "count": 18
+        "count": 16
       }
     ],
     "肇庆市": [
@@ -1061,7 +1061,7 @@
       },
       {
         "year": 2013,
-        "count": 2
+        "count": 1
       },
       {
         "year": 2014,
@@ -1077,23 +1077,23 @@
       },
       {
         "year": 2017,
-        "count": 11
-      },
-      {
-        "year": 2018,
         "count": 9
       },
       {
+        "year": 2018,
+        "count": 8
+      },
+      {
         "year": 2019,
-        "count": 16
+        "count": 13
       },
       {
         "year": 2020,
-        "count": 22
+        "count": 19
       },
       {
         "year": 2021,
-        "count": 5
+        "count": 3
       },
       {
         "year": 2022,
@@ -1412,14 +1412,6 @@
     },
     {
       "year": 2002,
-      "city": "东莞市",
-      "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2002,
       "city": "佛山市",
       "industry1": "信息技术",
       "status": "存续",
@@ -1462,14 +1454,6 @@
       "year": 2002,
       "city": "广州市",
       "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "200–500万元",
-      "count": 1
-    },
-    {
-      "year": 2002,
-      "city": "广州市",
-      "industry1": "医药生物",
       "status": "存续",
       "capitalTier": "200–500万元",
       "count": 1
@@ -1573,14 +1557,6 @@
     {
       "year": 2002,
       "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2002,
-      "city": "深圳市",
       "industry1": "文化传媒",
       "status": "存续",
       "capitalTier": "500–1,000万元",
@@ -1624,6 +1600,14 @@
       "industry1": "信息技术",
       "status": "在业",
       "capitalTier": "1亿元以上",
+      "count": 1
+    },
+    {
+      "year": 2002,
+      "city": "珠海市",
+      "industry1": "医药生物",
+      "status": "存续",
+      "capitalTier": "200–500万元",
       "count": 1
     },
     {
@@ -2542,14 +2526,6 @@
       "year": 2006,
       "city": "佛山市",
       "industry1": "机械设备",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2006,
-      "city": "佛山市",
-      "industry1": "机械设备",
       "status": "注销",
       "capitalTier": "1,000–5,000万元",
       "count": 1
@@ -3112,14 +3088,6 @@
       "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "0–10万元",
-      "count": 1
-    },
-    {
-      "year": 2007,
-      "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -3958,14 +3926,6 @@
       "year": 2009,
       "city": "深圳市",
       "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2009,
-      "city": "深圳市",
-      "industry1": "商贸零售",
       "status": "注销",
       "capitalTier": "100–200万元",
       "count": 1
@@ -4032,14 +3992,6 @@
       "industry1": "航空航天与国防",
       "status": "注销",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2009,
-      "city": "深圳市",
-      "industry1": "航空航天与国防",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -4472,22 +4424,6 @@
       "industry1": "信息技术",
       "status": "注销",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2010,
-      "city": "深圳市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2010,
-      "city": "深圳市",
-      "industry1": "商业服务",
-      "status": "存续",
-      "capitalTier": "10–50万元",
       "count": 1
     },
     {
@@ -4926,14 +4862,6 @@
       "year": 2011,
       "city": "广州市",
       "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2011,
-      "city": "广州市",
-      "industry1": "商贸零售",
       "status": "注销",
       "capitalTier": "100–200万元",
       "count": 1
@@ -5072,7 +5000,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "1,000–5,000万元",
-      "count": 6
+      "count": 5
     },
     {
       "year": 2011,
@@ -5217,14 +5145,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 1
-    },
-    {
-      "year": 2011,
-      "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2011,
@@ -5934,14 +5854,6 @@
       "year": 2012,
       "city": "深圳市",
       "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2012,
-      "city": "深圳市",
-      "industry1": "商贸零售",
       "status": "注销",
       "capitalTier": "200–500万元",
       "count": 2
@@ -6041,14 +5953,6 @@
       "status": "存续",
       "capitalTier": "5,000万元–1亿元",
       "count": 2
-    },
-    {
-      "year": 2012,
-      "city": "深圳市",
-      "industry1": "电力设备",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2012,
@@ -6869,14 +6773,6 @@
     {
       "year": 2013,
       "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 3
-    },
-    {
-      "year": 2013,
-      "city": "深圳市",
       "industry1": "家用电器",
       "status": "存续",
       "capitalTier": "500–1,000万元",
@@ -7150,14 +7046,6 @@
       "year": 2013,
       "city": "深圳市",
       "industry1": "轻工制造",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2013,
-      "city": "深圳市",
-      "industry1": "轻工制造",
       "status": "注销",
       "capitalTier": "10–50万元",
       "count": 1
@@ -7323,14 +7211,6 @@
       "count": 1
     },
     {
-      "year": 2013,
-      "city": "肇庆市",
-      "industry1": "商业服务",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
       "year": 2014,
       "city": "东莞市",
       "industry1": "信息技术",
@@ -7368,14 +7248,6 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "200–500万元",
-      "count": 1
-    },
-    {
-      "year": 2014,
-      "city": "东莞市",
-      "industry1": "商业服务",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -8342,24 +8214,8 @@
       "year": 2014,
       "city": "深圳市",
       "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2014,
-      "city": "深圳市",
-      "industry1": "商贸零售",
       "status": "注销",
       "capitalTier": "0–10万元",
-      "count": 1
-    },
-    {
-      "year": 2014,
-      "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -8409,14 +8265,6 @@
       "status": "存续",
       "capitalTier": "1,000–5,000万元",
       "count": 2
-    },
-    {
-      "year": 2014,
-      "city": "深圳市",
-      "industry1": "机械设备",
-      "status": "存续",
-      "capitalTier": "100–200万元",
-      "count": 1
     },
     {
       "year": 2014,
@@ -8766,14 +8614,6 @@
       "year": 2014,
       "city": "珠海市",
       "industry1": "商贸零售",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2014,
-      "city": "珠海市",
-      "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "100–200万元",
       "count": 1
@@ -8910,14 +8750,6 @@
       "year": 2015,
       "city": "东莞市",
       "industry1": "商贸零售",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2015,
-      "city": "东莞市",
-      "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 1
@@ -8992,14 +8824,6 @@
       "industry1": "机械设备",
       "status": "存续",
       "capitalTier": "200–500万元",
-      "count": 1
-    },
-    {
-      "year": 2015,
-      "city": "东莞市",
-      "industry1": "机械设备",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -9120,14 +8944,6 @@
       "industry1": "信息技术",
       "status": "注销",
       "capitalTier": "100–200万元",
-      "count": 1
-    },
-    {
-      "year": 2015,
-      "city": "佛山市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -9289,14 +9105,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 3
-    },
-    {
-      "year": 2015,
-      "city": "广州市",
-      "industry1": "公用事业",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2015,
@@ -9989,14 +9797,6 @@
     {
       "year": 2015,
       "city": "深圳市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2015,
-      "city": "深圳市",
       "industry1": "农林牧渔",
       "status": "注销",
       "capitalTier": "100–200万元",
@@ -10193,14 +9993,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 12
-    },
-    {
-      "year": 2015,
-      "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2015,
@@ -10463,14 +10255,6 @@
       "city": "深圳市",
       "industry1": "机械设备",
       "status": "注销",
-      "capitalTier": "500–1,000万元",
-      "count": 1
-    },
-    {
-      "year": 2015,
-      "city": "深圳市",
-      "industry1": "机械设备",
-      "status": "迁出",
       "capitalTier": "500–1,000万元",
       "count": 1
     },
@@ -10776,7 +10560,7 @@
       "industry1": "航空航天与国防",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 2
+      "count": 1
     },
     {
       "year": 2015,
@@ -10837,18 +10621,10 @@
     {
       "year": 2015,
       "city": "深圳市",
-      "industry1": "航空航天与国防",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2015,
-      "city": "深圳市",
       "industry1": "轻工制造",
       "status": "存续",
       "capitalTier": "10–50万元",
-      "count": 3
+      "count": 2
     },
     {
       "year": 2015,
@@ -11217,14 +10993,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 2
-    },
-    {
-      "year": 2016,
-      "city": "东莞市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2016,
@@ -11622,14 +11390,6 @@
       "year": 2016,
       "city": "中山市",
       "industry1": "航空航天与国防",
-      "status": "存续",
-      "capitalTier": "10–50万元",
-      "count": 1
-    },
-    {
-      "year": 2016,
-      "city": "中山市",
-      "industry1": "航空航天与国防",
       "status": "注销",
       "capitalTier": "200–500万元",
       "count": 1
@@ -11679,16 +11439,8 @@
       "city": "佛山市",
       "industry1": "商贸零售",
       "status": "存续",
-      "capitalTier": "缺失/无法解析",
+      "capitalTier": "500–1,000万元",
       "count": 1
-    },
-    {
-      "year": 2016,
-      "city": "佛山市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2016,
@@ -12152,7 +11904,7 @@
       "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "500–1,000万元",
-      "count": 2
+      "count": 1
     },
     {
       "year": 2016,
@@ -12168,7 +11920,7 @@
       "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 3
+      "count": 1
     },
     {
       "year": 2016,
@@ -12217,14 +11969,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 12
-    },
-    {
-      "year": 2016,
-      "city": "广州市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2016,
@@ -12621,14 +12365,6 @@
     {
       "year": 2016,
       "city": "江门市",
-      "industry1": "信息技术",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2016,
-      "city": "江门市",
       "industry1": "商业服务",
       "status": "在业",
       "capitalTier": "50–100万元",
@@ -12782,17 +12518,9 @@
       "year": 2016,
       "city": "深圳市",
       "industry1": "信息技术",
-      "status": "吊销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2016,
-      "city": "深圳市",
-      "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "0–10万元",
-      "count": 24
+      "count": 23
     },
     {
       "year": 2016,
@@ -12832,7 +12560,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "200–500万元",
-      "count": 60
+      "count": 58
     },
     {
       "year": 2016,
@@ -12848,7 +12576,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "500–1,000万元",
-      "count": 39
+      "count": 38
     },
     {
       "year": 2016,
@@ -12856,15 +12584,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "50–100万元",
-      "count": 73
-    },
-    {
-      "year": 2016,
-      "city": "深圳市",
-      "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
+      "count": 72
     },
     {
       "year": 2016,
@@ -12904,7 +12624,7 @@
       "industry1": "信息技术",
       "status": "注销",
       "capitalTier": "200–500万元",
-      "count": 23
+      "count": 22
     },
     {
       "year": 2016,
@@ -12928,15 +12648,7 @@
       "industry1": "信息技术",
       "status": "注销",
       "capitalTier": "50–100万元",
-      "count": 32
-    },
-    {
-      "year": 2016,
-      "city": "深圳市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 3
+      "count": 31
     },
     {
       "year": 2016,
@@ -13216,7 +12928,7 @@
       "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "10–50万元",
-      "count": 7
+      "count": 6
     },
     {
       "year": 2016,
@@ -13305,14 +13017,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 10
-    },
-    {
-      "year": 2016,
-      "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2016,
@@ -13560,7 +13264,7 @@
       "industry1": "机械设备",
       "status": "存续",
       "capitalTier": "0–10万元",
-      "count": 3
+      "count": 2
     },
     {
       "year": 2016,
@@ -13864,7 +13568,7 @@
       "industry1": "航空航天与国防",
       "status": "存续",
       "capitalTier": "100–200万元",
-      "count": 6
+      "count": 5
     },
     {
       "year": 2016,
@@ -13912,7 +13616,7 @@
       "industry1": "航空航天与国防",
       "status": "存续",
       "capitalTier": "50–100万元",
-      "count": 17
+      "count": 16
     },
     {
       "year": 2016,
@@ -13961,14 +13665,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 6
-    },
-    {
-      "year": 2016,
-      "city": "深圳市",
-      "industry1": "航空航天与国防",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2016,
@@ -14167,14 +13863,6 @@
       "city": "珠海市",
       "industry1": "机械设备",
       "status": "在业",
-      "capitalTier": "200–500万元",
-      "count": 1
-    },
-    {
-      "year": 2016,
-      "city": "珠海市",
-      "industry1": "机械设备",
-      "status": "存续",
       "capitalTier": "200–500万元",
       "count": 1
     },
@@ -14656,7 +14344,7 @@
       "industry1": "机械设备",
       "status": "在业",
       "capitalTier": "500–1,000万元",
-      "count": 2
+      "count": 1
     },
     {
       "year": 2017,
@@ -14695,14 +14383,6 @@
       "city": "东莞市",
       "industry1": "机械设备",
       "status": "存续",
-      "capitalTier": "200–500万元",
-      "count": 1
-    },
-    {
-      "year": 2017,
-      "city": "东莞市",
-      "industry1": "机械设备",
-      "status": "存续",
       "capitalTier": "5,000万元–1亿元",
       "count": 1
     },
@@ -14712,7 +14392,7 @@
       "industry1": "机械设备",
       "status": "存续",
       "capitalTier": "500–1,000万元",
-      "count": 1
+      "count": 2
     },
     {
       "year": 2017,
@@ -15109,22 +14789,6 @@
     {
       "year": 2017,
       "city": "佛山市",
-      "industry1": "基础化工",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2017,
-      "city": "佛山市",
-      "industry1": "建筑业",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2017,
-      "city": "佛山市",
       "industry1": "文化传媒",
       "status": "吊销",
       "capitalTier": "500–1,000万元",
@@ -15168,22 +14832,6 @@
       "industry1": "机械设备",
       "status": "注销",
       "capitalTier": "10–50万元",
-      "count": 1
-    },
-    {
-      "year": 2017,
-      "city": "佛山市",
-      "industry1": "电力设备",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2017,
-      "city": "佛山市",
-      "industry1": "电力设备",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -15328,7 +14976,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "50–100万元",
-      "count": 61
+      "count": 60
     },
     {
       "year": 2017,
@@ -15417,14 +15065,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 66
-    },
-    {
-      "year": 2017,
-      "city": "广州市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 5
     },
     {
       "year": 2017,
@@ -15664,7 +15304,7 @@
       "industry1": "商业服务",
       "status": "存续",
       "capitalTier": "200–500万元",
-      "count": 14
+      "count": 13
     },
     {
       "year": 2017,
@@ -15689,14 +15329,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 34
-    },
-    {
-      "year": 2017,
-      "city": "广州市",
-      "industry1": "商业服务",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2017,
@@ -15801,14 +15433,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 27
-    },
-    {
-      "year": 2017,
-      "city": "广州市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 4
     },
     {
       "year": 2017,
@@ -15944,7 +15568,7 @@
       "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 8
+      "count": 4
     },
     {
       "year": 2017,
@@ -16093,14 +15717,6 @@
     {
       "year": 2017,
       "city": "广州市",
-      "industry1": "房地产",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2017,
-      "city": "广州市",
       "industry1": "文化传媒",
       "status": "吊销",
       "capitalTier": "1,000–5,000万元",
@@ -16264,7 +15880,7 @@
       "industry1": "机械设备",
       "status": "存续",
       "capitalTier": "500–1,000万元",
-      "count": 7
+      "count": 6
     },
     {
       "year": 2017,
@@ -16661,14 +16277,6 @@
     {
       "year": 2017,
       "city": "惠州市",
-      "industry1": "商业服务",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2017,
-      "city": "惠州市",
       "industry1": "商贸零售",
       "status": "在业",
       "capitalTier": "200–500万元",
@@ -16904,7 +16512,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "0–10万元",
-      "count": 27
+      "count": 26
     },
     {
       "year": 2017,
@@ -16920,7 +16528,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "100–200万元",
-      "count": 23
+      "count": 22
     },
     {
       "year": 2017,
@@ -16952,7 +16560,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "500–1,000万元",
-      "count": 21
+      "count": 20
     },
     {
       "year": 2017,
@@ -16961,14 +16569,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 48
-    },
-    {
-      "year": 2017,
-      "city": "深圳市",
-      "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2017,
@@ -17033,14 +16633,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 20
-    },
-    {
-      "year": 2017,
-      "city": "深圳市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 4
     },
     {
       "year": 2017,
@@ -17270,14 +16862,6 @@
       "year": 2017,
       "city": "深圳市",
       "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2017,
-      "city": "深圳市",
-      "industry1": "商贸零售",
       "status": "注销",
       "capitalTier": "0–10万元",
       "count": 2
@@ -17329,14 +16913,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 10
-    },
-    {
-      "year": 2017,
-      "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2017,
@@ -17550,14 +17126,6 @@
       "year": 2017,
       "city": "深圳市",
       "industry1": "机械设备",
-      "status": "吊销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2017,
-      "city": "深圳市",
-      "industry1": "机械设备",
       "status": "存续",
       "capitalTier": "0–10万元",
       "count": 2
@@ -17641,14 +17209,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 3
-    },
-    {
-      "year": 2017,
-      "city": "深圳市",
-      "industry1": "机械设备",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2017,
@@ -18102,14 +17662,6 @@
       "year": 2017,
       "city": "珠海市",
       "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2017,
-      "city": "珠海市",
-      "industry1": "商贸零售",
       "status": "注销",
       "capitalTier": "1,000–5,000万元",
       "count": 1
@@ -18269,22 +17821,6 @@
     {
       "year": 2017,
       "city": "肇庆市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2017,
-      "city": "肇庆市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2017,
-      "city": "肇庆市",
       "industry1": "商贸零售",
       "status": "在业",
       "capitalTier": "200–500万元",
@@ -18353,14 +17889,6 @@
       "status": "在业",
       "capitalTier": "1,000–5,000万元",
       "count": 3
-    },
-    {
-      "year": 2018,
-      "city": "东莞市",
-      "industry1": "信息技术",
-      "status": "在业",
-      "capitalTier": "10–50万元",
-      "count": 1
     },
     {
       "year": 2018,
@@ -18469,14 +17997,6 @@
     {
       "year": 2018,
       "city": "东莞市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2018,
-      "city": "东莞市",
       "industry1": "农林牧渔",
       "status": "吊销",
       "capitalTier": "1,000–5,000万元",
@@ -18577,14 +18097,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 5
-    },
-    {
-      "year": 2018,
-      "city": "东莞市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2018,
@@ -18697,14 +18209,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 3
-    },
-    {
-      "year": 2018,
-      "city": "东莞市",
-      "industry1": "汽车",
-      "status": "吊销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2018,
@@ -19344,6 +18848,14 @@
       "industry1": "信息技术",
       "status": "在业",
       "capitalTier": "1,000–5,000万元",
+      "count": 1
+    },
+    {
+      "year": 2018,
+      "city": "广州市",
+      "industry1": "信息技术",
+      "status": "在业",
+      "capitalTier": "10–50万元",
       "count": 1
     },
     {
@@ -19838,14 +19350,6 @@
       "year": 2018,
       "city": "广州市",
       "industry1": "商业服务",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2018,
-      "city": "广州市",
-      "industry1": "商业服务",
       "status": "撤销",
       "capitalTier": "1,000–5,000万元",
       "count": 5
@@ -19961,14 +19465,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 28
-    },
-    {
-      "year": 2018,
-      "city": "广州市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2018,
@@ -20080,15 +19576,7 @@
       "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 12
-    },
-    {
-      "year": 2018,
-      "city": "广州市",
-      "industry1": "商贸零售",
-      "status": "撤销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
+      "count": 2
     },
     {
       "year": 2018,
@@ -20161,14 +19649,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 29
-    },
-    {
-      "year": 2018,
-      "city": "广州市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2018,
@@ -20647,14 +20127,6 @@
       "city": "广州市",
       "industry1": "社会服务",
       "status": "存续",
-      "capitalTier": "5,000万元–1亿元",
-      "count": 1
-    },
-    {
-      "year": 2018,
-      "city": "广州市",
-      "industry1": "社会服务",
-      "status": "存续",
       "capitalTier": "500–1,000万元",
       "count": 1
     },
@@ -20861,14 +20333,6 @@
     {
       "year": 2018,
       "city": "惠州市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2018,
-      "city": "惠州市",
       "industry1": "农林牧渔",
       "status": "注销",
       "capitalTier": "200–500万元",
@@ -20881,14 +20345,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 1
-    },
-    {
-      "year": 2018,
-      "city": "惠州市",
-      "industry1": "商业服务",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2018,
@@ -20921,22 +20377,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 3
-    },
-    {
-      "year": 2018,
-      "city": "惠州市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2018,
-      "city": "惠州市",
-      "industry1": "建筑业",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2018,
@@ -20985,14 +20425,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 1
-    },
-    {
-      "year": 2018,
-      "city": "惠州市",
-      "industry1": "石油石化",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2018,
@@ -21145,14 +20577,6 @@
       "status": "吊销",
       "capitalTier": "50–100万元",
       "count": 4
-    },
-    {
-      "year": 2018,
-      "city": "深圳市",
-      "industry1": "信息技术",
-      "status": "吊销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2018,
@@ -21232,7 +20656,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 3
+      "count": 1
     },
     {
       "year": 2018,
@@ -21272,7 +20696,7 @@
       "industry1": "信息技术",
       "status": "注销",
       "capitalTier": "200–500万元",
-      "count": 14
+      "count": 13
     },
     {
       "year": 2018,
@@ -21297,14 +20721,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 32
-    },
-    {
-      "year": 2018,
-      "city": "深圳市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 11
     },
     {
       "year": 2018,
@@ -21398,14 +20814,6 @@
       "year": 2018,
       "city": "深圳市",
       "industry1": "商业服务",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2018,
-      "city": "深圳市",
-      "industry1": "商业服务",
       "status": "注销",
       "capitalTier": "1,000–5,000万元",
       "count": 1
@@ -21441,14 +20849,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 4
-    },
-    {
-      "year": 2018,
-      "city": "深圳市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2018,
@@ -21536,7 +20936,7 @@
       "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 5
+      "count": 1
     },
     {
       "year": 2018,
@@ -21585,14 +20985,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 7
-    },
-    {
-      "year": 2018,
-      "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2018,
@@ -22037,14 +21429,6 @@
     {
       "year": 2018,
       "city": "深圳市",
-      "industry1": "航空航天与国防",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2018,
-      "city": "深圳市",
       "industry1": "轻工制造",
       "status": "吊销",
       "capitalTier": "50–100万元",
@@ -22064,7 +21448,7 @@
       "industry1": "轻工制造",
       "status": "存续",
       "capitalTier": "200–500万元",
-      "count": 1
+      "count": 2
     },
     {
       "year": 2018,
@@ -22192,14 +21576,6 @@
       "industry1": "商业服务",
       "status": "注销",
       "capitalTier": "100–200万元",
-      "count": 1
-    },
-    {
-      "year": 2018,
-      "city": "珠海市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -22387,14 +21763,6 @@
       "count": 1
     },
     {
-      "year": 2018,
-      "city": "肇庆市",
-      "industry1": "轻工制造",
-      "status": "存续",
-      "capitalTier": "200–500万元",
-      "count": 1
-    },
-    {
       "year": 2019,
       "city": "东莞市",
       "industry1": "信息技术",
@@ -22456,14 +21824,6 @@
       "industry1": "信息技术",
       "status": "在业",
       "capitalTier": "50–100万元",
-      "count": 2
-    },
-    {
-      "year": 2019,
-      "city": "东莞市",
-      "industry1": "信息技术",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
       "count": 2
     },
     {
@@ -22545,14 +21905,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 3
-    },
-    {
-      "year": 2019,
-      "city": "东莞市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2019,
@@ -22641,14 +21993,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 2
-    },
-    {
-      "year": 2019,
-      "city": "东莞市",
-      "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2019,
@@ -22821,14 +22165,6 @@
     {
       "year": 2019,
       "city": "东莞市",
-      "industry1": "环保",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "东莞市",
       "industry1": "电力设备",
       "status": "在业",
       "capitalTier": "10–50万元",
@@ -22864,14 +22200,6 @@
       "industry1": "纺织服装",
       "status": "在业",
       "capitalTier": "10–50万元",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "东莞市",
-      "industry1": "纺织服装",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -22934,25 +22262,9 @@
       "year": 2019,
       "city": "中山市",
       "industry1": "信息技术",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "中山市",
-      "industry1": "信息技术",
       "status": "注销",
       "capitalTier": "10–50万元",
       "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "中山市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2019,
@@ -23061,14 +22373,6 @@
     {
       "year": 2019,
       "city": "佛山市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "佛山市",
       "industry1": "农林牧渔",
       "status": "注销",
       "capitalTier": "10–50万元",
@@ -23133,17 +22437,9 @@
     {
       "year": 2019,
       "city": "佛山市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2019,
-      "city": "佛山市",
       "industry1": "商贸零售",
       "status": "存续",
-      "capitalTier": "50–100万元",
+      "capitalTier": "200–500万元",
       "count": 1
     },
     {
@@ -23151,7 +22447,7 @@
       "city": "佛山市",
       "industry1": "商贸零售",
       "status": "存续",
-      "capitalTier": "缺失/无法解析",
+      "capitalTier": "50–100万元",
       "count": 1
     },
     {
@@ -23176,14 +22472,6 @@
       "industry1": "商贸零售",
       "status": "注销",
       "capitalTier": "500–1,000万元",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "佛山市",
-      "industry1": "建筑业",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -23280,7 +22568,7 @@
       "industry1": "信息技术",
       "status": "吊销",
       "capitalTier": "500–1,000万元",
-      "count": 18
+      "count": 17
     },
     {
       "year": 2019,
@@ -23336,7 +22624,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "200–500万元",
-      "count": 51
+      "count": 50
     },
     {
       "year": 2019,
@@ -23368,7 +22656,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 2
+      "count": 1
     },
     {
       "year": 2019,
@@ -23461,14 +22749,6 @@
     {
       "year": 2019,
       "city": "广州市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "广州市",
       "industry1": "公用事业",
       "status": "存续",
       "capitalTier": "500–1,000万元",
@@ -23520,14 +22800,6 @@
       "industry1": "农林牧渔",
       "status": "注销",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "广州市",
-      "industry1": "农林牧渔",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -23736,7 +23008,7 @@
       "industry1": "商业服务",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 2
+      "count": 1
     },
     {
       "year": 2019,
@@ -23841,14 +23113,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 33
-    },
-    {
-      "year": 2019,
-      "city": "广州市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2019,
@@ -24102,14 +23366,6 @@
       "year": 2019,
       "city": "广州市",
       "industry1": "建筑业",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "广州市",
-      "industry1": "建筑业",
       "status": "撤销",
       "capitalTier": "500–1,000万元",
       "count": 1
@@ -24256,7 +23512,7 @@
       "industry1": "机械设备",
       "status": "存续",
       "capitalTier": "0–10万元",
-      "count": 2
+      "count": 1
     },
     {
       "year": 2019,
@@ -24700,14 +23956,6 @@
     },
     {
       "year": 2019,
-      "city": "广州市",
-      "industry1": "食品饮料",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2019,
       "city": "惠州市",
       "industry1": "交通运输",
       "status": "在业",
@@ -24864,14 +24112,6 @@
       "industry1": "建筑业",
       "status": "在业",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "惠州市",
-      "industry1": "建筑业",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -25024,7 +24264,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "1,000–5,000万元",
-      "count": 26
+      "count": 25
     },
     {
       "year": 2019,
@@ -25073,14 +24313,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 75
-    },
-    {
-      "year": 2019,
-      "city": "深圳市",
-      "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 4
     },
     {
       "year": 2019,
@@ -25145,14 +24377,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 10
-    },
-    {
-      "year": 2019,
-      "city": "深圳市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 6
     },
     {
       "year": 2019,
@@ -25301,14 +24525,6 @@
     {
       "year": 2019,
       "city": "深圳市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "深圳市",
       "industry1": "商贸零售",
       "status": "吊销",
       "capitalTier": "0–10万元",
@@ -25352,7 +24568,7 @@
       "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "200–500万元",
-      "count": 5
+      "count": 4
     },
     {
       "year": 2019,
@@ -25376,7 +24592,7 @@
       "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 3
+      "count": 1
     },
     {
       "year": 2019,
@@ -25433,14 +24649,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 8
-    },
-    {
-      "year": 2019,
-      "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2019,
@@ -25720,7 +24928,7 @@
       "industry1": "机械设备",
       "status": "注销",
       "capitalTier": "缺失/无法解析",
-      "count": 4
+      "count": 1
     },
     {
       "year": 2019,
@@ -25808,7 +25016,7 @@
       "industry1": "电力设备",
       "status": "注销",
       "capitalTier": "缺失/无法解析",
-      "count": 2
+      "count": 1
     },
     {
       "year": 2019,
@@ -25912,7 +25120,7 @@
       "industry1": "航空航天与国防",
       "status": "存续",
       "capitalTier": "50–100万元",
-      "count": 9
+      "count": 8
     },
     {
       "year": 2019,
@@ -25992,15 +25200,7 @@
       "industry1": "轻工制造",
       "status": "存续",
       "capitalTier": "50–100万元",
-      "count": 3
-    },
-    {
-      "year": 2019,
-      "city": "深圳市",
-      "industry1": "轻工制造",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
+      "count": 2
     },
     {
       "year": 2019,
@@ -26057,14 +25257,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 3
-    },
-    {
-      "year": 2019,
-      "city": "珠海市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2019,
@@ -26157,25 +25349,9 @@
     {
       "year": 2019,
       "city": "珠海市",
-      "industry1": "机械设备",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "珠海市",
       "industry1": "环保",
       "status": "存续",
       "capitalTier": "5,000万元–1亿元",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "珠海市",
-      "industry1": "电力设备",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -26216,14 +25392,6 @@
       "industry1": "信息技术",
       "status": "在业",
       "capitalTier": "500–1,000万元",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "肇庆市",
-      "industry1": "信息技术",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -26277,25 +25445,9 @@
     {
       "year": 2019,
       "city": "肇庆市",
-      "industry1": "商业服务",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "肇庆市",
       "industry1": "商贸零售",
       "status": "在业",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2019,
-      "city": "肇庆市",
-      "industry1": "商贸零售",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -26406,14 +25558,6 @@
       "year": 2020,
       "city": "东莞市",
       "industry1": "信息技术",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "东莞市",
-      "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "100–200万元",
       "count": 1
@@ -26432,7 +25576,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "200–500万元",
-      "count": 2
+      "count": 1
     },
     {
       "year": 2020,
@@ -26518,14 +25662,6 @@
       "year": 2020,
       "city": "东莞市",
       "industry1": "商业服务",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "东莞市",
-      "industry1": "商业服务",
       "status": "存续",
       "capitalTier": "500–1,000万元",
       "count": 1
@@ -26536,14 +25672,6 @@
       "industry1": "商业服务",
       "status": "存续",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "东莞市",
-      "industry1": "商业服务",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -26646,14 +25774,6 @@
       "year": 2020,
       "city": "东莞市",
       "industry1": "商贸零售",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "东莞市",
-      "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "0–10万元",
       "count": 2
@@ -26709,14 +25829,6 @@
     {
       "year": 2020,
       "city": "东莞市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "东莞市",
       "industry1": "基础化工",
       "status": "在业",
       "capitalTier": "10–50万元",
@@ -26758,6 +25870,14 @@
       "year": 2020,
       "city": "东莞市",
       "industry1": "建筑业",
+      "status": "存续",
+      "capitalTier": "200–500万元",
+      "count": 1
+    },
+    {
+      "year": 2020,
+      "city": "东莞市",
+      "industry1": "建筑业",
       "status": "注销",
       "capitalTier": "200–500万元",
       "count": 1
@@ -26776,14 +25896,6 @@
       "industry1": "文化传媒",
       "status": "在业",
       "capitalTier": "500–1,000万元",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "东莞市",
-      "industry1": "机械设备",
-      "status": "吊销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -27021,14 +26133,6 @@
     {
       "year": 2020,
       "city": "东莞市",
-      "industry1": "航空航天与国防",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "东莞市",
       "industry1": "轻工制造",
       "status": "在业",
       "capitalTier": "10–50万元",
@@ -27165,14 +26269,6 @@
     {
       "year": 2020,
       "city": "中山市",
-      "industry1": "环保",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "中山市",
       "industry1": "航空航天与国防",
       "status": "存续",
       "capitalTier": "1,000–5,000万元",
@@ -27184,14 +26280,6 @@
       "industry1": "航空航天与国防",
       "status": "存续",
       "capitalTier": "10–50万元",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "佛山市",
-      "industry1": "信息技术",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -27238,25 +26326,9 @@
       "year": 2020,
       "city": "佛山市",
       "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "佛山市",
-      "industry1": "信息技术",
       "status": "注销",
       "capitalTier": "10–50万元",
       "count": 2
-    },
-    {
-      "year": 2020,
-      "city": "佛山市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2020,
@@ -27286,14 +26358,6 @@
       "year": 2020,
       "city": "佛山市",
       "industry1": "商业服务",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "佛山市",
-      "industry1": "商业服务",
       "status": "存续",
       "capitalTier": "1,000–5,000万元",
       "count": 3
@@ -27310,25 +26374,9 @@
       "year": 2020,
       "city": "佛山市",
       "industry1": "商业服务",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "佛山市",
-      "industry1": "商业服务",
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "佛山市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 3
     },
     {
       "year": 2020,
@@ -27360,22 +26408,6 @@
       "industry1": "商贸零售",
       "status": "注销",
       "capitalTier": "200–500万元",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "佛山市",
-      "industry1": "建筑业",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "佛山市",
-      "industry1": "建筑业",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -27416,14 +26448,6 @@
       "industry1": "电力设备",
       "status": "存续",
       "capitalTier": "500–1,000万元",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "佛山市",
-      "industry1": "航空航天与国防",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -27558,14 +26582,6 @@
       "year": 2020,
       "city": "广州市",
       "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2020,
-      "city": "广州市",
-      "industry1": "信息技术",
       "status": "撤销",
       "capitalTier": "1,000–5,000万元",
       "count": 1
@@ -27649,14 +26665,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 26
-    },
-    {
-      "year": 2020,
-      "city": "广州市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2020,
@@ -27808,7 +26816,7 @@
       "industry1": "商业服务",
       "status": "存续",
       "capitalTier": "1,000–5,000万元",
-      "count": 8
+      "count": 7
     },
     {
       "year": 2020,
@@ -28000,7 +27008,7 @@
       "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "10–50万元",
-      "count": 18
+      "count": 16
     },
     {
       "year": 2020,
@@ -28025,14 +27033,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 38
-    },
-    {
-      "year": 2020,
-      "city": "广州市",
-      "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2020,
@@ -28120,7 +27120,7 @@
       "industry1": "建筑业",
       "status": "存续",
       "capitalTier": "200–500万元",
-      "count": 3
+      "count": 2
     },
     {
       "year": 2020,
@@ -28512,7 +27512,7 @@
       "industry1": "航空航天与国防",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 2
+      "count": 1
     },
     {
       "year": 2020,
@@ -28544,14 +27544,6 @@
       "industry1": "航空航天与国防",
       "status": "注销",
       "capitalTier": "50–100万元",
-      "count": 2
-    },
-    {
-      "year": 2020,
-      "city": "广州市",
-      "industry1": "航空航天与国防",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 2
     },
     {
@@ -28640,7 +27632,7 @@
       "industry1": "信息技术",
       "status": "在业",
       "capitalTier": "50–100万元",
-      "count": 2
+      "count": 1
     },
     {
       "year": 2020,
@@ -28663,14 +27655,6 @@
       "city": "惠州市",
       "industry1": "信息技术",
       "status": "存续",
-      "capitalTier": "500–1,000万元",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "惠州市",
-      "industry1": "信息技术",
-      "status": "存续",
       "capitalTier": "50–100万元",
       "count": 1
     },
@@ -28688,14 +27672,6 @@
       "industry1": "信息技术",
       "status": "注销",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "惠州市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -28821,14 +27797,6 @@
     {
       "year": 2020,
       "city": "惠州市",
-      "industry1": "基础化工",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "惠州市",
       "industry1": "建筑业",
       "status": "注销",
       "capitalTier": "10–50万元",
@@ -28861,25 +27829,9 @@
     {
       "year": 2020,
       "city": "惠州市",
-      "industry1": "环保",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "惠州市",
       "industry1": "电力设备",
       "status": "存续",
       "capitalTier": "100–200万元",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "惠州市",
-      "industry1": "电力设备",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -28904,14 +27856,6 @@
       "industry1": "航空航天与国防",
       "status": "注销",
       "capitalTier": "500–1,000万元",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "惠州市",
-      "industry1": "航空航天与国防",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -28969,22 +27913,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 2
-    },
-    {
-      "year": 2020,
-      "city": "江门市",
-      "industry1": "商业服务",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "江门市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2020,
@@ -29096,7 +28024,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "0–10万元",
-      "count": 36
+      "count": 33
     },
     {
       "year": 2020,
@@ -29136,7 +28064,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "200–500万元",
-      "count": 26
+      "count": 27
     },
     {
       "year": 2020,
@@ -29152,7 +28080,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "500–1,000万元",
-      "count": 25
+      "count": 26
     },
     {
       "year": 2020,
@@ -29160,7 +28088,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "50–100万元",
-      "count": 79
+      "count": 78
     },
     {
       "year": 2020,
@@ -29168,7 +28096,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 7
+      "count": 1
     },
     {
       "year": 2020,
@@ -29233,14 +28161,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 21
-    },
-    {
-      "year": 2020,
-      "city": "深圳市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 7
     },
     {
       "year": 2020,
@@ -29382,14 +28302,6 @@
       "year": 2020,
       "city": "深圳市",
       "industry1": "商业服务",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2020,
-      "city": "深圳市",
-      "industry1": "商业服务",
       "status": "注销",
       "capitalTier": "0–10万元",
       "count": 2
@@ -29433,14 +28345,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 8
-    },
-    {
-      "year": 2020,
-      "city": "深圳市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2020,
@@ -29573,14 +28477,6 @@
     {
       "year": 2020,
       "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "深圳市",
       "industry1": "基础化工",
       "status": "存续",
       "capitalTier": "0–10万元",
@@ -29656,14 +28552,6 @@
       "industry1": "建筑业",
       "status": "存续",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "深圳市",
-      "industry1": "建筑业",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -29877,14 +28765,6 @@
     {
       "year": 2020,
       "city": "深圳市",
-      "industry1": "机械设备",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "深圳市",
       "industry1": "汽车",
       "status": "存续",
       "capitalTier": "200–500万元",
@@ -29904,14 +28784,6 @@
       "industry1": "环保",
       "status": "存续",
       "capitalTier": "500–1,000万元",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "深圳市",
-      "industry1": "环保",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -30072,7 +28944,7 @@
       "industry1": "航空航天与国防",
       "status": "存续",
       "capitalTier": "200–500万元",
-      "count": 5
+      "count": 4
     },
     {
       "year": 2020,
@@ -30088,7 +28960,7 @@
       "industry1": "航空航天与国防",
       "status": "存续",
       "capitalTier": "500–1,000万元",
-      "count": 6
+      "count": 5
     },
     {
       "year": 2020,
@@ -30097,14 +28969,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 9
-    },
-    {
-      "year": 2020,
-      "city": "深圳市",
-      "industry1": "航空航天与国防",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2020,
@@ -30246,14 +29110,6 @@
       "year": 2020,
       "city": "珠海市",
       "industry1": "商业服务",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "珠海市",
-      "industry1": "商业服务",
       "status": "存续",
       "capitalTier": "200–500万元",
       "count": 1
@@ -30280,14 +29136,6 @@
       "industry1": "商贸零售",
       "status": "在业",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "珠海市",
-      "industry1": "商贸零售",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -30389,14 +29237,6 @@
     {
       "year": 2020,
       "city": "肇庆市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "肇庆市",
       "industry1": "商业服务",
       "status": "在业",
       "capitalTier": "0–10万元",
@@ -30408,14 +29248,6 @@
       "industry1": "商业服务",
       "status": "注销",
       "capitalTier": "0–10万元",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "肇庆市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -30464,14 +29296,6 @@
       "industry1": "机械设备",
       "status": "注销",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2020,
-      "city": "肇庆市",
-      "industry1": "环保",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -30537,14 +29361,6 @@
       "status": "在业",
       "capitalTier": "50–100万元",
       "count": 5
-    },
-    {
-      "year": 2021,
-      "city": "东莞市",
-      "industry1": "信息技术",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2021,
@@ -30941,14 +29757,6 @@
     {
       "year": 2021,
       "city": "佛山市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "佛山市",
       "industry1": "商业服务",
       "status": "存续",
       "capitalTier": "200–500万元",
@@ -30981,14 +29789,6 @@
     {
       "year": 2021,
       "city": "佛山市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "佛山市",
       "industry1": "商贸零售",
       "status": "在业",
       "capitalTier": "50–100万元",
@@ -31032,14 +29832,6 @@
       "industry1": "机械设备",
       "status": "在业",
       "capitalTier": "1,000–5,000万元",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "佛山市",
-      "industry1": "机械设备",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -31048,14 +29840,6 @@
       "industry1": "航空航天与国防",
       "status": "存续",
       "capitalTier": "500–1,000万元",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "佛山市",
-      "industry1": "轻工制造",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -31113,14 +29897,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 12
-    },
-    {
-      "year": 2021,
-      "city": "广州市",
-      "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2021,
@@ -31622,14 +30398,6 @@
       "year": 2021,
       "city": "惠州市",
       "industry1": "信息技术",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "惠州市",
-      "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "0–10万元",
       "count": 1
@@ -31640,14 +30408,6 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "100–200万元",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "惠州市",
-      "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -31672,14 +30432,6 @@
       "industry1": "商业服务",
       "status": "在业",
       "capitalTier": "200–500万元",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "惠州市",
-      "industry1": "商业服务",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -31721,14 +30473,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 2
-    },
-    {
-      "year": 2021,
-      "city": "惠州市",
-      "industry1": "家用电器",
-      "status": "在业",
-      "capitalTier": "10–50万元",
-      "count": 1
     },
     {
       "year": 2021,
@@ -31966,14 +30710,6 @@
       "year": 2021,
       "city": "深圳市",
       "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2021,
-      "city": "深圳市",
-      "industry1": "信息技术",
       "status": "注销",
       "capitalTier": "0–10万元",
       "count": 5
@@ -32133,14 +30869,6 @@
     {
       "year": 2021,
       "city": "深圳市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "深圳市",
       "industry1": "商贸零售",
       "status": "吊销",
       "capitalTier": "10–50万元",
@@ -32201,14 +30929,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 35
-    },
-    {
-      "year": 2021,
-      "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 6
     },
     {
       "year": 2021,
@@ -32312,14 +31032,6 @@
       "industry1": "建筑业",
       "status": "存续",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "深圳市",
-      "industry1": "建筑业",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -32565,14 +31277,6 @@
     {
       "year": 2021,
       "city": "深圳市",
-      "industry1": "航空航天与国防",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "深圳市",
       "industry1": "轻工制造",
       "status": "存续",
       "capitalTier": "0–10万元",
@@ -32670,14 +31374,6 @@
       "year": 2021,
       "city": "珠海市",
       "industry1": "商业服务",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "珠海市",
-      "industry1": "商业服务",
       "status": "存续",
       "capitalTier": "200–500万元",
       "count": 1
@@ -32749,14 +31445,6 @@
     {
       "year": 2021,
       "city": "珠海市",
-      "industry1": "建筑业",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "珠海市",
       "industry1": "机械设备",
       "status": "在业",
       "capitalTier": "0–10万元",
@@ -32781,14 +31469,6 @@
     {
       "year": 2021,
       "city": "珠海市",
-      "industry1": "环保",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "珠海市",
       "industry1": "航空航天与国防",
       "status": "存续",
       "capitalTier": "1,000–5,000万元",
@@ -32800,22 +31480,6 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "500–1,000万元",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "肇庆市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2021,
-      "city": "肇庆市",
-      "industry1": "商业服务",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -33048,7 +31712,7 @@
       "industry1": "商业服务",
       "status": "存续",
       "capitalTier": "200–500万元",
-      "count": 1
+      "count": 2
     },
     {
       "year": 2022,
@@ -33102,24 +31766,8 @@
       "year": 2022,
       "city": "佛山市",
       "industry1": "商贸零售",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2022,
-      "city": "佛山市",
-      "industry1": "商贸零售",
       "status": "注销",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2022,
-      "city": "佛山市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -33336,7 +31984,7 @@
       "industry1": "商业服务",
       "status": "存续",
       "capitalTier": "200–500万元",
-      "count": 4
+      "count": 3
     },
     {
       "year": 2022,
@@ -33456,7 +32104,7 @@
       "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 2
+      "count": 1
     },
     {
       "year": 2022,
@@ -33497,14 +32145,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 7
-    },
-    {
-      "year": 2022,
-      "city": "广州市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2022,
@@ -33709,22 +32349,6 @@
     {
       "year": 2022,
       "city": "惠州市",
-      "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2022,
-      "city": "惠州市",
-      "industry1": "信息技术",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2022,
-      "city": "惠州市",
       "industry1": "商业服务",
       "status": "存续",
       "capitalTier": "1,000–5,000万元",
@@ -33784,14 +32408,6 @@
       "industry1": "信息技术",
       "status": "在业",
       "capitalTier": "200–500万元",
-      "count": 1
-    },
-    {
-      "year": 2022,
-      "city": "江门市",
-      "industry1": "信息技术",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -34006,14 +32622,6 @@
       "year": 2022,
       "city": "深圳市",
       "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2022,
-      "city": "深圳市",
-      "industry1": "商贸零售",
       "status": "注销",
       "capitalTier": "0–10万元",
       "count": 1
@@ -34041,14 +32649,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 3
-    },
-    {
-      "year": 2022,
-      "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2022,
@@ -34669,14 +33269,6 @@
     {
       "year": 2023,
       "city": "东莞市",
-      "industry1": "社会服务",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2023,
-      "city": "东莞市",
       "industry1": "航空航天与国防",
       "status": "存续",
       "capitalTier": "0–10万元",
@@ -34853,14 +33445,6 @@
     {
       "year": 2023,
       "city": "佛山市",
-      "industry1": "商贸零售",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2023,
-      "city": "佛山市",
       "industry1": "建筑业",
       "status": "存续",
       "capitalTier": "10–50万元",
@@ -34872,14 +33456,6 @@
       "industry1": "机械设备",
       "status": "在业",
       "capitalTier": "500–1,000万元",
-      "count": 1
-    },
-    {
-      "year": 2023,
-      "city": "佛山市",
-      "industry1": "电力设备",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -35046,14 +33622,6 @@
       "year": 2023,
       "city": "广州市",
       "industry1": "商业服务",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2023,
-      "city": "广州市",
-      "industry1": "商业服务",
       "status": "注销",
       "capitalTier": "10–50万元",
       "count": 1
@@ -35137,14 +33705,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 69
-    },
-    {
-      "year": 2023,
-      "city": "广州市",
-      "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2023,
@@ -35389,14 +33949,6 @@
     {
       "year": 2023,
       "city": "惠州市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2023,
-      "city": "惠州市",
       "industry1": "商贸零售",
       "status": "在业",
       "capitalTier": "0–10万元",
@@ -35614,14 +34166,6 @@
       "year": 2023,
       "city": "深圳市",
       "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 3
-    },
-    {
-      "year": 2023,
-      "city": "深圳市",
-      "industry1": "信息技术",
       "status": "注销",
       "capitalTier": "0–10万元",
       "count": 1
@@ -35718,14 +34262,6 @@
       "year": 2023,
       "city": "深圳市",
       "industry1": "商业服务",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2023,
-      "city": "深圳市",
-      "industry1": "商业服务",
       "status": "注销",
       "capitalTier": "200–500万元",
       "count": 1
@@ -35801,14 +34337,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 27
-    },
-    {
-      "year": 2023,
-      "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2023,
@@ -35981,14 +34509,6 @@
     {
       "year": 2023,
       "city": "深圳市",
-      "industry1": "社会服务",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2023,
-      "city": "深圳市",
       "industry1": "航空航天与国防",
       "status": "存续",
       "capitalTier": "0–10万元",
@@ -36125,14 +34645,6 @@
     {
       "year": 2023,
       "city": "珠海市",
-      "industry1": "商业服务",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2023,
-      "city": "珠海市",
       "industry1": "商贸零售",
       "status": "在业",
       "capitalTier": "200–500万元",
@@ -36184,14 +34696,6 @@
       "industry1": "商贸零售",
       "status": "存续",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2023,
-      "city": "珠海市",
-      "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -36257,14 +34761,6 @@
       "status": "在业",
       "capitalTier": "50–100万元",
       "count": 2
-    },
-    {
-      "year": 2023,
-      "city": "珠海市",
-      "industry1": "航空航天与国防",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2023,
@@ -36360,14 +34856,6 @@
       "industry1": "信息技术",
       "status": "在业",
       "capitalTier": "200–500万元",
-      "count": 1
-    },
-    {
-      "year": 2024,
-      "city": "东莞市",
-      "industry1": "信息技术",
-      "status": "在业",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -36960,7 +35448,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 3
+      "count": 1
     },
     {
       "year": 2024,
@@ -37086,14 +35574,6 @@
       "year": 2024,
       "city": "广州市",
       "industry1": "商业服务",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2024,
-      "city": "广州市",
-      "industry1": "商业服务",
       "status": "注销",
       "capitalTier": "200–500万元",
       "count": 1
@@ -37166,14 +35646,6 @@
       "year": 2024,
       "city": "广州市",
       "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2024,
-      "city": "广州市",
-      "industry1": "商贸零售",
       "status": "注销",
       "capitalTier": "0–10万元",
       "count": 15
@@ -37225,14 +35697,6 @@
       "status": "存续",
       "capitalTier": "100–200万元",
       "count": 1
-    },
-    {
-      "year": 2024,
-      "city": "广州市",
-      "industry1": "建筑业",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
     },
     {
       "year": 2024,
@@ -37369,14 +35833,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 4
-    },
-    {
-      "year": 2024,
-      "city": "广州市",
-      "industry1": "航空航天与国防",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2024,
@@ -37572,22 +36028,6 @@
     },
     {
       "year": 2024,
-      "city": "惠州市",
-      "industry1": "航空航天与国防",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2024,
-      "city": "惠州市",
-      "industry1": "金融业",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2024,
       "city": "江门市",
       "industry1": "商业服务",
       "status": "存续",
@@ -37745,14 +36185,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 23
-    },
-    {
-      "year": 2024,
-      "city": "深圳市",
-      "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 3
     },
     {
       "year": 2024,
@@ -37918,14 +36350,6 @@
       "year": 2024,
       "city": "深圳市",
       "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2024,
-      "city": "深圳市",
-      "industry1": "商贸零售",
       "status": "注销",
       "capitalTier": "0–10万元",
       "count": 3
@@ -38121,14 +36545,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 6
-    },
-    {
-      "year": 2024,
-      "city": "深圳市",
-      "industry1": "航空航天与国防",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2024,
@@ -38568,14 +36984,6 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2025,
-      "city": "东莞市",
-      "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -38822,24 +37230,8 @@
       "year": 2025,
       "city": "东莞市",
       "industry1": "航空航天与国防",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2025,
-      "city": "东莞市",
-      "industry1": "航空航天与国防",
       "status": "注销",
       "capitalTier": "50–100万元",
-      "count": 1
-    },
-    {
-      "year": 2025,
-      "city": "东莞市",
-      "industry1": "航空航天与国防",
-      "status": "注销",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -39229,14 +37621,6 @@
     {
       "year": 2025,
       "city": "佛山市",
-      "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2025,
-      "city": "佛山市",
       "industry1": "机械设备",
       "status": "存续",
       "capitalTier": "10–50万元",
@@ -39369,14 +37753,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 22
-    },
-    {
-      "year": 2025,
-      "city": "广州市",
-      "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2025,
@@ -39574,14 +37950,6 @@
       "year": 2025,
       "city": "广州市",
       "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 4
-    },
-    {
-      "year": 2025,
-      "city": "广州市",
-      "industry1": "商贸零售",
       "status": "撤销",
       "capitalTier": "0–10万元",
       "count": 1
@@ -39705,14 +38073,6 @@
       "status": "存续",
       "capitalTier": "500–1,000万元",
       "count": 3
-    },
-    {
-      "year": 2025,
-      "city": "广州市",
-      "industry1": "机械设备",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2025,
@@ -39861,14 +38221,6 @@
     {
       "year": 2025,
       "city": "广州市",
-      "industry1": "航空航天与国防",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2025,
-      "city": "广州市",
       "industry1": "轻工制造",
       "status": "存续",
       "capitalTier": "0–10万元",
@@ -39953,14 +38305,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 2
-    },
-    {
-      "year": 2025,
-      "city": "惠州市",
-      "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2025,
@@ -40073,14 +38417,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 7
-    },
-    {
-      "year": 2025,
-      "city": "惠州市",
-      "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2025,
@@ -40229,14 +38565,6 @@
     {
       "year": 2025,
       "city": "江门市",
-      "industry1": "信息技术",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
-    },
-    {
-      "year": 2025,
-      "city": "江门市",
       "industry1": "商业服务",
       "status": "存续",
       "capitalTier": "0–10万元",
@@ -40280,14 +38608,6 @@
       "industry1": "机械设备",
       "status": "存续",
       "capitalTier": "500–1,000万元",
-      "count": 1
-    },
-    {
-      "year": 2025,
-      "city": "江门市",
-      "industry1": "机械设备",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
       "count": 1
     },
     {
@@ -40397,14 +38717,6 @@
     {
       "year": 2025,
       "city": "深圳市",
-      "industry1": "交通运输",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 2
-    },
-    {
-      "year": 2025,
-      "city": "深圳市",
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "0–10万元",
@@ -40472,7 +38784,7 @@
       "industry1": "信息技术",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 2
+      "count": 1
     },
     {
       "year": 2025,
@@ -40481,14 +38793,6 @@
       "status": "注销",
       "capitalTier": "50–100万元",
       "count": 2
-    },
-    {
-      "year": 2025,
-      "city": "深圳市",
-      "industry1": "公用事业",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2025,
@@ -40592,7 +38896,7 @@
       "industry1": "商业服务",
       "status": "存续",
       "capitalTier": "缺失/无法解析",
-      "count": 2
+      "count": 1
     },
     {
       "year": 2025,
@@ -40673,14 +38977,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 49
-    },
-    {
-      "year": 2025,
-      "city": "深圳市",
-      "industry1": "商贸零售",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 5
     },
     {
       "year": 2025,
@@ -40905,14 +39201,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 7
-    },
-    {
-      "year": 2025,
-      "city": "深圳市",
-      "industry1": "社会服务",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2025,
@@ -41225,14 +39513,6 @@
       "status": "存续",
       "capitalTier": "50–100万元",
       "count": 2
-    },
-    {
-      "year": 2025,
-      "city": "珠海市",
-      "industry1": "航空航天与国防",
-      "status": "存续",
-      "capitalTier": "缺失/无法解析",
-      "count": 1
     },
     {
       "year": 2025,

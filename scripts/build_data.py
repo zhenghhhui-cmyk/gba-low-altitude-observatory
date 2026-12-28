@@ -283,13 +283,44 @@ def as_records(df: pd.DataFrame) -> list[dict[str, Any]]:
     return df.where(pd.notna(df), None).to_dict(orient="records")
 
 
-def resolve_reclass_folder(path: Path | None) -> Path:
-    """Accept either the 二次分类成果 folder or any of its workbooks."""
-    if path is None:
-        raise BuildError("The re-classification folder (二次分类成果) must be supplied with --reclass-folder.")
-    if path.is_dir():
-        return path
-    return path.parent
+DEFAULT_CLASSIFICATION_WORKBOOK = Path(
+    "D:/huihui/Documents/低空经济产业研究/低空数据库/企业分类成果3/企业分类结果.xlsx"
+)
+EXCLUDED_REASON_LABELS = {
+    "分支机构": "分支机构",
+    "已核实不属于研究范围（反低空/玩具模型）": "反低空/玩具模型",
+    "城市不在九市": "非九市",
+}
+
+
+def resolve_classification_workbook(path: Path | None) -> Path:
+    """Resolve the V3 classification workbook (企业分类成果3/企业分类结果.xlsx).
+
+    Accepts either the workbook itself or the folder that contains it. The old
+    ``--reclass-folder`` flag is kept as an alias; a bare old ``二次分类成果``
+    directory is rejected with a clear message.
+    """
+    candidate = path if path is not None else DEFAULT_CLASSIFICATION_WORKBOOK
+    if candidate.is_dir():
+        candidate = candidate / "企业分类结果.xlsx"
+    if not candidate.exists():
+        raise BuildError(
+            f"Classification workbook not found: {candidate}. "
+            "Pass --classification-workbook (or --reclass-folder) pointing to 企业分类成果3/企业分类结果.xlsx."
+        )
+    return candidate
+
+
+def excluded_reason_rows(reclass_meta: dict[str, Any]) -> list[dict[str, Any]]:
+    reasons = reclass_meta.get("excludedReasons") or {}
+    rows = []
+    for key, count in sorted(reasons.items(), key=lambda item: (-item[1], item[0])):
+        rows.append({
+            "reason": key,
+            "label": EXCLUDED_REASON_LABELS.get(key, key),
+            "count": int(count),
+        })
+    return rows
 
 
 def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None, classification_source: Path | None, allow_public_enterprises: bool) -> dict[str, Any]:
@@ -322,9 +353,75 @@ def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None,
     duplicate_name_rows = int(records.loc[records["name"] != "", "name"].duplicated(keep=False).sum())
     code_format_anomaly_rows = int((~records["code"].str.fullmatch(r"[0-9A-HJ-NPQRTUWXY]{18}", case=False)).sum())
     out_of_period_rows = int((records["year"].notna() & ~records["year"].between(2000, 2025)).sum())
-    in_scope = records[records["year"].between(2000, 2025, inclusive="both") & records["city"].notna()].copy()
-    scope_count = int(len(in_scope))
+    raw_in_scope = records[records["year"].between(2000, 2025, inclusive="both") & records["city"].notna()].copy()
+    raw_scope_count = int(len(raw_in_scope))
     taxonomy = load_taxonomy(taxonomy_source, chain_source)
+
+    # ---- classification source: V3 four-dimension workbook (企业分类成果3) ----
+    # The broad caliber labels every in-scope nine-city subject (15,358 of the
+    # 15,742 raw 2000–2025 rows); the remaining 384 are structurally excluded
+    # (branches, anti-low-altitude/toy models, non-GBA subjects) and do not
+    # enter any denominator.
+    reclass_workbook = resolve_classification_workbook(classification_source)
+    reclass_taxonomy = reclass_load_taxonomy(reclass_workbook)
+    reclass_loaded = reclass_load_enterprises(reclass_workbook, reclass_taxonomy)
+    reclass_meta = reclass_loaded["meta"]
+    classification_records = reclass_loaded["records"]
+    reclass_codes = {record.code for record in classification_records}
+    main_scope_codes = set(raw_in_scope["code"])
+    reclass_excluded = int(reclass_meta.get("excludedCount", 0))
+    if len(classification_records) + reclass_excluded != raw_scope_count:
+        raise BuildError(
+            f"The classification workbook describes {len(classification_records):,} included + {reclass_excluded:,} excluded subjects; "
+            f"the enterprise source has {raw_scope_count:,} rows in 2000–2025. The populations do not reconcile."
+        )
+    missing_from_source = reclass_codes - main_scope_codes
+    if missing_from_source:
+        raise BuildError(
+            f"{len(missing_from_source):,} classified enterprises are absent from the 2000–2025 enterprise source rows."
+        )
+    unmatched_main = main_scope_codes - reclass_codes
+    if len(unmatched_main) != reclass_excluded:
+        raise BuildError(
+            f"Source rows not in the classified set: {len(unmatched_main):,}; workbook declares {reclass_excluded:,} excluded subjects."
+        )
+    in_scope = raw_in_scope[raw_in_scope["code"].isin(reclass_codes)].copy()
+    # The V3 workbook is also the authoritative source for city / registration
+    # year on the classified population, so the aggregate stats reconcile
+    # exactly with the industry cube's city × year cells.
+    reclass_lookup = {record.code: record for record in classification_records}
+    in_scope["city"] = in_scope["code"].map(lambda code: reclass_lookup[code].city)
+    in_scope["year"] = in_scope["code"].map(lambda code: reclass_lookup[code].year).astype(int)
+    scope_count = int(len(in_scope))
+    excluded_scope_count = raw_scope_count - scope_count
+    if excluded_scope_count != reclass_excluded:
+        raise BuildError(
+            f"Excluded subject count mismatch: source-filtered {excluded_scope_count:,} vs workbook {reclass_excluded:,}."
+        )
+    excluded_rows = excluded_reason_rows(reclass_meta)
+
+    # Chain positions come from the V3 mapping (scripts/chain_by_code_v3.json):
+    # 上游 24 / 中游 12 / 下游 12 / 横向支撑 17, superseding the older 02 workbook.
+    for item in taxonomy.get("minor", []):
+        v3 = reclass_taxonomy["minors"].get(item["code"])
+        if v3:
+            item["chain"] = v3["chain"]
+            item["lateralSupport"] = v3["lateralSupport"]
+            item["lateralType"] = v3.get("lateralType", "")
+    if taxonomy.get("available"):
+        taxonomy["validation"]["chainMinorCounts"] = dict(reclass_taxonomy["chainMinorCounts"])
+        taxonomy["validation"]["lateralMinorCount"] = reclass_taxonomy["lateralMinorCount"]
+        taxonomy["validation"]["matchesExpected"] = (
+            len(taxonomy["major"]) == 4
+            and len(taxonomy["middle"]) == 23
+            and len(taxonomy["minor"]) == 65
+            and int(taxonomy["validation"].get("coreMinorCount") or 0) == 36
+            and all(
+                taxonomy["validation"]["chainMinorCounts"].get(chain) == expected
+                for chain, expected in (("上游", 24), ("中游", 12), ("下游", 12), ("横向支撑", 17))
+            )
+        )
+        taxonomy["chainSource"] = "chain_by_code_v3.json（源自 V3 broad_rules.py CHAIN_BY_CODE）"
 
     hard_errors = []
     warnings = []
@@ -354,7 +451,16 @@ def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None,
     if not taxonomy["available"]:
         warnings.append("The 4/23/65 taxonomy extract is unavailable; national low-altitude classification views remain pending.")
     elif not taxonomy["validation"].get("matchesExpected"):
-        hard_errors.append("The supplied taxonomy does not reconcile to 4 major, 23 middle, 65 minor, 36 core minor, and chain counts 20/20/25.")
+        hard_errors.append(
+            "The supplied taxonomy does not reconcile to 4 major, 23 middle, 65 minor, 36 core minor, "
+            "and V3 chain counts 24/12/12/17."
+        )
+    if excluded_scope_count:
+        excluded_text = "、".join(f"{row['label']} {row['count']:,}" for row in excluded_rows)
+        warnings.append(
+            f"九市 2000–2025 原始主体 {raw_scope_count:,} 家中结构性排除 {excluded_scope_count:,} 家（{excluded_text}），"
+            f"不计入任何统计分母；宽口径统计主体为 {scope_count:,} 家。"
+        )
     if not any(column and any(token in column for token in ("从业人员", "营业收入", "资产总额", "企业规模")) for column in raw.columns):
         warnings.append("Headcount, operating revenue, total assets, and an official size result are absent; official large/medium/small/micro classification is undetermined for all in-scope records.")
 
@@ -426,45 +532,38 @@ def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None,
             "nationalIndustry": city_industry,
         })
 
-    # ---- industry classification: re-classification results (二次分类成果) ----
-    # The 65-minor labels come from the rule-based re-classification workbooks.
-    # Every aggregate below is derived from those records; the workbooks hold no
+    # ---- industry classification: V3 four-dimension results (企业分类成果3) ----
+    # The 65-minor labels come from the V3 broad-caliber workbook. Every
+    # aggregate below is derived from those records; the workbook holds no
     # field that is published verbatim.
-    reclass_folder = resolve_reclass_folder(classification_source)
-    reclass_taxonomy = reclass_load_taxonomy(taxonomy_source.parent if taxonomy_source else reclass_folder.parent)
-    reclass_loaded = reclass_load_enterprises(reclass_folder, reclass_taxonomy)
-    reclass_meta = reclass_loaded["meta"]
     in_scope_codes = set(in_scope["code"])
-    reclass_records = [record for record in reclass_loaded["records"] if record.code in in_scope_codes]
+    reclass_records = [record for record in classification_records if record.code in in_scope_codes]
     if len(reclass_records) != scope_count:
         raise BuildError(
-            f"The re-classification workbooks describe {len(reclass_records):,} of the {scope_count:,} in-scope enterprises; "
+            f"The classification workbook describes {len(reclass_records):,} of the {scope_count:,} in-scope enterprises; "
             "the population does not reconcile."
         )
-    classification_records = reclass_loaded["records"]
 
     industry_payload, chain_payload, caliber_headline = build_industry_payload(
         reclass_records, reclass_taxonomy, taxonomy, YEARS, CITIES, reclass_meta,
     )
     category_available = True
-    unknown_classification = {
-        "status": "available",
-        "reason": None,
-        "taxonomySource": taxonomy.get("source"),
-    }
     coverage_block = industry_payload["classification"]["labelCoverage"]
+    exact_labeled = int(coverage_block["looseLabeledEnterprises"])
+    exact_coverage = float(coverage_block["looseCoverage"])
     association_meta = {
         "available": True,
         "source": " / ".join(reclass_meta["sources"]),
-        "rowCount": int(sum(len(record.strict_minors) for record in classification_records)),
+        "rowCount": int(sum(len(record.broad_minors) for record in classification_records)),
         "matchedCompanies": coverage_block["labeledEnterprises"],
         "labeledEnterprises": coverage_block["labeledEnterprises"],
         "pendingEnterprises": coverage_block["pendingEnterprises"],
+        "exactEnterprises": exact_labeled,
+        "exactCoverage": exact_coverage,
         "links": coverage_block["links"],
         "linkedMinors": coverage_block["linkedMinors"],
         "unlinkedMinors": len(taxonomy["minor"]) - coverage_block["linkedMinors"],
         "averageLabelsPerLabeled": coverage_block["averageLabelsPerLabeled"],
-        "confidenceCounts": {label: int(coverage_block["confidence"][label]) for label in ("高", "中", "低", "待判定")},
         "coreAttributeCounts": {
             "核心产业": industry_payload["core"]["enterpriseCount"],
             "非核心产业": industry_payload["nonCore"]["enterpriseCount"],
@@ -472,26 +571,21 @@ def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None,
         },
         "looseLabeledEnterprises": coverage_block["looseLabeledEnterprises"],
         "looseCoverage": coverage_block["looseCoverage"],
-        "coreLooseDrift": reclass_meta.get("coreLooseDrift", 0),
         "orphanAssociationRows": 0,
         "reconciles": {"minorCodesInsideCatalog": True, "coreAttributeDerivable": True, "declaredLinkCountMatches": True},
     }
     industry_payload["nationalEconomy"] = national_industry
     industry_payload["note"] = "国民经济行业分类来自原数据库一级/二级/三级行业字段；它与国家低空经济四大类、23中类、65小类分类是两套体系。"
     warnings.append(
-        f"严格口径下 {coverage_block['pendingEnterprises']:,} 家研究期企业没有具体业务证据，计数只描述 "
-        f"{coverage_block['labeledEnterprises']:,} 家有标签企业；宽松口径另有 "
-        f"{coverage_block['looseLabeledEnterprises'] - coverage_block['labeledEnterprises']:,} 家仅靠登记模板或目录式表述获得标签。"
+        f"宽口径下 {coverage_block['labeledEnterprises']:,} 家九市主体全部获得至少一个官方 65 小类归类"
+        f"（覆盖率 {coverage_block['coverage'] * 100:.1f}%），其中官方精确对应 {exact_labeled:,} 家"
+        f"（{exact_coverage * 100:.1f}%）。宽口径含产品归属、登记模板与行业/名称兜底，属描述性分类；"
+        "两套口径分母不同，不可混用。"
     )
     if coverage_block["linkedMinors"] < coverage_block["catalogMinors"]:
         warnings.append(
-            f"严格口径下 {coverage_block['catalogMinors'] - coverage_block['linkedMinors']} 个 of "
+            f"宽口径下 {coverage_block['catalogMinors'] - coverage_block['linkedMinors']} 个 of "
             f"{coverage_block['catalogMinors']} 小类在本轮样本中没有命中企业；计数为 0 而非未知。"
-        )
-    if reclass_meta.get("coreLooseDrift"):
-        warnings.append(
-            f"来源表 03 有 {reclass_meta['coreLooseDrift']} 家企业的宽松口径核心属性与其命中小类不一致；"
-            "本站按小类代码复算核心属性，差异已记录在 industry_cube.json 与校验报告中。"
         )
 
 
@@ -499,6 +593,11 @@ def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None,
     overview = {
         "sourceRecordCount": source_rows,
         "studyPeriodCount": scope_count,
+        "rawStudyPeriodCount": raw_scope_count,
+        "excludedInScope": {
+            "count": excluded_scope_count,
+            "breakdown": excluded_rows,
+        },
         "currentActiveCount": active_count,
         "currentStatusDistribution": status_counts,
         "cityCoverage": int(sum(1 for value in city_counts.values() if value > 0)),
@@ -525,13 +624,18 @@ def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None,
         "aggregateOnly": True,
         "enterpriseListPublic": bool(allow_public_enterprises),
         "taxonomyAssignmentsAvailable": category_available,
+        "studyPeriodCount": scope_count,
+        "rawStudyPeriodCount": raw_scope_count,
+        "excludedInScope": {"count": excluded_scope_count, "breakdown": excluded_rows},
+        "classificationSource": reclass_workbook.name,
+        "classificationSourceFolder": reclass_workbook.parent.name,
         "officialSizeClassificationAvailable": False,
         "mapBoundaryAvailable": True,
         "evidenceLabel": "候选企业数据库记录（当前数据库是否低空经济企业字段在本次表中为统一单值；尚无逐家业务证据核验表）",
     }
     methodology = {
         "entityGrain": "One enterprise legal-entity record, de-duplicated by the source unified credit code; source codes are never published.",
-        "population": "The selected GBA nine-city enterprise candidate database. It is a screening dataset, not independently verified low-altitude-economy business activity.",
+        "population": "The nine-city enterprise candidate database restricted to the V3 纳入九市主体 population: 15,358 of the 15,742 raw 2000–2025 rows; the 384 structurally excluded subjects (339 branches, 38 anti-low-altitude/toy models, 7 non-GBA) enter no denominator. It is a screening dataset, not independently verified low-altitude-economy business activity.",
         "studyPeriod": "2000–2025, based on registration year.",
         "annualCounts": "Counts of records in the current candidate database by registration year. They do not establish complete annual registrations or historical active stock.",
         "currentStatus": "Current registry status at the source snapshot. It is not reconstructed for historic years and does not change when the year filter changes.",
@@ -539,9 +643,9 @@ def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None,
         "city": "Source registration city; no inference from exact address is made.",
         "capital": "Registration capital only, not actual investment or official enterprise size. Existing research workbook capital bands are used; amounts are converted to ten-thousand RMB only when the source string gives a supported RMB unit.",
         "officialEnterpriseSize": "Undetermined because the selected source has no headcount, operating revenue, total assets, or official size result. Registration capital is not substituted.",
-        "lowAltitudeTaxonomy": "The 4/23/65 taxonomy, 36 core minor flags and 20/20/25 chain mapping come from the NDRC standard classification (发改低空〔2025〕1676号) and the research chain mapping, loaded as a taxonomy extract. Its old sample counts are not reused.",
-        "classification": "Enterprise labels come from the rule-based classification master table (企业分类映射成果) that matches only specific products or business activities written in the registered business scope. Only 3,164 of 15,807 source subjects received at least one minor label; the rest stay 待判定 rather than being assigned to a residual category. Confidence reflects text-match strength, not verified operating activity.",
-        "categoryCounting": "One enterprise may hold several minor labels, so category counts overlap. Major-level, core/non-core and chain counts are de-duplicated by enterprise within each group; minor counts are enterprise counts per minor code. Shares of labeled enterprises therefore do not sum to 100%.",
+        "lowAltitudeTaxonomy": "The 4/23/65 taxonomy and 36 core minor flags come from the NDRC standard classification (发改低空〔2025〕1676号). Chain positions use the V3 mapping (上游24 / 中游12 / 下游12 / 横向支撑17 minor categories, scripts/chain_by_code_v3.json).",
+        "classification": "Enterprise labels come from the V3 four-dimension classification workbook (企业分类成果3/企业分类结果.xlsx). The default broad caliber (宽口径) assigns every one of the 15,358 in-scope nine-city subjects to at least one official 65-minor category (100%), combining direct business evidence with product-affiliation, registration-template wording and industry/name fallbacks. The official-exact caliber (官方精确对应) is the 6,898-enterprise subset (44.9%) whose business wording maps directly onto the official catalog. Broad is descriptive, not verified operating activity; confidence grades are not displayed.",
+        "categoryCounting": "One enterprise may hold several minor labels, so minor and major-presence counts overlap. Core / non-core use the V3 宽口径_核心属性 label on the main minor: they are mutually exclusive (10,412 core, 4,946 non-core, both = 0, sum = 15,358). Main-major and main-chain splits are single-valued and sum exactly to the in-scope total; minor/middle counts are enterprise counts per code.",
         "nationalEconomyClassification": "Source fields 一级行业、二级行业、三级行业 are kept separate from the low-altitude taxonomy.",
         "map": "The nine-city boundary layer is the Tianditu (national geographic information public service platform) administrative boundary export in EPSG:4490 (CGCS2000), obtained 2026-12-11. Areas are computed on the WGS84 sphere and cross-checked against published municipal land areas (deviation within ±5% per city). Enterprises are assigned to the city centroid through their registered city only; no address-level geocoding is performed, so the map shows city-scale pattern rather than park-level location.",
         "publicData": "Public output contains aggregates and category labels only. Enterprise detail is available only through the local Vite development preview unless an explicit public-list build option is used after review.",
@@ -551,7 +655,10 @@ def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None,
         "sourceFileName": source.name,
         "sourceLastModified": source_mtime,
         "sourceRows": source_rows,
+        "rawStudyPeriodRows": raw_scope_count,
         "inStudyPeriodRows": scope_count,
+        "excludedInScopeCount": excluded_scope_count,
+        "excludedInScopeReasons": excluded_rows,
         "fieldCount": int(len(raw.columns)),
         "sourceFieldCount": int(len(raw.columns)),
         "uniqueEnterpriseCodes": int(records["code"].nunique()),
@@ -579,13 +686,16 @@ def build(source: Path, taxonomy_source: Path | None, chain_source: Path | None,
     REPORTS.mkdir(parents=True, exist_ok=True)
     write_json(REPORTS / "data_quality_report.json", quality)
     write_json(PUBLIC_DATA / "data_quality_report.json", quality)
+    excluded_report_text = "、".join(f"{row['label']} {row['count']:,}" for row in excluded_rows) if excluded_rows else "none"
     report_lines = [
         "# Data Quality Report",
         "",
         f"- Source file: `{source.name}`",
         f"- Source modified: {source_mtime}",
         f"- Source rows: {source_rows:,}",
-        f"- Rows in 2000–2025 scope: {scope_count:,}",
+        f"- Rows in 2000–2025 scope: {raw_scope_count:,}",
+        f"- In-scope nine-city subjects: {scope_count:,} (structurally excluded: {excluded_scope_count:,})",
+        f"- Excluded breakdown: {excluded_report_text}",
         f"- Fields: {len(raw.columns)}",
         f"- Unique unified credit codes: {records['code'].nunique():,}",
         f"- Duplicate code rows: {duplicate_code_rows}",
@@ -646,19 +756,21 @@ def main() -> int:
     parser.add_argument("--source", type=Path, default=None, help="Local enterprise workbook path. Also read from LOW_ALTITUDE_SOURCE_XLSX.")
     parser.add_argument("--taxonomy-workbook", type=Path, default=None, help="Workbook containing the official 65-minor taxonomy (01_国家65小类标准分类映射表.xlsx).")
     parser.add_argument("--chain-mapping", type=Path, default=None, help="Optional workbook mapping the 65 minors to 上游/中游/下游 (02_产业链上中下游映射表.xlsx).")
-    parser.add_argument("--reclass-folder", type=Path, default=None, help="Folder holding the re-classification results (二次分类成果: 01/02/03 workbooks).")
+    parser.add_argument("--reclass-folder", type=Path, default=None, help="Backward-compatible alias for --classification-workbook (企业分类成果3/企业分类结果.xlsx or its folder).")
+    parser.add_argument("--classification-workbook", type=Path, default=None, help="V3 four-dimension classification workbook (default: 企业分类成果3/企业分类结果.xlsx).")
     parser.add_argument("--enable-public-enterprise-list", action="store_true", help="Explicitly write an allowlisted enterprise list to public/data after manual disclosure review.")
     args = parser.parse_args()
     source = args.source or (Path(__import__("os").environ["LOW_ALTITUDE_SOURCE_XLSX"]) if __import__("os").environ.get("LOW_ALTITUDE_SOURCE_XLSX") else None)
     if source is None:
         print("ERROR: set LOW_ALTITUDE_SOURCE_XLSX or pass --source.", file=sys.stderr)
         return 2
+    classification_source = args.classification_workbook or args.reclass_folder
     try:
         quality = build(
             source.resolve(),
             args.taxonomy_workbook.resolve() if args.taxonomy_workbook else None,
             args.chain_mapping.resolve() if args.chain_mapping else None,
-            args.reclass_folder.resolve() if args.reclass_folder else None,
+            classification_source.resolve() if classification_source else None,
             args.enable_public_enterprise_list,
         )
     except BuildError as error:

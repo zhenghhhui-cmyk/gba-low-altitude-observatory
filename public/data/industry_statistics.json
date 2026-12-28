@@ -2,7 +2,7 @@
   "taxonomy": {
     "available": true,
     "source": "01_国家65小类标准分类映射表.xlsx",
-    "chainSource": "02_产业链上中下游映射表.xlsx",
+    "chainSource": "chain_by_code_v3.json（源自 V3 broad_rules.py CHAIN_BY_CODE）",
     "sourceType": "国家发展改革委《低空经济及其核心产业统计分类（试行）》（发改低空〔2025〕1676号）标准分类表；产业链位置为研究分析映射",
     "major": [
       {
@@ -152,7 +152,7 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "中游",
+        "chain": "上游",
         "lateralSupport": false,
         "lateralType": ""
       },
@@ -164,7 +164,7 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "中游",
+        "chain": "上游",
         "lateralSupport": false,
         "lateralType": ""
       },
@@ -380,8 +380,8 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": false,
-        "chain": "中游",
-        "lateralSupport": false,
+        "chain": "横向支撑",
+        "lateralSupport": true,
         "lateralType": ""
       },
       {
@@ -392,7 +392,7 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "中游",
+        "chain": "上游",
         "lateralSupport": false,
         "lateralType": ""
       },
@@ -404,7 +404,7 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "中游",
+        "chain": "上游",
         "lateralSupport": false,
         "lateralType": ""
       },
@@ -416,7 +416,7 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "中游",
+        "chain": "上游",
         "lateralSupport": false,
         "lateralType": ""
       },
@@ -428,7 +428,7 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "中游",
+        "chain": "上游",
         "lateralSupport": false,
         "lateralType": ""
       },
@@ -440,7 +440,7 @@
         "majorCode": "01",
         "majorName": "低空制造业",
         "isCore": true,
-        "chain": "中游",
+        "chain": "上游",
         "lateralSupport": false,
         "lateralType": ""
       },
@@ -680,8 +680,8 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": false,
-        "chain": "中游",
-        "lateralSupport": false,
+        "chain": "横向支撑",
+        "lateralSupport": true,
         "lateralType": ""
       },
       {
@@ -692,8 +692,8 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": false,
-        "chain": "中游",
-        "lateralSupport": false,
+        "chain": "横向支撑",
+        "lateralSupport": true,
         "lateralType": ""
       },
       {
@@ -704,8 +704,8 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": false,
-        "chain": "中游",
-        "lateralSupport": false,
+        "chain": "横向支撑",
+        "lateralSupport": true,
         "lateralType": ""
       },
       {
@@ -728,7 +728,7 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": true,
-        "chain": "下游",
+        "chain": "中游",
         "lateralSupport": false,
         "lateralType": ""
       },
@@ -740,7 +740,7 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": true,
-        "chain": "下游",
+        "chain": "中游",
         "lateralSupport": false,
         "lateralType": ""
       },
@@ -752,7 +752,7 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": true,
-        "chain": "下游",
+        "chain": "中游",
         "lateralSupport": false,
         "lateralType": ""
       },
@@ -764,7 +764,7 @@
         "majorCode": "03",
         "majorName": "低空基建与信息服务业",
         "isCore": true,
-        "chain": "下游",
+        "chain": "中游",
         "lateralSupport": false,
         "lateralType": ""
       },
@@ -776,9 +776,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "上游",
+        "chain": "横向支撑",
         "lateralSupport": true,
-        "lateralType": "科研"
+        "lateralType": ""
       },
       {
         "code": "040102",
@@ -788,9 +788,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "上游",
+        "chain": "横向支撑",
         "lateralSupport": true,
-        "lateralType": "工程技术研究"
+        "lateralType": ""
       },
       {
         "code": "040201",
@@ -800,9 +800,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "中游",
+        "chain": "横向支撑",
         "lateralSupport": true,
-        "lateralType": "检测"
+        "lateralType": ""
       },
       {
         "code": "040301",
@@ -812,9 +812,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "上游",
+        "chain": "横向支撑",
         "lateralSupport": true,
-        "lateralType": "工业产品设计"
+        "lateralType": ""
       },
       {
         "code": "040401",
@@ -824,8 +824,8 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游",
-        "lateralSupport": false,
+        "chain": "横向支撑",
+        "lateralSupport": true,
         "lateralType": ""
       },
       {
@@ -836,9 +836,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游",
+        "chain": "横向支撑",
         "lateralSupport": true,
-        "lateralType": "教育及专业技能培训"
+        "lateralType": ""
       },
       {
         "code": "040501",
@@ -848,9 +848,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游",
+        "chain": "横向支撑",
         "lateralSupport": true,
-        "lateralType": "装卸搬运"
+        "lateralType": ""
       },
       {
         "code": "040502",
@@ -860,9 +860,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游",
+        "chain": "横向支撑",
         "lateralSupport": true,
-        "lateralType": "仓储"
+        "lateralType": ""
       },
       {
         "code": "040601",
@@ -872,9 +872,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游",
+        "chain": "横向支撑",
         "lateralSupport": true,
-        "lateralType": "金融"
+        "lateralType": ""
       },
       {
         "code": "040701",
@@ -884,9 +884,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游",
+        "chain": "横向支撑",
         "lateralSupport": true,
-        "lateralType": "保险"
+        "lateralType": ""
       },
       {
         "code": "040702",
@@ -896,9 +896,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游",
+        "chain": "横向支撑",
         "lateralSupport": true,
-        "lateralType": "保险"
+        "lateralType": ""
       },
       {
         "code": "040703",
@@ -908,9 +908,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游",
+        "chain": "横向支撑",
         "lateralSupport": true,
-        "lateralType": "保险"
+        "lateralType": ""
       },
       {
         "code": "040801",
@@ -920,9 +920,9 @@
         "majorCode": "04",
         "majorName": "低空配套业",
         "isCore": false,
-        "chain": "下游",
+        "chain": "横向支撑",
         "lateralSupport": true,
-        "lateralType": "会展"
+        "lateralType": ""
       }
     ],
     "validation": {
@@ -931,11 +931,12 @@
       "minorCount": 65,
       "coreMinorCount": 36,
       "chainMinorCounts": {
-        "中游": 20,
-        "上游": 20,
-        "下游": 25
+        "上游": 24,
+        "中游": 12,
+        "下游": 12,
+        "横向支撑": 17
       },
-      "lateralMinorCount": 12,
+      "lateralMinorCount": 17,
       "matchesExpected": true
     }
   },
@@ -945,47 +946,47 @@
     "reason": null,
     "taxonomySource": "01_国家65小类标准分类映射表.xlsx"
   },
-  "caliber": "strict",
+  "caliber": "broad",
   "major": [
     {
       "code": "01",
       "name": "低空制造业",
       "color": "#2F80ED",
-      "enterpriseCount": 3462,
-      "enterpriseCategoryPairs": 3462,
-      "shareOfLabeled": 0.6379215035931454,
-      "looseEnterpriseCount": 3735,
-      "looseShareOfLabeled": 0.38311621704790233
+      "enterpriseCount": 10726,
+      "enterpriseCategoryPairs": 10726,
+      "shareOfLabeled": 0.6983982289360594,
+      "looseEnterpriseCount": 4420,
+      "looseShareOfLabeled": 0.6407654392577559
     },
     {
       "code": "02",
       "name": "低空运营业",
       "color": "#12A889",
-      "enterpriseCount": 1432,
-      "enterpriseCategoryPairs": 1432,
-      "shareOfLabeled": 0.2638658559056569,
-      "looseEnterpriseCount": 1525,
-      "looseShareOfLabeled": 0.15642630013334702
+      "enterpriseCount": 1068,
+      "enterpriseCategoryPairs": 1068,
+      "shareOfLabeled": 0.06954030472717802,
+      "looseEnterpriseCount": 949,
+      "looseShareOfLabeled": 0.1375761090171064
     },
     {
       "code": "03",
       "name": "低空基建与信息服务业",
       "color": "#8B70D6",
-      "enterpriseCount": 247,
-      "enterpriseCategoryPairs": 247,
-      "shareOfLabeled": 0.0455131748664087,
-      "looseEnterpriseCount": 454,
-      "looseShareOfLabeled": 0.046568878859370194
+      "enterpriseCount": 4239,
+      "enterpriseCategoryPairs": 4239,
+      "shareOfLabeled": 0.2760125016278161,
+      "looseEnterpriseCount": 2124,
+      "looseShareOfLabeled": 0.3079153377790664
     },
     {
       "code": "04",
       "name": "低空配套业",
       "color": "#E7973D",
-      "enterpriseCount": 2378,
-      "enterpriseCategoryPairs": 2378,
-      "shareOfLabeled": 0.43817947300534366,
-      "looseEnterpriseCount": 6184,
-      "looseShareOfLabeled": 0.6343214688686019
+      "enterpriseCount": 6816,
+      "enterpriseCategoryPairs": 6816,
+      "shareOfLabeled": 0.44380778747232713,
+      "looseEnterpriseCount": 4350,
+      "looseShareOfLabeled": 0.6306175703102348
     }
   ],
   "middle": [
@@ -993,162 +994,162 @@
       "code": "0101",
       "name": "低空航空器整机制造",
       "majorCode": "01",
-      "enterpriseCount": 2559,
-      "looseEnterpriseCount": 2574
+      "enterpriseCount": 10443,
+      "looseEnterpriseCount": 4238
     },
     {
       "code": "0102",
       "name": "低空航空器器材及零部件制造",
       "majorCode": "01",
-      "enterpriseCount": 792,
-      "looseEnterpriseCount": 949
+      "enterpriseCount": 1158,
+      "looseEnterpriseCount": 936
     },
     {
       "code": "0103",
       "name": "低空航空器材料制造",
       "majorCode": "01",
-      "enterpriseCount": 41,
-      "looseEnterpriseCount": 47
+      "enterpriseCount": 120,
+      "looseEnterpriseCount": 79
     },
     {
       "code": "0104",
       "name": "低空航空器及相关装备维修",
       "majorCode": "01",
-      "enterpriseCount": 648,
-      "looseEnterpriseCount": 710
+      "enterpriseCount": 1013,
+      "looseEnterpriseCount": 841
     },
     {
       "code": "0105",
       "name": "低空专用设施设备制造",
       "majorCode": "01",
-      "enterpriseCount": 231,
-      "looseEnterpriseCount": 288
+      "enterpriseCount": 165,
+      "looseEnterpriseCount": 109
     },
     {
       "code": "0201",
       "name": "低空生产作业",
       "majorCode": "02",
-      "enterpriseCount": 368,
-      "looseEnterpriseCount": 382
+      "enterpriseCount": 310,
+      "looseEnterpriseCount": 261
     },
     {
       "code": "0202",
       "name": "低空公共服务",
       "majorCode": "02",
-      "enterpriseCount": 126,
-      "looseEnterpriseCount": 170
+      "enterpriseCount": 224,
+      "looseEnterpriseCount": 218
     },
     {
       "code": "0203",
       "name": "低空运输",
       "majorCode": "02",
-      "enterpriseCount": 83,
-      "looseEnterpriseCount": 87
+      "enterpriseCount": 113,
+      "looseEnterpriseCount": 73
     },
     {
       "code": "0204",
       "name": "低空消费",
       "majorCode": "02",
-      "enterpriseCount": 606,
-      "looseEnterpriseCount": 638
+      "enterpriseCount": 620,
+      "looseEnterpriseCount": 569
     },
     {
       "code": "0205",
       "name": "其他低空运营服务",
       "majorCode": "02",
-      "enterpriseCount": 537,
-      "looseEnterpriseCount": 542
+      "enterpriseCount": 45,
+      "looseEnterpriseCount": 27
     },
     {
       "code": "0301",
       "name": "低空基础设施建设",
       "majorCode": "03",
-      "enterpriseCount": 4,
-      "looseEnterpriseCount": 19
+      "enterpriseCount": 87,
+      "looseEnterpriseCount": 37
     },
     {
       "code": "0302",
       "name": "低空基础设施配套建设",
       "majorCode": "03",
-      "enterpriseCount": 7,
-      "looseEnterpriseCount": 18
+      "enterpriseCount": 6,
+      "looseEnterpriseCount": 5
     },
     {
       "code": "0303",
       "name": "低空工程技术与设计服务",
       "majorCode": "03",
-      "enterpriseCount": 8,
-      "looseEnterpriseCount": 8
+      "enterpriseCount": 547,
+      "looseEnterpriseCount": 209
     },
     {
       "code": "0304",
       "name": "低空信息技术服务",
       "majorCode": "03",
-      "enterpriseCount": 53,
-      "looseEnterpriseCount": 224
+      "enterpriseCount": 1877,
+      "looseEnterpriseCount": 733
     },
     {
       "code": "0305",
       "name": "低空飞行辅助活动",
       "majorCode": "03",
-      "enterpriseCount": 180,
-      "looseEnterpriseCount": 192
+      "enterpriseCount": 2889,
+      "looseEnterpriseCount": 1625
     },
     {
       "code": "0401",
       "name": "低空科学研究和技术服务",
       "majorCode": "04",
-      "enterpriseCount": 1772,
-      "looseEnterpriseCount": 5531
+      "enterpriseCount": 5764,
+      "looseEnterpriseCount": 3648
     },
     {
       "code": "0402",
       "name": "低空装备检测服务",
       "majorCode": "04",
-      "enterpriseCount": 103,
-      "looseEnterpriseCount": 125
+      "enterpriseCount": 459,
+      "looseEnterpriseCount": 180
     },
     {
       "code": "0403",
       "name": "低空工业产品设计服务",
       "majorCode": "04",
-      "enterpriseCount": 1,
-      "looseEnterpriseCount": 2
+      "enterpriseCount": 353,
+      "looseEnterpriseCount": 82
     },
     {
       "code": "0404",
       "name": "低空人才教育培训",
       "majorCode": "04",
-      "enterpriseCount": 604,
-      "looseEnterpriseCount": 610
+      "enterpriseCount": 1100,
+      "looseEnterpriseCount": 974
     },
     {
       "code": "0405",
       "name": "低空装卸搬运和仓储服务",
       "majorCode": "04",
-      "enterpriseCount": 0,
-      "looseEnterpriseCount": 0
+      "enterpriseCount": 22,
+      "looseEnterpriseCount": 13
     },
     {
       "code": "0406",
       "name": "低空金融服务",
       "majorCode": "04",
-      "enterpriseCount": 0,
-      "looseEnterpriseCount": 6
+      "enterpriseCount": 25,
+      "looseEnterpriseCount": 16
     },
     {
       "code": "0407",
       "name": "低空保险服务",
       "majorCode": "04",
-      "enterpriseCount": 0,
-      "looseEnterpriseCount": 12
+      "enterpriseCount": 8,
+      "looseEnterpriseCount": 8
     },
     {
       "code": "0408",
       "name": "低空会展服务",
       "majorCode": "04",
-      "enterpriseCount": 43,
-      "looseEnterpriseCount": 47
+      "enterpriseCount": 367,
+      "looseEnterpriseCount": 165
     }
   ],
   "minor": [
@@ -1160,12 +1161,12 @@
       "majorCode": "01",
       "majorName": "低空制造业",
       "isCore": true,
-      "chain": "中游",
+      "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 12,
-      "shareOfLabeled": 0.002211166390270868,
-      "looseEnterpriseCount": 21
+      "enterpriseCount": 13,
+      "shareOfLabeled": 0.000846464383383253,
+      "looseEnterpriseCount": 13
     },
     {
       "code": "010102",
@@ -1175,12 +1176,12 @@
       "majorCode": "01",
       "majorName": "低空制造业",
       "isCore": true,
-      "chain": "中游",
+      "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 2547,
-      "shareOfLabeled": 0.4693200663349917,
-      "looseEnterpriseCount": 2553
+      "enterpriseCount": 10430,
+      "shareOfLabeled": 0.6791248860528715,
+      "looseEnterpriseCount": 4225
     },
     {
       "code": "010201",
@@ -1193,9 +1194,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 28,
-      "shareOfLabeled": 0.005159388243965358,
-      "looseEnterpriseCount": 47
+      "enterpriseCount": 212,
+      "shareOfLabeled": 0.013803880713634588,
+      "looseEnterpriseCount": 162
     },
     {
       "code": "010202",
@@ -1208,9 +1209,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 46,
-      "shareOfLabeled": 0.00847613782937166,
-      "looseEnterpriseCount": 105
+      "enterpriseCount": 35,
+      "shareOfLabeled": 0.0022789425706472195,
+      "looseEnterpriseCount": 32
     },
     {
       "code": "010203",
@@ -1223,9 +1224,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 323,
-      "shareOfLabeled": 0.05951722867145753,
-      "looseEnterpriseCount": 339
+      "enterpriseCount": 252,
+      "shareOfLabeled": 0.016408386508659983,
+      "looseEnterpriseCount": 207
     },
     {
       "code": "010204",
@@ -1238,9 +1239,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 57,
-      "shareOfLabeled": 0.010503040353786623,
-      "looseEnterpriseCount": 67
+      "enterpriseCount": 21,
+      "shareOfLabeled": 0.0013673655423883319,
+      "looseEnterpriseCount": 16
     },
     {
       "code": "010205",
@@ -1253,9 +1254,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 133,
-      "shareOfLabeled": 0.024507094158835452,
-      "looseEnterpriseCount": 153
+      "enterpriseCount": 387,
+      "shareOfLabeled": 0.025198593566870688,
+      "looseEnterpriseCount": 279
     },
     {
       "code": "010206",
@@ -1268,9 +1269,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 159,
-      "shareOfLabeled": 0.029297954671088998,
-      "looseEnterpriseCount": 169
+      "enterpriseCount": 190,
+      "shareOfLabeled": 0.01237140252637062,
+      "looseEnterpriseCount": 190
     },
     {
       "code": "010207",
@@ -1283,9 +1284,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 46,
-      "shareOfLabeled": 0.00847613782937166,
-      "looseEnterpriseCount": 69
+      "enterpriseCount": 55,
+      "shareOfLabeled": 0.0035811954681599168,
+      "looseEnterpriseCount": 45
     },
     {
       "code": "010208",
@@ -1298,9 +1299,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 0
+      "enterpriseCount": 6,
+      "shareOfLabeled": 0.00039067586925380907,
+      "looseEnterpriseCount": 5
     },
     {
       "code": "010301",
@@ -1313,9 +1314,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 40,
-      "shareOfLabeled": 0.0073705546342362266,
-      "looseEnterpriseCount": 44
+      "enterpriseCount": 29,
+      "shareOfLabeled": 0.0018882667013934106,
+      "looseEnterpriseCount": 26
     },
     {
       "code": "010302",
@@ -1328,9 +1329,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 0
+      "enterpriseCount": 9,
+      "shareOfLabeled": 0.0005860138038807137,
+      "looseEnterpriseCount": 8
     },
     {
       "code": "010303",
@@ -1343,9 +1344,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 0
+      "enterpriseCount": 11,
+      "shareOfLabeled": 0.0007162390936319834,
+      "looseEnterpriseCount": 6
     },
     {
       "code": "010304",
@@ -1358,9 +1359,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 0
+      "enterpriseCount": 20,
+      "shareOfLabeled": 0.001302252897512697,
+      "looseEnterpriseCount": 15
     },
     {
       "code": "010305",
@@ -1373,9 +1374,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 0
+      "enterpriseCount": 2,
+      "shareOfLabeled": 0.0001302252897512697,
+      "looseEnterpriseCount": 2
     },
     {
       "code": "010306",
@@ -1388,9 +1389,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 0
+      "enterpriseCount": 1,
+      "shareOfLabeled": 6.511264487563485e-05,
+      "looseEnterpriseCount": 1
     },
     {
       "code": "010307",
@@ -1403,9 +1404,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 0
+      "enterpriseCount": 5,
+      "shareOfLabeled": 0.00032556322437817426,
+      "looseEnterpriseCount": 4
     },
     {
       "code": "010308",
@@ -1418,9 +1419,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 0
+      "enterpriseCount": 37,
+      "shareOfLabeled": 0.0024091678603984893,
+      "looseEnterpriseCount": 13
     },
     {
       "code": "010309",
@@ -1433,9 +1434,9 @@
       "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 1,
-      "shareOfLabeled": 0.00018426386585590566,
-      "looseEnterpriseCount": 3
+      "enterpriseCount": 6,
+      "shareOfLabeled": 0.00039067586925380907,
+      "looseEnterpriseCount": 4
     },
     {
       "code": "010401",
@@ -1445,12 +1446,12 @@
       "majorCode": "01",
       "majorName": "低空制造业",
       "isCore": false,
-      "chain": "中游",
-      "lateralSupport": false,
+      "chain": "横向支撑",
+      "lateralSupport": true,
       "lateralType": "",
-      "enterpriseCount": 648,
-      "shareOfLabeled": 0.11940298507462686,
-      "looseEnterpriseCount": 710
+      "enterpriseCount": 1013,
+      "shareOfLabeled": 0.0659591092590181,
+      "looseEnterpriseCount": 841
     },
     {
       "code": "010501",
@@ -1460,12 +1461,12 @@
       "majorCode": "01",
       "majorName": "低空制造业",
       "isCore": true,
-      "chain": "中游",
+      "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 2,
-      "shareOfLabeled": 0.0003685277317118113,
-      "looseEnterpriseCount": 4
+      "enterpriseCount": 45,
+      "shareOfLabeled": 0.002930069019403568,
+      "looseEnterpriseCount": 19
     },
     {
       "code": "010502",
@@ -1475,12 +1476,12 @@
       "majorCode": "01",
       "majorName": "低空制造业",
       "isCore": true,
-      "chain": "中游",
+      "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 1,
-      "shareOfLabeled": 0.00018426386585590566,
-      "looseEnterpriseCount": 1
+      "enterpriseCount": 2,
+      "shareOfLabeled": 0.0001302252897512697,
+      "looseEnterpriseCount": 2
     },
     {
       "code": "010503",
@@ -1490,12 +1491,12 @@
       "majorCode": "01",
       "majorName": "低空制造业",
       "isCore": true,
-      "chain": "中游",
+      "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 228,
-      "shareOfLabeled": 0.04201216141514649,
-      "looseEnterpriseCount": 264
+      "enterpriseCount": 60,
+      "shareOfLabeled": 0.003906758692538091,
+      "looseEnterpriseCount": 37
     },
     {
       "code": "010504",
@@ -1505,12 +1506,12 @@
       "majorCode": "01",
       "majorName": "低空制造业",
       "isCore": true,
-      "chain": "中游",
+      "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 11
+      "enterpriseCount": 15,
+      "shareOfLabeled": 0.0009766896731345227,
+      "looseEnterpriseCount": 12
     },
     {
       "code": "010505",
@@ -1520,12 +1521,12 @@
       "majorCode": "01",
       "majorName": "低空制造业",
       "isCore": true,
-      "chain": "中游",
+      "chain": "上游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 8
+      "enterpriseCount": 43,
+      "shareOfLabeled": 0.0027998437296522984,
+      "looseEnterpriseCount": 39
     },
     {
       "code": "020101",
@@ -1538,9 +1539,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 97,
-      "shareOfLabeled": 0.017873594988022847,
-      "looseEnterpriseCount": 101
+      "enterpriseCount": 94,
+      "shareOfLabeled": 0.006120588618309676,
+      "looseEnterpriseCount": 82
     },
     {
       "code": "020102",
@@ -1553,9 +1554,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 271,
-      "shareOfLabeled": 0.049935507646950435,
-      "looseEnterpriseCount": 281
+      "enterpriseCount": 216,
+      "shareOfLabeled": 0.014064331293137127,
+      "looseEnterpriseCount": 179
     },
     {
       "code": "020201",
@@ -1568,9 +1569,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 4,
-      "shareOfLabeled": 0.0007370554634236226,
-      "looseEnterpriseCount": 9
+      "enterpriseCount": 3,
+      "shareOfLabeled": 0.00019533793462690453,
+      "looseEnterpriseCount": 3
     },
     {
       "code": "020202",
@@ -1583,9 +1584,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 4,
-      "shareOfLabeled": 0.0007370554634236226,
-      "looseEnterpriseCount": 5
+      "enterpriseCount": 2,
+      "shareOfLabeled": 0.0001302252897512697,
+      "looseEnterpriseCount": 2
     },
     {
       "code": "020203",
@@ -1598,9 +1599,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 47,
-      "shareOfLabeled": 0.008660401695227566,
-      "looseEnterpriseCount": 85
+      "enterpriseCount": 211,
+      "shareOfLabeled": 0.013738768068758954,
+      "looseEnterpriseCount": 208
     },
     {
       "code": "020204",
@@ -1613,9 +1614,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 71,
-      "shareOfLabeled": 0.013082734475769301,
-      "looseEnterpriseCount": 71
+      "enterpriseCount": 8,
+      "shareOfLabeled": 0.0005209011590050788,
+      "looseEnterpriseCount": 5
     },
     {
       "code": "020301",
@@ -1628,9 +1629,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 48,
-      "shareOfLabeled": 0.008844665561083471,
-      "looseEnterpriseCount": 52
+      "enterpriseCount": 107,
+      "shareOfLabeled": 0.006967053001692929,
+      "looseEnterpriseCount": 67
     },
     {
       "code": "020302",
@@ -1643,9 +1644,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 35,
-      "shareOfLabeled": 0.006449235304956698,
-      "looseEnterpriseCount": 35
+      "enterpriseCount": 6,
+      "shareOfLabeled": 0.00039067586925380907,
+      "looseEnterpriseCount": 6
     },
     {
       "code": "020401",
@@ -1658,9 +1659,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 27,
-      "shareOfLabeled": 0.004975124378109453,
-      "looseEnterpriseCount": 31
+      "enterpriseCount": 23,
+      "shareOfLabeled": 0.0014975908321396016,
+      "looseEnterpriseCount": 23
     },
     {
       "code": "020402",
@@ -1673,9 +1674,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 504,
-      "shareOfLabeled": 0.09286898839137644,
-      "looseEnterpriseCount": 517
+      "enterpriseCount": 338,
+      "shareOfLabeled": 0.02200807396796458,
+      "looseEnterpriseCount": 319
     },
     {
       "code": "020403",
@@ -1688,9 +1689,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 75,
-      "shareOfLabeled": 0.013819789939192924,
-      "looseEnterpriseCount": 90
+      "enterpriseCount": 259,
+      "shareOfLabeled": 0.016864175022789425,
+      "looseEnterpriseCount": 227
     },
     {
       "code": "020501",
@@ -1703,9 +1704,9 @@
       "chain": "下游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 537,
-      "shareOfLabeled": 0.09894969596462133,
-      "looseEnterpriseCount": 542
+      "enterpriseCount": 45,
+      "shareOfLabeled": 0.002930069019403568,
+      "looseEnterpriseCount": 27
     },
     {
       "code": "030101",
@@ -1718,9 +1719,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 4,
-      "shareOfLabeled": 0.0007370554634236226,
-      "looseEnterpriseCount": 4
+      "enterpriseCount": 6,
+      "shareOfLabeled": 0.00039067586925380907,
+      "looseEnterpriseCount": 2
     },
     {
       "code": "030102",
@@ -1733,9 +1734,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 0
+      "enterpriseCount": 60,
+      "shareOfLabeled": 0.003906758692538091,
+      "looseEnterpriseCount": 27
     },
     {
       "code": "030103",
@@ -1748,9 +1749,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 3
+      "enterpriseCount": 8,
+      "shareOfLabeled": 0.0005209011590050788,
+      "looseEnterpriseCount": 4
     },
     {
       "code": "030104",
@@ -1763,9 +1764,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 0
+      "enterpriseCount": 5,
+      "shareOfLabeled": 0.00032556322437817426,
+      "looseEnterpriseCount": 2
     },
     {
       "code": "030105",
@@ -1778,9 +1779,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 12
+      "enterpriseCount": 8,
+      "shareOfLabeled": 0.0005209011590050788,
+      "looseEnterpriseCount": 2
     },
     {
       "code": "030201",
@@ -1793,9 +1794,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 4,
-      "shareOfLabeled": 0.0007370554634236226,
-      "looseEnterpriseCount": 15
+      "enterpriseCount": 3,
+      "shareOfLabeled": 0.00019533793462690453,
+      "looseEnterpriseCount": 2
     },
     {
       "code": "030202",
@@ -1809,7 +1810,7 @@
       "lateralSupport": false,
       "lateralType": "",
       "enterpriseCount": 3,
-      "shareOfLabeled": 0.000552791597567717,
+      "shareOfLabeled": 0.00019533793462690453,
       "looseEnterpriseCount": 3
     },
     {
@@ -1820,12 +1821,12 @@
       "majorCode": "03",
       "majorName": "低空基建与信息服务业",
       "isCore": false,
-      "chain": "中游",
-      "lateralSupport": false,
+      "chain": "横向支撑",
+      "lateralSupport": true,
       "lateralType": "",
-      "enterpriseCount": 8,
-      "shareOfLabeled": 0.0014741109268472453,
-      "looseEnterpriseCount": 8
+      "enterpriseCount": 547,
+      "shareOfLabeled": 0.03561661674697226,
+      "looseEnterpriseCount": 209
     },
     {
       "code": "030401",
@@ -1835,12 +1836,12 @@
       "majorCode": "03",
       "majorName": "低空基建与信息服务业",
       "isCore": false,
-      "chain": "中游",
-      "lateralSupport": false,
+      "chain": "横向支撑",
+      "lateralSupport": true,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 62
+      "enterpriseCount": 105,
+      "shareOfLabeled": 0.0068368277119416595,
+      "looseEnterpriseCount": 53
     },
     {
       "code": "030402",
@@ -1850,12 +1851,12 @@
       "majorCode": "03",
       "majorName": "低空基建与信息服务业",
       "isCore": false,
-      "chain": "中游",
-      "lateralSupport": false,
+      "chain": "横向支撑",
+      "lateralSupport": true,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 3
+      "enterpriseCount": 795,
+      "shareOfLabeled": 0.051764552676129706,
+      "looseEnterpriseCount": 280
     },
     {
       "code": "030403",
@@ -1868,9 +1869,9 @@
       "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 53,
-      "shareOfLabeled": 0.009765984890363,
-      "looseEnterpriseCount": 159
+      "enterpriseCount": 977,
+      "shareOfLabeled": 0.06361505404349525,
+      "looseEnterpriseCount": 400
     },
     {
       "code": "030501",
@@ -1880,12 +1881,12 @@
       "majorCode": "03",
       "majorName": "低空基建与信息服务业",
       "isCore": true,
-      "chain": "下游",
+      "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 0
+      "enterpriseCount": 3,
+      "shareOfLabeled": 0.00019533793462690453,
+      "looseEnterpriseCount": 2
     },
     {
       "code": "030502",
@@ -1895,12 +1896,12 @@
       "majorCode": "03",
       "majorName": "低空基建与信息服务业",
       "isCore": true,
-      "chain": "下游",
+      "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 5,
-      "shareOfLabeled": 0.0009213193292795283,
-      "looseEnterpriseCount": 5
+      "enterpriseCount": 4,
+      "shareOfLabeled": 0.0002604505795025394,
+      "looseEnterpriseCount": 4
     },
     {
       "code": "030503",
@@ -1910,12 +1911,12 @@
       "majorCode": "03",
       "majorName": "低空基建与信息服务业",
       "isCore": true,
-      "chain": "下游",
+      "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 26,
-      "shareOfLabeled": 0.004790860512253547,
-      "looseEnterpriseCount": 31
+      "enterpriseCount": 1794,
+      "shareOfLabeled": 0.11681208490688892,
+      "looseEnterpriseCount": 788
     },
     {
       "code": "030504",
@@ -1925,12 +1926,12 @@
       "majorCode": "03",
       "majorName": "低空基建与信息服务业",
       "isCore": true,
-      "chain": "下游",
+      "chain": "中游",
       "lateralSupport": false,
       "lateralType": "",
-      "enterpriseCount": 149,
-      "shareOfLabeled": 0.027455316012529943,
-      "looseEnterpriseCount": 156
+      "enterpriseCount": 1088,
+      "shareOfLabeled": 0.07084255762469072,
+      "looseEnterpriseCount": 831
     },
     {
       "code": "040101",
@@ -1940,12 +1941,12 @@
       "majorCode": "04",
       "majorName": "低空配套业",
       "isCore": false,
-      "chain": "上游",
+      "chain": "横向支撑",
       "lateralSupport": true,
-      "lateralType": "科研",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 3
+      "lateralType": "",
+      "enterpriseCount": 865,
+      "shareOfLabeled": 0.056322437817424145,
+      "looseEnterpriseCount": 344
     },
     {
       "code": "040102",
@@ -1955,12 +1956,12 @@
       "majorCode": "04",
       "majorName": "低空配套业",
       "isCore": false,
-      "chain": "上游",
+      "chain": "横向支撑",
       "lateralSupport": true,
-      "lateralType": "工程技术研究",
-      "enterpriseCount": 1772,
-      "shareOfLabeled": 0.32651557029666484,
-      "looseEnterpriseCount": 5528
+      "lateralType": "",
+      "enterpriseCount": 4899,
+      "shareOfLabeled": 0.3189868472457351,
+      "looseEnterpriseCount": 3304
     },
     {
       "code": "040201",
@@ -1970,12 +1971,12 @@
       "majorCode": "04",
       "majorName": "低空配套业",
       "isCore": false,
-      "chain": "中游",
+      "chain": "横向支撑",
       "lateralSupport": true,
-      "lateralType": "检测",
-      "enterpriseCount": 103,
-      "shareOfLabeled": 0.018979178183158283,
-      "looseEnterpriseCount": 125
+      "lateralType": "",
+      "enterpriseCount": 459,
+      "shareOfLabeled": 0.029886703997916396,
+      "looseEnterpriseCount": 180
     },
     {
       "code": "040301",
@@ -1985,12 +1986,12 @@
       "majorCode": "04",
       "majorName": "低空配套业",
       "isCore": false,
-      "chain": "上游",
+      "chain": "横向支撑",
       "lateralSupport": true,
-      "lateralType": "工业产品设计",
-      "enterpriseCount": 1,
-      "shareOfLabeled": 0.00018426386585590566,
-      "looseEnterpriseCount": 2
+      "lateralType": "",
+      "enterpriseCount": 353,
+      "shareOfLabeled": 0.022984763641099103,
+      "looseEnterpriseCount": 82
     },
     {
       "code": "040401",
@@ -2000,12 +2001,12 @@
       "majorCode": "04",
       "majorName": "低空配套业",
       "isCore": false,
-      "chain": "下游",
-      "lateralSupport": false,
+      "chain": "横向支撑",
+      "lateralSupport": true,
       "lateralType": "",
-      "enterpriseCount": 561,
-      "shareOfLabeled": 0.10337202874516307,
-      "looseEnterpriseCount": 563
+      "enterpriseCount": 638,
+      "shareOfLabeled": 0.041541867430655036,
+      "looseEnterpriseCount": 638
     },
     {
       "code": "040402",
@@ -2015,12 +2016,12 @@
       "majorCode": "04",
       "majorName": "低空配套业",
       "isCore": false,
-      "chain": "下游",
+      "chain": "横向支撑",
       "lateralSupport": true,
-      "lateralType": "教育及专业技能培训",
-      "enterpriseCount": 43,
-      "shareOfLabeled": 0.007923346231803944,
-      "looseEnterpriseCount": 47
+      "lateralType": "",
+      "enterpriseCount": 462,
+      "shareOfLabeled": 0.0300820419325433,
+      "looseEnterpriseCount": 336
     },
     {
       "code": "040501",
@@ -2030,12 +2031,12 @@
       "majorCode": "04",
       "majorName": "低空配套业",
       "isCore": false,
-      "chain": "下游",
+      "chain": "横向支撑",
       "lateralSupport": true,
-      "lateralType": "装卸搬运",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 0
+      "lateralType": "",
+      "enterpriseCount": 13,
+      "shareOfLabeled": 0.000846464383383253,
+      "looseEnterpriseCount": 7
     },
     {
       "code": "040502",
@@ -2045,12 +2046,12 @@
       "majorCode": "04",
       "majorName": "低空配套业",
       "isCore": false,
-      "chain": "下游",
+      "chain": "横向支撑",
       "lateralSupport": true,
-      "lateralType": "仓储",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 0
+      "lateralType": "",
+      "enterpriseCount": 9,
+      "shareOfLabeled": 0.0005860138038807137,
+      "looseEnterpriseCount": 6
     },
     {
       "code": "040601",
@@ -2060,12 +2061,12 @@
       "majorCode": "04",
       "majorName": "低空配套业",
       "isCore": false,
-      "chain": "下游",
+      "chain": "横向支撑",
       "lateralSupport": true,
-      "lateralType": "金融",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 6
+      "lateralType": "",
+      "enterpriseCount": 25,
+      "shareOfLabeled": 0.0016278161218908711,
+      "looseEnterpriseCount": 16
     },
     {
       "code": "040701",
@@ -2075,9 +2076,9 @@
       "majorCode": "04",
       "majorName": "低空配套业",
       "isCore": false,
-      "chain": "下游",
+      "chain": "横向支撑",
       "lateralSupport": true,
-      "lateralType": "保险",
+      "lateralType": "",
       "enterpriseCount": 0,
       "shareOfLabeled": 0.0,
       "looseEnterpriseCount": 0
@@ -2090,12 +2091,12 @@
       "majorCode": "04",
       "majorName": "低空配套业",
       "isCore": false,
-      "chain": "下游",
+      "chain": "横向支撑",
       "lateralSupport": true,
-      "lateralType": "保险",
+      "lateralType": "",
       "enterpriseCount": 0,
       "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 1
+      "looseEnterpriseCount": 0
     },
     {
       "code": "040703",
@@ -2105,12 +2106,12 @@
       "majorCode": "04",
       "majorName": "低空配套业",
       "isCore": false,
-      "chain": "下游",
+      "chain": "横向支撑",
       "lateralSupport": true,
-      "lateralType": "保险",
-      "enterpriseCount": 0,
-      "shareOfLabeled": 0.0,
-      "looseEnterpriseCount": 11
+      "lateralType": "",
+      "enterpriseCount": 8,
+      "shareOfLabeled": 0.0005209011590050788,
+      "looseEnterpriseCount": 8
     },
     {
       "code": "040801",
@@ -2120,167 +2121,136 @@
       "majorCode": "04",
       "majorName": "低空配套业",
       "isCore": false,
-      "chain": "下游",
+      "chain": "横向支撑",
       "lateralSupport": true,
-      "lateralType": "会展",
-      "enterpriseCount": 43,
-      "shareOfLabeled": 0.007923346231803944,
-      "looseEnterpriseCount": 47
+      "lateralType": "",
+      "enterpriseCount": 367,
+      "shareOfLabeled": 0.023896340669357988,
+      "looseEnterpriseCount": 165
     }
   ],
   "core": {
-    "enterpriseCount": 4172,
-    "coverage": 0.2650235040020328,
-    "shareOfLabeled": 0.7687488483508385,
-    "looseEnterpriseCount": 4469
+    "enterpriseCount": 10412,
+    "coverage": 0.67795285844511,
+    "shareOfLabeled": 0.67795285844511,
+    "looseEnterpriseCount": 3578
   },
   "nonCore": {
-    "enterpriseCount": 2734,
-    "coverage": 0.17367551772328801,
-    "shareOfLabeled": 0.5037774092500461,
-    "looseEnterpriseCount": 6788
+    "enterpriseCount": 4946,
+    "coverage": 0.32204714155488995,
+    "shareOfLabeled": 0.32204714155488995,
+    "looseEnterpriseCount": 3320
   },
   "overlap": {
-    "both": 1479,
-    "looseBoth": 1508
+    "both": 0,
+    "looseBoth": 0
   },
-  "segments": [
-    {
-      "key": "制造",
-      "name": "制造",
-      "enterpriseCount": 3125,
-      "looseEnterpriseCount": 0
-    },
-    {
-      "key": "运营服务",
-      "name": "运营服务",
-      "enterpriseCount": 845,
-      "looseEnterpriseCount": 0
-    },
-    {
-      "key": "基础设施与信息服务",
-      "name": "基础设施与信息服务",
-      "enterpriseCount": 78,
-      "looseEnterpriseCount": 0
-    },
-    {
-      "key": "配套服务",
-      "name": "配套服务",
-      "enterpriseCount": 1201,
-      "looseEnterpriseCount": 0
-    },
-    {
-      "key": "维修保障",
-      "name": "维修保障",
-      "enterpriseCount": 178,
-      "looseEnterpriseCount": 0
-    }
-  ],
+  "segments": [],
   "annualMajor": {
     "01": [
       {
         "year": 2000,
-        "count": 8
-      },
-      {
-        "year": 2001,
-        "count": 7
-      },
-      {
-        "year": 2002,
-        "count": 8
-      },
-      {
-        "year": 2003,
-        "count": 8
-      },
-      {
-        "year": 2004,
-        "count": 15
-      },
-      {
-        "year": 2005,
-        "count": 17
-      },
-      {
-        "year": 2006,
         "count": 19
       },
       {
+        "year": 2001,
+        "count": 17
+      },
+      {
+        "year": 2002,
+        "count": 18
+      },
+      {
+        "year": 2003,
+        "count": 33
+      },
+      {
+        "year": 2004,
+        "count": 31
+      },
+      {
+        "year": 2005,
+        "count": 44
+      },
+      {
+        "year": 2006,
+        "count": 40
+      },
+      {
         "year": 2007,
-        "count": 27
+        "count": 51
       },
       {
         "year": 2008,
-        "count": 26
+        "count": 66
       },
       {
         "year": 2009,
-        "count": 21
+        "count": 73
       },
       {
         "year": 2010,
-        "count": 35
+        "count": 90
       },
       {
         "year": 2011,
-        "count": 38
+        "count": 107
       },
       {
         "year": 2012,
-        "count": 46
+        "count": 142
       },
       {
         "year": 2013,
-        "count": 70
+        "count": 211
       },
       {
         "year": 2014,
-        "count": 108
-      },
-      {
-        "year": 2015,
-        "count": 162
-      },
-      {
-        "year": 2016,
-        "count": 262
-      },
-      {
-        "year": 2017,
-        "count": 240
-      },
-      {
-        "year": 2018,
-        "count": 245
-      },
-      {
-        "year": 2019,
-        "count": 367
-      },
-      {
-        "year": 2020,
         "count": 310
       },
       {
+        "year": 2015,
+        "count": 486
+      },
+      {
+        "year": 2016,
+        "count": 954
+      },
+      {
+        "year": 2017,
+        "count": 1174
+      },
+      {
+        "year": 2018,
+        "count": 1006
+      },
+      {
+        "year": 2019,
+        "count": 1142
+      },
+      {
+        "year": 2020,
+        "count": 952
+      },
+      {
         "year": 2021,
-        "count": 149
+        "count": 623
       },
       {
         "year": 2022,
-        "count": 128
+        "count": 445
       },
       {
         "year": 2023,
-        "count": 156
+        "count": 634
       },
       {
         "year": 2024,
-        "count": 321
+        "count": 767
       },
       {
         "year": 2025,
-        "count": 669
+        "count": 1291
       }
     ],
     "02": [
@@ -2294,515 +2264,219 @@
       },
       {
         "year": 2002,
-        "count": 3
-      },
-      {
-        "year": 2003,
-        "count": 4
-      },
-      {
-        "year": 2004,
         "count": 1
       },
       {
+        "year": 2003,
+        "count": 1
+      },
+      {
+        "year": 2004,
+        "count": 2
+      },
+      {
         "year": 2005,
-        "count": 5
+        "count": 1
       },
       {
         "year": 2006,
-        "count": 3
+        "count": 1
       },
       {
         "year": 2007,
-        "count": 6
+        "count": 7
       },
       {
         "year": 2008,
-        "count": 8
+        "count": 6
       },
       {
         "year": 2009,
-        "count": 5
+        "count": 2
       },
       {
         "year": 2010,
-        "count": 10
+        "count": 7
       },
       {
         "year": 2011,
-        "count": 12
+        "count": 8
       },
       {
         "year": 2012,
-        "count": 16
+        "count": 13
       },
       {
         "year": 2013,
-        "count": 29
+        "count": 21
       },
       {
         "year": 2014,
-        "count": 34
+        "count": 35
       },
       {
         "year": 2015,
-        "count": 96
+        "count": 70
       },
       {
         "year": 2016,
-        "count": 159
+        "count": 109
       },
       {
         "year": 2017,
-        "count": 140
+        "count": 110
       },
       {
         "year": 2018,
-        "count": 111
+        "count": 117
       },
       {
         "year": 2019,
-        "count": 124
+        "count": 116
       },
       {
         "year": 2020,
-        "count": 184
+        "count": 146
       },
       {
         "year": 2021,
-        "count": 73
+        "count": 64
       },
       {
         "year": 2022,
-        "count": 23
+        "count": 15
       },
       {
         "year": 2023,
-        "count": 26
+        "count": 21
       },
       {
         "year": 2024,
-        "count": 81
+        "count": 55
       },
       {
         "year": 2025,
-        "count": 277
+        "count": 138
       }
     ],
     "03": [
       {
         "year": 2000,
-        "count": 2
+        "count": 7
       },
       {
         "year": 2001,
-        "count": 0
-      },
-      {
-        "year": 2002,
-        "count": 1
-      },
-      {
-        "year": 2003,
-        "count": 1
-      },
-      {
-        "year": 2004,
-        "count": 0
-      },
-      {
-        "year": 2005,
-        "count": 0
-      },
-      {
-        "year": 2006,
-        "count": 2
-      },
-      {
-        "year": 2007,
-        "count": 1
-      },
-      {
-        "year": 2008,
-        "count": 2
-      },
-      {
-        "year": 2009,
-        "count": 1
-      },
-      {
-        "year": 2010,
-        "count": 1
-      },
-      {
-        "year": 2011,
-        "count": 1
-      },
-      {
-        "year": 2012,
-        "count": 3
-      },
-      {
-        "year": 2013,
         "count": 5
       },
       {
-        "year": 2014,
-        "count": 7
+        "year": 2002,
+        "count": 10
       },
       {
-        "year": 2015,
-        "count": 19
+        "year": 2003,
+        "count": 15
       },
       {
-        "year": 2016,
-        "count": 30
+        "year": 2004,
+        "count": 13
       },
       {
-        "year": 2017,
+        "year": 2005,
+        "count": 12
+      },
+      {
+        "year": 2006,
+        "count": 8
+      },
+      {
+        "year": 2007,
+        "count": 10
+      },
+      {
+        "year": 2008,
+        "count": 18
+      },
+      {
+        "year": 2009,
+        "count": 18
+      },
+      {
+        "year": 2010,
+        "count": 14
+      },
+      {
+        "year": 2011,
+        "count": 35
+      },
+      {
+        "year": 2012,
         "count": 33
       },
       {
+        "year": 2013,
+        "count": 56
+      },
+      {
+        "year": 2014,
+        "count": 77
+      },
+      {
+        "year": 2015,
+        "count": 171
+      },
+      {
+        "year": 2016,
+        "count": 266
+      },
+      {
+        "year": 2017,
+        "count": 455
+      },
+      {
         "year": 2018,
-        "count": 22
+        "count": 580
       },
       {
         "year": 2019,
-        "count": 22
+        "count": 543
       },
       {
         "year": 2020,
-        "count": 38
+        "count": 455
       },
       {
         "year": 2021,
-        "count": 17
+        "count": 208
       },
       {
         "year": 2022,
-        "count": 1
+        "count": 151
       },
       {
         "year": 2023,
-        "count": 2
+        "count": 186
       },
       {
         "year": 2024,
-        "count": 7
+        "count": 307
       },
       {
         "year": 2025,
-        "count": 29
+        "count": 586
       }
     ],
     "04": [
       {
         "year": 2000,
-        "count": 1
+        "count": 4
       },
       {
         "year": 2001,
-        "count": 1
-      },
-      {
-        "year": 2002,
-        "count": 3
-      },
-      {
-        "year": 2003,
-        "count": 5
-      },
-      {
-        "year": 2004,
         "count": 8
       },
       {
-        "year": 2005,
-        "count": 6
-      },
-      {
-        "year": 2006,
-        "count": 10
-      },
-      {
-        "year": 2007,
+        "year": 2002,
         "count": 9
-      },
-      {
-        "year": 2008,
-        "count": 12
-      },
-      {
-        "year": 2009,
-        "count": 13
-      },
-      {
-        "year": 2010,
-        "count": 19
-      },
-      {
-        "year": 2011,
-        "count": 24
-      },
-      {
-        "year": 2012,
-        "count": 33
-      },
-      {
-        "year": 2013,
-        "count": 67
-      },
-      {
-        "year": 2014,
-        "count": 87
-      },
-      {
-        "year": 2015,
-        "count": 182
-      },
-      {
-        "year": 2016,
-        "count": 335
-      },
-      {
-        "year": 2017,
-        "count": 254
-      },
-      {
-        "year": 2018,
-        "count": 249
-      },
-      {
-        "year": 2019,
-        "count": 238
-      },
-      {
-        "year": 2020,
-        "count": 318
-      },
-      {
-        "year": 2021,
-        "count": 110
-      },
-      {
-        "year": 2022,
-        "count": 17
-      },
-      {
-        "year": 2023,
-        "count": 16
-      },
-      {
-        "year": 2024,
-        "count": 84
-      },
-      {
-        "year": 2025,
-        "count": 277
-      }
-    ]
-  },
-  "cityMajor": {
-    "广州市": {
-      "01": 1051,
-      "02": 216,
-      "03": 12,
-      "04": 185
-    },
-    "深圳市": {
-      "01": 1627,
-      "02": 833,
-      "03": 183,
-      "04": 1687
-    },
-    "珠海市": {
-      "01": 195,
-      "02": 67,
-      "03": 10,
-      "04": 81
-    },
-    "佛山市": {
-      "01": 92,
-      "02": 54,
-      "03": 9,
-      "04": 78
-    },
-    "东莞市": {
-      "01": 267,
-      "02": 110,
-      "03": 23,
-      "04": 167
-    },
-    "中山市": {
-      "01": 66,
-      "02": 30,
-      "03": 1,
-      "04": 36
-    },
-    "惠州市": {
-      "01": 104,
-      "02": 61,
-      "03": 5,
-      "04": 88
-    },
-    "江门市": {
-      "01": 39,
-      "02": 20,
-      "03": 2,
-      "04": 27
-    },
-    "肇庆市": {
-      "01": 21,
-      "02": 41,
-      "03": 2,
-      "04": 29
-    }
-  },
-  "annualLabeled": [
-    {
-      "year": 2000,
-      "labeled": 9,
-      "total": 21
-    },
-    {
-      "year": 2001,
-      "labeled": 9,
-      "total": 20
-    },
-    {
-      "year": 2002,
-      "labeled": 12,
-      "total": 29
-    },
-    {
-      "year": 2003,
-      "labeled": 14,
-      "total": 40
-    },
-    {
-      "year": 2004,
-      "labeled": 19,
-      "total": 39
-    },
-    {
-      "year": 2005,
-      "labeled": 22,
-      "total": 54
-    },
-    {
-      "year": 2006,
-      "labeled": 25,
-      "total": 50
-    },
-    {
-      "year": 2007,
-      "labeled": 33,
-      "total": 60
-    },
-    {
-      "year": 2008,
-      "labeled": 35,
-      "total": 82
-    },
-    {
-      "year": 2009,
-      "labeled": 32,
-      "total": 98
-    },
-    {
-      "year": 2010,
-      "labeled": 50,
-      "total": 107
-    },
-    {
-      "year": 2011,
-      "labeled": 56,
-      "total": 140
-    },
-    {
-      "year": 2012,
-      "labeled": 70,
-      "total": 187
-    },
-    {
-      "year": 2013,
-      "labeled": 117,
-      "total": 283
-    },
-    {
-      "year": 2014,
-      "labeled": 184,
-      "total": 407
-    },
-    {
-      "year": 2015,
-      "labeled": 333,
-      "total": 709
-    },
-    {
-      "year": 2016,
-      "labeled": 544,
-      "total": 1377
-    },
-    {
-      "year": 2017,
-      "labeled": 490,
-      "total": 2017
-    },
-    {
-      "year": 2018,
-      "labeled": 486,
-      "total": 2116
-    },
-    {
-      "year": 2019,
-      "labeled": 596,
-      "total": 2149
-    },
-    {
-      "year": 2020,
-      "labeled": 586,
-      "total": 1683
-    },
-    {
-      "year": 2021,
-      "labeled": 263,
-      "total": 780
-    },
-    {
-      "year": 2022,
-      "labeled": 142,
-      "total": 467
-    },
-    {
-      "year": 2023,
-      "labeled": 168,
-      "total": 661
-    },
-    {
-      "year": 2024,
-      "labeled": 350,
-      "total": 805
-    },
-    {
-      "year": 2025,
-      "labeled": 782,
-      "total": 1361
-    }
-  ],
-  "annualCore": {
-    "core": [
-      {
-        "year": 2000,
-        "count": 7
-      },
-      {
-        "year": 2001,
-        "count": 8
-      },
-      {
-        "year": 2002,
-        "count": 10
       },
       {
         "year": 2003,
@@ -2810,91 +2484,387 @@
       },
       {
         "year": 2004,
-        "count": 14
+        "count": 18
       },
       {
         "year": 2005,
-        "count": 20
-      },
-      {
-        "year": 2006,
         "count": 19
       },
       {
+        "year": 2006,
+        "count": 18
+      },
+      {
         "year": 2007,
-        "count": 28
+        "count": 21
       },
       {
         "year": 2008,
-        "count": 28
+        "count": 35
       },
       {
         "year": 2009,
-        "count": 24
+        "count": 38
       },
       {
         "year": 2010,
-        "count": 40
+        "count": 47
       },
       {
         "year": 2011,
-        "count": 44
+        "count": 60
       },
       {
         "year": 2012,
-        "count": 54
+        "count": 86
       },
       {
         "year": 2013,
-        "count": 87
+        "count": 117
       },
       {
         "year": 2014,
-        "count": 131
+        "count": 177
       },
       {
         "year": 2015,
-        "count": 226
+        "count": 318
       },
       {
         "year": 2016,
-        "count": 363
+        "count": 659
       },
       {
         "year": 2017,
-        "count": 326
+        "count": 987
       },
       {
         "year": 2018,
-        "count": 313
+        "count": 1021
       },
       {
         "year": 2019,
-        "count": 449
+        "count": 939
       },
       {
         "year": 2020,
-        "count": 416
+        "count": 743
       },
       {
         "year": 2021,
-        "count": 204
+        "count": 260
       },
       {
         "year": 2022,
-        "count": 135
+        "count": 133
       },
       {
         "year": 2023,
-        "count": 161
+        "count": 170
       },
       {
         "year": 2024,
-        "count": 332
+        "count": 306
       },
       {
         "year": 2025,
-        "count": 722
+        "count": 612
+      }
+    ]
+  },
+  "cityMajor": {
+    "广州市": {
+      "01": 4141,
+      "02": 170,
+      "03": 1973,
+      "04": 3198
+    },
+    "深圳市": {
+      "01": 4757,
+      "02": 621,
+      "03": 1652,
+      "04": 2557
+    },
+    "珠海市": {
+      "01": 367,
+      "02": 45,
+      "03": 135,
+      "04": 196
+    },
+    "佛山市": {
+      "01": 232,
+      "02": 31,
+      "03": 99,
+      "04": 180
+    },
+    "东莞市": {
+      "01": 691,
+      "02": 97,
+      "03": 170,
+      "04": 349
+    },
+    "中山市": {
+      "01": 144,
+      "02": 18,
+      "03": 56,
+      "04": 91
+    },
+    "惠州市": {
+      "01": 267,
+      "02": 40,
+      "03": 98,
+      "04": 151
+    },
+    "江门市": {
+      "01": 71,
+      "02": 9,
+      "03": 31,
+      "04": 44
+    },
+    "肇庆市": {
+      "01": 56,
+      "02": 37,
+      "03": 25,
+      "04": 50
+    }
+  },
+  "annualLabeled": [
+    {
+      "year": 2000,
+      "labeled": 21,
+      "total": 21
+    },
+    {
+      "year": 2001,
+      "labeled": 20,
+      "total": 20
+    },
+    {
+      "year": 2002,
+      "labeled": 27,
+      "total": 27
+    },
+    {
+      "year": 2003,
+      "labeled": 40,
+      "total": 40
+    },
+    {
+      "year": 2004,
+      "labeled": 39,
+      "total": 39
+    },
+    {
+      "year": 2005,
+      "labeled": 54,
+      "total": 54
+    },
+    {
+      "year": 2006,
+      "labeled": 49,
+      "total": 49
+    },
+    {
+      "year": 2007,
+      "labeled": 59,
+      "total": 59
+    },
+    {
+      "year": 2008,
+      "labeled": 82,
+      "total": 82
+    },
+    {
+      "year": 2009,
+      "labeled": 95,
+      "total": 95
+    },
+    {
+      "year": 2010,
+      "labeled": 105,
+      "total": 105
+    },
+    {
+      "year": 2011,
+      "labeled": 136,
+      "total": 136
+    },
+    {
+      "year": 2012,
+      "labeled": 185,
+      "total": 185
+    },
+    {
+      "year": 2013,
+      "labeled": 278,
+      "total": 278
+    },
+    {
+      "year": 2014,
+      "labeled": 401,
+      "total": 401
+    },
+    {
+      "year": 2015,
+      "labeled": 697,
+      "total": 697
+    },
+    {
+      "year": 2016,
+      "labeled": 1349,
+      "total": 1349
+    },
+    {
+      "year": 2017,
+      "labeled": 1975,
+      "total": 1975
+    },
+    {
+      "year": 2018,
+      "labeled": 2064,
+      "total": 2064
+    },
+    {
+      "year": 2019,
+      "labeled": 2093,
+      "total": 2093
+    },
+    {
+      "year": 2020,
+      "labeled": 1614,
+      "total": 1614
+    },
+    {
+      "year": 2021,
+      "labeled": 753,
+      "total": 753
+    },
+    {
+      "year": 2022,
+      "labeled": 456,
+      "total": 456
+    },
+    {
+      "year": 2023,
+      "labeled": 643,
+      "total": 643
+    },
+    {
+      "year": 2024,
+      "labeled": 790,
+      "total": 790
+    },
+    {
+      "year": 2025,
+      "labeled": 1333,
+      "total": 1333
+    }
+  ],
+  "annualCore": {
+    "core": [
+      {
+        "year": 2000,
+        "count": 18
+      },
+      {
+        "year": 2001,
+        "count": 18
+      },
+      {
+        "year": 2002,
+        "count": 20
+      },
+      {
+        "year": 2003,
+        "count": 33
+      },
+      {
+        "year": 2004,
+        "count": 28
+      },
+      {
+        "year": 2005,
+        "count": 37
+      },
+      {
+        "year": 2006,
+        "count": 35
+      },
+      {
+        "year": 2007,
+        "count": 50
+      },
+      {
+        "year": 2008,
+        "count": 61
+      },
+      {
+        "year": 2009,
+        "count": 66
+      },
+      {
+        "year": 2010,
+        "count": 82
+      },
+      {
+        "year": 2011,
+        "count": 107
+      },
+      {
+        "year": 2012,
+        "count": 129
+      },
+      {
+        "year": 2013,
+        "count": 208
+      },
+      {
+        "year": 2014,
+        "count": 279
+      },
+      {
+        "year": 2015,
+        "count": 472
+      },
+      {
+        "year": 2016,
+        "count": 870
+      },
+      {
+        "year": 2017,
+        "count": 1185
+      },
+      {
+        "year": 2018,
+        "count": 1117
+      },
+      {
+        "year": 2019,
+        "count": 1194
+      },
+      {
+        "year": 2020,
+        "count": 984
+      },
+      {
+        "year": 2021,
+        "count": 622
+      },
+      {
+        "year": 2022,
+        "count": 433
+      },
+      {
+        "year": 2023,
+        "count": 621
+      },
+      {
+        "year": 2024,
+        "count": 695
+      },
+      {
+        "year": 2025,
+        "count": 1048
       }
     ],
     "nonCore": [
@@ -2904,253 +2874,39 @@
       },
       {
         "year": 2001,
-        "count": 1
-      },
-      {
-        "year": 2002,
-        "count": 4
-      },
-      {
-        "year": 2003,
-        "count": 6
-      },
-      {
-        "year": 2004,
-        "count": 11
-      },
-      {
-        "year": 2005,
-        "count": 8
-      },
-      {
-        "year": 2006,
-        "count": 14
-      },
-      {
-        "year": 2007,
-        "count": 11
-      },
-      {
-        "year": 2008,
-        "count": 18
-      },
-      {
-        "year": 2009,
-        "count": 13
-      },
-      {
-        "year": 2010,
-        "count": 21
-      },
-      {
-        "year": 2011,
-        "count": 26
-      },
-      {
-        "year": 2012,
-        "count": 37
-      },
-      {
-        "year": 2013,
-        "count": 72
-      },
-      {
-        "year": 2014,
-        "count": 99
-      },
-      {
-        "year": 2015,
-        "count": 200
-      },
-      {
-        "year": 2016,
-        "count": 359
-      },
-      {
-        "year": 2017,
-        "count": 295
-      },
-      {
-        "year": 2018,
-        "count": 289
-      },
-      {
-        "year": 2019,
-        "count": 269
-      },
-      {
-        "year": 2020,
-        "count": 356
-      },
-      {
-        "year": 2021,
-        "count": 121
-      },
-      {
-        "year": 2022,
-        "count": 25
-      },
-      {
-        "year": 2023,
-        "count": 33
-      },
-      {
-        "year": 2024,
-        "count": 111
-      },
-      {
-        "year": 2025,
-        "count": 332
-      }
-    ],
-    "both": [
-      {
-        "year": 2000,
-        "count": 1
-      },
-      {
-        "year": 2001,
-        "count": 0
-      },
-      {
-        "year": 2002,
         "count": 2
       },
       {
-        "year": 2003,
-        "count": 3
-      },
-      {
-        "year": 2004,
-        "count": 6
-      },
-      {
-        "year": 2005,
-        "count": 6
-      },
-      {
-        "year": 2006,
-        "count": 8
-      },
-      {
-        "year": 2007,
-        "count": 6
-      },
-      {
-        "year": 2008,
-        "count": 11
-      },
-      {
-        "year": 2009,
-        "count": 5
-      },
-      {
-        "year": 2010,
-        "count": 11
-      },
-      {
-        "year": 2011,
-        "count": 14
-      },
-      {
-        "year": 2012,
-        "count": 21
-      },
-      {
-        "year": 2013,
-        "count": 42
-      },
-      {
-        "year": 2014,
-        "count": 46
-      },
-      {
-        "year": 2015,
-        "count": 93
-      },
-      {
-        "year": 2016,
-        "count": 178
-      },
-      {
-        "year": 2017,
-        "count": 131
-      },
-      {
-        "year": 2018,
-        "count": 116
-      },
-      {
-        "year": 2019,
-        "count": 122
-      },
-      {
-        "year": 2020,
-        "count": 186
-      },
-      {
-        "year": 2021,
-        "count": 62
-      },
-      {
-        "year": 2022,
-        "count": 18
-      },
-      {
-        "year": 2023,
-        "count": 26
-      },
-      {
-        "year": 2024,
-        "count": 93
-      },
-      {
-        "year": 2025,
-        "count": 272
-      }
-    ]
-  },
-  "annualChain": {
-    "上游": [
-      {
-        "year": 2000,
-        "count": 1
-      },
-      {
-        "year": 2001,
-        "count": 1
-      },
-      {
         "year": 2002,
-        "count": 2
-      },
-      {
-        "year": 2003,
-        "count": 4
-      },
-      {
-        "year": 2004,
         "count": 7
       },
       {
+        "year": 2003,
+        "count": 7
+      },
+      {
+        "year": 2004,
+        "count": 11
+      },
+      {
         "year": 2005,
-        "count": 6
+        "count": 17
       },
       {
         "year": 2006,
-        "count": 8
+        "count": 14
       },
       {
         "year": 2007,
-        "count": 12
+        "count": 9
       },
       {
         "year": 2008,
-        "count": 13
+        "count": 21
       },
       {
         "year": 2009,
-        "count": 13
+        "count": 29
       },
       {
         "year": 2010,
@@ -3158,169 +2914,383 @@
       },
       {
         "year": 2011,
-        "count": 24
+        "count": 29
       },
       {
         "year": 2012,
-        "count": 32
+        "count": 56
       },
       {
         "year": 2013,
-        "count": 65
+        "count": 70
       },
       {
         "year": 2014,
-        "count": 87
+        "count": 122
       },
       {
         "year": 2015,
-        "count": 180
+        "count": 225
       },
       {
         "year": 2016,
-        "count": 340
+        "count": 479
       },
       {
         "year": 2017,
-        "count": 261
+        "count": 790
       },
       {
         "year": 2018,
-        "count": 270
+        "count": 947
       },
       {
         "year": 2019,
-        "count": 395
+        "count": 899
       },
       {
         "year": 2020,
-        "count": 322
+        "count": 630
       },
       {
         "year": 2021,
-        "count": 101
+        "count": 131
       },
       {
         "year": 2022,
-        "count": 11
+        "count": 23
       },
       {
         "year": 2023,
-        "count": 16
+        "count": 22
       },
       {
         "year": 2024,
-        "count": 34
+        "count": 95
       },
       {
         "year": 2025,
-        "count": 56
+        "count": 285
+      }
+    ],
+    "both": [
+      {
+        "year": 2000,
+        "count": 0
+      },
+      {
+        "year": 2001,
+        "count": 0
+      },
+      {
+        "year": 2002,
+        "count": 0
+      },
+      {
+        "year": 2003,
+        "count": 0
+      },
+      {
+        "year": 2004,
+        "count": 0
+      },
+      {
+        "year": 2005,
+        "count": 0
+      },
+      {
+        "year": 2006,
+        "count": 0
+      },
+      {
+        "year": 2007,
+        "count": 0
+      },
+      {
+        "year": 2008,
+        "count": 0
+      },
+      {
+        "year": 2009,
+        "count": 0
+      },
+      {
+        "year": 2010,
+        "count": 0
+      },
+      {
+        "year": 2011,
+        "count": 0
+      },
+      {
+        "year": 2012,
+        "count": 0
+      },
+      {
+        "year": 2013,
+        "count": 0
+      },
+      {
+        "year": 2014,
+        "count": 0
+      },
+      {
+        "year": 2015,
+        "count": 0
+      },
+      {
+        "year": 2016,
+        "count": 0
+      },
+      {
+        "year": 2017,
+        "count": 0
+      },
+      {
+        "year": 2018,
+        "count": 0
+      },
+      {
+        "year": 2019,
+        "count": 0
+      },
+      {
+        "year": 2020,
+        "count": 0
+      },
+      {
+        "year": 2021,
+        "count": 0
+      },
+      {
+        "year": 2022,
+        "count": 0
+      },
+      {
+        "year": 2023,
+        "count": 0
+      },
+      {
+        "year": 2024,
+        "count": 0
+      },
+      {
+        "year": 2025,
+        "count": 0
+      }
+    ]
+  },
+  "annualChain": {
+    "上游": [
+      {
+        "year": 2000,
+        "count": 18
+      },
+      {
+        "year": 2001,
+        "count": 17
+      },
+      {
+        "year": 2002,
+        "count": 17
+      },
+      {
+        "year": 2003,
+        "count": 33
+      },
+      {
+        "year": 2004,
+        "count": 30
+      },
+      {
+        "year": 2005,
+        "count": 44
+      },
+      {
+        "year": 2006,
+        "count": 39
+      },
+      {
+        "year": 2007,
+        "count": 51
+      },
+      {
+        "year": 2008,
+        "count": 66
+      },
+      {
+        "year": 2009,
+        "count": 73
+      },
+      {
+        "year": 2010,
+        "count": 90
+      },
+      {
+        "year": 2011,
+        "count": 107
+      },
+      {
+        "year": 2012,
+        "count": 141
+      },
+      {
+        "year": 2013,
+        "count": 209
+      },
+      {
+        "year": 2014,
+        "count": 304
+      },
+      {
+        "year": 2015,
+        "count": 473
+      },
+      {
+        "year": 2016,
+        "count": 936
+      },
+      {
+        "year": 2017,
+        "count": 1156
+      },
+      {
+        "year": 2018,
+        "count": 990
+      },
+      {
+        "year": 2019,
+        "count": 1125
+      },
+      {
+        "year": 2020,
+        "count": 934
+      },
+      {
+        "year": 2021,
+        "count": 622
+      },
+      {
+        "year": 2022,
+        "count": 443
+      },
+      {
+        "year": 2023,
+        "count": 633
+      },
+      {
+        "year": 2024,
+        "count": 753
+      },
+      {
+        "year": 2025,
+        "count": 1275
       }
     ],
     "中游": [
       {
         "year": 2000,
-        "count": 9
+        "count": 7
       },
       {
         "year": 2001,
-        "count": 7
+        "count": 4
       },
       {
         "year": 2002,
-        "count": 7
+        "count": 6
       },
       {
         "year": 2003,
-        "count": 8
+        "count": 12
       },
       {
         "year": 2004,
-        "count": 16
+        "count": 10
       },
       {
         "year": 2005,
-        "count": 16
+        "count": 10
       },
       {
         "year": 2006,
-        "count": 19
+        "count": 5
       },
       {
         "year": 2007,
-        "count": 26
+        "count": 7
       },
       {
         "year": 2008,
-        "count": 24
+        "count": 15
       },
       {
         "year": 2009,
-        "count": 19
+        "count": 15
       },
       {
         "year": 2010,
-        "count": 33
+        "count": 11
       },
       {
         "year": 2011,
-        "count": 35
+        "count": 26
       },
       {
         "year": 2012,
-        "count": 45
+        "count": 28
       },
       {
         "year": 2013,
-        "count": 64
+        "count": 48
       },
       {
         "year": 2014,
-        "count": 100
+        "count": 63
       },
       {
         "year": 2015,
-        "count": 154
+        "count": 147
       },
       {
         "year": 2016,
-        "count": 236
+        "count": 216
       },
       {
         "year": 2017,
-        "count": 218
+        "count": 328
       },
       {
         "year": 2018,
-        "count": 209
+        "count": 451
       },
       {
         "year": 2019,
-        "count": 247
+        "count": 408
       },
       {
         "year": 2020,
-        "count": 289
+        "count": 341
       },
       {
         "year": 2021,
-        "count": 146
+        "count": 162
       },
       {
         "year": 2022,
-        "count": 127
+        "count": 118
       },
       {
         "year": 2023,
-        "count": 153
+        "count": 151
       },
       {
         "year": 2024,
-        "count": 318
+        "count": 267
       },
       {
         "year": 2025,
-        "count": 672
+        "count": 532
       }
     ],
     "下游": [
@@ -3334,23 +3304,23 @@
       },
       {
         "year": 2002,
-        "count": 5
-      },
-      {
-        "year": 2003,
-        "count": 5
-      },
-      {
-        "year": 2004,
         "count": 1
       },
       {
+        "year": 2003,
+        "count": 1
+      },
+      {
+        "year": 2004,
+        "count": 2
+      },
+      {
         "year": 2005,
-        "count": 5
+        "count": 1
       },
       {
         "year": 2006,
-        "count": 6
+        "count": 1
       },
       {
         "year": 2007,
@@ -3358,75 +3328,181 @@
       },
       {
         "year": 2008,
-        "count": 9
-      },
-      {
-        "year": 2009,
         "count": 6
       },
       {
+        "year": 2009,
+        "count": 2
+      },
+      {
         "year": 2010,
-        "count": 11
+        "count": 7
       },
       {
         "year": 2011,
-        "count": 15
+        "count": 8
       },
       {
         "year": 2012,
-        "count": 20
+        "count": 13
       },
       {
         "year": 2013,
-        "count": 33
+        "count": 21
       },
       {
         "year": 2014,
-        "count": 46
+        "count": 35
       },
       {
         "year": 2015,
-        "count": 118
+        "count": 70
       },
       {
         "year": 2016,
-        "count": 190
+        "count": 109
       },
       {
         "year": 2017,
-        "count": 168
+        "count": 110
       },
       {
         "year": 2018,
-        "count": 144
+        "count": 117
       },
       {
         "year": 2019,
-        "count": 144
+        "count": 116
       },
       {
         "year": 2020,
-        "count": 206
+        "count": 146
       },
       {
         "year": 2021,
-        "count": 88
+        "count": 64
       },
       {
         "year": 2022,
-        "count": 32
+        "count": 15
       },
       {
         "year": 2023,
-        "count": 33
+        "count": 21
       },
       {
         "year": 2024,
-        "count": 114
+        "count": 55
       },
       {
         "year": 2025,
-        "count": 393
+        "count": 138
+      }
+    ],
+    "横向支撑": [
+      {
+        "year": 2000,
+        "count": 10
+      },
+      {
+        "year": 2001,
+        "count": 11
+      },
+      {
+        "year": 2002,
+        "count": 14
+      },
+      {
+        "year": 2003,
+        "count": 16
+      },
+      {
+        "year": 2004,
+        "count": 22
+      },
+      {
+        "year": 2005,
+        "count": 30
+      },
+      {
+        "year": 2006,
+        "count": 25
+      },
+      {
+        "year": 2007,
+        "count": 26
+      },
+      {
+        "year": 2008,
+        "count": 44
+      },
+      {
+        "year": 2009,
+        "count": 49
+      },
+      {
+        "year": 2010,
+        "count": 60
+      },
+      {
+        "year": 2011,
+        "count": 72
+      },
+      {
+        "year": 2012,
+        "count": 102
+      },
+      {
+        "year": 2013,
+        "count": 136
+      },
+      {
+        "year": 2014,
+        "count": 215
+      },
+      {
+        "year": 2015,
+        "count": 375
+      },
+      {
+        "year": 2016,
+        "count": 764
+      },
+      {
+        "year": 2017,
+        "count": 1136
+      },
+      {
+        "year": 2018,
+        "count": 1249
+      },
+      {
+        "year": 2019,
+        "count": 1145
+      },
+      {
+        "year": 2020,
+        "count": 891
+      },
+      {
+        "year": 2021,
+        "count": 336
+      },
+      {
+        "year": 2022,
+        "count": 192
+      },
+      {
+        "year": 2023,
+        "count": 237
+      },
+      {
+        "year": 2024,
+        "count": 383
+      },
+      {
+        "year": 2025,
+        "count": 727
       }
     ]
   },
@@ -3434,265 +3510,265 @@
     "广州市": [
       {
         "year": 2000,
-        "labeled": 5,
+        "labeled": 12,
         "total": 12
       },
       {
         "year": 2001,
-        "labeled": 3,
+        "labeled": 9,
         "total": 9
       },
       {
         "year": 2002,
-        "labeled": 5,
-        "total": 15
+        "labeled": 14,
+        "total": 14
       },
       {
         "year": 2003,
-        "labeled": 4,
+        "labeled": 19,
         "total": 19
       },
       {
         "year": 2004,
-        "labeled": 6,
+        "labeled": 15,
         "total": 15
       },
       {
         "year": 2005,
-        "labeled": 5,
+        "labeled": 16,
         "total": 16
       },
       {
         "year": 2006,
-        "labeled": 5,
+        "labeled": 14,
         "total": 14
       },
       {
         "year": 2007,
-        "labeled": 6,
+        "labeled": 18,
         "total": 18
       },
       {
         "year": 2008,
-        "labeled": 12,
+        "labeled": 37,
         "total": 37
       },
       {
         "year": 2009,
-        "labeled": 5,
+        "labeled": 37,
         "total": 37
       },
       {
         "year": 2010,
-        "labeled": 15,
+        "labeled": 40,
         "total": 40
       },
       {
         "year": 2011,
-        "labeled": 13,
-        "total": 63
+        "labeled": 62,
+        "total": 62
       },
       {
         "year": 2012,
-        "labeled": 14,
+        "labeled": 77,
         "total": 77
       },
       {
         "year": 2013,
-        "labeled": 13,
+        "labeled": 70,
         "total": 70
       },
       {
         "year": 2014,
-        "labeled": 22,
+        "labeled": 116,
         "total": 116
       },
       {
         "year": 2015,
-        "labeled": 41,
-        "total": 162
+        "labeled": 161,
+        "total": 161
       },
       {
         "year": 2016,
-        "labeled": 36,
-        "total": 373
+        "labeled": 369,
+        "total": 369
       },
       {
         "year": 2017,
-        "labeled": 80,
-        "total": 1162
+        "labeled": 1144,
+        "total": 1144
       },
       {
         "year": 2018,
-        "labeled": 112,
-        "total": 1290
+        "labeled": 1275,
+        "total": 1275
       },
       {
         "year": 2019,
-        "labeled": 233,
-        "total": 1306
+        "labeled": 1295,
+        "total": 1295
       },
       {
         "year": 2020,
-        "labeled": 134,
-        "total": 704
+        "labeled": 693,
+        "total": 693
       },
       {
         "year": 2021,
-        "labeled": 34,
-        "total": 203
+        "labeled": 201,
+        "total": 201
       },
       {
         "year": 2022,
-        "labeled": 49,
-        "total": 208
+        "labeled": 204,
+        "total": 204
       },
       {
         "year": 2023,
-        "labeled": 43,
-        "total": 307
+        "labeled": 304,
+        "total": 304
       },
       {
         "year": 2024,
-        "labeled": 95,
-        "total": 314
+        "labeled": 307,
+        "total": 307
       },
       {
         "year": 2025,
-        "labeled": 157,
-        "total": 414
+        "labeled": 406,
+        "total": 406
       }
     ],
     "深圳市": [
       {
         "year": 2000,
-        "labeled": 2,
+        "labeled": 5,
         "total": 5
       },
       {
         "year": 2001,
-        "labeled": 3,
+        "labeled": 6,
         "total": 6
       },
       {
         "year": 2002,
-        "labeled": 3,
-        "total": 7
+        "labeled": 6,
+        "total": 6
       },
       {
         "year": 2003,
-        "labeled": 8,
+        "labeled": 17,
         "total": 17
       },
       {
         "year": 2004,
-        "labeled": 9,
+        "labeled": 19,
         "total": 19
       },
       {
         "year": 2005,
-        "labeled": 13,
+        "labeled": 27,
         "total": 27
       },
       {
         "year": 2006,
-        "labeled": 12,
+        "labeled": 24,
         "total": 24
       },
       {
         "year": 2007,
-        "labeled": 17,
-        "total": 28
+        "labeled": 27,
+        "total": 27
       },
       {
         "year": 2008,
-        "labeled": 17,
+        "labeled": 35,
         "total": 35
       },
       {
         "year": 2009,
-        "labeled": 22,
-        "total": 49
+        "labeled": 46,
+        "total": 46
       },
       {
         "year": 2010,
-        "labeled": 26,
-        "total": 50
+        "labeled": 48,
+        "total": 48
       },
       {
         "year": 2011,
-        "labeled": 31,
-        "total": 59
+        "labeled": 56,
+        "total": 56
       },
       {
         "year": 2012,
-        "labeled": 49,
-        "total": 90
+        "labeled": 88,
+        "total": 88
       },
       {
         "year": 2013,
-        "labeled": 84,
-        "total": 171
+        "labeled": 167,
+        "total": 167
       },
       {
         "year": 2014,
-        "labeled": 130,
-        "total": 238
+        "labeled": 234,
+        "total": 234
       },
       {
         "year": 2015,
-        "labeled": 244,
-        "total": 464
+        "labeled": 456,
+        "total": 456
       },
       {
         "year": 2016,
-        "labeled": 406,
-        "total": 833
+        "labeled": 815,
+        "total": 815
       },
       {
         "year": 2017,
-        "labeled": 314,
-        "total": 656
+        "labeled": 642,
+        "total": 642
       },
       {
         "year": 2018,
-        "labeled": 266,
-        "total": 574
+        "labeled": 551,
+        "total": 551
       },
       {
         "year": 2019,
-        "labeled": 285,
-        "total": 613
+        "labeled": 589,
+        "total": 589
       },
       {
         "year": 2020,
-        "labeled": 304,
-        "total": 668
+        "labeled": 643,
+        "total": 643
       },
       {
         "year": 2021,
-        "labeled": 167,
-        "total": 414
+        "labeled": 403,
+        "total": 403
       },
       {
         "year": 2022,
-        "labeled": 47,
-        "total": 157
+        "labeled": 155,
+        "total": 155
       },
       {
         "year": 2023,
-        "labeled": 74,
-        "total": 220
+        "labeled": 213,
+        "total": 213
       },
       {
         "year": 2024,
-        "labeled": 156,
-        "total": 301
+        "labeled": 296,
+        "total": 296
       },
       {
         "year": 2025,
-        "labeled": 388,
-        "total": 578
+        "labeled": 567,
+        "total": 567
       }
     ],
     "珠海市": [
@@ -3703,27 +3779,27 @@
       },
       {
         "year": 2001,
-        "labeled": 3,
+        "labeled": 4,
         "total": 4
       },
       {
         "year": 2002,
-        "labeled": 2,
-        "total": 2
+        "labeled": 3,
+        "total": 3
       },
       {
         "year": 2003,
-        "labeled": 1,
+        "labeled": 3,
         "total": 3
       },
       {
         "year": 2004,
-        "labeled": 2,
+        "labeled": 3,
         "total": 3
       },
       {
         "year": 2005,
-        "labeled": 0,
+        "labeled": 1,
         "total": 1
       },
       {
@@ -3733,7 +3809,7 @@
       },
       {
         "year": 2007,
-        "labeled": 3,
+        "labeled": 4,
         "total": 4
       },
       {
@@ -3743,7 +3819,7 @@
       },
       {
         "year": 2009,
-        "labeled": 0,
+        "labeled": 1,
         "total": 1
       },
       {
@@ -3753,94 +3829,94 @@
       },
       {
         "year": 2011,
-        "labeled": 2,
+        "labeled": 3,
         "total": 3
       },
       {
         "year": 2012,
-        "labeled": 2,
+        "labeled": 5,
         "total": 5
       },
       {
         "year": 2013,
-        "labeled": 11,
+        "labeled": 17,
         "total": 17
       },
       {
         "year": 2014,
-        "labeled": 7,
-        "total": 15
+        "labeled": 14,
+        "total": 14
       },
       {
         "year": 2015,
-        "labeled": 13,
+        "labeled": 20,
         "total": 20
       },
       {
         "year": 2016,
-        "labeled": 25,
-        "total": 37
+        "labeled": 36,
+        "total": 36
       },
       {
         "year": 2017,
-        "labeled": 14,
-        "total": 29
-      },
-      {
-        "year": 2018,
-        "labeled": 16,
-        "total": 33
-      },
-      {
-        "year": 2019,
-        "labeled": 16,
-        "total": 29
-      },
-      {
-        "year": 2020,
-        "labeled": 14,
+        "labeled": 28,
         "total": 28
       },
       {
+        "year": 2018,
+        "labeled": 32,
+        "total": 32
+      },
+      {
+        "year": 2019,
+        "labeled": 26,
+        "total": 26
+      },
+      {
+        "year": 2020,
+        "labeled": 26,
+        "total": 26
+      },
+      {
         "year": 2021,
-        "labeled": 14,
-        "total": 25
+        "labeled": 22,
+        "total": 22
       },
       {
         "year": 2022,
-        "labeled": 16,
+        "labeled": 33,
         "total": 33
       },
       {
         "year": 2023,
-        "labeled": 21,
-        "total": 44
+        "labeled": 41,
+        "total": 41
       },
       {
         "year": 2024,
-        "labeled": 30,
+        "labeled": 53,
         "total": 53
       },
       {
         "year": 2025,
-        "labeled": 32,
-        "total": 51
+        "labeled": 50,
+        "total": 50
       }
     ],
     "佛山市": [
       {
         "year": 2000,
-        "labeled": 0,
+        "labeled": 1,
         "total": 1
       },
       {
         "year": 2001,
-        "labeled": 0,
+        "labeled": 1,
         "total": 1
       },
       {
         "year": 2002,
-        "labeled": 1,
+        "labeled": 2,
         "total": 2
       },
       {
@@ -3855,13 +3931,13 @@
       },
       {
         "year": 2005,
-        "labeled": 1,
+        "labeled": 3,
         "total": 3
       },
       {
         "year": 2006,
-        "labeled": 2,
-        "total": 4
+        "labeled": 3,
+        "total": 3
       },
       {
         "year": 2007,
@@ -3870,22 +3946,22 @@
       },
       {
         "year": 2008,
-        "labeled": 0,
+        "labeled": 1,
         "total": 1
       },
       {
         "year": 2009,
-        "labeled": 0,
+        "labeled": 1,
         "total": 1
       },
       {
         "year": 2010,
-        "labeled": 0,
+        "labeled": 3,
         "total": 3
       },
       {
         "year": 2011,
-        "labeled": 1,
+        "labeled": 3,
         "total": 3
       },
       {
@@ -3895,7 +3971,7 @@
       },
       {
         "year": 2013,
-        "labeled": 1,
+        "labeled": 5,
         "total": 5
       },
       {
@@ -3905,64 +3981,64 @@
       },
       {
         "year": 2015,
-        "labeled": 5,
-        "total": 9
+        "labeled": 8,
+        "total": 8
       },
       {
         "year": 2016,
-        "labeled": 10,
-        "total": 18
+        "labeled": 16,
+        "total": 16
       },
       {
         "year": 2017,
-        "labeled": 14,
-        "total": 34
+        "labeled": 29,
+        "total": 29
       },
       {
         "year": 2018,
-        "labeled": 21,
+        "labeled": 47,
         "total": 47
       },
       {
         "year": 2019,
-        "labeled": 11,
-        "total": 33
+        "labeled": 29,
+        "total": 29
       },
       {
         "year": 2020,
-        "labeled": 20,
-        "total": 38
+        "labeled": 27,
+        "total": 27
       },
       {
         "year": 2021,
-        "labeled": 4,
-        "total": 17
+        "labeled": 13,
+        "total": 13
       },
       {
         "year": 2022,
-        "labeled": 8,
-        "total": 18
+        "labeled": 17,
+        "total": 17
       },
       {
         "year": 2023,
-        "labeled": 7,
-        "total": 18
+        "labeled": 15,
+        "total": 15
       },
       {
         "year": 2024,
-        "labeled": 7,
+        "labeled": 21,
         "total": 21
       },
       {
         "year": 2025,
-        "labeled": 33,
-        "total": 57
+        "labeled": 56,
+        "total": 56
       }
     ],
     "东莞市": [
       {
         "year": 2000,
-        "labeled": 0,
+        "labeled": 1,
         "total": 1
       },
       {
@@ -3973,7 +4049,7 @@
       {
         "year": 2002,
         "labeled": 0,
-        "total": 1
+        "total": 0
       },
       {
         "year": 2003,
@@ -3987,17 +4063,17 @@
       },
       {
         "year": 2005,
-        "labeled": 2,
+        "labeled": 4,
         "total": 4
       },
       {
         "year": 2006,
-        "labeled": 1,
+        "labeled": 2,
         "total": 2
       },
       {
         "year": 2007,
-        "labeled": 3,
+        "labeled": 4,
         "total": 4
       },
       {
@@ -4007,88 +4083,88 @@
       },
       {
         "year": 2009,
-        "labeled": 5,
+        "labeled": 8,
         "total": 8
       },
       {
         "year": 2010,
-        "labeled": 8,
+        "labeled": 12,
         "total": 12
       },
       {
         "year": 2011,
-        "labeled": 6,
+        "labeled": 7,
         "total": 7
       },
       {
         "year": 2012,
-        "labeled": 2,
+        "labeled": 9,
         "total": 9
       },
       {
         "year": 2013,
-        "labeled": 6,
+        "labeled": 15,
         "total": 15
       },
       {
         "year": 2014,
-        "labeled": 12,
-        "total": 17
+        "labeled": 16,
+        "total": 16
       },
       {
         "year": 2015,
-        "labeled": 17,
-        "total": 34
+        "labeled": 32,
+        "total": 32
       },
       {
         "year": 2016,
-        "labeled": 45,
-        "total": 74
+        "labeled": 73,
+        "total": 73
       },
       {
         "year": 2017,
-        "labeled": 34,
-        "total": 87
+        "labeled": 86,
+        "total": 86
       },
       {
         "year": 2018,
-        "labeled": 38,
-        "total": 107
+        "labeled": 102,
+        "total": 102
       },
       {
         "year": 2019,
-        "labeled": 28,
-        "total": 107
+        "labeled": 100,
+        "total": 100
       },
       {
         "year": 2020,
-        "labeled": 48,
-        "total": 140
+        "labeled": 133,
+        "total": 133
       },
       {
         "year": 2021,
-        "labeled": 21,
-        "total": 72
+        "labeled": 71,
+        "total": 71
       },
       {
         "year": 2022,
-        "labeled": 12,
+        "labeled": 17,
         "total": 17
       },
       {
         "year": 2023,
-        "labeled": 13,
-        "total": 42
+        "labeled": 41,
+        "total": 41
       },
       {
         "year": 2024,
-        "labeled": 32,
-        "total": 46
+        "labeled": 45,
+        "total": 45
       },
       {
         "year": 2025,
-        "labeled": 76,
-        "total": 110
+        "labeled": 107,
+        "total": 107
       }
     ],
     "中山市": [
@@ -4119,7 +4195,7 @@
       },
       {
         "year": 2005,
-        "labeled": 0,
+        "labeled": 1,
         "total": 1
       },
       {
@@ -4134,7 +4210,7 @@
       },
       {
         "year": 2008,
-        "labeled": 0,
+        "labeled": 2,
         "total": 2
       },
       {
@@ -4144,82 +4220,82 @@
       },
       {
         "year": 2010,
-        "labeled": 0,
+        "labeled": 1,
         "total": 1
       },
       {
         "year": 2011,
-        "labeled": 2,
+        "labeled": 3,
         "total": 3
       },
       {
         "year": 2012,
-        "labeled": 1,
+        "labeled": 2,
         "total": 2
       },
       {
         "year": 2013,
-        "labeled": 0,
+        "labeled": 1,
         "total": 1
       },
       {
         "year": 2014,
-        "labeled": 1,
+        "labeled": 5,
         "total": 5
       },
       {
         "year": 2015,
-        "labeled": 1,
+        "labeled": 3,
         "total": 3
       },
       {
         "year": 2016,
-        "labeled": 7,
-        "total": 12
+        "labeled": 11,
+        "total": 11
       },
       {
         "year": 2017,
-        "labeled": 5,
+        "labeled": 11,
         "total": 11
       },
       {
         "year": 2018,
-        "labeled": 11,
+        "labeled": 17,
         "total": 17
       },
       {
         "year": 2019,
-        "labeled": 1,
-        "total": 10
+        "labeled": 7,
+        "total": 7
       },
       {
         "year": 2020,
-        "labeled": 8,
-        "total": 20
+        "labeled": 19,
+        "total": 19
       },
       {
         "year": 2021,
-        "labeled": 1,
+        "labeled": 7,
         "total": 7
       },
       {
         "year": 2022,
-        "labeled": 2,
+        "labeled": 9,
         "total": 9
       },
       {
         "year": 2023,
-        "labeled": 3,
+        "labeled": 11,
         "total": 11
       },
       {
         "year": 2024,
-        "labeled": 12,
+        "labeled": 22,
         "total": 22
       },
       {
         "year": 2025,
-        "labeled": 31,
+        "labeled": 45,
         "total": 45
       }
     ],
@@ -4236,7 +4312,7 @@
       },
       {
         "year": 2002,
-        "labeled": 1,
+        "labeled": 2,
         "total": 2
       },
       {
@@ -4261,17 +4337,17 @@
       },
       {
         "year": 2007,
-        "labeled": 1,
+        "labeled": 3,
         "total": 3
       },
       {
         "year": 2008,
-        "labeled": 2,
+        "labeled": 3,
         "total": 3
       },
       {
         "year": 2009,
-        "labeled": 0,
+        "labeled": 2,
         "total": 2
       },
       {
@@ -4281,12 +4357,12 @@
       },
       {
         "year": 2011,
-        "labeled": 1,
+        "labeled": 2,
         "total": 2
       },
       {
         "year": 2012,
-        "labeled": 1,
+        "labeled": 2,
         "total": 2
       },
       {
@@ -4296,63 +4372,63 @@
       },
       {
         "year": 2014,
-        "labeled": 2,
+        "labeled": 4,
         "total": 4
       },
       {
         "year": 2015,
-        "labeled": 8,
+        "labeled": 13,
         "total": 13
       },
       {
         "year": 2016,
-        "labeled": 7,
+        "labeled": 14,
         "total": 14
       },
       {
         "year": 2017,
-        "labeled": 11,
-        "total": 17
-      },
-      {
-        "year": 2018,
         "labeled": 16,
-        "total": 36
-      },
-      {
-        "year": 2019,
-        "labeled": 11,
-        "total": 32
-      },
-      {
-        "year": 2020,
-        "labeled": 29,
-        "total": 48
-      },
-      {
-        "year": 2021,
-        "labeled": 13,
-        "total": 26
-      },
-      {
-        "year": 2022,
-        "labeled": 5,
         "total": 16
       },
       {
+        "year": 2018,
+        "labeled": 29,
+        "total": 29
+      },
+      {
+        "year": 2019,
+        "labeled": 31,
+        "total": 31
+      },
+      {
+        "year": 2020,
+        "labeled": 41,
+        "total": 41
+      },
+      {
+        "year": 2021,
+        "labeled": 22,
+        "total": 22
+      },
+      {
+        "year": 2022,
+        "labeled": 13,
+        "total": 13
+      },
+      {
         "year": 2023,
-        "labeled": 3,
-        "total": 12
+        "labeled": 11,
+        "total": 11
       },
       {
         "year": 2024,
-        "labeled": 11,
-        "total": 35
+        "labeled": 33,
+        "total": 33
       },
       {
         "year": 2025,
-        "labeled": 44,
-        "total": 78
+        "labeled": 76,
+        "total": 76
       }
     ],
     "江门市": [
@@ -4388,7 +4464,7 @@
       },
       {
         "year": 2006,
-        "labeled": 0,
+        "labeled": 1,
         "total": 1
       },
       {
@@ -4418,7 +4494,7 @@
       },
       {
         "year": 2012,
-        "labeled": 1,
+        "labeled": 2,
         "total": 2
       },
       {
@@ -4438,42 +4514,42 @@
       },
       {
         "year": 2016,
-        "labeled": 4,
-        "total": 8
+        "labeled": 7,
+        "total": 7
       },
       {
         "year": 2017,
-        "labeled": 9,
+        "labeled": 10,
         "total": 10
       },
       {
         "year": 2018,
-        "labeled": 2,
+        "labeled": 3,
         "total": 3
       },
       {
         "year": 2019,
-        "labeled": 1,
+        "labeled": 3,
         "total": 3
       },
       {
         "year": 2020,
-        "labeled": 11,
-        "total": 15
+        "labeled": 13,
+        "total": 13
       },
       {
         "year": 2021,
-        "labeled": 7,
+        "labeled": 11,
         "total": 11
       },
       {
         "year": 2022,
-        "labeled": 3,
-        "total": 7
+        "labeled": 6,
+        "total": 6
       },
       {
         "year": 2023,
-        "labeled": 3,
+        "labeled": 5,
         "total": 5
       },
       {
@@ -4483,8 +4559,8 @@
       },
       {
         "year": 2025,
-        "labeled": 13,
-        "total": 18
+        "labeled": 16,
+        "total": 16
       }
     ],
     "肇庆市": [
@@ -4515,7 +4591,7 @@
       },
       {
         "year": 2005,
-        "labeled": 0,
+        "labeled": 1,
         "total": 1
       },
       {
@@ -4555,12 +4631,12 @@
       },
       {
         "year": 2013,
-        "labeled": 0,
-        "total": 2
+        "labeled": 1,
+        "total": 1
       },
       {
         "year": 2014,
-        "labeled": 0,
+        "labeled": 2,
         "total": 2
       },
       {
@@ -4570,1990 +4646,1936 @@
       },
       {
         "year": 2016,
-        "labeled": 4,
+        "labeled": 8,
         "total": 8
       },
       {
         "year": 2017,
         "labeled": 9,
-        "total": 11
-      },
-      {
-        "year": 2018,
-        "labeled": 4,
         "total": 9
       },
       {
+        "year": 2018,
+        "labeled": 8,
+        "total": 8
+      },
+      {
         "year": 2019,
-        "labeled": 10,
-        "total": 16
+        "labeled": 13,
+        "total": 13
       },
       {
         "year": 2020,
-        "labeled": 18,
-        "total": 22
+        "labeled": 19,
+        "total": 19
       },
       {
         "year": 2021,
-        "labeled": 2,
-        "total": 5
+        "labeled": 3,
+        "total": 3
       },
       {
         "year": 2022,
-        "labeled": 0,
+        "labeled": 2,
         "total": 2
       },
       {
         "year": 2023,
-        "labeled": 1,
+        "labeled": 2,
         "total": 2
       },
       {
         "year": 2024,
-        "labeled": 2,
+        "labeled": 8,
         "total": 8
       },
       {
         "year": 2025,
-        "labeled": 8,
+        "labeled": 10,
         "total": 10
       }
     ]
   },
   "calibers": {
-    "strict": {
-      "label": "严格口径",
-      "definition": "只采信经营范围中写明具体产品或业务活动的证据，排除登记模板表述与目录式罗列。",
-      "labeled": 5427,
-      "labeledCorpus": 5463,
-      "coverage": 0.3447465379240249,
-      "core": 4172,
-      "nonCore": 2734,
-      "both": 1479,
+    "broad": {
+      "label": "宽口径",
+      "definition": "全样本描述性分类：按官方 65 小类为每家企业归类（含产品归属、登记模板表述与行业/名称兜底）。",
+      "labeled": 15358,
+      "labeledCorpus": 15358,
+      "coverage": 1.0,
+      "core": 10412,
+      "nonCore": 4946,
+      "both": 0,
       "chainMain": {
-        "上游": 1292,
-        "中游": 2995,
-        "下游": 1140
+        "上游": 8637,
+        "中游": 1286,
+        "下游": 706,
+        "横向支撑": 4729
       },
       "chainPresence": {
-        "上游": 2284,
-        "中游": 3197,
-        "下游": 1801
+        "上游": 10579,
+        "中游": 3388,
+        "下游": 1068,
+        "横向支撑": 8267
       },
       "major": {
-        "01": 3462,
-        "02": 1432,
-        "04": 2378,
-        "03": 247
+        "02": 1068,
+        "01": 10726,
+        "04": 6816,
+        "03": 4239
       },
-      "averageLabelsPerLabeled": 1.62,
-      "linkedMinors": 41,
+      "averageLabelsPerLabeled": 1.8,
+      "linkedMinors": 63,
       "confidence": {
-        "高": 3144,
-        "中": 2283,
+        "高": 0,
+        "中": 0,
         "低": 0,
-        "待判定": 10315
+        "待判定": 0
       },
-      "sales": 8188,
-      "lateral": 976
+      "sales": 0,
+      "lateral": 4729,
+      "exact": 6898
     },
-    "loose": {
-      "label": "宽松口径",
-      "definition": "在严格口径之上，同时采信登记模板表述（如「无人机软硬件的技术开发、应用」）与目录式罗列中的低空条目。",
-      "labeled": 9749,
-      "labeledCorpus": 9790,
-      "coverage": 0.6192986913988058,
-      "core": 4469,
-      "nonCore": 6788,
-      "both": 1508,
+    "exact": {
+      "label": "官方精确对应",
+      "definition": "宽口径中「官方精确对应=是」的子集：业务表述与官方 65 小类直接对应。",
+      "labeled": 6898,
+      "labeledCorpus": 6898,
+      "coverage": 0.44914702435212916,
+      "core": 3578,
+      "nonCore": 3320,
+      "both": 0,
       "chainMain": {
-        "上游": 5182,
-        "中游": 3320,
-        "下游": 1247
+        "上游": 2594,
+        "中游": 444,
+        "下游": 637,
+        "横向支撑": 3223
       },
       "chainPresence": {
-        "上游": 6576,
-        "中游": 3865,
-        "下游": 1964
+        "上游": 4329,
+        "中游": 1780,
+        "下游": 949,
+        "横向支撑": 5010
       },
       "major": {
-        "01": 3735,
-        "02": 1525,
-        "04": 6184,
-        "03": 454
+        "02": 949,
+        "01": 4420,
+        "04": 4350,
+        "03": 2124
       },
-      "averageLabelsPerLabeled": 1.35,
-      "linkedMinors": 51,
+      "averageLabelsPerLabeled": 2.18,
+      "linkedMinors": 63,
       "confidence": {
-        "高": 3144,
-        "中": 2283,
-        "低": 4322,
-        "待判定": 5993
+        "高": 0,
+        "中": 0,
+        "低": 0,
+        "待判定": 0
       },
-      "sales": 8188,
-      "lateral": 976
+      "sales": 0,
+      "lateral": 3223,
+      "exact": 6898
     }
   },
   "cityCaliber": {
     "广州市": {
-      "sample": 7001,
-      "strictLabeled": 1147,
-      "looseLabeled": 4474,
-      "strictCore": 1079
+      "sample": 6915,
+      "broadLabeled": 6915,
+      "exactLabeled": 1806,
+      "broadCore": 4443
     },
     "深圳市": {
-      "sample": 6303,
-      "strictLabeled": 3077,
-      "looseLabeled": 3838,
-      "strictCore": 2128
+      "sample": 6135,
+      "broadLabeled": 6135,
+      "exactLabeled": 3729,
+      "broadCore": 4274
     },
     "珠海市": {
-      "sample": 447,
-      "strictLabeled": 251,
-      "looseLabeled": 271,
-      "strictCore": 218
+      "sample": 432,
+      "broadLabeled": 432,
+      "exactLabeled": 266,
+      "broadCore": 354
     },
     "佛山市": {
-      "sample": 344,
-      "strictLabeled": 156,
-      "looseLabeled": 193,
-      "strictCore": 118
+      "sample": 311,
+      "broadLabeled": 311,
+      "exactLabeled": 175,
+      "broadCore": 213
     },
     "东莞市": {
-      "sample": 919,
-      "strictLabeled": 412,
-      "looseLabeled": 519,
-      "strictCore": 327
+      "sample": 888,
+      "broadLabeled": 888,
+      "exactLabeled": 532,
+      "broadCore": 635
     },
     "中山市": {
-      "sample": 185,
-      "strictLabeled": 89,
-      "looseLabeled": 102,
-      "strictCore": 77
+      "sample": 180,
+      "broadLabeled": 180,
+      "exactLabeled": 101,
+      "broadCore": 133
     },
     "惠州市": {
-      "sample": 351,
-      "strictLabeled": 172,
-      "looseLabeled": 209,
-      "strictCore": 129
+      "sample": 323,
+      "broadLabeled": 323,
+      "exactLabeled": 173,
+      "broadCore": 231
     },
     "江门市": {
-      "sample": 92,
-      "strictLabeled": 63,
-      "looseLabeled": 70,
-      "strictCore": 43
+      "sample": 86,
+      "broadLabeled": 86,
+      "exactLabeled": 55,
+      "broadCore": 65
     },
     "肇庆市": {
-      "sample": 100,
-      "strictLabeled": 60,
-      "looseLabeled": 73,
-      "strictCore": 53
+      "sample": 88,
+      "broadLabeled": 88,
+      "exactLabeled": 61,
+      "broadCore": 64
     }
   },
-  "citySegments": {
-    "广州市": {
-      "制造": 963,
-      "配套服务": 44,
-      "运营服务": 84,
-      "维修保障": 56
-    },
-    "深圳市": {
-      "制造": 1474,
-      "运营服务": 552,
-      "配套服务": 915,
-      "维修保障": 69,
-      "基础设施与信息服务": 67
-    },
-    "珠海市": {
-      "制造": 183,
-      "运营服务": 30,
-      "配套服务": 29,
-      "维修保障": 7,
-      "基础设施与信息服务": 2
-    },
-    "佛山市": {
-      "维修保障": 7,
-      "运营服务": 25,
-      "制造": 78,
-      "配套服务": 46
-    },
-    "东莞市": {
-      "制造": 241,
-      "配套服务": 82,
-      "维修保障": 15,
-      "运营服务": 66,
-      "基础设施与信息服务": 8
-    },
-    "中山市": {
-      "制造": 59,
-      "配套服务": 14,
-      "运营服务": 13,
-      "维修保障": 3
-    },
-    "惠州市": {
-      "制造": 80,
-      "运营服务": 32,
-      "配套服务": 50,
-      "维修保障": 10
-    },
-    "江门市": {
-      "制造": 28,
-      "配套服务": 15,
-      "运营服务": 10,
-      "维修保障": 10
-    },
-    "肇庆市": {
-      "制造": 19,
-      "配套服务": 6,
-      "运营服务": 33,
-      "基础设施与信息服务": 1,
-      "维修保障": 1
-    }
-  },
+  "citySegments": {},
   "classification": {
     "available": true,
-    "source": "01_企业产业链分类表.xlsx / 02_企业国家四大类分类表.xlsx / 03_企业核心产业属性表.xlsx",
-    "sourceFolder": "二次分类成果",
+    "source": "企业分类结果.xlsx",
+    "sourceFolder": "企业分类成果3",
     "standard": "01_国家65小类标准分类映射表.xlsx",
     "standardReference": "国家发展改革委《低空经济及其核心产业统计分类（试行）》（发改低空〔2025〕1676号）",
-    "ruleBasis": "仅使用原始经营范围中可识别的具体产品或业务活动作为证据；企业名称、第三方关键词字段与工商行业分类不作为分类依据。",
-    "confidenceMeaning": "证据等级反映经营范围文本到国家小类的匹配强度，不代表经营规模、产品低空用途或运营状态已经核实。",
+    "ruleBasis": "宽口径按官方 65 小类对全样本做描述性归类，含产品归属、登记模板表述与行业/名称兜底；官方精确对应是其高可信子集。",
+    "confidenceMeaning": "宽口径归类为描述性，官方精确对应率 44.9%；销售经销类企业按产品归属归类并显式标记，不代表实际制造活动。",
     "labelCoverage": {
-      "labeledEnterprises": 5427,
-      "pendingEnterprises": 10315,
-      "coverage": 0.3447465379240249,
-      "links": 8766,
-      "linkedMinors": 41,
+      "labeledEnterprises": 15358,
+      "pendingEnterprises": 0,
+      "coverage": 1.0,
+      "links": 27715,
+      "linkedMinors": 63,
       "catalogMinors": 65,
-      "averageLabelsPerLabeled": 1.62,
+      "averageLabelsPerLabeled": 1.8,
       "confidence": {
-        "高": 3144,
-        "中": 2283,
+        "高": 0,
+        "中": 0,
         "低": 0,
-        "待判定": 10315
+        "待判定": 0
       },
-      "looseLabeledEnterprises": 9749,
-      "looseCoverage": 0.6192986913988058
+      "looseLabeledEnterprises": 6898,
+      "looseCoverage": 0.44914702435212916
     },
-    "countingNote": "同一企业可命中多个小类、多个大类、核心与非核心、多个产业链环节，各类别企业数会重叠；未命中任何小类的企业计入待判定，不默认归入非核心产业。",
-    "coreLooseDrift": 24
+    "coreLooseDrift": 0
   },
   "note": "国民经济行业分类来自原数据库一级/二级/三级行业字段；它与国家低空经济四大类、23中类、65小类分类是两套体系。",
   "nationalEconomy": {
     "industry1": [
       {
         "name": "信息技术",
-        "count": 5965,
-        "share": 0.3789226273662813
+        "count": 5834,
+        "share": 0.3798671702044537
       },
       {
         "name": "商贸零售",
-        "count": 3830,
-        "share": 0.24329818320416718
+        "count": 3730,
+        "share": 0.242870165386118
       },
       {
         "name": "商业服务",
-        "count": 2017,
-        "share": 0.12812857324355229
+        "count": 1963,
+        "share": 0.12781612189087121
       },
       {
         "name": "航空航天与国防",
-        "count": 1074,
-        "share": 0.06822513022487613
+        "count": 1045,
+        "share": 0.06804271389503842
       },
       {
         "name": "机械设备",
-        "count": 950,
-        "share": 0.0603481133274044
+        "count": 930,
+        "share": 0.06055475973434041
       },
       {
         "name": "文化传媒",
         "count": 319,
-        "share": 0.020264261212044214
+        "share": 0.020770933715327518
       },
       {
         "name": "交通运输",
-        "count": 268,
-        "share": 0.01702452039130987
+        "count": 266,
+        "share": 0.01731996353691887
       },
       {
         "name": "社会服务",
-        "count": 160,
-        "share": 0.010163892770931268
+        "count": 156,
+        "share": 0.010157572600599036
       },
       {
         "name": "电力设备",
-        "count": 151,
-        "share": 0.009592173802566382
-      },
-      {
-        "name": "建筑业",
-        "count": 136,
-        "share": 0.008639308855291577
+        "count": 144,
+        "share": 0.009376220862091418
       },
       {
         "name": "汽车",
-        "count": 127,
-        "share": 0.008067589886926694
+        "count": 126,
+        "share": 0.008204193254329991
+      },
+      {
+        "name": "建筑业",
+        "count": 124,
+        "share": 0.008073967964578722
       },
       {
         "name": "轻工制造",
-        "count": 123,
-        "share": 0.00781349256765341
+        "count": 118,
+        "share": 0.0076832920953249124
       },
       {
         "name": "农林牧渔",
-        "count": 110,
-        "share": 0.006987676280015246
+        "count": 109,
+        "share": 0.007097278291444198
       },
       {
         "name": "医药生物",
         "count": 107,
-        "share": 0.006797103290560285
+        "share": 0.006967053001692929
       },
       {
         "name": "基础化工",
-        "count": 85,
-        "share": 0.005399568034557235
+        "count": 82,
+        "share": 0.005339236879802057
       },
       {
         "name": "环保",
-        "count": 83,
-        "share": 0.005272519374920594
+        "count": 77,
+        "share": 0.005013673655423883
       },
       {
         "name": "金融业",
-        "count": 64,
-        "share": 0.004065557108372506
+        "count": 63,
+        "share": 0.004102096627164996
       },
       {
         "name": "房地产",
-        "count": 51,
-        "share": 0.0032397408207343412
+        "count": 50,
+        "share": 0.0032556322437817422
       },
       {
         "name": "纺织服装",
-        "count": 35,
-        "share": 0.0022233515436412147
+        "count": 34,
+        "share": 0.002213829925771585
       },
       {
         "name": "家用电器",
-        "count": 30,
-        "share": 0.0019057298945496124
+        "count": 29,
+        "share": 0.0018882667013934106
       },
       {
         "name": "公用事业",
-        "count": 16,
-        "share": 0.0010163892770931266
-      },
-      {
-        "name": "石油石化",
-        "count": 10,
-        "share": 0.0006352432981832042
+        "count": 14,
+        "share": 0.0009115770282588879
       },
       {
         "name": "建材及非金属",
         "count": 9,
-        "share": 0.0005717189683648838
+        "share": 0.0005860138038807137
       },
       {
-        "name": "食品饮料",
-        "count": 9,
-        "share": 0.0005717189683648838
+        "name": "石油石化",
+        "count": 8,
+        "share": 0.0005209011590050788
       },
       {
         "name": "金属及金属矿",
         "count": 8,
-        "share": 0.0005081946385465633
+        "share": 0.0005209011590050788
+      },
+      {
+        "name": "食品饮料",
+        "count": 8,
+        "share": 0.0005209011590050788
       },
       {
         "name": "综合",
         "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "煤炭",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       }
     ],
     "industry2": [
       {
         "name": "商品批发",
-        "count": 3520,
-        "share": 0.22360564096048788
+        "count": 3456,
+        "share": 0.22502930069019403
       },
       {
         "name": "计算机",
-        "count": 2637,
-        "share": 0.16751365773091093
+        "count": 2581,
+        "share": 0.16805573642401353
       },
       {
         "name": "电子",
-        "count": 1971,
-        "share": 0.12520645407190953
+        "count": 1925,
+        "share": 0.1253418413855971
       },
       {
         "name": "科学研究和技术服务业",
-        "count": 1362,
-        "share": 0.0865201372125524
+        "count": 1324,
+        "share": 0.08620914181534053
       },
       {
         "name": "航空航天",
-        "count": 1073,
-        "share": 0.0681616058950578
+        "count": 1044,
+        "share": 0.06797760125016278
       },
       {
         "name": "新兴信息技术",
-        "count": 813,
-        "share": 0.0516452801422945
+        "count": 794,
+        "share": 0.05169944003125407
       },
       {
         "name": "通用设备制造",
-        "count": 617,
-        "share": 0.0391945114979037
+        "count": 605,
+        "share": 0.03939315014975908
       },
       {
         "name": "专业服务业",
-        "count": 571,
-        "share": 0.036272392326260956
+        "count": 555,
+        "share": 0.03613751790597734
       },
       {
         "name": "通信",
-        "count": 540,
-        "share": 0.034303138101893026
-      },
-      {
-        "name": "商品零售",
-        "count": 278,
-        "share": 0.017659763689493076
+        "count": 530,
+        "share": 0.034509701784086466
       },
       {
         "name": "专用设备制造",
-        "count": 260,
-        "share": 0.01651632575276331
+        "count": 254,
+        "share": 0.016538611798411252
+      },
+      {
+        "name": "商品零售",
+        "count": 242,
+        "share": 0.015757260059903633
       },
       {
         "name": "航空运输业",
-        "count": 192,
-        "share": 0.01219667132511752
+        "count": 190,
+        "share": 0.01237140252637062
       },
       {
         "name": "文化娱乐",
         "count": 153,
-        "share": 0.009719222462203024
+        "share": 0.009962234665972132
       },
       {
         "name": "其他文化传媒",
         "count": 153,
-        "share": 0.009719222462203024
+        "share": 0.009962234665972132
       },
       {
         "name": "其他农林牧渔业",
-        "count": 94,
-        "share": 0.005971287002922119
+        "count": 93,
+        "share": 0.006055475973434041
       },
       {
         "name": "汽车服务",
-        "count": 76,
-        "share": 0.0048278490661923515
+        "count": 75,
+        "share": 0.004883448365672614
       },
       {
         "name": "文教体育用品制造",
-        "count": 75,
-        "share": 0.0047643247363740315
-      },
-      {
-        "name": "建筑工程",
-        "count": 68,
-        "share": 0.004319654427645789
-      },
-      {
-        "name": "建筑设计与服务",
-        "count": 68,
-        "share": 0.004319654427645789
-      },
-      {
-        "name": "环境保护服务",
-        "count": 67,
-        "share": 0.004256130097827468
+        "count": 71,
+        "share": 0.004622997786170075
       },
       {
         "name": "医疗服务",
         "count": 65,
-        "share": 0.004129081438190827
+        "share": 0.004232321916916265
+      },
+      {
+        "name": "建筑工程",
+        "count": 64,
+        "share": 0.00416720927204063
+      },
+      {
+        "name": "环境保护服务",
+        "count": 63,
+        "share": 0.004102096627164996
       },
       {
         "name": "其他金融业",
-        "count": 63,
-        "share": 0.004002032778554186
+        "count": 62,
+        "share": 0.004036983982289361
       },
       {
         "name": "储能设备制造",
-        "count": 61,
-        "share": 0.0038749841189175452
+        "count": 60,
+        "share": 0.003906758692538091
+      },
+      {
+        "name": "建筑设计与服务",
+        "count": 60,
+        "share": 0.003906758692538091
       },
       {
         "name": "化学制品制造",
-        "count": 61,
-        "share": 0.0038749841189175452
+        "count": 58,
+        "share": 0.003776533402786821
       },
       {
         "name": "租赁业",
         "count": 57,
-        "share": 0.003620886799644264
+        "share": 0.0037114207579111865
       },
       {
         "name": "教育",
-        "count": 52,
-        "share": 0.0033032651505526616
+        "count": 51,
+        "share": 0.0033207448886573773
       },
       {
         "name": "物流及仓储业",
         "count": 46,
-        "share": 0.002922119171642739
+        "share": 0.0029951816642792032
       },
       {
         "name": "房地产服务",
-        "count": 43,
-        "share": 0.002731546182187778
+        "count": 42,
+        "share": 0.0027347310847766638
       },
       {
         "name": "交通运输设备制造",
-        "count": 41,
-        "share": 0.0026044975225511372
+        "count": 40,
+        "share": 0.002604505795025394
       },
       {
         "name": "电网设备制造",
-        "count": 40,
-        "share": 0.002540973192732817
+        "count": 35,
+        "share": 0.0022789425706472195
       },
       {
         "name": "-",
         "count": 34,
-        "share": 0.0021598272138228943
+        "share": 0.002213829925771585
       },
       {
         "name": "电机及零部件制造",
         "count": 34,
-        "share": 0.0021598272138228943
+        "share": 0.002213829925771585
       },
       {
         "name": "居民服务",
-        "count": 33,
-        "share": 0.002096302884004574
+        "count": 32,
+        "share": 0.002083604636020315
       },
       {
         "name": "电子商务",
         "count": 32,
-        "share": 0.002032778554186253
-      },
-      {
-        "name": "服装服饰制造",
-        "count": 31,
-        "share": 0.001969254224367933
+        "share": 0.002083604636020315
       },
       {
         "name": "汽车零部件制造",
         "count": 31,
-        "share": 0.001969254224367933
+        "share": 0.0020184919911446805
+      },
+      {
+        "name": "服装服饰制造",
+        "count": 30,
+        "share": 0.0019533793462690454
       },
       {
         "name": "其他社会服务",
-        "count": 26,
-        "share": 0.0016516325752763308
+        "count": 25,
+        "share": 0.0016278161218908711
       },
       {
         "name": "医疗器械制造",
         "count": 24,
-        "share": 0.00152458391563969
+        "share": 0.0015627034770152363
       },
       {
         "name": "其他商业服务业",
         "count": 21,
-        "share": 0.0013340109261847288
+        "share": 0.0013673655423883319
       },
       {
         "name": "其他交通运输业",
         "count": 21,
-        "share": 0.0013340109261847288
-      },
-      {
-        "name": "船舶及相关装置制造",
-        "count": 19,
-        "share": 0.0012069622665480879
-      },
-      {
-        "name": "日用轻工制造",
-        "count": 19,
-        "share": 0.0012069622665480879
+        "share": 0.0013673655423883319
       },
       {
         "name": "住宿和餐饮业",
         "count": 18,
-        "share": 0.0011434379367297675
+        "share": 0.0011720276077614273
+      },
+      {
+        "name": "船舶及相关装置制造",
+        "count": 18,
+        "share": 0.0011720276077614273
       },
       {
         "name": "汽车整车制造",
         "count": 18,
-        "share": 0.0011434379367297675
+        "share": 0.0011720276077614273
+      },
+      {
+        "name": "日用轻工制造",
+        "count": 18,
+        "share": 0.0011720276077614273
       },
       {
         "name": "小家电制造",
         "count": 17,
-        "share": 0.0010799136069114472
+        "share": 0.0011069149628857924
       },
       {
         "name": "体育",
         "count": 16,
-        "share": 0.0010163892770931266
+        "share": 0.0010418023180101576
       },
       {
         "name": "发电设备制造",
-        "count": 16,
-        "share": 0.0010163892770931266
-      },
-      {
-        "name": "环保设备制造",
-        "count": 16,
-        "share": 0.0010163892770931266
-      },
-      {
-        "name": "电力、热力生产及供应业",
         "count": 15,
-        "share": 0.0009528649472748062
+        "share": 0.0009766896731345227
       },
       {
         "name": "家具家居制造",
         "count": 15,
-        "share": 0.0009528649472748062
+        "share": 0.0009766896731345227
+      },
+      {
+        "name": "环保设备制造",
+        "count": 14,
+        "share": 0.0009115770282588879
       },
       {
         "name": "农业",
         "count": 14,
-        "share": 0.0008893406174564859
+        "share": 0.0009115770282588879
       },
       {
         "name": "化学纤维制造",
         "count": 13,
-        "share": 0.0008258162876381654
+        "share": 0.000846464383383253
+      },
+      {
+        "name": "电力、热力生产及供应业",
+        "count": 13,
+        "share": 0.000846464383383253
       },
       {
         "name": "旅游业",
-        "count": 12,
-        "share": 0.000762291957819845
+        "count": 11,
+        "share": 0.0007162390936319834
       },
       {
         "name": "橡胶和塑料制品业",
         "count": 10,
-        "share": 0.0006352432981832042
+        "share": 0.0006511264487563485
       },
       {
         "name": "医药商业",
         "count": 10,
-        "share": 0.0006352432981832042
+        "share": 0.0006511264487563485
       },
       {
         "name": "新闻出版",
         "count": 9,
-        "share": 0.0005717189683648838
+        "share": 0.0005860138038807137
       },
       {
         "name": "水上运输业",
         "count": 8,
-        "share": 0.0005081946385465633
+        "share": 0.0005209011590050788
       },
       {
         "name": "医药制造",
         "count": 8,
-        "share": 0.0005081946385465633
+        "share": 0.0005209011590050788
       },
       {
         "name": "工艺美术及礼仪用品制造",
         "count": 7,
-        "share": 0.00044467030872824293
-      },
-      {
-        "name": "油气储运及流通",
-        "count": 7,
-        "share": 0.00044467030872824293
+        "share": 0.00045578851412944393
       },
       {
         "name": "房地产开发",
         "count": 7,
-        "share": 0.00044467030872824293
+        "share": 0.00045578851412944393
       },
       {
         "name": "建筑材料",
         "count": 6,
-        "share": 0.0003811459789099225
+        "share": 0.00039067586925380907
       },
       {
-        "name": "食品加工",
-        "count": 6,
-        "share": 0.0003811459789099225
+        "name": "油气储运及流通",
+        "count": 5,
+        "share": 0.00032556322437817426
       },
       {
         "name": "有色金属",
         "count": 5,
-        "share": 0.0003176216490916021
+        "share": 0.00032556322437817426
+      },
+      {
+        "name": "食品加工",
+        "count": 5,
+        "share": 0.00032556322437817426
       },
       {
         "name": "造纸业",
         "count": 4,
-        "share": 0.00025409731927328164
+        "share": 0.0002604505795025394
       },
       {
         "name": "包装印刷业",
         "count": 3,
-        "share": 0.00019057298945496126
-      },
-      {
-        "name": "黑色家电制造",
-        "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "非金属材料",
         "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "纺织制造",
         "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "厨卫电器制造",
         "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "油气加工",
         "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "多元化集团企业",
         "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "林业",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
+      },
+      {
+        "name": "黑色家电制造",
+        "count": 2,
+        "share": 0.0001302252897512697
       },
       {
         "name": "饮料生产",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "社会工作服务",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "广播电视",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "白色家电制造",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "黑色金属",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "家用纺织品制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "煤炭加工及销售",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "保险业",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "农副食品加工",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "燃气生产及供应业",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "其他金属",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "房地产租赁",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "化学原料制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "道路运输业",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "国防工业",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       }
     ],
     "industry3": [
       {
         "name": "IT服务",
-        "count": 1443,
-        "share": 0.09166560792783636
+        "count": 1412,
+        "share": 0.09193905456439641
       },
       {
         "name": "电子设备及零配件制造",
-        "count": 1382,
-        "share": 0.08779062380891882
+        "count": 1342,
+        "share": 0.08738116942310196
       },
       {
         "name": "航空工业",
-        "count": 1058,
-        "share": 0.06720874094778301
+        "count": 1029,
+        "share": 0.06700091157702825
       },
       {
         "name": "机械设备批发",
-        "count": 857,
-        "share": 0.0544403506543006
+        "count": 853,
+        "share": 0.05554108607891652
       },
       {
         "name": "科技推广和应用服务",
-        "count": 803,
-        "share": 0.051010036844111296
+        "count": 800,
+        "share": 0.052090115900507876
       },
       {
         "name": "软件开发",
-        "count": 760,
-        "share": 0.048278490661923516
+        "count": 748,
+        "share": 0.04870425836697487
       },
       {
         "name": "轻工产品批发",
-        "count": 594,
-        "share": 0.03773345191208233
+        "count": 568,
+        "share": 0.0369839822893606
       },
       {
         "name": "电子产品批发",
-        "count": 554,
-        "share": 0.03519247871934951
+        "count": 544,
+        "share": 0.03542127881234536
       },
       {
         "name": "-",
-        "count": 537,
-        "share": 0.03411256511243806
+        "count": 532,
+        "share": 0.03463992707383774
       },
       {
         "name": "研究和试验发展",
-        "count": 422,
-        "share": 0.026807267183331217
-      },
-      {
-        "name": "计算机设备制造",
-        "count": 368,
-        "share": 0.023376953373141912
+        "count": 418,
+        "share": 0.027217085558015365
       },
       {
         "name": "咨询服务",
-        "count": 366,
-        "share": 0.023249904713505274
+        "count": 358,
+        "share": 0.023310326865477276
+      },
+      {
+        "name": "计算机设备制造",
+        "count": 356,
+        "share": 0.023180101575726007
       },
       {
         "name": "通信服务",
-        "count": 342,
-        "share": 0.021725320797865582
+        "count": 337,
+        "share": 0.021942961323088945
       },
       {
         "name": "人工智能",
-        "count": 322,
-        "share": 0.020454834201499173
+        "count": 321,
+        "share": 0.020901159005078787
       },
       {
         "name": "自动化设备制造",
-        "count": 322,
-        "share": 0.020454834201499173
+        "count": 314,
+        "share": 0.02044537049094934
       },
       {
         "name": "计算机、软件及辅助设备批发",
-        "count": 279,
-        "share": 0.017723288019311396
+        "count": 271,
+        "share": 0.017645526761297044
       },
       {
         "name": "纺织服装批发",
-        "count": 251,
-        "share": 0.015944606784398425
+        "count": 249,
+        "share": 0.01621304857403308
       },
       {
         "name": "互联网服务",
-        "count": 218,
-        "share": 0.01384830390039385
+        "count": 213,
+        "share": 0.013868993358510223
       },
       {
         "name": "电力设备批发",
-        "count": 205,
-        "share": 0.013022487612755686
+        "count": 202,
+        "share": 0.01315275426487824
       },
       {
         "name": "电子服务",
-        "count": 204,
-        "share": 0.012958963282937365
+        "count": 202,
+        "share": 0.01315275426487824
       },
       {
         "name": "通信设备制造",
-        "count": 197,
-        "share": 0.012514292974209123
+        "count": 192,
+        "share": 0.01250162781612189
       },
       {
         "name": "大数据服务",
-        "count": 185,
-        "share": 0.011752001016389277
-      },
-      {
-        "name": "其他专用设备制造",
-        "count": 154,
-        "share": 0.009782746792021344
+        "count": 173,
+        "share": 0.011264487563484828
       },
       {
         "name": "农林牧渔产品批发",
-        "count": 151,
-        "share": 0.009592173802566382
+        "count": 150,
+        "share": 0.009766896731345228
       },
       {
-        "name": "技术服务",
-        "count": 137,
-        "share": 0.008702833185109896
+        "name": "其他专用设备制造",
+        "count": 148,
+        "share": 0.009636671441593957
       },
       {
         "name": "其他通用设备制造",
-        "count": 136,
-        "share": 0.008639308855291577
+        "count": 134,
+        "share": 0.00872509441333507
       },
       {
         "name": "化工产品批发",
-        "count": 133,
-        "share": 0.008448735865836615
+        "count": 131,
+        "share": 0.008529756478708165
       },
       {
         "name": "广告营销",
         "count": 127,
-        "share": 0.008067589886926694
-      },
-      {
-        "name": "食品饮料批发",
-        "count": 123,
-        "share": 0.00781349256765341
+        "share": 0.008269305899205626
       },
       {
         "name": "半导体",
-        "count": 122,
-        "share": 0.0077499682378350905
+        "count": 121,
+        "share": 0.007878630029951816
+      },
+      {
+        "name": "食品饮料批发",
+        "count": 121,
+        "share": 0.007878630029951816
       },
       {
         "name": "贸易经纪与代理",
         "count": 113,
-        "share": 0.007178249269470207
+        "share": 0.0073577288709467375
       },
       {
         "name": "航空运输辅助活动",
-        "count": 109,
-        "share": 0.006924151950196925
+        "count": 108,
+        "share": 0.007032165646568563
+      },
+      {
+        "name": "技术服务",
+        "count": 106,
+        "share": 0.006901940356817294
       },
       {
         "name": "电子元件制造",
-        "count": 98,
-        "share": 0.006225384322195401
+        "count": 97,
+        "share": 0.0063159265529365806
       },
       {
         "name": "农林牧渔专业及辅助性活动",
-        "count": 94,
-        "share": 0.005971287002922119
+        "count": 93,
+        "share": 0.006055475973434041
       },
       {
         "name": "光学光电子制造",
-        "count": 94,
-        "share": 0.005971287002922119
+        "count": 92,
+        "share": 0.0059903633285584065
       },
       {
         "name": "仪器仪表制造",
-        "count": 82,
-        "share": 0.0052089950451022745
+        "count": 81,
+        "share": 0.005274124234926423
       },
       {
         "name": "通用航空服务",
-        "count": 78,
-        "share": 0.004954897725828992
+        "count": 77,
+        "share": 0.005013673655423883
       },
       {
         "name": "家用电器批发",
-        "count": 69,
-        "share": 0.0043831787574641085
+        "count": 67,
+        "share": 0.004362547206667535
       },
       {
         "name": "投资与资产管理",
-        "count": 63,
-        "share": 0.004002032778554186
+        "count": 62,
+        "share": 0.004036983982289361
       },
       {
         "name": "通信设备批发",
-        "count": 62,
-        "share": 0.003938508448735866
+        "count": 61,
+        "share": 0.0039718713374137255
       },
       {
         "name": "建筑材料批发",
-        "count": 60,
-        "share": 0.003811459789099225
+        "count": 59,
+        "share": 0.0038416460476624562
       },
       {
         "name": "其他文化娱乐",
         "count": 55,
-        "share": 0.003493838140007623
+        "share": 0.0035811954681599168
       },
       {
         "name": "区块链",
         "count": 55,
-        "share": 0.003493838140007623
+        "share": 0.0035811954681599168
       },
       {
         "name": "会议及展览服务",
         "count": 51,
-        "share": 0.0032397408207343412
+        "share": 0.0033207448886573773
       },
       {
         "name": "电池制造",
-        "count": 48,
-        "share": 0.00304916783127938
-      },
-      {
-        "name": "轻工产品零售",
-        "count": 46,
-        "share": 0.002922119171642739
+        "count": 47,
+        "share": 0.003060294309154838
       },
       {
         "name": "工业与专业设计",
         "count": 45,
-        "share": 0.0028585948418244187
+        "share": 0.002930069019403568
+      },
+      {
+        "name": "轻工产品零售",
+        "count": 45,
+        "share": 0.002930069019403568
       },
       {
         "name": "汽车及零配件销售服务",
-        "count": 43,
-        "share": 0.002731546182187778
-      },
-      {
-        "name": "基础设施建设",
         "count": 42,
-        "share": 0.0026680218523694576
+        "share": 0.0027347310847766638
       },
       {
         "name": "机械设备租赁",
         "count": 41,
-        "share": 0.0026044975225511372
+        "share": 0.0026696184399010287
       },
       {
         "name": "工程管理与规划服务",
-        "count": 41,
-        "share": 0.0026044975225511372
+        "count": 40,
+        "share": 0.002604505795025394
       },
       {
         "name": "人力资源服务",
-        "count": 41,
-        "share": 0.0026044975225511372
+        "count": 40,
+        "share": 0.002604505795025394
       },
       {
-        "name": "综合零售",
-        "count": 40,
-        "share": 0.002540973192732817
+        "name": "基础设施建设",
+        "count": 39,
+        "share": 0.002539393150149759
       },
       {
         "name": "影视传媒",
         "count": 37,
-        "share": 0.0023504002032778554
-      },
-      {
-        "name": "玩具制造",
-        "count": 37,
-        "share": 0.0023504002032778554
+        "share": 0.0024091678603984893
       },
       {
         "name": "培训教育",
-        "count": 36,
-        "share": 0.002286875873459535
+        "count": 35,
+        "share": 0.0022789425706472195
       },
       {
         "name": "电子产品零售",
-        "count": 34,
-        "share": 0.0021598272138228943
+        "count": 33,
+        "share": 0.00214871728089595
+      },
+      {
+        "name": "玩具制造",
+        "count": 33,
+        "share": 0.00214871728089595
       },
       {
         "name": "电子材料制造",
         "count": 31,
-        "share": 0.001969254224367933
-      },
-      {
-        "name": "其他环境保护服务",
-        "count": 30,
-        "share": 0.0019057298945496124
+        "share": 0.0020184919911446805
       },
       {
         "name": "其他物流及仓储业",
         "count": 30,
-        "share": 0.0019057298945496124
-      },
-      {
-        "name": "安全保护服务",
-        "count": 29,
-        "share": 0.001842205564731292
+        "share": 0.0019533793462690454
       },
       {
         "name": "物业管理",
-        "count": 28,
-        "share": 0.0017786812349129717
+        "count": 27,
+        "share": 0.0017580414116421408
       },
       {
-        "name": "工程勘察设计",
-        "count": 27,
-        "share": 0.0017151569050946512
+        "name": "其他环境保护服务",
+        "count": 26,
+        "share": 0.001692928766766506
       },
       {
         "name": "数字媒体",
         "count": 26,
-        "share": 0.0016516325752763308
+        "share": 0.001692928766766506
       },
       {
-        "name": "气液机械制造",
+        "name": "安全保护服务",
         "count": 25,
-        "share": 0.0015881082454580104
+        "share": 0.0016278161218908711
       },
       {
         "name": "农林牧渔产品零售",
         "count": 25,
-        "share": 0.0015881082454580104
+        "share": 0.0016278161218908711
       },
       {
         "name": "自行车和残疾人座车制造",
         "count": 25,
-        "share": 0.0015881082454580104
+        "share": 0.0016278161218908711
+      },
+      {
+        "name": "气液机械制造",
+        "count": 24,
+        "share": 0.0015627034770152363
       },
       {
         "name": "计算机、软件及辅助设备零售",
         "count": 24,
-        "share": 0.00152458391563969
+        "share": 0.0015627034770152363
       },
       {
-        "name": "检测服务",
-        "count": 23,
-        "share": 0.0014610595858213695
+        "name": "综合零售",
+        "count": 22,
+        "share": 0.0014324781872639668
       },
       {
         "name": "纺织服装零售",
         "count": 21,
-        "share": 0.0013340109261847288
+        "share": 0.0013673655423883319
       },
       {
-        "name": "输配电设备制造",
-        "count": 21,
-        "share": 0.0013340109261847288
+        "name": "检测服务",
+        "count": 20,
+        "share": 0.001302252897512697
       },
       {
         "name": "机械设备零售",
         "count": 20,
-        "share": 0.0012704865963664084
+        "share": 0.001302252897512697
       },
       {
         "name": "摄影扩印服务",
         "count": 20,
-        "share": 0.0012704865963664084
+        "share": 0.001302252897512697
       },
       {
         "name": "环境污染治理服务",
         "count": 20,
-        "share": 0.0012704865963664084
+        "share": 0.001302252897512697
+      },
+      {
+        "name": "工程勘察设计",
+        "count": 20,
+        "share": 0.001302252897512697
       },
       {
         "name": "合成材料制造",
         "count": 20,
-        "share": 0.0012704865963664084
+        "share": 0.001302252897512697
       },
       {
         "name": "锅炉及原动设备制造",
         "count": 18,
-        "share": 0.0011434379367297675
+        "share": 0.0011720276077614273
       },
       {
         "name": "金属及金属矿批发",
         "count": 18,
-        "share": 0.0011434379367297675
-      },
-      {
-        "name": "修理服务",
-        "count": 18,
-        "share": 0.0011434379367297675
+        "share": 0.0011720276077614273
       },
       {
         "name": "体育用品制造",
         "count": 18,
-        "share": 0.0011434379367297675
-      },
-      {
-        "name": "通信设备零售",
-        "count": 18,
-        "share": 0.0011434379367297675
+        "share": 0.0011720276077614273
       },
       {
         "name": "其他医疗服务",
         "count": 18,
-        "share": 0.0011434379367297675
+        "share": 0.0011720276077614273
       },
       {
         "name": "特殊电机制造",
         "count": 17,
-        "share": 0.0010799136069114472
+        "share": 0.0011069149628857924
+      },
+      {
+        "name": "修理服务",
+        "count": 17,
+        "share": 0.0011069149628857924
       },
       {
         "name": "汽车租赁与出行服务",
         "count": 17,
-        "share": 0.0010799136069114472
+        "share": 0.0011069149628857924
       },
       {
         "name": "动漫及游戏",
         "count": 17,
-        "share": 0.0010799136069114472
+        "share": 0.0011069149628857924
       },
       {
         "name": "通用零部件制造",
         "count": 17,
-        "share": 0.0010799136069114472
+        "share": 0.0011069149628857924
+      },
+      {
+        "name": "输配电设备制造",
+        "count": 17,
+        "share": 0.0011069149628857924
       },
       {
         "name": "组织管理服务",
         "count": 16,
-        "share": 0.0010163892770931266
+        "share": 0.0010418023180101576
       },
       {
         "name": "云计算服务",
         "count": 16,
-        "share": 0.0010163892770931266
+        "share": 0.0010418023180101576
       },
       {
         "name": "文具教具用品制造",
         "count": 16,
-        "share": 0.0010163892770931266
+        "share": 0.0010418023180101576
       },
       {
         "name": "建筑材料零售",
         "count": 15,
-        "share": 0.0009528649472748062
+        "share": 0.0009766896731345227
       },
       {
         "name": "装卸搬运及仓储业",
         "count": 15,
-        "share": 0.0009528649472748062
+        "share": 0.0009766896731345227
       },
       {
         "name": "运输代理服务",
         "count": 15,
-        "share": 0.0009528649472748062
+        "share": 0.0009766896731345227
       },
       {
         "name": "房地产中介服务",
         "count": 14,
-        "share": 0.0008893406174564859
-      },
-      {
-        "name": "其他服装服饰制造",
-        "count": 14,
-        "share": 0.0008893406174564859
+        "share": 0.0009115770282588879
       },
       {
         "name": "服装制造",
         "count": 13,
-        "share": 0.0008258162876381654
+        "share": 0.000846464383383253
       },
       {
         "name": "农作物种植",
         "count": 13,
-        "share": 0.0008258162876381654
+        "share": 0.000846464383383253
       },
       {
-        "name": "农用化工产品制造",
+        "name": "其他服装服饰制造",
         "count": 13,
-        "share": 0.0008258162876381654
-      },
-      {
-        "name": "光伏设备制造",
-        "count": 13,
-        "share": 0.0008258162876381654
+        "share": 0.000846464383383253
       },
       {
         "name": "电力设备零售",
         "count": 13,
-        "share": 0.0008258162876381654
+        "share": 0.000846464383383253
       },
       {
         "name": "基础医疗器械制造",
         "count": 13,
-        "share": 0.0008258162876381654
+        "share": 0.000846464383383253
       },
       {
         "name": "采矿、冶金、建筑专用设备制造",
         "count": 12,
-        "share": 0.000762291957819845
+        "share": 0.0007813517385076181
       },
       {
         "name": "环境检测与咨询服务",
         "count": 12,
-        "share": 0.000762291957819845
+        "share": 0.0007813517385076181
       },
       {
-        "name": "电力生产",
-        "count": 11,
-        "share": 0.0006987676280015246
-      },
-      {
-        "name": "非金属材料批发",
-        "count": 11,
-        "share": 0.0006987676280015246
+        "name": "光伏设备制造",
+        "count": 12,
+        "share": 0.0007813517385076181
       },
       {
         "name": "体育赛事服务",
         "count": 11,
-        "share": 0.0006987676280015246
-      },
-      {
-        "name": "船舶制造",
-        "count": 11,
-        "share": 0.0006987676280015246
+        "share": 0.0007162390936319834
       },
       {
         "name": "日化产品制造",
         "count": 11,
-        "share": 0.0006987676280015246
+        "share": 0.0007162390936319834
       },
       {
         "name": "汽车电子电气系统制造",
         "count": 11,
-        "share": 0.0006987676280015246
+        "share": 0.0007162390936319834
       },
       {
         "name": "住宿服务",
         "count": 10,
-        "share": 0.0006352432981832042
+        "share": 0.0006511264487563485
+      },
+      {
+        "name": "船舶制造",
+        "count": 10,
+        "share": 0.0006511264487563485
+      },
+      {
+        "name": "电力生产",
+        "count": 10,
+        "share": 0.0006511264487563485
       },
       {
         "name": "专用化学产品制造",
         "count": 10,
-        "share": 0.0006352432981832042
-      },
-      {
-        "name": "环境污染防治专用设备制造",
-        "count": 10,
-        "share": 0.0006352432981832042
+        "share": 0.0006511264487563485
       },
       {
         "name": "农、林、牧、渔专用机械制造",
         "count": 10,
-        "share": 0.0006352432981832042
+        "share": 0.0006511264487563485
+      },
+      {
+        "name": "农用化工产品制造",
+        "count": 10,
+        "share": 0.0006511264487563485
       },
       {
         "name": "建筑安装工程",
         "count": 10,
-        "share": 0.0006352432981832042
+        "share": 0.0006511264487563485
       },
       {
         "name": "其他小家电制造",
         "count": 10,
-        "share": 0.0006352432981832042
+        "share": 0.0006511264487563485
       },
       {
         "name": "其他电网设备制造",
         "count": 10,
-        "share": 0.0006352432981832042
+        "share": 0.0006511264487563485
+      },
+      {
+        "name": "非金属材料批发",
+        "count": 9,
+        "share": 0.0005860138038807137
       },
       {
         "name": "其他化学纤维制造",
         "count": 9,
-        "share": 0.0005717189683648838
+        "share": 0.0005860138038807137
       },
       {
         "name": "专用汽车制造",
         "count": 9,
-        "share": 0.0005717189683648838
+        "share": 0.0005860138038807137
       },
       {
         "name": "其他汽车服务",
         "count": 9,
-        "share": 0.0005717189683648838
+        "share": 0.0005860138038807137
       },
       {
         "name": "航天工业",
         "count": 9,
-        "share": 0.0005717189683648838
+        "share": 0.0005860138038807137
       },
       {
         "name": "医药批发",
         "count": 9,
-        "share": 0.0005717189683648838
+        "share": 0.0005860138038807137
       },
       {
         "name": "食品饮料零售",
         "count": 9,
-        "share": 0.0005717189683648838
+        "share": 0.0005860138038807137
       },
       {
         "name": "餐饮服务",
         "count": 8,
-        "share": 0.0005081946385465633
+        "share": 0.0005209011590050788
       },
       {
         "name": "塑料制品业",
         "count": 8,
-        "share": 0.0005081946385465633
+        "share": 0.0005209011590050788
       },
       {
         "name": "食品、饮料、烟草及饲料生产专用设备制造",
         "count": 8,
-        "share": 0.0005081946385465633
+        "share": 0.0005209011590050788
       },
       {
         "name": "船舶相关装置制造",
         "count": 8,
-        "share": 0.0005081946385465633
+        "share": 0.0005209011590050788
       },
       {
         "name": "水上运输辅助活动",
         "count": 8,
-        "share": 0.0005081946385465633
+        "share": 0.0005209011590050788
       },
       {
-        "name": "电线、电缆及其他电工器材制造",
+        "name": "环境污染防治专用设备制造",
         "count": 8,
-        "share": 0.0005081946385465633
+        "share": 0.0005209011590050788
       },
       {
         "name": "家居用品制造",
         "count": 8,
-        "share": 0.0005081946385465633
+        "share": 0.0005209011590050788
       },
       {
         "name": "其他日用轻工制造",
         "count": 8,
-        "share": 0.0005081946385465633
+        "share": 0.0005209011590050788
       },
       {
         "name": "医院",
         "count": 8,
-        "share": 0.0005081946385465633
+        "share": 0.0005209011590050788
       },
       {
         "name": "电商服务",
         "count": 8,
-        "share": 0.0005081946385465633
+        "share": 0.0005209011590050788
       },
       {
         "name": "旅行社及相关服务",
         "count": 7,
-        "share": 0.00044467030872824293
+        "share": 0.00045578851412944393
       },
       {
         "name": "会计、审计及税务服务",
         "count": 7,
-        "share": 0.00044467030872824293
-      },
-      {
-        "name": "油气流通",
-        "count": 7,
-        "share": 0.00044467030872824293
+        "share": 0.00045578851412944393
       },
       {
         "name": "摩托车制造",
         "count": 7,
-        "share": 0.00044467030872824293
+        "share": 0.00045578851412944393
       },
       {
         "name": "家具制造",
         "count": 7,
-        "share": 0.00044467030872824293
+        "share": 0.00045578851412944393
       },
       {
         "name": "普通电机制造",
         "count": 7,
-        "share": 0.00044467030872824293
+        "share": 0.00045578851412944393
       },
       {
         "name": "商品房开发",
         "count": 7,
-        "share": 0.00044467030872824293
+        "share": 0.00045578851412944393
       },
       {
         "name": "出版业",
         "count": 7,
-        "share": 0.00044467030872824293
+        "share": 0.00045578851412944393
+      },
+      {
+        "name": "电线、电缆及其他电工器材制造",
+        "count": 7,
+        "share": 0.00045578851412944393
       },
       {
         "name": "清洁服务",
         "count": 6,
-        "share": 0.0003811459789099225
+        "share": 0.00039067586925380907
       },
       {
         "name": "机床工具制造",
         "count": 6,
-        "share": 0.0003811459789099225
+        "share": 0.00039067586925380907
       },
       {
         "name": "汽车维保服务",
         "count": 6,
-        "share": 0.0003811459789099225
+        "share": 0.00039067586925380907
       },
       {
         "name": "互联网销售",
         "count": 6,
-        "share": 0.0003811459789099225
+        "share": 0.00039067586925380907
       },
       {
         "name": "文体设备和用品出租",
         "count": 6,
-        "share": 0.0003811459789099225
-      },
-      {
-        "name": "化工产品零售",
-        "count": 6,
-        "share": 0.0003811459789099225
+        "share": 0.00039067586925380907
       },
       {
         "name": "家用电器零售",
         "count": 6,
-        "share": 0.0003811459789099225
+        "share": 0.00039067586925380907
       },
       {
         "name": "包装印刷专用设备制造",
         "count": 6,
-        "share": 0.0003811459789099225
+        "share": 0.00039067586925380907
       },
       {
         "name": "化工、制药专用设备制造",
         "count": 5,
-        "share": 0.0003176216490916021
+        "share": 0.00032556322437817426
       },
       {
         "name": "铁路运输设备制造",
         "count": 5,
-        "share": 0.0003176216490916021
+        "share": 0.00032556322437817426
       },
       {
-        "name": "建筑装饰装修",
+        "name": "油气流通",
         "count": 5,
-        "share": 0.0003176216490916021
+        "share": 0.00032556322437817426
       },
       {
-        "name": "其他食品加工",
+        "name": "化工产品零售",
         "count": 5,
-        "share": 0.0003176216490916021
+        "share": 0.00032556322437817426
       },
       {
         "name": "清洁小家电制造",
         "count": 5,
-        "share": 0.0003176216490916021
-      },
-      {
-        "name": "珠宝首饰及钟表制造",
-        "count": 5,
-        "share": 0.0003176216490916021
+        "share": 0.00032556322437817426
       },
       {
         "name": "动力总成系统制造",
         "count": 5,
-        "share": 0.0003176216490916021
+        "share": 0.00032556322437817426
       },
       {
         "name": "专业工程",
         "count": 4,
-        "share": 0.00025409731927328164
+        "share": 0.0002604505795025394
+      },
+      {
+        "name": "其他食品加工",
+        "count": 4,
+        "share": 0.0002604505795025394
+      },
+      {
+        "name": "珠宝首饰及钟表制造",
+        "count": 4,
+        "share": 0.0002604505795025394
       },
       {
         "name": "医药外包服务",
         "count": 4,
-        "share": 0.00025409731927328164
+        "share": 0.0002604505795025394
+      },
+      {
+        "name": "通信设备零售",
+        "count": 4,
+        "share": 0.0002604505795025394
+      },
+      {
+        "name": "建筑装饰装修",
+        "count": 4,
+        "share": 0.0002604505795025394
       },
       {
         "name": "游艺器材及娱乐用品制造",
         "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "建筑装饰材料制造",
         "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "工艺品制造",
         "count": 3,
-        "share": 0.00019057298945496126
-      },
-      {
-        "name": "家政服务",
-        "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "服装配饰制造",
         "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "生物药品制造",
         "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "电商平台",
         "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "有色金属压延加工",
         "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "炼油化工",
         "count": 3,
-        "share": 0.00019057298945496126
+        "share": 0.00019533793462690453
       },
       {
         "name": "宠物服务",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "其他发电设备制造",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "其他林业",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "其他教育",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "体育场馆运营",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
-        "name": "其他黑色家电制造",
+        "name": "家政服务",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "茶叶及制品加工",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "新闻业",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "其他体育",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "婚姻服务",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "养老服务",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "其他医疗器械制造",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "纸制品制造",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "热力生产及供应",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "房屋建筑",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "橡胶制品业",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "包装制品制造",
         "count": 2,
-        "share": 0.00012704865963664082
-      },
-      {
-        "name": "电力供应",
-        "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "合成纤维制造",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "化学药品制造",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "日用品出租",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "学历教育",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "钢压延加工",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "综合性集团企业",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "非金属矿采选",
         "count": 2,
-        "share": 0.00012704865963664082
+        "share": 0.0001302252897512697
       },
       {
         "name": "专业市场经营",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "印刷服务",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "有色金属冶炼",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "托儿所服务",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "煤炭及制品销售",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "保险中介服务",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
+      },
+      {
+        "name": "其他黑色家电制造",
+        "count": 1,
+        "share": 6.511264487563485e-05
       },
       {
         "name": "生态保护服务",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "涂料油墨及颜料制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "厨房小家电制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "非金属矿制品制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "毛绒纺织制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "制鞋业",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
+      },
+      {
+        "name": "电力供应",
+        "count": 1,
+        "share": 6.511264487563485e-05
       },
       {
         "name": "水产品加工",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "医药代理",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "燃气生产及供应",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "厨房电器制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "空调制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "个护小家电制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "民爆制品制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "航空客货运输",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "金属新材料",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "快递及邮政服务",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "风电设备制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "卫浴电器制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "其他储能设备制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "洗染服务",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "商品房租赁",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "其他运输设备制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "汽车车身及内外饰件制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "其他建筑材料制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "电视机制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "冰箱洗衣机制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "城市公共交通运输",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "中药制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "纸浆及原纸制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "新能源汽车专用零部件制造",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "其他集团企业",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       },
       {
         "name": "国防装备",
         "count": 1,
-        "share": 6.352432981832041e-05
+        "share": 6.511264487563485e-05
       }
     ]
   }
