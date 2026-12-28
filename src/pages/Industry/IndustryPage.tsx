@@ -35,6 +35,20 @@ const BADGE = <span className="sectionBadge">截面（当前切片）</span>
 
 type PagePatch = Partial<CubeSlice> & { mode?: AnnualView; radar?: RadarView }
 
+/** One city-year point of the core share view: both the add and the cumulative series. */
+type CityCorePoint = {
+  year: number
+  addCore: number
+  addLabeled: number
+  cumCore: number
+  cumLabeled: number
+  addPct: number | null
+  cumPct: number | null
+}
+type CityCoreSeries = { city: string; color: string; points: CityCorePoint[] }
+/** Year rows below this classified count are drawn faded: a share of 0/100% from 1-4 firms is noise. */
+const SMALL_DENOM = 5
+
 function parseSlice(params: URLSearchParams): CubeSlice {
   const bound = (key: string, fallback: number) => {
     const raw = Number(params.get(key) ?? '')
@@ -71,6 +85,32 @@ export function IndustryPage() {
   const annualCum = useMemo(() => cumulativeYearTotals(annual), [annual])
   const scores = useMemo(() => (cube ? cityScores(cube, slice) : []), [cube, slice])
   const read = useMemo(() => (cube ? makeReader(cube) : () => 0), [cube])
+  // Per-city core share by registration year: add uses the year's own core / labeled,
+  // cumulative uses the running core / running labeled (a cohort share, not an average of shares).
+  const cityCoreSeries = useMemo<CityCoreSeries[]>(() => {
+    if (!cube) return []
+    const caliberKey = slice.caliber
+    return cube.cities.map((city, index) => {
+      const addRows = yearTotals(cube, { ...slice, city })
+      const cumRows = cumulativeYearTotals(addRows)
+      const points = addRows.map((row, i): CityCorePoint => {
+        const addLabeled = read(row.totals, `${caliberKey}.labeled`)
+        const addCore = read(row.totals, `${caliberKey}.core`)
+        const cumLabeled = read(cumRows[i]?.totals, `${caliberKey}.labeled`)
+        const cumCore = read(cumRows[i]?.totals, `${caliberKey}.core`)
+        return {
+          year: row.year,
+          addCore,
+          addLabeled,
+          cumCore,
+          cumLabeled,
+          addPct: addLabeled ? Math.round((addCore / addLabeled) * 1000) / 10 : null,
+          cumPct: cumLabeled ? Math.round((cumCore / cumLabeled) * 1000) / 10 : null,
+        }
+      })
+      return { city, color: COLORS.cities[index] ?? COLORS.cities[0], points }
+    })
+  }, [cube, slice, read])
   // ---- H. national economy (slice-driven, sample field) ----
   // Deep links such as /industry#radar must scroll after the lazily loaded cube
   // renders; the browser tries to jump before the sections exist.
@@ -369,32 +409,187 @@ export function IndustryPage() {
   // ---- D. core / non-core (mutually exclusive labels) ----
   const coreOnly = core
   const nonCoreOnly = nonCore
-  const coreAnnualOption = (view: 'add' | 'cum'): EChartsOption => {
-    const seriesRows = view === 'add' ? annual : annualCum
+
+  // ---- D1. core share by city, annual add vs cumulative (nine lines, % axis) ----
+  // Years whose classified count is below SMALL_DENOM are drawn as faint dots only:
+  // a 0% / 100% share computed from 1-4 firms is noise, so it must not bend the line.
+  const cityCoreShareOption = (view: 'add' | 'cum'): EChartsOption => {
+    const pctKey = view === 'add' ? 'addPct' : 'cumPct'
+    const denomKey = view === 'add' ? 'addLabeled' : 'cumLabeled'
+    const coreKey = view === 'add' ? 'addCore' : 'cumCore'
+    const viewName = view === 'add' ? '当年新增' : '截至该年累计'
+    const smallDots: Array<{ value: [number, number]; itemStyle: { color: string; opacity: number } }> = []
+    const lineSeries = cityCoreSeries.map((series) => {
+      const focused = slice.city === 'all' || slice.city === series.city
+      return {
+        name: series.city,
+        type: 'line' as const,
+        smooth: 0.2,
+        symbol: 'circle',
+        symbolSize: 4,
+        z: focused ? 3 : 2,
+        lineStyle: { width: slice.city === 'all' ? 1.8 : focused ? 2.8 : 1.4, color: series.color, opacity: focused ? 1 : 0.5 },
+        itemStyle: { color: series.color },
+        emphasis: { focus: 'series' as const },
+        data: series.points.map((point, i) => {
+          const share = point[pctKey]
+          if (share == null) return null
+          if (point[denomKey] < SMALL_DENOM) {
+            smallDots.push({ value: [i, share], itemStyle: { color: series.color, opacity: 0.4 } })
+            return null
+          }
+          return share
+        }),
+      }
+    })
     return {
-      color: ['#0B9F92', '#8794A8'],
-      grid: { left: 58, right: 18, top: 46, bottom: 42, containLabel: true },
+      color: cityCoreSeries.map((series) => series.color),
+      grid: { left: 50, right: 20, top: 56, bottom: 44, containLabel: true },
       tooltip: {
         trigger: 'axis',
+        confine: true,
         formatter: (params: unknown) => {
-          const list = (Array.isArray(params) ? params : [params]) as Array<{ dataIndex: number; marker: string; seriesName: string }>
+          const list = (Array.isArray(params) ? params : [params]) as Array<{ dataIndex: number; axisValue?: string | number }>
+          // The category axis carries the year, so the tooltip index must come from
+          // axisValue rather than dataIndex (a scatter series indexes its own points).
+          const yearAtAxis = Number(list[0]?.axisValue)
+          const index = annualYears.indexOf(yearAtAxis) >= 0 ? annualYears.indexOf(yearAtAxis) : list[0]?.dataIndex ?? 0
+          const lines = [...cityCoreSeries]
+            .sort((left, right) => (right.points[index]?.[pctKey] ?? -1) - (left.points[index]?.[pctKey] ?? -1))
+            .map((series) => {
+              const point = series.points[index]
+              const denom = point?.[denomKey] ?? 0
+              const share = point?.[pctKey]
+              const flag = denom < SMALL_DENOM ? `（小样本：${viewName}仅 ${COUNT.format(denom)} 家，未连线）` : ''
+              return `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${series.color};margin-right:5px"></span>`
+                + `${series.city}：${share == null ? '—' : `${share.toFixed(1)}%`}（核心 ${COUNT.format(point?.[coreKey] ?? 0)} / 已分类 ${COUNT.format(denom)} 家）${flag}`
+            })
+          return `<b>${annualYears[index]} 年</b><br/>${lines.join('<br/>')}`
+            + `<br/><span style="color:#607080">占比 = 核心 ÷ 已分类（${view === 'add' ? '当年新增' : '截至该年累计'}口径），按占比降序排列；浅色小点为分母不足 ${SMALL_DENOM} 家的年份</span>`
+        },
+      },
+      legend: { ...legendTop(), type: 'scroll', data: cube.cities.slice() },
+      xAxis: yearAxis(),
+      yAxis: {
+        type: 'value',
+        name: '核心占比（%）',
+        nameTextStyle: AXIS_NAME,
+        min: 0,
+        max: 100,
+        interval: 20,
+        axisLabel: { color: '#607080', fontSize: 9, formatter: '{value}%' },
+        splitLine: { lineStyle: { color: '#E8EDF2' } },
+      },
+      series: [
+        ...lineSeries,
+        ...(smallDots.length
+          ? [{
+              name: '小样本年份',
+              type: 'scatter' as const,
+              symbolSize: 4,
+              z: 1,
+              itemStyle: { opacity: 0.4 },
+              data: smallDots,
+            }]
+          : []),
+      ],
+    }
+  }
+
+  // ---- D2. core / non-core structure for the slice scope: stacked counts + share line ----
+  const coreStructureAnnualOption = (view: 'add' | 'cum'): EChartsOption => {
+    const seriesRows = view === 'add' ? annual : annualCum
+    const smallDots: Array<{ value: [number, number]; itemStyle: { color: string; opacity: number } }> = []
+    const shareData = seriesRows.map((row, i) => {
+      const denom = read(row.totals, `${caliber}.labeled`)
+      if (!denom) return null
+      const share = Math.round((read(row.totals, `${caliber}.core`) / denom) * 1000) / 10
+      if (denom < SMALL_DENOM) {
+        smallDots.push({ value: [i, share], itemStyle: { color: '#1F2A36', opacity: 0.4 } })
+        return null
+      }
+      return share
+    })
+    return {
+      color: ['#0B9F92', '#8794A8', '#1F2A36'],
+      grid: { left: 52, right: 52, top: 60, bottom: 42, containLabel: true },
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        formatter: (params: unknown) => {
+          const list = (Array.isArray(params) ? params : [params]) as Array<{ dataIndex: number }>
           const index = list[0]?.dataIndex ?? 0
           const addRow = annual[index]
           const cumRow = annualCum[index]
-          const lines = list.map((item) => {
-            const key = item.seriesName === '核心产业' ? `${caliber}.core` : `${caliber}.nonCore`
-            return `${item.marker}${item.seriesName}：当年新增 ${COUNT.format(read(addRow?.totals, key))} 家 ｜ 截至该年累计 ${COUNT.format(read(cumRow?.totals, key))} 家`
-          })
-          return `<b>${annualYears[index]} 年</b><br/>${lines.join('<br/>')}`
-            + `<br/><span style="color:#607080">互斥标签：核心 + 非核心 = 已分类企业（当年 ${COUNT.format(read(addRow?.totals, `${caliber}.labeled`))} 家 ｜ 累计 ${COUNT.format(read(cumRow?.totals, `${caliber}.labeled`))} 家）</span>`
+          const addLabeled = read(addRow?.totals, `${caliber}.labeled`)
+          const addCore = read(addRow?.totals, `${caliber}.core`)
+          const addNonCore = read(addRow?.totals, `${caliber}.nonCore`)
+          const cumLabeled = read(cumRow?.totals, `${caliber}.labeled`)
+          const cumCore = read(cumRow?.totals, `${caliber}.core`)
+          const cumNonCore = read(cumRow?.totals, `${caliber}.nonCore`)
+          return `<b>${annualYears[index]} 年</b>`
+            + `<br/><span style="color:#0B9F92">■</span> 核心产业企业：当年新增 ${COUNT.format(addCore)} 家 ｜ 截至该年累计 ${COUNT.format(cumCore)} 家`
+            + `<br/><span style="color:#8794A8">■</span> 非核心产业企业：当年新增 ${COUNT.format(addNonCore)} 家 ｜ 截至该年累计 ${COUNT.format(cumNonCore)} 家`
+            + `<br/>已分类企业（堆叠合计）：当年新增 ${COUNT.format(addLabeled)} 家 ｜ 截至该年累计 ${COUNT.format(cumLabeled)} 家`
+            + `<br/>核心占比（右轴）：当年 ${pct(addLabeled ? addCore / addLabeled : 0)} ｜ 累计 ${pct(cumLabeled ? cumCore / cumLabeled : 0)}`
+            + `<br/><span style="color:#607080">当前为${view === 'add' ? '逐年新增' : '累计总量'}视图；占比分母为同期已分类企业</span>`
         },
       },
-      legend: { ...legendTop(), data: ['核心产业', '非核心产业'] },
+      legend: { ...legendTop(), data: ['核心产业企业', '非核心产业企业', '核心占比'] },
       xAxis: yearAxis(),
-      yAxis: countAxis(view),
+      yAxis: [
+        countAxis(view),
+        {
+          type: 'value',
+          name: '核心占比（%）',
+          nameTextStyle: AXIS_NAME,
+          min: 0,
+          max: 100,
+          interval: 25,
+          axisLabel: { color: '#607080', fontSize: 9, formatter: '{value}%' },
+          splitLine: { show: false },
+        },
+      ],
       series: [
-        { name: '核心产业', type: 'line', smooth: 0.25, symbol: 'circle', symbolSize: 4, lineStyle: { width: 2.4 }, data: seriesRows.map((row) => read(row.totals, `${caliber}.core`)) },
-        { name: '非核心产业', type: 'line', smooth: 0.25, symbol: 'circle', symbolSize: 4, lineStyle: { width: 2.4 }, data: seriesRows.map((row) => read(row.totals, `${caliber}.nonCore`)) },
+        {
+          name: '核心产业企业',
+          type: 'bar',
+          stack: 'coreSplit',
+          barMaxWidth: 18,
+          itemStyle: { color: '#0B9F92' },
+          data: seriesRows.map((row) => read(row.totals, `${caliber}.core`)),
+        },
+        {
+          name: '非核心产业企业',
+          type: 'bar',
+          stack: 'coreSplit',
+          barMaxWidth: 18,
+          itemStyle: { color: '#8794A8', borderRadius: [3, 3, 0, 0] },
+          data: seriesRows.map((row) => read(row.totals, `${caliber}.nonCore`)),
+        },
+        {
+          name: '核心占比',
+          type: 'line',
+          yAxisIndex: 1,
+          smooth: 0.25,
+          symbol: 'circle',
+          symbolSize: 4,
+          z: 4,
+          lineStyle: { width: 2, color: '#1F2A36' },
+          itemStyle: { color: '#1F2A36' },
+          data: shareData,
+        },
+        ...(smallDots.length
+          ? [{
+              name: '小样本占比',
+              type: 'scatter' as const,
+              yAxisIndex: 1,
+              symbolSize: 4,
+              z: 3,
+              itemStyle: { opacity: 0.4 },
+              data: smallDots,
+            }]
+          : []),
       ],
     }
   }
@@ -723,12 +918,25 @@ export function IndustryPage() {
       <CityCoreSplit cube={cube} slice={slice} rows={rows} read={read} onSelectCity={(city) => change({ city })} />
       <AnnualPair
         mode={mode}
-        title="核心与非核心年度走势"
-        eyebrow="CORE SPLIT BY REGISTRATION YEAR"
-        ariaLabel="核心与非核心企业年度走势"
-        addOption={coreAnnualOption('add')}
-        cumOption={coreAnnualOption('cum')}
-        note={withScope('按注册年份统计。核心与非核心为互斥标签，两条线之和 = 已分类企业（分母为同期已分类企业）。左为当年新增，右为自切片起始年累计至该年；累计为注册队列累计，不是历史存续存量。左右纵轴量级不同，不可按柱高直接比较。')}
+        title="各市核心占比年度对比"
+        eyebrow="CORE SHARE BY CITY AND REGISTRATION YEAR"
+        ariaLabel="九市核心占比年度对比"
+        addOption={cityCoreShareOption('add')}
+        cumOption={cityCoreShareOption('cum')}
+        addHint="按注册年份，当年新增核心 ÷ 当年新增已分类（%）"
+        cumHint="自切片起始年累计核心 ÷ 累计已分类（%）"
+        note={withScope(`按城市绘制核心占比（核心产业企业 ÷ 已分类企业）。左为逐年新增口径（当年新增核心 ÷ 当年新增已分类），右为累计总量口径（截至该年累计核心 ÷ 截至该年累计已分类）；累计占比是队列占比，不是各年占比相加，末年累计占比 = 该切片截面核心占比。分母（当年新增或累计的已分类企业）少于 ${SMALL_DENOM} 家的年份不连线，仅以浅色小点示意（悬停仍显示数值与分子分母），避免 1–4 家企业造成的 0%／100% 假波动。当前范围：${scopeLabel}${slice.city === 'all' ? '（九市对比）' : `，选中的 ${slice.city} 高亮、其余城市淡化`}。左右两轴同为 0–100%，但口径不同，不按高低直接比较。`)}
+      />
+      <AnnualPair
+        mode={mode}
+        title="核心与非核心企业年度结构"
+        eyebrow="CORE / NON-CORE STRUCTURE BY REGISTRATION YEAR"
+        ariaLabel="核心与非核心企业年度结构"
+        addOption={coreStructureAnnualOption('add')}
+        cumOption={coreStructureAnnualOption('cum')}
+        addHint="堆叠柱：当年新增企业数；折线（右轴）：核心占比"
+        cumHint="堆叠柱：累计企业数；折线（右轴）：累计核心占比"
+        note={withScope(`按注册年份统计。柱为核心产业企业（#0B9F92）与非核心产业企业（#8794A8），互斥标签，堆叠合计 = 已分类企业；折线为核心占比（右轴，0–100%，= 核心 ÷ 已分类）。左为当年新增，右为自切片起始年累计至该年；累计为注册队列累计，不是历史存续存量。分母少于 ${SMALL_DENOM} 家的年份折线不连接（仅浅色小点示意，悬停仍显示数值）。当前范围：${scopeLabel}（在切片栏切换城市可单看该市）。左右两图企业数纵轴量级不同，不可按柱高直接比较。`)}
       />
     </div>
 

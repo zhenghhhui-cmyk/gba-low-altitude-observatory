@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 — 2026-12-28
+
+- **各市核心 / 非核心补上「逐年新增 + 累计总量」视图（D 段）.** New paired chart 各市核心占比年度对比: nine city lines of 核心 ÷ 已分类 — left 逐年新增 (the year's own core / the year's own classified), right 累计总量 (running core / running classified) — 0–100% axis, tooltip sorted by share descending, selected city emphasised when the slice is a single city. New paired chart 核心与非核心企业年度结构 replaces the former two-line 年度走势: stacked bars (核心 #0B9F92 / 非核心 #8794A8, sum = classified enterprises) plus a core-share line on the right axis, drawn for the slice scope (nine-city total or the selected city). Both follow the page-level `?mode=both|add|cum` switch through `AnnualPair`, which now accepts optional `addHint` / `cumHint` panel labels.
+- **Small-denominator rule.** City-year rows whose share denominator (当年新增 or 累计已分类) is below 5 are drawn as faint scatter dots and left out of the connecting line; the tooltip still shows the share, numerator and denominator and marks the row 小样本. This stops 0% / 100% swings from 1–4 firms from bending the early-year lines.
+- Identity kept and checked: the last cumulative point of each city equals its `CityCoreSplit` cross-section share (珠海 81.9% … 广州 64.3%); a cumulative share is a cohort share (累计核心 ÷ 累计已分类), not a sum of yearly shares. No data, cube or URL-parameter change.
+
 ## 0.4.0 — 2026-12-28
 
 - **Every annual dimension now has two views: 逐年新增 and 累计总量.** Added `cumulativeYearTotals()` to `src/services/industryCube.ts` (prefix sums over the slice's city-year cells; `C(y) = Σ_{t=from..y} Add(t)`, final cumulative row = slice total). Cumulative is labelled as a registration-cohort accumulation, not a historical stock of active enterprises.

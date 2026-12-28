@@ -1,6 +1,6 @@
 # Handoff: PRD珠三角 · 低空经济产业观测平台
 
-Updated: 2026-12-28 (0.4.0: 逐年新增/累计总量双视图、九市叠加雷达、各市核心/非核心 100% 堆叠图、图表去歧义)
+Updated: 2026-12-28 (0.4.1: D 段各市核心/非核心补上逐年新增 / 累计总量双视图；小样本年份不连线)
 
 ## Project and sources
 
@@ -40,6 +40,7 @@ Updated: 2026-12-28 (0.4.0: 逐年新增/累计总量双视图、九市叠加雷
 - **0.4.0 city core / non-core chart.** `CityCoreSplit` (new): horizontal 100% stacked bar per city (核心 + 非核心 = 100% of that city's classified enterprises), segments labelled with count and share when wide enough, sorted by core share descending; companion table with counts/shares and click-to-select city. `CoreSmallMultiples.tsx` (middle-category Top 6 with dark/light = contains a core minor) deleted because it was read as a city-level core/non-core chart.
 - **0.4.0 ambiguity fixes.** Chain annual and nine-city charts stack the exclusive main-chain position (`chainMain`, sums to classified enterprises) instead of the overlapping multi-label presence count; national-economy annual stack adds 其他行业（其余合计） so the stack closes to all sample records; all Industry charts have axis titles/units (horizontal bars: category `nameLocation:'start', nameGap:14`; value axis `企业数（家）` etc.), complete legends at ≥10px, tooltips carrying both 当年新增 and 截至该年累计, and scope-prefixed notes (`城市 · 年份 · 口径`); `CityDetailPage` stale placeholder replaced by a link to `/industry?city=…`.
 - URL parameters on `/industry`: `city`, `from`, `to`, `caliber=broad|exact`, `mode=both|add|cum` (default `both` omitted), `radar=overlay` (default single omitted). Documented in `docs/DATA_SCHEMA.md`; conventions in `docs/METHODOLOGY.md`; design decisions in `docs/UPGRADE_PROMPT_V2.md`.
+- **0.4.1 city core / non-core annual dual views.** Section D now has two paired annual charts on top of the cross-section: `各市核心占比年度对比` (nine city lines of 核心 ÷ 已分类; left 当年新增核心 ÷ 当年新增已分类, right 累计核心 ÷ 累计已分类, y 0–100%, tooltip sorted by share, selected city emphasised) and `核心与非核心企业年度结构` (stacked bars 核心 #0B9F92 / 非核心 #8794A8 with 堆叠合计 = 已分类, plus a core-share line on a right-hand 0–100% axis, for the slice scope = nine-city total or the selected city) which replaces the old two-line 年度走势 chart. Both go through `AnnualPair` (new optional `addHint` / `cumHint` props) and follow `?mode=both|add|cum`. City-year rows with < 5 classified enterprises in the share denominator are drawn as faint scatter dots and excluded from the connecting line (`SMALL_DENOM = 5` in `IndustryPage.tsx`), while tooltips still show the share, numerator, denominator and a 小样本 flag; `cityCoreSeries` is derived in the browser from `yearTotals` + `cumulativeYearTotals` per city. Checked identity: final cumulative share = `CityCoreSplit` share (珠海 81.9% … 广州 64.3%); no data, cube or URL change.
 - Innovation module unchanged (independent patent sample; 11 JSON payloads under `public/data/innovation/`).
 - Netlify config in `netlify.toml` uses `pnpm build`, publishes `dist`, pins Node 24.22.3, SPA fallback.
 - Chinese README, DATA_SCHEMA, METHODOLOGY, DATA_SOURCE_AUDIT, CHANGELOG, DEPLOYMENT and TEST_REPORT updated.
@@ -65,7 +66,7 @@ Updated: 2026-12-28 (0.4.0: 逐年新增/累计总量双视图、九市叠加雷
 - `python scripts/validate_industry_cube.py`: INDUSTRY CUBE VALIDATION PASSED — 70 checks.
 - `python scripts/validate_innovation_data.py`: 70 checks passed.
 - `python -m unittest discover -s tests -v`: 30 tests passed.
-- `npx tsc -b`: clean. `pnpm build`: clean (0.4.0 entry `assets/index-Bf1Zvs_4.js` 270.31 kB / gzip 86.70 kB, CSS `index-CUvqmPBA.css`, `IndustryPage-D1xO1Vml.js` 67.67 kB / gzip 18.71 kB, `EvolutionPage-B-PDjzKV.js`, `CityDetailPage-BPYcJeJi.js`, `Chart-CxWeWNV8.js` 355.55 kB / gzip 118.56 kB).
+- `npx tsc -b`: clean. `pnpm build`: clean (0.4.1 entry `assets/index-FNdL7Awb.js` 270.31 kB / gzip 86.69 kB, CSS `index-CUvqmPBA.css`, `IndustryPage-BGe_ZwVe.js` 72.65 kB / gzip 20.21 kB, `Chart-CDnFAB9r.js`, `EvolutionPage-BGvbxQne.js`, `CityDetailPage-DpyjAvEp.js`).
 - Browser checks (headless Chrome, local preview): `/industry` default paired view (A: 左逐年新增 右累计总量, independent y-axes), `?mode=cum&radar=overlay` (single cumulative chart + nine-city overlay radar with 9 coloured outlines and nine-city legend), B mix + nine-city annual, C four majors, D `CityCoreSplit` 100% stacked bars (珠海 81.9% top, 广州 64.3% bottom) + table, E main-chain annual/nine-city, H 其他行业（其余合计） stack closes to sample total, 截面 badges and axis titles visible; 390px mobile screenshot shows single-column stacking without horizontal overflow.
 - Copy scans: `grep -rnE "严格\|宽松\|未分类\|未获识别\|核心与非核心存在重叠\|二次分类成果\|二次分类" src public/data/*.json` no hits; `grep -rn "CoreSmallMultiples\|smallMultiple" src` no hits.
 - `scripts/build_data.py` run with `--source` nine-city workbook, `--taxonomy-workbook` 01, `--chain-mapping` 02, `--reclass-folder` 企业分类成果3/企业分类结果.xlsx: exit 0, 7 non-fatal warnings, outputs regenerated.
