@@ -97,6 +97,24 @@ export function yearTotals(cube: IndustryCube, slice: CubeSlice): Array<{ year: 
   return rows
 }
 
+/**
+ * Turning a per-year series into a cumulative series.
+ *
+ * Add(y) is the year's own count; Cum(y) = sum of Add(t) for t from the slice
+ * start year to y. Because a slice starts at `slice.from`, the final cumulative
+ * row equals the slice total. This is a registration-cohort accumulation, not a
+ * historical stock of active enterprises (no deregistration data exists).
+ */
+export function cumulativeYearTotals(
+  annual: Array<{ year: number; totals: Totals }>,
+): Array<{ year: number; totals: Totals }> {
+  const running: Totals = {}
+  return annual.map(({ year, totals }) => {
+    for (const key in totals) running[key] = (running[key] ?? 0) + (totals[key] ?? 0)
+    return { year, totals: { ...running } }
+  })
+}
+
 export function makeReader(cube: IndustryCube) {
   const index = indexOf(cube.layout)
   return (totals: Totals | undefined, key: string): number => {

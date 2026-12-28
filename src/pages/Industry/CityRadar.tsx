@@ -4,18 +4,27 @@ import { Chart } from '../../components/Chart'
 import { ChartCard } from '../../components/ChartCard'
 import { SCORE_DIMENSIONS, SCORE_WEIGHTS } from '../../services/industryCube'
 import { COLORS } from '../../utils/constants'
-import type { CityScore, IndustryCube } from '../../types/industry'
+import type { CityScore, CubeSlice, IndustryCube, RadarView } from '../../types/industry'
 
 const COUNT = new Intl.NumberFormat('zh-CN')
 
 type Props = {
   cube: IndustryCube
+  slice: CubeSlice
   scores: CityScore[]
   selectedCity: string
+  view: RadarView
+  onChangeView: (view: RadarView) => void
   onSelectCity: (city: string) => void
 }
 
-export function CityRadar({ cube, scores, selectedCity, onSelectCity }: Props) {
+const RADAR_VIEWS: Array<{ key: RadarView; label: string }> = [
+  { key: 'single', label: '单市对比' },
+  { key: 'overlay', label: '九市叠加' },
+]
+
+export function CityRadar({ cube, slice, scores, selectedCity, view, onChangeView, onSelectCity }: Props) {
+  const scopeText = `${slice.city === 'all' ? '九市合计' : slice.city} · ${slice.from}—${slice.to} · ${cube.calibers[slice.caliber].label}`
   const average = useMemo(() => Object.fromEntries(
     SCORE_DIMENSIONS.map((dimension) => [
       dimension.key,
@@ -54,6 +63,62 @@ export function CityRadar({ cube, scores, selectedCity, onSelectCity }: Props) {
     }
   }, [selected, average, cube.cities])
 
+  /**
+   * Nine-city overlay: one closed five-dimension profile per city, one radar
+   * series per city so the legend can toggle each city on and off. Fills are
+   * kept off by default (only the slice-selected city gets a light fill) to
+   * avoid nine overlapping polygons turning into a solid blob.
+   */
+  const overlayOption: EChartsOption = useMemo(() => {
+    const selectedColorOf = (city: string) => COLORS.cities[cube.cities.indexOf(city)] ?? '#0B9F92'
+    return {
+      tooltip: {
+        trigger: 'item',
+        formatter: (params: unknown) => {
+          const item = params as { seriesName?: string; name?: string; value?: number[] }
+          const city = item.seriesName ?? item.name ?? ''
+          const row = scores.find((entry) => entry.city === city)
+          const values = Array.isArray(item.value) ? item.value : []
+          const lines = SCORE_DIMENSIONS.map((dimension, index) => `${dimension.label}：${values[index] ?? '—'} 分`)
+          return `<b>${city}</b>${row ? ` · 综合 ${row.composite.toFixed(1)}（第 ${row.rank} 名）` : ''}<br/>${lines.join('<br/>')}`
+            + '<br/><span style="color:#607080">得分 0–100（同一城市×年份区间×口径内九市最高=100）</span>'
+        },
+      },
+      legend: {
+        bottom: 0,
+        left: 'center',
+        data: cube.cities,
+        textStyle: { color: '#607080', fontSize: 10 },
+        itemWidth: 10,
+        itemHeight: 10,
+      },
+      radar: {
+        center: ['50%', '45%'],
+        radius: '60%',
+        indicator: SCORE_DIMENSIONS.map((dimension) => ({ name: dimension.label, max: 100 })),
+        axisName: { color: '#42525F', fontSize: 10 },
+        splitArea: { areaStyle: { color: ['rgba(240,245,249,.55)', 'rgba(255,255,255,.5)'] } },
+        splitLine: { lineStyle: { color: '#DFE7EE' } },
+        axisLine: { lineStyle: { color: '#DFE7EE' } },
+      },
+      series: scores.map((row) => {
+        const active = selectedCity === row.city
+        const color = selectedColorOf(row.city)
+        return {
+          type: 'radar' as const,
+          name: row.city,
+          symbol: 'circle',
+          symbolSize: active ? 4 : 3,
+          lineStyle: { width: active ? 3 : 1.8, color },
+          itemStyle: { color },
+          areaStyle: active ? { opacity: 0.14, color } : undefined,
+          emphasis: { lineStyle: { width: 3.5, color }, areaStyle: { opacity: 0.14, color } },
+          data: [{ value: SCORE_DIMENSIONS.map((dimension) => row.scores[dimension.key]), name: row.city }],
+        }
+      }),
+    }
+  }, [cube.cities, scores, selectedCity])
+
   const miniOption = (row: CityScore): EChartsOption => ({
     radar: {
       center: ['50%', '52%'],
@@ -75,13 +140,33 @@ export function CityRadar({ cube, scores, selectedCity, onSelectCity }: Props) {
   })
 
   return <>
+    <div className="radarViewBar" role="tablist" aria-label="五维评价视图">
+      {RADAR_VIEWS.map((item) => (
+        <button
+          key={item.key}
+          type="button"
+          role="tab"
+          aria-selected={view === item.key}
+          className={view === item.key ? 'radarViewButton active' : 'radarViewButton'}
+          onClick={() => onChangeView(item.key)}
+        >{item.label}</button>
+      ))}
+    </div>
+
     <div className="radarLayout">
       <ChartCard
-        title={selected ? `${selected.city} 五维结构` : '九市均值五维结构'}
-        eyebrow="FIVE-DIMENSION PROFILE"
-        note="五个维度都以九市最高值折算为 100（规模维度按对数），虚线为九市均值。得分描述的是结构特征，不是经济体量或产业实力的绝对评价。"
+        title={view === 'overlay' ? '九市五维叠加' : selected ? `${selected.city} 五维结构` : '九市均值五维结构'}
+        eyebrow={view === 'overlay' ? 'NINE-CITY OVERLAY' : 'FIVE-DIMENSION PROFILE'}
+        note={view === 'overlay'
+          ? `${scopeText}｜截面（当前切片）· 九市叠加：每条闭合曲线为一个城市（九市配色），图例列出九市，点击可隐藏或显示单个城市。五个维度都以当前切片内九市最高值折算为 100（规模维度按对数），综合分为五维等权；只描述切片内的相对结构，不是绝对体量或产业实力。`
+          : `${scopeText}｜截面（当前切片）· 五个维度都以当前切片内九市最高值折算为 100（规模维度按对数），虚线为九市均值。得分描述的是相对结构，不是经济体量或产业实力的绝对评价。`}
+        action={view === 'overlay' && selected ? <span className="sectionBadge">已高亮 {selected.city}</span> : undefined}
       >
-        <Chart option={mainOption} ariaLabel="城市五维雷达图" className="radarMain" />
+        <Chart
+          option={view === 'overlay' ? overlayOption : mainOption}
+          ariaLabel={view === 'overlay' ? '九市叠加五维雷达图' : '城市五维雷达图'}
+          className={view === 'overlay' ? 'radarMain radarOverlay' : 'radarMain'}
+        />
       </ChartCard>
 
       <div className="radarSide">
@@ -94,7 +179,7 @@ export function CityRadar({ cube, scores, selectedCity, onSelectCity }: Props) {
           ))}
         </div>
         <p className="radarFormula">
-          综合得分 = 五维得分等权平均（各 20%）。等级划分：≥85 领先、70—85 较强、55—70 中等、&lt;55 起步。
+          综合得分 = 五维得分等权平均（各 20%）。等级划分：≥85 领先、70—85 较强、55—70 中等、&lt;55 起步。九市叠加与单市对比使用同一套得分，切换视图不重算。
         </p>
       </div>
     </div>

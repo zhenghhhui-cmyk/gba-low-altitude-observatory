@@ -59,6 +59,12 @@ export function CityDetailPage() {
       <ChartCard title="注册资本梯队" eyebrow="REGISTERED CAPITAL ONLY" note="梯队采用既有研究分组，注册资本不代表企业经营规模。"><Chart option={capitalOption} ariaLabel={`${activeCity}注册资本梯队`} /></ChartCard>
       <ChartCard title="国民经济一级行业" eyebrow="SOURCE INDUSTRY FIELD" note="与国家低空经济统计分类体系分开展示。"><Chart option={industryOption} ariaLabel={`${activeCity}国民经济一级行业分布`} /></ChartCard>
     </div>
-    <div className="twoColumnNotes"><DataPending title="核心 / 非核心及上中下游城市结构" description="当前九市主表没有低空经济国标小类关联；需接入与此主表匹配的企业—小类数据。" compact /><DataPending title="官方大中小微企业划型" description="本表缺少从业人员、营业收入、资产总额等划型数据，不能用注册资本替代。" compact /></div>
+    <div className="twoColumnNotes">
+      <Link className="cityIndustryLink" to={`/industry?city=${encodeURIComponent(activeCity)}`}>
+        <strong>核心 / 非核心及上中下游城市结构</strong>
+        <span>低空国标分类已接入：查看 {activeCity} 的核心与非核心构成、产业链环节、四大业态与五维评价 →</span>
+      </Link>
+      <DataPending title="官方大中小微企业划型" description="本表缺少从业人员、营业收入、资产总额等划型数据，不能用注册资本替代。" compact />
+    </div>
   </div>
 }

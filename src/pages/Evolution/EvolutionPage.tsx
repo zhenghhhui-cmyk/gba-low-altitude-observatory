@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { EChartsOption } from 'echarts'
+import { Link } from 'react-router'
 import { Chart } from '../../components/Chart'
 import { ChartCard } from '../../components/ChartCard'
 import { DataPending } from '../../components/DataPending'
@@ -69,10 +70,10 @@ export function EvolutionPage() {
     <section id="scale" className="analysisSection">
       <div className="sectionTitle"><div><span className="sectionIndex">A</span><div><h2>总体规模</h2><p>研究期内按注册年份统计的样本记录数量</p></div></div><span>{summary.total.toLocaleString('zh-CN')} 条当前筛选记录</span></div>
       <div className="twoChartGrid">
-        <ChartCard title="年度新增样本记录" eyebrow="REGISTRATION YEAR COHORTS" note="柱高为当前候选库中该年注册记录数。">
+        <ChartCard title="逐年新增样本记录" eyebrow="REGISTRATION YEAR COHORTS" note="柱高为当前候选库中该年注册记录数，按注册年份逐年新增。">
           <Chart option={annualLineOption(annualYears, annualValues)} ariaLabel="年度新增样本记录" />
         </ChartCard>
-        <ChartCard title="累计样本记录" eyebrow="CUMULATIVE OBSERVED COHORT" note="从所选年份区间起点累计；不代表历史企业存量。">
+        <ChartCard title="累计总量样本记录" eyebrow="CUMULATIVE OBSERVED COHORT" note="自所选年份区间起点累计至该年（注册队列累计）；不代表历史存续企业存量。">
           <Chart option={cumulativeOption} ariaLabel="所选区间累计样本记录" />
         </ChartCard>
         <ChartCard title="年度同比变化" eyebrow="YEAR-OVER-YEAR CHANGE" note="与前一注册年份比较；上一年为零时不计算。">
@@ -85,7 +86,8 @@ export function EvolutionPage() {
       <div className="sectionTitle"><div><span className="sectionIndex">B</span><div><h2>四大业态演化</h2><p>低空经济国家统计分类的4大类、23中类、65小类</p></div></div><span>企业标签已接入 · 全样本口径</span></div>
       <div className="majorColorRow">{major.map((item, index) => <div key={item.code} className="majorColorChip"><i style={{ background: item.color ?? COLORS.major[index] }} /><span>{item.name}</span><b>{data.industry.major.find((node) => node.code === item.code)?.enterpriseCategoryPairs?.toLocaleString('zh-CN') ?? '—'}</b></div>)}</div>
       {majorYearOption
-        ? <ChartCard title="四大业态年度已分类企业数" eyebrow="MAJOR BY REGISTRATION YEAR" note="按注册年份统计已分类企业；同一企业跨大类时在各系列分别计入，四条线之和大于已分类企业数。"><Chart option={majorYearOption} ariaLabel="四大业态年度已分类企业数" /></ChartCard>
+        ? <><ChartCard title="四大业态逐年新增已分类企业数" eyebrow="MAJOR BY REGISTRATION YEAR" note="按注册年份统计的已分类企业当年新增数；同一企业跨大类时在各系列分别计入，四条线之和大于已分类企业数。"><Chart option={majorYearOption} ariaLabel="四大业态逐年新增已分类企业数" /></ChartCard>
+          <p className="inlineDataNote">四大业态的逐年新增与累计总量并排图、九市拆分见 <Link to="/industry#major">产业结构页 · 四大业态</Link>。</p></>
         : <DataPending title="四大业态年度序列不可用" description="当前数据包未生成按注册年份拆分的业态序列，请重新运行数据构建脚本。" />}
     </section>
 
@@ -96,13 +98,13 @@ export function EvolutionPage() {
         <div className="chainStage" style={{ '--stage-color': '#8794A8' } as CSSProperties}><span>02</span><strong>非核心产业</strong><b>29 个非核心小类</b><small>按宽口径_核心属性标签，与核心产业互斥</small></div>
         <div className="chainStage" style={{ '--stage-color': '#C3CCD4' } as CSSProperties}><span>03</span><strong>宽口径闭合</strong><b>{((labelCoverage?.labeledEnterprises ?? 0)).toLocaleString('zh-CN')} 家已分类</b><small>核心 + 非核心合计等于已分类企业，另有 {excludedCount} 家结构性排除</small></div>
       </div>
-      <p className="inlineDataNote">核心与非核心按「宽口径_核心属性」标签互斥划分：{coreCount.toLocaleString('zh-CN')} + {nonCoreCount.toLocaleString('zh-CN')} = {(coreCount + nonCoreCount).toLocaleString('zh-CN')} 家已分类企业，无交集；宽口径 100% 覆盖九市纳入统计主体，官方精确对应为 {exactCount.toLocaleString('zh-CN')} 家（{exactShare}）。逐年拆分见产业结构页的切面立方体。</p>
+      <p className="inlineDataNote">核心与非核心按「宽口径_核心属性」标签互斥划分：{coreCount.toLocaleString('zh-CN')} + {nonCoreCount.toLocaleString('zh-CN')} = {(coreCount + nonCoreCount).toLocaleString('zh-CN')} 家已分类企业，无交集；宽口径 100% 覆盖九市纳入统计主体，官方精确对应为 {exactCount.toLocaleString('zh-CN')} 家（{exactShare}）。逐年新增与累计总量并排图见 <Link to="/industry#core">产业结构页 · 核心与非核心</Link>。</p>
     </section>
 
     <section id="chain" className="analysisSection">
       <div className="sectionTitle"><div><span className="sectionIndex">D</span><div><h2>产业链演化</h2><p>研究口径：上游24个、中游12个、下游12个、横向支撑17个小类</p></div></div><span>映射标签来自企业分类成果3</span></div>
       <div className="chainStageGrid">{segments.map((segment, index) => <div className="chainStage" key={segment.name} style={{ '--stage-color': COLORS.chain[index] } as CSSProperties}><span>0{index + 1}</span><strong>{segment.name}</strong><b>{segment.minorCount} 个小类</b><small>{segment.enterpriseCount?.toLocaleString('zh-CN') ?? '—'} 家主营企业 · 占已分类企业 {((segment.shareOfLabeled ?? 0) * 100).toFixed(1)}%</small></div>)}</div>
-      <p className="inlineDataNote">产业链按主营链位（宽口径_产业链位置）唯一归属：上游／中游／下游／横向支撑四段互斥，合计等于已分类企业数；同一企业可命中多个小类，涉及链位（多标签）与年度序列见产业结构页。</p>
+      <p className="inlineDataNote">产业链按主营链位（宽口径_产业链位置）唯一归属：上游／中游／下游／横向支撑四段互斥，合计等于已分类企业数；同一企业可命中多个小类，涉及链位（多标签）与逐年新增 / 累计总量并排图见 <Link to="/industry#chain">产业结构页 · 产业链结构</Link>。</p>
     </section>
   </div>
 }

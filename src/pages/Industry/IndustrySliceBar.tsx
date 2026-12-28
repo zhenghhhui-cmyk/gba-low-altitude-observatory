@@ -1,14 +1,21 @@
-import type { CubeCaliber, CubeSlice, IndustryCube } from '../../types/industry'
+import type { AnnualView, CubeCaliber, CubeSlice, IndustryCube } from '../../types/industry'
 
 const COUNT = new Intl.NumberFormat('zh-CN')
 const pct = (value: number) => `${(value * 100).toFixed(1)}%`
 
+const ANNUAL_VIEWS: Array<{ key: AnnualView; label: string; hint: string }> = [
+  { key: 'both', label: '并排对比', hint: '同一维度内左图逐年新增、右图累计总量，同屏对照' },
+  { key: 'add', label: '仅逐年新增', hint: '只看按注册年份的当年新增企业数' },
+  { key: 'cum', label: '仅累计总量', hint: '只看自切片起始年起累计的注册队列总量' },
+]
+
 type Props = {
   cube: IndustryCube
   slice: CubeSlice
+  mode: AnnualView
   totals: Record<string, number>
   read: (totals: Record<string, number> | undefined, key: string) => number
-  onChange: (patch: Partial<CubeSlice>) => void
+  onChange: (patch: Partial<CubeSlice> & { mode?: AnnualView }) => void
   onReset: () => void
 }
 
@@ -19,7 +26,7 @@ const PRESETS = [
   { label: '近三年', from: 2023, to: 2025 },
 ]
 
-export function IndustrySliceBar({ cube, slice, totals, read, onChange, onReset }: Props) {
+export function IndustrySliceBar({ cube, slice, mode, totals, read, onChange, onReset }: Props) {
   const caliberMeta = cube.calibers[slice.caliber]
   const labeled = read(totals, `${slice.caliber}.labeled`)
   const core = read(totals, `${slice.caliber}.core`)
@@ -51,6 +58,21 @@ export function IndustrySliceBar({ cube, slice, totals, read, onChange, onReset 
           </button>
         ))}
       </div>
+      <div className="sliceField sliceModeField">
+        <span>年度视图</span>
+        <div className="sliceMode" role="group" aria-label="年度视图">
+          {ANNUAL_VIEWS.map((view) => (
+            <button
+              key={view.key}
+              type="button"
+              className={mode === view.key ? 'sliceModeButton active' : 'sliceModeButton'}
+              aria-pressed={mode === view.key}
+              onClick={() => onChange({ mode: view.key })}
+              title={view.hint}
+            >{view.label}</button>
+          ))}
+        </div>
+      </div>
       <label className="sliceField"><span>城市</span>
         <select value={slice.city} onChange={(event) => onChange({ city: event.target.value })}>
           <option value="all">九市合计</option>
@@ -79,7 +101,7 @@ export function IndustrySliceBar({ cube, slice, totals, read, onChange, onReset 
         <span>核心产业 <b>{COUNT.format(core)}</b>（{pct(labeled ? core / labeled : 0)}）</span>
         <span>{slice.from === slice.to ? `${slice.to} 年` : `${slice.from}—${slice.to}`}</span>
       </div>
-      <button type="button" className="sliceReset" onClick={onReset} title="恢复九市合计、2000—2025、宽口径">重置</button>
+      <button type="button" className="sliceReset" onClick={onReset} title="恢复九市合计、2000—2025、宽口径、并排对比">重置</button>
       <p className="sliceDefinition">{caliberMeta.definition}{caliberMeta.note ? ` ${caliberMeta.note}` : ''}</p>
     </div>
   )

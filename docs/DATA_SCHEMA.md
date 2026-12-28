@@ -81,6 +81,12 @@ The province outline is not published by default. Enterprises carry a registered
 
 The file is ignored by Git. It is not part of `dist/` unless a public-list release is explicitly enabled.
 
+## Industry page URL parameters and derived views
+
+All Industry-page state lives in the query string and is shareable: `city` (city name; omitted = 九市合计), `from` / `to` (2000–2025 registration years), `caliber=broad|exact` (omitted = `broad`), `mode=both|add|cum` (omitted = `both`, side-by-side 逐年新增 and 累计总量 panels; `add` / `cum` show a single panel), `radar=overlay` (nine-city radar overlay; omitted = single-city comparison).
+
+`逐年新增` is the per-year sum of the cube's city-year cells for the selected cities. `累计总量` is derived in the browser as a prefix sum over the same cells from the slice's `from` year (`C(y) = Σ_{t=from..y} Add(t)`), so no extra JSON field is added; the final cumulative row equals the slice total. It is a registration-cohort accumulation, not a historical stock of active enterprises.
+
 ## Counting rules
 
 - One row is one source enterprise record. Unified credit code is the entity key; the builder blocks duplicate or blank keys.
@@ -94,4 +100,5 @@ The file is ignored by Git. It is not part of `dist/` unless a public-list relea
 - Confidence grades exist in the V3 workbook but are not published or displayed (the payload keeps a zero-valued placeholder object for schema compatibility). They are not evidence of actual low-altitude operations and do not change any enterprise count.
 - The **broad** caliber labels every one of the 15,358 in-scope nine-city subjects against the official 65-minor catalog, including product-affiliation, registration-template wording and industry/name fallbacks; it is a descriptive classification. The **exact** caliber (`官方精确对应`) is the 6,898-enterprise subset whose business wording maps directly onto the official catalog. Both are published side by side; neither is a correction of the other, and their denominators must not be mixed.
 - `studyPeriodCount = 15,358` covers the included nine-city subjects; the 384 structurally excluded 2000–2025 subjects are published separately in `overview.excludedInScope` (339 branches, 38 anti-low-altitude/toy models, 7 non-GBA), so `15,358 + 384 = 15,742` reconciles to the raw study-period rows. 
+- Annual cumulative values (`累计总量`) are **registration-cohort cumulatives** summed from the slice's start year to the given year; they do not represent historical active/存续 stock and do not deduct later deregistration, relocation or revocation (those dates are not in the source).
 

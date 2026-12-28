@@ -1,6 +1,6 @@
 # Handoff: PRD珠三角 · 低空经济产业观测平台
 
-Updated: 2026-12-28 (V3 企业分类成果3 migration complete)
+Updated: 2026-12-28 (0.4.0: 逐年新增/累计总量双视图、九市叠加雷达、各市核心/非核心 100% 堆叠图、图表去歧义)
 
 ## Project and sources
 
@@ -34,7 +34,12 @@ Updated: 2026-12-28 (V3 企业分类成果3 migration complete)
 - Chain payload (`chain_statistics.json`) publishes four exclusive main-chain segments (24/12/12/17 minors, 8,637/1,286/706/4,729 enterprises, sum = labeled) plus `presenceEnterpriseCount` for the multi-label presence view; `overview.chainCounts` uses the main-chain counts.
 - Industry page: driven by the pre-aggregated cube with switchable `broad` / `exact` calibers, city and year range in the URL. Sections A–H, five-dimension city radar, 65-minor catalog, national-economy source field, limitations. Core/non-core cards, main-major / main-chain splits and all shares follow the cube; unclassified copy removed.
 - Home / Evolution / Cities / Methodology copy synced: 15,358 included, 384 excluded, 6,898 exact (44.91%), 10,412 / 4,946 mutually exclusive, chain 24/12/12/17; no retired caliber wording remains in `src/`.
-- `public/data/industry_cube.json`: 234 × 234 cube rebuilt from V3 (`broad` / `exact` prefixes, `sales` and confidence measures removed). `CityProfile`, `CityStructure`, `CoreSmallMultiples`, `CityRadar`, `IndustrySliceBar` updated.
+- `public/data/industry_cube.json`: 234 × 234 cube rebuilt from V3 (`broad` / `exact` prefixes, `sales` and confidence measures removed). `CityProfile`, `CityStructure`, `CityRadar`, `IndustrySliceBar` updated; `CoreSmallMultiples` removed and replaced by `CityCoreSplit`.
+- **0.4.0 annual dual views.** `cumulativeYearTotals()` in `src/services/industryCube.ts` derives `C(y) = Σ_{t=from..y} Add(t)` per slice (registration-cohort accumulation, not a historical stock; final year = slice total). `AnnualPair` renders 逐年新增 / 累计总量 side by side (default), each panel with its own title, **independent y-axis** (note states bar heights are not comparable across panels) and units; `IndustrySliceBar` has a global three-state control 并排对比 / 仅逐年新增 (`mode=add`) / 仅累计总量 (`mode=cum`) kept in the URL; reset returns to paired default. Applies to all annual blocks A/B/C/D/E/H (Industry) and the Evolution A labels. Cross-section charts (structure mix, radar, catalog, ranking) carry a 截面（当前切片） badge and do not follow the switch.
+- **0.4.0 radar nine-city overlay.** `CityRadar` tabs 单市对比 / 九市叠加 (`radar=overlay`): one radar series per city in the nine-city palette (legend can hide/show cities), selected slice city emphasised with 0.14 area fill, others outline only; same within-slice normalisation (九市最优=100, equal weights). Mini radars and ranked table kept.
+- **0.4.0 city core / non-core chart.** `CityCoreSplit` (new): horizontal 100% stacked bar per city (核心 + 非核心 = 100% of that city's classified enterprises), segments labelled with count and share when wide enough, sorted by core share descending; companion table with counts/shares and click-to-select city. `CoreSmallMultiples.tsx` (middle-category Top 6 with dark/light = contains a core minor) deleted because it was read as a city-level core/non-core chart.
+- **0.4.0 ambiguity fixes.** Chain annual and nine-city charts stack the exclusive main-chain position (`chainMain`, sums to classified enterprises) instead of the overlapping multi-label presence count; national-economy annual stack adds 其他行业（其余合计） so the stack closes to all sample records; all Industry charts have axis titles/units (horizontal bars: category `nameLocation:'start', nameGap:14`; value axis `企业数（家）` etc.), complete legends at ≥10px, tooltips carrying both 当年新增 and 截至该年累计, and scope-prefixed notes (`城市 · 年份 · 口径`); `CityDetailPage` stale placeholder replaced by a link to `/industry?city=…`.
+- URL parameters on `/industry`: `city`, `from`, `to`, `caliber=broad|exact`, `mode=both|add|cum` (default `both` omitted), `radar=overlay` (default single omitted). Documented in `docs/DATA_SCHEMA.md`; conventions in `docs/METHODOLOGY.md`; design decisions in `docs/UPGRADE_PROMPT_V2.md`.
 - Innovation module unchanged (independent patent sample; 11 JSON payloads under `public/data/innovation/`).
 - Netlify config in `netlify.toml` uses `pnpm build`, publishes `dist`, pins Node 24.22.3, SPA fallback.
 - Chinese README, DATA_SCHEMA, METHODOLOGY, DATA_SOURCE_AUDIT, CHANGELOG, DEPLOYMENT and TEST_REPORT updated.
@@ -60,7 +65,9 @@ Updated: 2026-12-28 (V3 企业分类成果3 migration complete)
 - `python scripts/validate_industry_cube.py`: INDUSTRY CUBE VALIDATION PASSED — 70 checks.
 - `python scripts/validate_innovation_data.py`: 70 checks passed.
 - `python -m unittest discover -s tests -v`: 30 tests passed.
-- `npx tsc -b`: clean. `pnpm build`: clean (entry `assets/index-CUPEdg72.js`, `IndustryPage-7itaB_I1.js`, `MethodologyPage-DIXaIJly.js`, `CitiesPage-BQL-AN8_.js`, `EvolutionPage-CX0qNhWx.js`, `HomePage-DTCBLtgq.js`).
+- `npx tsc -b`: clean. `pnpm build`: clean (0.4.0 entry `assets/index-Bf1Zvs_4.js` 270.31 kB / gzip 86.70 kB, CSS `index-CUvqmPBA.css`, `IndustryPage-D1xO1Vml.js` 67.67 kB / gzip 18.71 kB, `EvolutionPage-B-PDjzKV.js`, `CityDetailPage-BPYcJeJi.js`, `Chart-CxWeWNV8.js` 355.55 kB / gzip 118.56 kB).
+- Browser checks (headless Chrome, local preview): `/industry` default paired view (A: 左逐年新增 右累计总量, independent y-axes), `?mode=cum&radar=overlay` (single cumulative chart + nine-city overlay radar with 9 coloured outlines and nine-city legend), B mix + nine-city annual, C four majors, D `CityCoreSplit` 100% stacked bars (珠海 81.9% top, 广州 64.3% bottom) + table, E main-chain annual/nine-city, H 其他行业（其余合计） stack closes to sample total, 截面 badges and axis titles visible; 390px mobile screenshot shows single-column stacking without horizontal overflow.
+- Copy scans: `grep -rnE "严格\|宽松\|未分类\|未获识别\|核心与非核心存在重叠\|二次分类成果\|二次分类" src public/data/*.json` no hits; `grep -rn "CoreSmallMultiples\|smallMultiple" src` no hits.
 - `scripts/build_data.py` run with `--source` nine-city workbook, `--taxonomy-workbook` 01, `--chain-mapping` 02, `--reclass-folder` 企业分类成果3/企业分类结果.xlsx: exit 0, 7 non-fatal warnings, outputs regenerated.
 - `scripts/build_industry_cube.py`: previously rebuilt `public/data/industry_cube.json` (V3; 142,099 bytes) and `reports/INDUSTRY_CUBE_CHECK.md`; re-run if the classification workbook changes.
 
@@ -94,6 +101,7 @@ Environment note: on this machine the default `python` lacks numpy/pandas; the p
 
 ## Remaining work
 
-- Out of scope for this migration (tracked in `docs/UPGRADE_PROMPT.md`): incremental/stock switch (`?view=incremental|stock`), nine-city overlay radar, axis/legend/label normalization. Do not mix into the caliber migration.
+- Out of scope so far (idea backlog, no commitment): applying the 逐年新增/累计总量 switch to the Innovation and Spatial/Evolution pages beyond the label changes done in 0.4.0; export (CSV/PNG) of charts; English localisation.
 - Keep the enterprise-list publication gate closed.
 - If the classification workbook changes, re-run `build_data.py`, `build_industry_cube.py`, all validators and rebuild.
+- Note: the headless Chrome screenshots from the workspace folder (`D:\WorkBuddyspace\2026-12-28-11-58-53\*.png`) and the background `pnpm preview` task are development aids only and are not part of the repository.

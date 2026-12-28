@@ -18,6 +18,7 @@ export function CityProfile({ cube, slice, totals, read }: Props) {
   const caliber = slice.caliber
   const scopeLabel = slice.city === 'all' ? '九市合计' : slice.city
   const labeled = read(totals, `${caliber}.labeled`)
+  const scopeText = `${scopeLabel} · ${slice.from}—${slice.to} · ${cube.calibers[caliber].label}`
 
   const middleRank = useMemo(() => cube.taxonomy.middles
     .map((middle) => ({
@@ -32,7 +33,7 @@ export function CityProfile({ cube, slice, totals, read }: Props) {
   const middleOption: EChartsOption = useMemo(() => {
     const ordered = [...middleRank].reverse()
     return {
-      grid: { left: 6, right: 44, top: 8, bottom: 14, containLabel: true },
+      grid: { left: 24, right: 44, top: 26, bottom: 14, containLabel: true },
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
@@ -45,13 +46,20 @@ export function CityProfile({ cube, slice, totals, read }: Props) {
       },
       xAxis: {
         type: 'value',
+        name: '企业数（家）',
+        nameTextStyle: { color: '#5B6E80', fontSize: 10 },
+        nameGap: 8,
         splitNumber: 3,
-        axisLabel: { color: '#607080', fontSize: 8, formatter: (value: number) => value >= 1000 ? `${(value / 1000).toFixed(1)}k` : `${value}` },
+        axisLabel: { color: '#607080', fontSize: 9, formatter: (value: number) => value >= 1000 ? `${(value / 1000).toFixed(1)}k` : `${value}` },
         splitLine: { lineStyle: { color: '#E8EDF2' } },
       },
       yAxis: {
         type: 'category',
         inverse: true,
+        name: '中类',
+        nameLocation: 'start',
+        nameGap: 14,
+        nameTextStyle: { color: '#5B6E80', fontSize: 10 },
         data: ordered.map((item) => item.name),
         axisLabel: { color: '#607080', fontSize: 9, width: 132, overflow: 'truncate' },
         axisLine: { show: false },
@@ -73,11 +81,30 @@ export function CityProfile({ cube, slice, totals, read }: Props) {
     const chains = cube.chains
     return {
       color: ['#2F6FB0', '#7FB2D8'],
-      grid: { left: 6, right: 34, top: 30, bottom: 14, containLabel: true },
+      grid: { left: 24, right: 34, top: 30, bottom: 14, containLabel: true },
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (value) => COUNT.format(Number(value)) },
       legend: { top: 0, textStyle: { color: '#607080', fontSize: 10 }, itemWidth: 10, itemHeight: 10 },
-      xAxis: { type: 'value', splitNumber: 3, axisLabel: { color: '#607080', fontSize: 8, formatter: (value: number) => value >= 1000 ? `${(value / 1000).toFixed(1)}k` : `${value}` }, splitLine: { lineStyle: { color: '#E8EDF2' } } },
-      yAxis: { type: 'category', inverse: true, data: chains, axisLabel: { color: '#607080', fontSize: 9 }, axisLine: { show: false }, axisTick: { show: false } },
+      xAxis: {
+        type: 'value',
+        name: '企业数（家）',
+        nameTextStyle: { color: '#5B6E80', fontSize: 9 },
+        nameGap: 6,
+        splitNumber: 3,
+        axisLabel: { color: '#607080', fontSize: 9, formatter: (value: number) => value >= 1000 ? `${(value / 1000).toFixed(1)}k` : `${value}` },
+        splitLine: { lineStyle: { color: '#E8EDF2' } },
+      },
+      yAxis: {
+        type: 'category',
+        inverse: true,
+        name: '产业链环节',
+        nameLocation: 'start',
+        nameGap: 14,
+        nameTextStyle: { color: '#5B6E80', fontSize: 9 },
+        data: chains,
+        axisLabel: { color: '#607080', fontSize: 9 },
+        axisLine: { show: false },
+        axisTick: { show: false },
+      },
       series: [
         { name: '主营链位', type: 'bar', barMaxWidth: 8, data: chains.map((chain) => read(totals, `${caliber}.chainMain.${chain}`)), itemStyle: { borderRadius: [0, 3, 3, 0] } },
         { name: '涉及链位', type: 'bar', barMaxWidth: 8, data: chains.map((chain) => read(totals, `${caliber}.chainPresence.${chain}`)), itemStyle: { borderRadius: [0, 3, 3, 0] } },
@@ -91,10 +118,20 @@ export function CityProfile({ cube, slice, totals, read }: Props) {
       <p>当前切片：{slice.from}—{slice.to} · {cube.calibers[caliber].label} · 已分类企业 {COUNT.format(labeled)} 家</p>
     </div>
     <div className="cityProfileGrid">
-      <ChartCard title="中类 Top 8" eyebrow="TOP MIDDLE CATEGORIES" note="按关联企业数排序；颜色对应所属大类，同一企业可命中多个中类，占比以已分类企业为分母。">
+      <ChartCard
+        title="中类 Top 8"
+        eyebrow="TOP MIDDLE CATEGORIES"
+        note={`${scopeText}｜截面（当前切片）：按关联企业数排序；颜色对应所属大类，同一企业可命中多个中类，占比分母为已分类企业。`}
+        action={<span className="sectionBadge">截面（当前切片）</span>}
+      >
         <Chart option={middleOption} ariaLabel={`${scopeLabel}中类排名`} />
       </ChartCard>
-      <ChartCard title="产业链位置" eyebrow="CHAIN POSITION" note="主营链位四段之和 = 已分类企业数；涉及链位为多标签计数，会超过已分类企业数。">
+      <ChartCard
+        title="产业链位置"
+        eyebrow="CHAIN POSITION"
+        note={`${scopeText}｜截面（当前切片）：主营链位四段互斥，之和 = 已分类企业数；涉及链位为多标签计数，会超过已分类企业数。两套口径不可混读。`}
+        action={<span className="sectionBadge">截面（当前切片）</span>}
+      >
         <Chart option={chainOption} ariaLabel={`${scopeLabel}产业链位置对比`} />
       </ChartCard>
     </div>

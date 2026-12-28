@@ -66,6 +66,10 @@ export type IndustryCube = {
 }
 
 export type CubeSlice = { city: string; from: number; to: number; caliber: CubeCaliber }
+/** Annual view: paired charts, or only one of them. */
+export type AnnualView = 'both' | 'add' | 'cum'
+/** Five-dimension radar view: single city vs nine-city overlay. */
+export type RadarView = 'single' | 'overlay'
 export type Totals = Record<string, number>
 
 export type CityScore = {

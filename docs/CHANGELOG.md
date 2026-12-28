@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 — 2026-12-28
+
+- **Every annual dimension now has two views: 逐年新增 and 累计总量.** Added `cumulativeYearTotals()` to `src/services/industryCube.ts` (prefix sums over the slice's city-year cells; `C(y) = Σ_{t=from..y} Add(t)`, final cumulative row = slice total). Cumulative is labelled as a registration-cohort accumulation, not a historical stock of active enterprises.
+- **Industry page annual view switch.** `IndustrySliceBar` has a top-level three-state control: 并排对比 (default; left 逐年新增, right 累计总量 for every annual block), 仅逐年新增 (`?mode=add`), 仅累计总量 (`?mode=cum`). State is kept in the URL with `caliber/city/from/to`; reset returns to the paired default. A/B/C/D/E/H annual charts all follow the switch; each panel has its own label, axis titles and units, and notes state that the two panels use independent y-axes and cannot be compared by bar height.
+- **Radar nine-city overlay.** `CityRadar` gained tabs 单市对比 / 九市叠加 (`?radar=overlay`): nine closed profiles in the nine-city palette, one radar series per city so the legend can hide/show a city, selected slice city emphasised; mini radars and the ranked table stay. Same within-slice normalisation (九市最优=100, equal weights).
+- **City core / non-core chart redone.** Removed `CoreSmallMultiples` (middle-category Top 6 bars with dark/light = contains a core minor) because it read like a city-level core/non-core enterprise chart. New `CityCoreSplit` is a 100% stacked horizontal bar per city (核心 + 非核心 = 100% of that city's classified enterprises), with counts and shares labelled in segments and repeated in a table below; the 截面 badge marks it as cross-sectional.
+- **Ambiguity fixes.** Chain annual and nine-city charts now stack the exclusive main-chain position (`chainMain`, sums to classified enterprises) instead of the overlapping multi-label presence count; the national-economy annual stack adds an 其他行业（其余合计） bucket so the stack closes to all sample records; all Industry charts have axis titles/units, complete ≥10px legends, tooltips carrying both 当年新增 and 截至该年累计 values, and scope-prefixed notes; cross-section charts carry a 截面（当前切片） badge. `CityDetailPage` stale "no classification association" placeholder replaced by a link to `/industry?city=…`. Evolution A labels aligned to 逐年新增 / 累计总量 and B/C/D link to the Industry anchors.
+- Docs updated: README, METHODOLOGY (two views, chart conventions, radar overlay), DATA_SCHEMA (URL parameters), HANDOFF, TEST_REPORT; `docs/UPGRADE_PROMPT_V2.md` records the confirmed design decisions.
+
 ## 0.3.0 — 2026-12-28
 
 - **Whole site migrated to 企业分类成果3 (V3 four-dimension classification).** Data source is now `企业分类成果3/企业分类结果.xlsx` (13 sheets, 35 MB): `企业四维分类宽表` for labels, `低空65小类字典` for the 4/23/65 taxonomy, `scripts/chain_by_code_v3.json` (exported from V3 `CHAIN_BY_CODE`) for chain positions. The old `二次分类成果` three workbooks and the old strict/loose calibers are retired.

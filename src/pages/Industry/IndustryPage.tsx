@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { CSSProperties } from 'react'
-import type { EChartsOption } from 'echarts'
+import type { EChartsOption, XAXisComponentOption, YAXisComponentOption } from 'echarts'
 import { useSearchParams } from 'react-router'
 import { Chart } from '../../components/Chart'
 import { ChartCard } from '../../components/ChartCard'
@@ -10,6 +10,7 @@ import { PageTitle } from '../../components/PageTitle'
 import {
   cityScores,
   cityTotals,
+  cumulativeYearTotals,
   makeReader,
   sliceTotals,
   useIndustryCube,
@@ -18,16 +19,21 @@ import {
 import { useObservatoryData } from '../../services/data'
 import { COLORS } from '../../utils/constants'
 import type { BreakdownRow } from '../../types/data'
-import type { CubeCaliber, CubeSlice } from '../../types/industry'
+import type { AnnualView, CubeCaliber, CubeSlice, RadarView } from '../../types/industry'
+import { AnnualPair } from './AnnualPair'
 import { CityStructure } from './CityStructure'
 import { CityProfile } from './CityProfile'
-import { CoreSmallMultiples } from './CoreSmallMultiples'
+import { CityCoreSplit } from './CityCoreSplit'
 import { CityRadar } from './CityRadar'
 import { IndustrySliceBar } from './IndustrySliceBar'
 
 const COUNT = new Intl.NumberFormat('zh-CN')
 const pct = (value: number | null | undefined, digits = 1) => value == null ? '—' : `${(value * 100).toFixed(digits)}%`
 const DEFAULT_SLICE: CubeSlice = { city: 'all', from: 2000, to: 2025, caliber: 'broad' }
+const AXIS_NAME = { color: '#5B6E80', fontSize: 10 }
+const BADGE = <span className="sectionBadge">截面（当前切片）</span>
+
+type PagePatch = Partial<CubeSlice> & { mode?: AnnualView; radar?: RadarView }
 
 function parseSlice(params: URLSearchParams): CubeSlice {
   const bound = (key: string, fallback: number) => {
@@ -40,17 +46,29 @@ function parseSlice(params: URLSearchParams): CubeSlice {
   return { city: params.get('city') || 'all', from: Math.min(from, to), to: Math.max(from, to), caliber }
 }
 
+function parseAnnualView(params: URLSearchParams): AnnualView {
+  const value = params.get('mode')
+  return value === 'add' || value === 'cum' ? value : 'both'
+}
+
+function parseRadarView(params: URLSearchParams): RadarView {
+  return params.get('radar') === 'overlay' ? 'overlay' : 'single'
+}
+
 export function IndustryPage() {
   const { cube, error: cubeError, loading: cubeLoading } = useIndustryCube()
   const { data } = useObservatoryData()
   const [params, setParams] = useSearchParams()
   const slice = parseSlice(params)
+  const mode = parseAnnualView(params)
+  const radarView = parseRadarView(params)
   const [majorCode, setMajorCode] = useState('all')
   const [search, setSearch] = useState('')
 
   const totals = useMemo(() => (cube ? sliceTotals(cube, slice) : {}), [cube, slice])
   const rows = useMemo(() => (cube ? cityTotals(cube, slice) : []), [cube, slice])
   const annual = useMemo(() => (cube ? yearTotals(cube, slice) : []), [cube, slice])
+  const annualCum = useMemo(() => cumulativeYearTotals(annual), [annual])
   const scores = useMemo(() => (cube ? cityScores(cube, slice) : []), [cube, slice])
   const read = useMemo(() => (cube ? makeReader(cube) : () => 0), [cube])
   // ---- H. national economy (slice-driven, sample field) ----
@@ -86,19 +104,28 @@ export function IndustryPage() {
   if (cubeError) return <div className="analysisPage"><div className="dataLoadError">产业结构切面数据加载失败：{cubeError}</div></div>
   if (cubeLoading || !cube) return <div className="analysisPage"><div className="pageLoading">产业结构切面计算数据载入中…</div></div>
 
-  function change(patch: Partial<CubeSlice>) {
+  function change(patch: PagePatch) {
     const next = new URLSearchParams(params)
-    const merged = { ...slice, ...patch }
+    const merged = {
+      city: patch.city ?? slice.city,
+      from: patch.from ?? slice.from,
+      to: patch.to ?? slice.to,
+      caliber: patch.caliber ?? slice.caliber,
+      mode: patch.mode ?? mode,
+      radar: patch.radar ?? radarView,
+    }
     if (merged.caliber === DEFAULT_SLICE.caliber) next.delete('caliber'); else next.set('caliber', merged.caliber)
     if (merged.city === 'all') next.delete('city'); else next.set('city', merged.city)
     if (merged.from === DEFAULT_SLICE.from) next.delete('from'); else next.set('from', String(merged.from))
     if (merged.to === DEFAULT_SLICE.to) next.delete('to'); else next.set('to', String(merged.to))
+    if (merged.mode === 'both') next.delete('mode'); else next.set('mode', merged.mode)
+    if (merged.radar === 'single') next.delete('radar'); else next.set('radar', merged.radar)
     setParams(next, { replace: true })
   }
 
   function reset() {
     const next = new URLSearchParams(params)
-    for (const key of ['caliber', 'city', 'from', 'to']) next.delete(key)
+    for (const key of ['caliber', 'city', 'from', 'to', 'mode', 'radar']) next.delete(key)
     setParams(next, { replace: true })
   }
 
@@ -112,6 +139,8 @@ export function IndustryPage() {
   const exactCount = read(totals, 'broad.exact')
   const manufacturing = read(totals, `${caliber}.mainMajor.01`)
   const scopeLabel = slice.city === 'all' ? '九市合计' : slice.city
+  const scopeText = `${scopeLabel} · ${slice.from}—${slice.to} · ${caliberMeta.label}`
+  const withScope = (text: string) => `${scopeText}｜${text}`
   const excludedInfo = data?.overview?.excludedInScope
   const excludedCount = excludedInfo?.count ?? 384
   const excludedDetail = excludedInfo?.breakdown?.length
@@ -147,7 +176,7 @@ export function IndustryPage() {
   const treemapOption: EChartsOption = {
     tooltip: {
       formatter: (params: any) =>
-        `${params.treePathInfo?.map((node: { name: string }) => node.name).filter(Boolean).join(' › ') ?? params.name}<br/>小类关联企业合计 ${COUNT.format(params.value ?? 0)}`,
+        `${params.treePathInfo?.map((node: { name: string }) => node.name).filter(Boolean).join(' › ') ?? params.name}<br/>小类关联企业合计 ${COUNT.format(params.value ?? 0)} 家`,
     },
     series: [{
       type: 'treemap',
@@ -169,19 +198,35 @@ export function IndustryPage() {
   const topMinors = minorRank.slice(0, 10)
 
   const minorRankOption: EChartsOption = {
-    grid: { left: 6, right: 40, top: 8, bottom: 16, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (value) => COUNT.format(Number(value)) },
+    grid: { left: 24, right: 52, top: 28, bottom: 34, containLabel: true },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      formatter: (params: unknown) => {
+        const list = (Array.isArray(params) ? params : [params]) as Array<{ dataIndex: number; marker: string; seriesName: string; value: number }>
+        const item = [...topMinors].reverse()[list[0]?.dataIndex ?? 0]
+        if (!item) return ''
+        return `<b>${item.name}</b><br/>关联企业 ${COUNT.format(item.count)} 家<br/>占已分类企业 ${pct(labeled ? item.count / labeled : 0)}`
+      },
+    },
     xAxis: {
       type: 'value',
+      name: '企业数（家）',
+      nameTextStyle: AXIS_NAME,
+      nameGap: 8,
       splitNumber: 3,
-      axisLabel: { color: '#607080', fontSize: 8, formatter: (value: number) => value >= 1000 ? `${(value / 1000).toFixed(1)}k` : `${value}` },
+      axisLabel: { color: '#607080', fontSize: 9, formatter: (value: number) => value >= 1000 ? `${(value / 1000).toFixed(1)}k` : `${value}` },
       splitLine: { lineStyle: { color: '#E8EDF2' } },
     },
     yAxis: {
       type: 'category',
       inverse: true,
+      name: '小类',
+      nameLocation: 'start',
+      nameGap: 14,
+      nameTextStyle: AXIS_NAME,
       data: [...topMinors].reverse().map((minor) => minor.name),
-      axisLabel: { color: '#607080', fontSize: 8, width: 148, overflow: 'truncate' },
+      axisLabel: { color: '#607080', fontSize: 9, width: 148, overflow: 'truncate' },
       axisLine: { show: false },
       axisTick: { show: false },
     },
@@ -189,99 +234,172 @@ export function IndustryPage() {
       type: 'bar',
       barMaxWidth: 14,
       data: [...topMinors].reverse().map((minor) => ({ value: minor.count, itemStyle: { color: minor.color, borderRadius: [0, 4, 4, 0] } })),
-      label: { show: true, position: 'right', color: '#607080', fontSize: 8, formatter: (params: any) => COUNT.format(Number(params.value ?? 0)) },
+      label: { show: true, position: 'right', color: '#607080', fontSize: 9, formatter: (params: any) => COUNT.format(Number(params.value ?? 0)) },
     }],
   }
 
+  // ---- A. annual overview: additions vs cumulative ----
   const annualYears = annual.map((row) => row.year)
   const yearAxisLabel = { color: '#607080', fontSize: 9, interval: Math.max(0, Math.ceil(annualYears.length / 7) - 1) }
-  const overviewAnnualOption: EChartsOption = {
-    color: ['#5E9FD8', '#0B9F92', '#1F2A36'],
-    grid: { left: 44, right: 46, top: 34, bottom: 26, containLabel: true },
-    tooltip: {
-      trigger: 'axis',
-      axisPointer: { type: 'shadow' },
-      formatter: (params: unknown) => {
-        const list = (Array.isArray(params) ? params : [params]) as Array<{ marker: string; seriesName: string; value: number }>
-        return `${list.map((item) => `${item.marker}${item.seriesName}：${item.seriesName.includes('占比') ? `${Number(item.value ?? 0).toFixed(1)}%` : COUNT.format(item.value ?? 0)}`).join('<br/>')}`
-      },
-    },
-    legend: { top: 0, textStyle: { color: '#607080', fontSize: 10 }, itemWidth: 10, itemHeight: 10 },
-    xAxis: { type: 'category', data: annualYears, axisLabel: yearAxisLabel, axisLine: { lineStyle: { color: '#E8EDF2' } }, axisTick: { show: false } },
-    yAxis: [
-      { type: 'value', name: '企业数', nameTextStyle: { color: '#607080', fontSize: 9 }, axisLabel: { color: '#607080', fontSize: 9 }, splitLine: { lineStyle: { color: '#E8EDF2' } } },
-      { type: 'value', name: '核心占比', max: 100, nameTextStyle: { color: '#607080', fontSize: 9 }, axisLabel: { color: '#607080', fontSize: 9, formatter: '{value}%' }, splitLine: { show: false } },
-    ],
-    series: [
-      { name: '已分类企业', type: 'bar', barMaxWidth: 14, data: annual.map((row) => read(row.totals, `${caliber}.labeled`)), itemStyle: { borderRadius: [2, 2, 0, 0] } },
-      { name: '核心产业企业', type: 'line', smooth: 0.25, symbol: 'circle', symbolSize: 4, lineStyle: { width: 2.2 }, data: annual.map((row) => read(row.totals, `${caliber}.core`)) },
-      {
-        name: '核心占比', type: 'line', yAxisIndex: 1, smooth: 0.25, symbol: 'circle', symbolSize: 3,
-        lineStyle: { width: 1.8, type: 'dashed' },
-        data: annual.map((row) => {
-          const value = read(row.totals, `${caliber}.labeled`)
-          return value ? Math.round((read(row.totals, `${caliber}.core`) / value) * 1000) / 10 : 0
-        }),
-      },
-    ],
+  const yearAxis = (): XAXisComponentOption => ({
+    type: 'category',
+    data: annualYears,
+    name: '注册年份',
+    nameLocation: 'middle',
+    nameGap: 28,
+    nameTextStyle: AXIS_NAME,
+    axisLabel: yearAxisLabel,
+    axisLine: { lineStyle: { color: '#E8EDF2' } },
+    axisTick: { show: false },
+  })
+  const countAxis = (view: 'add' | 'cum'): YAXisComponentOption => ({
+    type: 'value',
+    name: view === 'add' ? '企业数（家，当年新增）' : '企业数（家，累计）',
+    nameTextStyle: AXIS_NAME,
+    axisLabel: { color: '#607080', fontSize: 9 },
+    splitLine: { lineStyle: { color: '#E8EDF2' } },
+  })
+  const legendTop = (bottom = false) => ({
+    top: bottom ? undefined : 0,
+    bottom: bottom ? 0 : undefined,
+    left: 'center',
+    textStyle: { color: '#607080', fontSize: 10 },
+    itemWidth: 10,
+    itemHeight: 10,
+  })
+
+  const coreRatio = (row: { totals: Record<string, number> }) => {
+    const value = read(row.totals, `${caliber}.labeled`)
+    return value ? Math.round((read(row.totals, `${caliber}.core`) / value) * 1000) / 10 : 0
   }
 
-  const majorAnnualOption: EChartsOption = {
-    color: [...majors.map((major) => major.color), '#1F2A36'],
-    grid: { left: 44, right: 20, top: 34, bottom: 30, containLabel: true },
-    tooltip: {
-      trigger: 'axis',
-      axisPointer: { type: 'shadow' },
-      formatter: (params: unknown) => {
-        const list = (Array.isArray(params) ? params : [params]) as Array<{ axisValue: string; marker: string; seriesName: string; value: number; seriesType: string }>
-        const index = annualYears.indexOf(Number(list[0]?.axisValue))
-        const labeledValue = index >= 0 ? read(annual[index]?.totals, `${caliber}.labeled`) : 0
-        const pairs = list.filter((item) => item.seriesType === 'bar').reduce((sum, item) => sum + Number(item.value ?? 0), 0)
-        return `<b>${list[0]?.axisValue} 年</b><br/>${list.map((item) => `${item.marker}${item.seriesName}：${COUNT.format(item.value ?? 0)}`).join('<br/>')}`
-          + `<br/><span style="color:#607080">标签合计 ${COUNT.format(pairs)}，当年已分类企业 ${COUNT.format(labeledValue)}</span>`
+  const overviewAnnualOption = (view: 'add' | 'cum'): EChartsOption => {
+    const seriesRows = view === 'add' ? annual : annualCum
+    return {
+      color: ['#5E9FD8', '#0B9F92', '#1F2A36'],
+      grid: { left: 58, right: 58, top: 48, bottom: 42, containLabel: true },
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        formatter: (params: unknown) => {
+          const list = (Array.isArray(params) ? params : [params]) as Array<{ dataIndex: number }>
+          const index = list[0]?.dataIndex ?? 0
+          const addRow = annual[index]
+          const cumRow = annualCum[index]
+          const addLabeled = read(addRow?.totals, `${caliber}.labeled`)
+          const cumLabeled = read(cumRow?.totals, `${caliber}.labeled`)
+          const addCore = read(addRow?.totals, `${caliber}.core`)
+          const cumCore = read(cumRow?.totals, `${caliber}.core`)
+          return `<b>${annualYears[index]} 年</b>`
+            + `<br/>已分类企业：当年新增 ${COUNT.format(addLabeled)} 家 ｜ 截至该年累计 ${COUNT.format(cumLabeled)} 家`
+            + `<br/>核心产业企业：当年新增 ${COUNT.format(addCore)} 家 ｜ 截至该年累计 ${COUNT.format(cumCore)} 家`
+            + `<br/>核心占比：当年 ${pct(addLabeled ? addCore / addLabeled : 0)} ｜ 累计 ${pct(cumLabeled ? cumCore / cumLabeled : 0)}`
+            + `<br/><span style="color:#607080">当前为${view === 'add' ? '逐年新增' : '累计总量'}视图；占比分母为同期已分类企业</span>`
+        },
       },
-    },
-    legend: { top: 0, textStyle: { color: '#607080', fontSize: 10 }, itemWidth: 10, itemHeight: 10 },
-    xAxis: { type: 'category', data: annualYears, axisLabel: { color: '#607080', fontSize: 9, interval: Math.max(0, Math.ceil(annualYears.length / 7) - 1) }, axisLine: { lineStyle: { color: '#E8EDF2' } }, axisTick: { show: false } },
-    yAxis: { type: 'value', axisLabel: { color: '#607080', fontSize: 9 }, splitLine: { lineStyle: { color: '#E8EDF2' } } },
-    series: [
-      ...majors.map((major) => ({
-        name: major.name,
-        type: 'bar' as const,
-        stack: 'major',
-        barMaxWidth: 18,
-        data: annual.map((row) => read(row.totals, `${caliber}.mainMajor.${major.code}`)),
-      })),
-      {
-        name: '当年已分类企业',
-        type: 'line' as const,
-        smooth: 0.25,
-        symbol: 'circle',
-        symbolSize: 4,
-        lineStyle: { width: 2, type: 'dashed' as const },
-        itemStyle: { color: '#1F2A36' },
-        data: annual.map((row) => read(row.totals, `${caliber}.labeled`)),
+      legend: { ...legendTop(), data: ['已分类企业', '核心产业企业', '核心占比'] },
+      xAxis: yearAxis(),
+      yAxis: [
+        countAxis(view),
+        {
+          type: 'value',
+          name: '核心占比（%）',
+          max: 100,
+          nameTextStyle: AXIS_NAME,
+          axisLabel: { color: '#607080', fontSize: 9, formatter: '{value}%' },
+          splitLine: { show: false },
+        },
+      ],
+      series: [
+        { name: '已分类企业', type: 'bar', barMaxWidth: 14, data: seriesRows.map((row) => read(row.totals, `${caliber}.labeled`)), itemStyle: { borderRadius: [2, 2, 0, 0] } },
+        { name: '核心产业企业', type: 'line', smooth: 0.25, symbol: 'circle', symbolSize: 4, lineStyle: { width: 2.2 }, data: seriesRows.map((row) => read(row.totals, `${caliber}.core`)) },
+        { name: '核心占比', type: 'line', yAxisIndex: 1, smooth: 0.25, symbol: 'circle', symbolSize: 3, lineStyle: { width: 1.8, type: 'dashed' }, data: seriesRows.map((row) => coreRatio(row)) },
+      ],
+    }
+  }
+
+  const majorAnnualOption = (view: 'add' | 'cum'): EChartsOption => {
+    const seriesRows = view === 'add' ? annual : annualCum
+    return {
+      color: [...majors.map((major) => major.color), '#1F2A36'],
+      grid: { left: 58, right: 18, top: 66, bottom: 42, containLabel: true },
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        formatter: (params: unknown) => {
+          const list = (Array.isArray(params) ? params : [params]) as Array<{ dataIndex: number; marker: string; seriesName: string; seriesType: string }>
+          const index = list[0]?.dataIndex ?? 0
+          const addRow = annual[index]
+          const cumRow = annualCum[index]
+          const lines = list.filter((item) => item.seriesType === 'bar').map((item) => {
+            const major = majors.find((entry) => entry.name === item.seriesName)
+            const addValue = read(addRow?.totals, `${caliber}.mainMajor.${major?.code ?? ''}`)
+            const cumValue = read(cumRow?.totals, `${caliber}.mainMajor.${major?.code ?? ''}`)
+            return `${item.marker}${item.seriesName}：当年新增 ${COUNT.format(addValue)} 家 ｜ 截至该年累计 ${COUNT.format(cumValue)} 家`
+          })
+          return `<b>${annualYears[index]} 年</b><br/>${lines.join('<br/>')}`
+            + `<br/><span style="color:#607080">四类互斥、合计 = 已分类企业：当年 ${COUNT.format(read(addRow?.totals, `${caliber}.labeled`))} 家 ｜ 累计 ${COUNT.format(read(cumRow?.totals, `${caliber}.labeled`))} 家</span>`
+        },
       },
-    ],
+      legend: { ...legendTop(), data: [...majors.map((major) => major.name), '已分类企业（合计）'] },
+      xAxis: yearAxis(),
+      yAxis: countAxis(view),
+      series: [
+        ...majors.map((major) => ({
+          name: major.name,
+          type: 'bar' as const,
+          stack: 'major',
+          barMaxWidth: 18,
+          data: seriesRows.map((row) => read(row.totals, `${caliber}.mainMajor.${major.code}`)),
+        })),
+        {
+          name: '已分类企业（合计）',
+          type: 'line' as const,
+          smooth: 0.25,
+          symbol: 'circle',
+          symbolSize: 4,
+          lineStyle: { width: 2, type: 'dashed' as const },
+          itemStyle: { color: '#1F2A36' },
+          data: seriesRows.map((row) => read(row.totals, `${caliber}.labeled`)),
+        },
+      ],
+    }
   }
 
   // ---- D. core / non-core (mutually exclusive labels) ----
   const coreOnly = core
   const nonCoreOnly = nonCore
-  const coreAnnualOption: EChartsOption = {
-    color: ['#0B9F92', '#8794A8'],
-    grid: { left: 44, right: 20, top: 34, bottom: 30, containLabel: true },
-    tooltip: { trigger: 'axis', valueFormatter: (value) => COUNT.format(Number(value)) },
-    legend: { top: 0, textStyle: { color: '#607080', fontSize: 10 }, itemWidth: 10, itemHeight: 10 },
-    xAxis: { type: 'category', boundaryGap: false, data: annualYears, axisLabel: { color: '#607080', fontSize: 9, interval: Math.max(0, Math.ceil(annualYears.length / 7) - 1) }, axisLine: { lineStyle: { color: '#E8EDF2' } }, axisTick: { show: false } },
-    yAxis: { type: 'value', axisLabel: { color: '#607080', fontSize: 9 }, splitLine: { lineStyle: { color: '#E8EDF2' } } },
-    series: [
-      { name: '核心产业', type: 'line', smooth: 0.25, symbol: 'circle', symbolSize: 4, lineStyle: { width: 2.4 }, data: annual.map((row) => read(row.totals, `${caliber}.core`)) },
-      { name: '非核心关联', type: 'line', smooth: 0.25, symbol: 'circle', symbolSize: 4, lineStyle: { width: 2.4 }, data: annual.map((row) => read(row.totals, `${caliber}.nonCore`)) },
-    ],
+  const coreAnnualOption = (view: 'add' | 'cum'): EChartsOption => {
+    const seriesRows = view === 'add' ? annual : annualCum
+    return {
+      color: ['#0B9F92', '#8794A8'],
+      grid: { left: 58, right: 18, top: 46, bottom: 42, containLabel: true },
+      tooltip: {
+        trigger: 'axis',
+        formatter: (params: unknown) => {
+          const list = (Array.isArray(params) ? params : [params]) as Array<{ dataIndex: number; marker: string; seriesName: string }>
+          const index = list[0]?.dataIndex ?? 0
+          const addRow = annual[index]
+          const cumRow = annualCum[index]
+          const lines = list.map((item) => {
+            const key = item.seriesName === '核心产业' ? `${caliber}.core` : `${caliber}.nonCore`
+            return `${item.marker}${item.seriesName}：当年新增 ${COUNT.format(read(addRow?.totals, key))} 家 ｜ 截至该年累计 ${COUNT.format(read(cumRow?.totals, key))} 家`
+          })
+          return `<b>${annualYears[index]} 年</b><br/>${lines.join('<br/>')}`
+            + `<br/><span style="color:#607080">互斥标签：核心 + 非核心 = 已分类企业（当年 ${COUNT.format(read(addRow?.totals, `${caliber}.labeled`))} 家 ｜ 累计 ${COUNT.format(read(cumRow?.totals, `${caliber}.labeled`))} 家）</span>`
+        },
+      },
+      legend: { ...legendTop(), data: ['核心产业', '非核心产业'] },
+      xAxis: yearAxis(),
+      yAxis: countAxis(view),
+      series: [
+        { name: '核心产业', type: 'line', smooth: 0.25, symbol: 'circle', symbolSize: 4, lineStyle: { width: 2.4 }, data: seriesRows.map((row) => read(row.totals, `${caliber}.core`)) },
+        { name: '非核心产业', type: 'line', smooth: 0.25, symbol: 'circle', symbolSize: 4, lineStyle: { width: 2.4 }, data: seriesRows.map((row) => read(row.totals, `${caliber}.nonCore`)) },
+      ],
+    }
   }
 
-  // ---- E. chain ----
+  // ---- E. chain (main chain position: exclusive, sums to labeled) ----
   const chainCards = cube.chains.map((chain, index) => ({
     name: chain,
     color: COLORS.chain[index],
@@ -291,42 +409,77 @@ export function IndustryPage() {
   }))
   const chainTotal = chainCards.reduce((sum, card) => sum + card.presence, 0)
 
-  const chainAnnualOption: EChartsOption = {
-    color: [...COLORS.chain, '#1F2A36'],
-    grid: { left: 44, right: 20, top: 34, bottom: 30, containLabel: true },
+  const chainAnnualOption = (view: 'add' | 'cum'): EChartsOption => {
+    const seriesRows = view === 'add' ? annual : annualCum
+    return {
+      color: [...COLORS.chain],
+      grid: { left: 58, right: 18, top: 50, bottom: 42, containLabel: true },
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        formatter: (params: unknown) => {
+          const list = (Array.isArray(params) ? params : [params]) as Array<{ dataIndex: number; marker: string; seriesName: string }>
+          const index = list[0]?.dataIndex ?? 0
+          const addRow = annual[index]
+          const cumRow = annualCum[index]
+          const lines = list.map((item) => `${item.marker}${item.seriesName}：当年新增 ${COUNT.format(read(addRow?.totals, `${caliber}.chainMain.${item.seriesName}`))} 家 ｜ 截至该年累计 ${COUNT.format(read(cumRow?.totals, `${caliber}.chainMain.${item.seriesName}`))} 家`)
+          return `<b>${annualYears[index]} 年</b><br/>${lines.join('<br/>')}`
+            + `<br/><span style="color:#607080">主营链位四段互斥：当年合计 ${COUNT.format(read(addRow?.totals, `${caliber}.labeled`))} 家 ｜ 累计 ${COUNT.format(read(cumRow?.totals, `${caliber}.labeled`))} 家（= 已分类企业）</span>`
+        },
+      },
+      legend: { ...legendTop(), data: [...cube.chains] },
+      xAxis: yearAxis(),
+      yAxis: countAxis(view),
+      series: cube.chains.map((chain) => ({
+        name: chain,
+        type: 'bar' as const,
+        stack: 'chain',
+        barMaxWidth: 18,
+        data: seriesRows.map((row) => read(row.totals, `${caliber}.chainMain.${chain}`)),
+      })),
+    }
+  }
+
+  const cityChainRows = [...rows].sort((left, right) => read(right.totals, `${caliber}.labeled`) - read(left.totals, `${caliber}.labeled`))
+  const cityChainOption: EChartsOption = {
+    color: COLORS.chain,
+    grid: { left: 54, right: 18, top: 48, bottom: 42, containLabel: true },
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
       formatter: (params: unknown) => {
-        const list = (Array.isArray(params) ? params : [params]) as Array<{ axisValue: string; marker: string; seriesName: string; value: number }>
-        return `<b>${list[0]?.axisValue} 年</b><br/>${list.map((item) => `${item.marker}${item.seriesName}：${COUNT.format(item.value ?? 0)}`).join('<br/>')}<br/><span style="color:#607080">同一企业可跨环节重复计入</span>`
+        const list = (Array.isArray(params) ? params : [params]) as Array<{ dataIndex: number; marker: string; seriesName: string; value: number }>
+        const row = cityChainRows[list[0]?.dataIndex ?? 0]
+        if (!row) return ''
+        return `<b>${row.city}</b><br/>${list.map((item) => `${item.marker}${item.seriesName}：${COUNT.format(item.value ?? 0)} 家`).join('<br/>')}`
+          + `<br/><span style="color:#607080">主营链位合计 ${COUNT.format(list.reduce((sum, item) => sum + Number(item.value ?? 0), 0))} 家 = 该市已分类企业 ${COUNT.format(read(row.totals, `${caliber}.labeled`))} 家</span>`
       },
     },
-    legend: { top: 0, textStyle: { color: '#607080', fontSize: 10 }, itemWidth: 10, itemHeight: 10 },
-    xAxis: { type: 'category', data: annualYears, axisLabel: { color: '#607080', fontSize: 9, interval: Math.max(0, Math.ceil(annualYears.length / 7) - 1) }, axisLine: { lineStyle: { color: '#E8EDF2' } }, axisTick: { show: false } },
-    yAxis: { type: 'value', axisLabel: { color: '#607080', fontSize: 9 }, splitLine: { lineStyle: { color: '#E8EDF2' } } },
+    legend: { ...legendTop(), data: [...cube.chains] },
+    xAxis: {
+      type: 'category',
+      data: cityChainRows.map((row) => row.city.replace('市', '')),
+      name: '城市',
+      nameLocation: 'middle',
+      nameGap: 28,
+      nameTextStyle: AXIS_NAME,
+      axisLabel: { color: '#607080', fontSize: 10 },
+      axisLine: { lineStyle: { color: '#E8EDF2' } },
+      axisTick: { show: false },
+    },
+    yAxis: {
+      type: 'value',
+      name: '企业数（家）',
+      nameTextStyle: AXIS_NAME,
+      axisLabel: { color: '#607080', fontSize: 9 },
+      splitLine: { lineStyle: { color: '#E8EDF2' } },
+    },
     series: cube.chains.map((chain) => ({
       name: chain,
       type: 'bar' as const,
       stack: 'chain',
-      barMaxWidth: 18,
-      data: annual.map((row) => read(row.totals, `${caliber}.chainPresence.${chain}`)),
-    })),
-  }
-
-  const cityChainOption: EChartsOption = {
-    color: COLORS.chain,
-    grid: { left: 44, right: 18, top: 38, bottom: 28, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (value) => COUNT.format(Number(value)) },
-    legend: { top: 0, textStyle: { color: '#607080', fontSize: 10 }, itemWidth: 10, itemHeight: 10 },
-    xAxis: { type: 'category', data: rows.map((row) => row.city.replace('市', '')), axisLabel: { color: '#607080', fontSize: 9 }, axisLine: { lineStyle: { color: '#E8EDF2' } } },
-    yAxis: { type: 'value', axisLabel: { color: '#607080', fontSize: 9 }, splitLine: { lineStyle: { color: '#E8EDF2' } } },
-    series: cube.chains.map((chain) => ({
-      name: chain,
-      type: 'bar' as const,
-      stack: 'chain',
-      barMaxWidth: 22,
-      data: rows.map((row) => read(row.totals, `${caliber}.chainPresence.${chain}`)),
+      barMaxWidth: 26,
+      data: cityChainRows.map((row) => read(row.totals, `${caliber}.chainMain.${chain}`)),
     })),
   }
 
@@ -338,10 +491,35 @@ export function IndustryPage() {
 
   // ---- H. national economy (slice-driven, sample field) ----
   const nationalOption: EChartsOption = {
-    grid: { left: 72, right: 26, top: 14, bottom: 14, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (value) => COUNT.format(Number(value)) },
-    xAxis: { type: 'value', axisLabel: { color: '#607080' }, splitLine: { lineStyle: { color: '#E8EDF2' } } },
-    yAxis: { type: 'category', inverse: true, data: nationalIndustry.map(([name]) => name), axisLabel: { color: '#607080', fontSize: 9, width: 160, overflow: 'truncate' }, axisLine: { show: false }, axisTick: { show: false } },
+    grid: { left: 92, right: 40, top: 30, bottom: 26, containLabel: true },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      formatter: (params: unknown) => {
+        const list = (Array.isArray(params) ? params : [params]) as Array<{ marker: string; name: string; value: number }>
+        return `${list[0]?.marker ?? ''}${list[0]?.name ?? ''}<br/>样本记录 ${COUNT.format(list[0]?.value ?? 0)} 条`
+      },
+    },
+    xAxis: {
+      type: 'value',
+      name: '样本记录数（条）',
+      nameTextStyle: AXIS_NAME,
+      nameGap: 8,
+      axisLabel: { color: '#607080', fontSize: 9 },
+      splitLine: { lineStyle: { color: '#E8EDF2' } },
+    },
+    yAxis: {
+      type: 'category',
+      inverse: true,
+      name: '国民经济一级行业',
+      nameLocation: 'start',
+      nameGap: 14,
+      nameTextStyle: AXIS_NAME,
+      data: nationalIndustry.map(([name]) => name),
+      axisLabel: { color: '#607080', fontSize: 9, width: 160, overflow: 'truncate' },
+      axisLine: { show: false },
+      axisTick: { show: false },
+    },
     series: [{
       type: 'bar',
       barMaxWidth: 18,
@@ -351,55 +529,116 @@ export function IndustryPage() {
     }],
   }
 
+  // Computed after the early returns, so a plain IIFE rather than a hook.
   const nationalAnnual = (() => {
-    const rows = ((data?.annual.breakdown ?? []) as BreakdownRow[]).filter((row) => {
+    const years: number[] = []
+    for (let year = slice.from; year <= slice.to; year += 1) years.push(year)
+    const source = ((data?.annual.breakdown ?? []) as BreakdownRow[]).filter((row) => {
       if (slice.city !== 'all' && row.city !== slice.city) return false
       return row.year >= slice.from && row.year <= slice.to
     })
     const industryTotals = new Map<string, number>()
     const byYear = new Map<number, Map<string, number>>()
-    for (const row of rows) {
+    for (const row of source) {
       industryTotals.set(row.industry1, (industryTotals.get(row.industry1) ?? 0) + row.count)
       const bucket = byYear.get(row.year) ?? new Map<string, number>()
       bucket.set(row.industry1, (bucket.get(row.industry1) ?? 0) + row.count)
       byYear.set(row.year, bucket)
     }
     const top = [...industryTotals.entries()].sort((left, right) => right[1] - left[1]).slice(0, 6).map(([name]) => name)
-    const years = [...byYear.keys()].sort((left, right) => left - right)
-    return { top, years, byYear }
+    const otherName = '其他行业（其余合计）'
+    const names = [...top, otherName]
+    const add: Record<string, number[]> = Object.fromEntries(names.map((name) => [name, [] as number[]]))
+    const addTotal: number[] = []
+    for (const year of years) {
+      const bucket = byYear.get(year) ?? new Map<string, number>()
+      let total = 0
+      for (const value of bucket.values()) total += value
+      let topSum = 0
+      for (const name of top) {
+        const value = bucket.get(name) ?? 0
+        add[name].push(value)
+        topSum += value
+      }
+      add[otherName].push(total - topSum)
+      addTotal.push(total)
+    }
+    const cum: Record<string, number[]> = {}
+    for (const name of names) {
+      let running = 0
+      cum[name] = add[name].map((value) => { running += value; return running })
+    }
+    let totalRunning = 0
+    const cumTotal = addTotal.map((value) => { totalRunning += value; return totalRunning })
+    return { years, names, add, cum, addTotal, cumTotal }
   })()
 
-  const nationalAnnualOption: EChartsOption = {
-    color: ['#1687E8', '#4FA3E3', '#7FB2D8', '#9BC2DE', '#B9D2E4', '#D5E3ED'],
-    grid: { left: 44, right: 20, top: 34, bottom: 30, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: (value) => COUNT.format(Number(value)) },
-    legend: { top: 0, textStyle: { color: '#607080', fontSize: 10 }, itemWidth: 10, itemHeight: 10 },
-    xAxis: { type: 'category', data: nationalAnnual.years, axisLabel: { color: '#607080', fontSize: 9, interval: Math.max(0, Math.ceil(nationalAnnual.years.length / 7) - 1) }, axisLine: { lineStyle: { color: '#E8EDF2' } }, axisTick: { show: false } },
-    yAxis: { type: 'value', axisLabel: { color: '#607080', fontSize: 9 }, splitLine: { lineStyle: { color: '#E8EDF2' } } },
-    series: nationalAnnual.top.map((name) => ({
-      name,
-      type: 'bar' as const,
-      stack: 'industry',
-      barMaxWidth: 18,
-      data: nationalAnnual.years.map((year) => nationalAnnual.byYear.get(year)?.get(name) ?? 0),
-    })),
+  const nationalAnnualOption = (view: 'add' | 'cum'): EChartsOption => {
+    const values = view === 'add' ? nationalAnnual.add : nationalAnnual.cum
+    const palette = ['#1687E8', '#4FA3E3', '#7FB2D8', '#9BC2DE', '#B9D2E4', '#D5E3ED', '#A9B4BE']
+    return {
+      color: palette.slice(0, nationalAnnual.names.length),
+      grid: { left: 58, right: 18, top: 78, bottom: 42, containLabel: true },
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        formatter: (params: unknown) => {
+          const list = (Array.isArray(params) ? params : [params]) as Array<{ dataIndex: number; marker: string; seriesName: string; value: number }>
+          const index = list[0]?.dataIndex ?? 0
+          const lines = list.map((item) => `${item.marker}${item.seriesName}：当年新增 ${COUNT.format(nationalAnnual.add[item.seriesName]?.[index] ?? 0)} 条 ｜ 截至该年累计 ${COUNT.format(nationalAnnual.cum[item.seriesName]?.[index] ?? 0)} 条`)
+          return `<b>${nationalAnnual.years[index]} 年</b><br/>${lines.join('<br/>')}`
+            + `<br/><span style="color:#607080">全行业合计（全部样本记录）：当年新增 ${COUNT.format(nationalAnnual.addTotal[index] ?? 0)} 条 ｜ 截至该年累计 ${COUNT.format(nationalAnnual.cumTotal[index] ?? 0)} 条</span>`
+        },
+      },
+      legend: {
+        ...legendTop(),
+        data: nationalAnnual.names,
+        formatter: (name: string) => name.length > 10 ? `${name.slice(0, 9)}…` : name,
+      },
+      xAxis: {
+        type: 'category',
+        data: nationalAnnual.years,
+        name: '注册年份',
+        nameLocation: 'middle',
+        nameGap: 28,
+        nameTextStyle: AXIS_NAME,
+        axisLabel: { color: '#607080', fontSize: 9, interval: Math.max(0, Math.ceil(nationalAnnual.years.length / 7) - 1) },
+        axisLine: { lineStyle: { color: '#E8EDF2' } },
+        axisTick: { show: false },
+      },
+      yAxis: {
+        type: 'value',
+        name: view === 'add' ? '样本记录数（条，当年新增）' : '样本记录数（条，累计）',
+        nameTextStyle: AXIS_NAME,
+        axisLabel: { color: '#607080', fontSize: 9 },
+        splitLine: { lineStyle: { color: '#E8EDF2' } },
+      },
+      series: nationalAnnual.names.map((name) => ({
+        name,
+        type: 'bar' as const,
+        stack: 'industry',
+        barMaxWidth: 18,
+        data: values[name],
+      })),
+    }
   }
 
   return <div className="analysisPage industryPage">
     <PageTitle
       kicker="03 / INDUSTRIAL STRUCTURE"
       title="产业结构分析"
-      description="只统计已分类企业：以宽口径为默认主口径，按官方 65 小类为每家企业归类（含产品归属、登记模板与行业/名称兜底），并可切换「官方精确对应」观察高可信子集。四大业态、核心属性、产业链与城市结构都给出逐年序列，并把「口径 × 城市 × 年份」预聚合成切面，选定城市与年份区间后本页所有图同步切换。五维评价不做逐年拆解，只给出当前切片的一张横截面打分。"
+      description="只统计已分类企业：以宽口径为默认主口径，按官方 65 小类为每家企业归类（含产品归属、登记模板与行业/名称兜底），并可切换「官方精确对应」观察高可信子集。四大业态、核心属性、产业链与城市结构都给出年度序列，年度图默认把「逐年新增」与「累计总量」并排对照（左新增、右累计），并可切换为只看其中一种；截面图标注「截面（当前切片）」。五维评价支持单市对比与九市叠加。"
       tag="4 大类 · 23 中类 · 65 小类"
     />
 
-    <IndustrySliceBar cube={cube} slice={slice} totals={totals} read={read} onChange={change} onReset={reset} />
+    <IndustrySliceBar cube={cube} slice={slice} mode={mode} totals={totals} read={read} onChange={change} onReset={reset} />
 
     <Notice tone="info" title="统计口径">
       数据源为 <strong>{cube.source.folder}</strong>（{cube.source.files.join('、')}），分类标准为《低空经济及其核心产业统计分类（试行）》（发改低空〔2025〕1676号）。
       九市 2000—2025 原始主体 {COUNT.format(rawStudyCount)} 家中，纳入统计 {COUNT.format(cube.headline.inScopeEnterpriseCount)} 家；结构性排除 {COUNT.format(excludedCount)} 家（{excludedDetail}），不进入任何分母。
       研究期内：宽口径 <strong>{COUNT.format(cube.calibers.broad.labeledInScope)}</strong> 家（100% 归类，含兜底与产品归属推断），其中官方精确对应 <strong>{COUNT.format(cube.calibers.exact.labeledInScope)}</strong> 家（{pct(cube.calibers.exact.labeledInScope / cube.calibers.broad.labeledInScope)}）；本页以宽口径为默认主口径。
       当前切片：<strong>{scopeLabel} · {slice.from}—{slice.to} · {caliberMeta.label}</strong>，已分类企业 {COUNT.format(labeled)} 家。
+      累计总量为<strong>按注册年份的队列累计</strong>（自切片起始年累计至该年），不是历史存续/在业存量，未扣除注销、迁出、吊销。
     </Notice>
 
     <div className="subnav">
@@ -422,19 +661,25 @@ export function IndustryPage() {
         <KpiCard label="主营中游" value={COUNT.format(read(totals, `${caliber}.chainMain.中游`))} detail={`占已分类 ${pct(labeled ? read(totals, `${caliber}.chainMain.中游`) / labeled : 0)}`} accent="amber" hint="主营链位为中游（设施建设、飞行保障与平台运行）的企业。" />
         <KpiCard label="官方精确对应" value={COUNT.format(exactCount)} detail={`占已分类 ${pct(labeled ? exactCount / labeled : 0)}`} accent="green" hint="业务表述与官方 65 小类直接对应的企业，是宽口径的高可信子集。" />
       </section>
-      <ChartCard title="逐年已分类企业与核心占比" className="annualCard" eyebrow="CLASSIFIED ENTERPRISES BY REGISTRATION YEAR" note="柱为当年注册且获得分类的企业，实线为其中核心产业企业，虚线为后者占当年已分类企业的比例。区间内的每一年都在轴上，不跳年、不插值。">
-        <Chart option={overviewAnnualOption} ariaLabel="逐年已分类企业与核心产业占比" />
-      </ChartCard>
+      <AnnualPair
+        mode={mode}
+        title="已分类企业与核心占比"
+        eyebrow="CLASSIFIED ENTERPRISES BY REGISTRATION YEAR"
+        ariaLabel="已分类企业与核心产业占比"
+        addOption={overviewAnnualOption('add')}
+        cumOption={overviewAnnualOption('cum')}
+        note={withScope('按注册年份统计。柱为已分类企业，实线为其中核心产业企业，虚线为后者占同期已分类企业的比例；区间内每一年都在轴上，不跳年、不插值。左为当年新增，右为自切片起始年累计至该年；累计为注册队列累计，不是历史存续存量。左右纵轴量级不同，不可按柱高直接比较；核心占比在右图按累计口径计算，分母为同期已分类企业。')}
+      />
     </div>
 
     <div className="analysisSection" id="city">
-      <div className="sectionTitle"><div><span className="sectionIndex">B</span><div><h2>城市内部结构</h2><p>先看九市之间的总量对比，再看选中的单个城市内部构成</p></div></div><span>点击表格行或小面板可切换城市</span></div>
-      <CityStructure cube={cube} slice={slice} rows={rows} read={read} onSelectCity={(city) => change({ city })} />
+      <div className="sectionTitle"><div><span className="sectionIndex">B</span><div><h2>城市内部结构</h2><p>先看九市之间的总量对比，再看选中的单个城市内部构成</p></div></div><span>点击表格行可切换城市</span></div>
+      <CityStructure cube={cube} slice={slice} mode={mode} rows={rows} read={read} onSelectCity={(city) => change({ city })} />
       <CityProfile cube={cube} slice={slice} totals={totals} read={read} />
     </div>
 
     <div className="analysisSection" id="major">
-      <div className="sectionTitle"><div><span className="sectionIndex">C</span><div><h2>国标四大业态</h2><p>按主营大类统计，四类之和等于已分类企业数</p></div></div><span>{COUNT.format(labeled)} 家已分类企业</span></div>
+      <div className="sectionTitle"><div><span className="sectionIndex">C</span><div><h2>国标四大业态</h2><p>按主营大类统计，四类互斥、之和等于已分类企业数</p></div></div><span>{COUNT.format(labeled)} 家已分类企业</span></div>
       <div className="majorDirectoryGrid">{majors.map((major, index) => <article className="majorDirectoryCard" key={major.code} style={{ '--major-color': major.color } as CSSProperties}>
         <div className="majorDirectoryTop"><span>{major.code}</span><b>{COUNT.format(major.count)}</b></div>
         <h3>{major.name}</h3>
@@ -442,23 +687,29 @@ export function IndustryPage() {
         <div className="majorDirectoryFoot"><span>占已分类企业 {pct(labeled ? major.count / labeled : 0)}</span><span>涉及 {COUNT.format(major.presence)} 家</span></div>
       </article>)}</div>
       <div className="twoChartGrid taxonomyCharts">
-        <ChartCard title="国标分类树状图" eyebrow="TAXONOMY TREEMAP" note="显示 4 个大类；点击大类逐层下钻到中类、小类，面积为该切片内小类关联企业数。">
+        <ChartCard title="国标分类树状图" eyebrow="TAXONOMY TREEMAP" note={withScope('截面（当前切片）：显示 4 个大类；点击大类逐层下钻到中类、小类，面积为该切片内小类关联企业数（多标签，同一企业可命中多个小类）。')} action={BADGE}>
           <Chart option={treemapOption} ariaLabel="低空经济国家分类树状图" className="taxonomyTreemap" />
         </ChartCard>
-        <ChartCard title="小类命中排名" eyebrow="TOP MINOR CATEGORIES" note={`取当前切片前 10 小类；${linkedMinors} / 65 个小类在本切片中有命中，其余为 0（不是未知）。`}>
+        <ChartCard title="小类命中排名" eyebrow="TOP MINOR CATEGORIES" note={withScope(`截面（当前切片）：取当前切片前 10 小类；${linkedMinors} / 65 个小类在本切片中有命中，其余为 0（不是未知）。占比分母为已分类企业。`)} action={BADGE}>
           <Chart option={minorRankOption} ariaLabel="企业标签数最多的小类排名" />
         </ChartCard>
       </div>
-      <ChartCard title="四大业态年度构成" className="annualCard" eyebrow="MAJOR MIX BY REGISTRATION YEAR" note="柱为当年各主营大类企业数，虚线为当年已分类企业数；四类之和等于虚线。">
-        <Chart option={majorAnnualOption} ariaLabel="四大业态年度构成" />
-      </ChartCard>
+      <AnnualPair
+        mode={mode}
+        title="四大业态年度构成"
+        eyebrow="MAJOR MIX BY REGISTRATION YEAR"
+        ariaLabel="四大业态年度构成"
+        addOption={majorAnnualOption('add')}
+        cumOption={majorAnnualOption('cum')}
+        note={withScope('主营大类四类互斥；柱为各主营大类企业数，虚线为已分类企业合计，四类之和 = 已分类企业（分母为已分类企业）。左为当年新增，右为自切片起始年累计至该年；累计为注册队列累计，不是历史存续存量。左右纵轴量级不同，不可按柱高直接比较。')}
+      />
     </div>
 
     <div className="analysisSection" id="core">
       <div className="sectionTitle"><div><span className="sectionIndex">D</span><div><h2>核心与非核心产业</h2><p>核心属性来自国标文件 36 个“★”小类，按企业主营小类判定，互斥且覆盖全部已分类企业</p></div></div><span>核心 {COUNT.format(core)} · 非核心 {COUNT.format(nonCore)}</span></div>
       <div className="coreTripleCards">
         <article><span className="coreSwatch" /><div><strong>核心产业企业</strong><small>占已分类 {pct(labeled ? core / labeled : 0)} · 主营小类命中 ★ 核心小类</small></div><b>{COUNT.format(core)}</b></article>
-        <article><span className="nonCoreSwatch" /><div><strong>非核心关联企业</strong><small>占已分类 {pct(labeled ? nonCore / labeled : 0)} · 主营小类为非核心小类</small></div><b>{COUNT.format(nonCore)}</b></article>
+        <article><span className="nonCoreSwatch" /><div><strong>非核心产业企业</strong><small>占已分类 {pct(labeled ? nonCore / labeled : 0)} · 主营小类为非核心小类</small></div><b>{COUNT.format(nonCore)}</b></article>
         <article><span className="bothSwatch" /><div><strong>官方精确对应</strong><small>占已分类 {pct(labeled ? read(totals, 'broad.exact') / labeled : 0)} · 业务表述与官方 65 小类直接对应</small></div><b>{COUNT.format(read(totals, 'broad.exact'))}</b></article>
       </div>
       <div className="labelSplitBar" role="img" aria-label="已分类企业的核心与非核心构成">
@@ -466,13 +717,19 @@ export function IndustryPage() {
         <i style={{ width: `${labeled ? (nonCoreOnly / labeled) * 100 : 0}%`, background: '#8794A8' }} />
       </div>
       <p className="inlineDataNote">
-        核心与非核心为互斥标签：{COUNT.format(core)} + {COUNT.format(nonCore)} = {COUNT.format(labeled)} 家已分类企业，两者不重叠。
+        核心与非核心为互斥标签：{COUNT.format(core)} + {COUNT.format(nonCore)} = {COUNT.format(labeled)} 家已分类企业，两者不重叠（当前切片截面）。
         核心属性按企业主营小类判定；多标签的次小类仅用于业态与链位构成，不改变核心属性标签。
       </p>
-      <CoreSmallMultiples cube={cube} slice={slice} rows={rows} read={read} onSelectCity={(city) => change({ city })} />
-      <ChartCard title="核心与非核心年度走势" className="annualCard" eyebrow="CORE SPLIT BY REGISTRATION YEAR" note="按注册年份统计。核心与非核心为互斥标签，两条线之和等于当年已分类企业数。">
-        <Chart option={coreAnnualOption} ariaLabel="核心与非核心企业年度走势" />
-      </ChartCard>
+      <CityCoreSplit cube={cube} slice={slice} rows={rows} read={read} onSelectCity={(city) => change({ city })} />
+      <AnnualPair
+        mode={mode}
+        title="核心与非核心年度走势"
+        eyebrow="CORE SPLIT BY REGISTRATION YEAR"
+        ariaLabel="核心与非核心企业年度走势"
+        addOption={coreAnnualOption('add')}
+        cumOption={coreAnnualOption('cum')}
+        note={withScope('按注册年份统计。核心与非核心为互斥标签，两条线之和 = 已分类企业（分母为同期已分类企业）。左为当年新增，右为自切片起始年累计至该年；累计为注册队列累计，不是历史存续存量。左右纵轴量级不同，不可按柱高直接比较。')}
+      />
     </div>
 
     <div className="analysisSection" id="chain">
@@ -484,22 +741,42 @@ export function IndustryPage() {
         <div className="chainDirectoryFootNote">主营链位 {COUNT.format(card.main)} 家</div>
         <div className="chainTagList">{cube.taxonomy.minors.filter((minor) => minor.chain === card.name).map((minor) => <span key={minor.code}>{minor.name}</span>)}</div>
       </article>)}</div>
-      <p className="inlineDataNote">同一企业可跨环节，四段涉及合计 {COUNT.format(chainTotal)} 大于 {COUNT.format(labeled)} 家已分类企业；横向支撑（{cube.taxonomy.lateralMinorCount} 个小类）单列为第四段，与上中下游并列。</p>
-      <ChartCard title="产业链环节年度走势" className="annualCard" eyebrow="CHAIN BY REGISTRATION YEAR" note="按注册年份统计的涉及链位企业数；同一企业跨环节时在各段分别计入，堆叠高度不等于当年已分类企业数。">
-        <Chart option={chainAnnualOption} ariaLabel="产业链上中下游关联企业年度走势" />
-      </ChartCard>
-      <ChartCard title="九市产业链环节分布" eyebrow="CHAIN BY CITY" note="当前年份区间内按城市统计的涉及链位企业数；与上方表格的主营链位口径不同。" className="chainCityCard">
-        <Chart option={cityChainOption} ariaLabel="九市上中下游关联企业分布" />
+      <p className="inlineDataNote">同一企业可跨环节，四段「涉及」合计 {COUNT.format(chainTotal)} 大于 {COUNT.format(labeled)} 家已分类企业；「主营链位」四段互斥、合计等于已分类企业。横向支撑（{cube.taxonomy.lateralMinorCount} 个小类）单列为第四段，与上中下游并列。</p>
+      <AnnualPair
+        mode={mode}
+        title="产业链环节年度走势"
+        eyebrow="CHAIN MAIN POSITION BY REGISTRATION YEAR"
+        ariaLabel="产业链主营链位年度走势"
+        addOption={chainAnnualOption('add')}
+        cumOption={chainAnnualOption('cum')}
+        note={withScope('按注册年份统计的主营链位企业数（唯一归属，四段互斥，堆叠合计 = 已分类企业，分母为已分类企业）。左为当年新增，右为自切片起始年累计至该年；累计为注册队列累计，不是历史存续存量。此图不使用可重复计入的“涉及链位”；左右纵轴量级不同，不可按柱高直接比较。')}
+      />
+      <ChartCard
+        title="九市产业链环节分布（主营链位）"
+        eyebrow="CHAIN MAIN POSITION BY CITY"
+        note={withScope('截面（当前切片）：按城市统计的主营链位企业数；四段互斥，堆叠合计 = 该市已分类企业数。与「涉及链位」多标签口径不同，不可混读。')}
+        className="chainCityCard"
+        action={BADGE}
+      >
+        <Chart option={cityChainOption} ariaLabel="九市主营链位企业分布" />
       </ChartCard>
     </div>
 
     <div className="analysisSection" id="radar">
       <div className="sectionTitle"><div><span className="sectionIndex">F</span><div><h2>城市五维评价</h2><p>规模、核心、链条、制造、动能的相对位置与综合得分</p></div></div><span>{slice.from}—{slice.to} · {caliberMeta.label}</span></div>
-      <CityRadar cube={cube} scores={scores} selectedCity={slice.city} onSelectCity={(city) => change({ city })} />
+      <CityRadar
+        cube={cube}
+        slice={slice}
+        scores={scores}
+        selectedCity={slice.city}
+        view={radarView}
+        onChangeView={(view) => change({ radar: view })}
+        onSelectCity={(city) => change({ city })}
+      />
     </div>
 
     <div className="analysisSection taxonomyExplorer" id="taxonomy">
-      <div className="sectionTitle"><div><span className="sectionIndex">G</span><div><h2>国家低空经济分类目录</h2><p>浏览中类、小类、核心属性、产业链映射及当前切片命中企业数</p></div></div><span>{taxonomyNodes.length} / {cube.taxonomy.minors.length} 个小类</span></div>
+      <div className="sectionTitle"><div><span className="sectionIndex">G</span><div><h2>国家低空经济分类目录</h2><p>浏览中类、小类、核心属性、产业链映射及当前切片命中企业数</p></div></div><span>{BADGE} {taxonomyNodes.length} / {cube.taxonomy.minors.length} 个小类</span></div>
       <div className="taxonomyControls">
         <label><span>按大类筛选</span><select value={majorCode} onChange={(event) => setMajorCode(event.target.value)}><option value="all">全部四大类</option>{cube.taxonomy.majors.map((item) => <option value={item.code} key={item.code}>{item.name}</option>)}</select></label>
         <label className="taxonomySearch"><span>检索分类名称或代码</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="输入分类代码或关键词" /></label>
@@ -518,12 +795,23 @@ export function IndustryPage() {
 
     <div className="analysisSection" id="source">
       <div className="sectionTitle"><div><span className="sectionIndex">H</span><div><h2>国民经济行业来源字段</h2><p>来自九市企业主表的工商行业字段，跟随同一城市与年份切片</p></div></div><span>与低空国标分类分开</span></div>
-      <ChartCard title="国民经济一级行业分布" eyebrow="SOURCE INDUSTRY FIELD" note={`${scopeLabel} · ${slice.from}—${slice.to} · 样本记录（不受口径影响）`}>
+      <ChartCard
+        title="国民经济一级行业分布"
+        eyebrow="SOURCE INDUSTRY FIELD"
+        note={withScope(`截面（当前切片）：${scopeLabel} · ${slice.from}—${slice.to} · 样本记录（不受口径影响）；按样本记录数降序取前 12 个一级行业，其余未列出。`)}
+        action={BADGE}
+      >
         <Chart option={nationalOption} ariaLabel="国民经济一级行业来源字段分布" />
       </ChartCard>
-      <ChartCard title="国民经济一级行业逐年构成" className="annualCard" eyebrow="SOURCE INDUSTRY BY YEAR" note="取当前切片内企业数前 6 的一级行业，按注册年份堆叠；该字段来自工商登记，与低空国标分类相互独立。">
-        <Chart option={nationalAnnualOption} ariaLabel="国民经济一级行业逐年构成" />
-      </ChartCard>
+      <AnnualPair
+        mode={mode}
+        title="国民经济一级行业逐年构成"
+        eyebrow="SOURCE INDUSTRY BY YEAR"
+        ariaLabel="国民经济一级行业逐年构成"
+        addOption={nationalAnnualOption('add')}
+        cumOption={nationalAnnualOption('cum')}
+        note={withScope('按注册年份堆叠：当前切片内样本数前 6 的国民经济一级行业 + “其他行业（其余合计）”，堆叠合计 = 全部样本记录（不受口径影响，单位为条）。左为当年新增，右为自切片起始年累计至该年；累计为注册队列累计，不是历史存续存量。左右纵轴量级不同，不可按柱高直接比较。')}
+      />
     </div>
 
     <div className="analysisSection industryLimits">
@@ -535,8 +823,8 @@ export function IndustryPage() {
         <article><h3>销售经销不等于制造</h3><p>仅有无人机销售经销的企业按产品归属归入制造小类，但业务角色标记为「销售经销」、官方精确对应=否，不能解读为实际制造活动。宽口径下上游占比偏高，部分即来源于此。</p></article>
         <article><h3>经营范围是登记行为</h3><p>登记≠实际经营，存在「登记了不做」「做了没登记」两类偏差；分公司与关联企业未做集团合并，本成果不构成企业主营业务调查结论。</p></article>
         <article><h3>规模划型与历史存量待补</h3><p>统计口径规模划型需同年从业人员、营业收入、资产总额，当前 0 家；历史存量分析缺注销/迁出时间与低空业务开始年份，存在存续者偏差。</p></article>
-        <article><h3>逐年口径</h3><p>所有年度图按注册年份归属，区间内每一年都给出数值（早期年份可能为 0，是实测零值而非缺测），不插值也不合并年份。五维评价是横截面打分：只对当前「城市 × 年份区间」这一个切片归一，不做逐年拆解，换区间后五个维度整体重算，因此不同切片下的分数不可直接比较。</p></article>
-        <article><h3>五维得分是相对位置</h3><p>雷达与综合分都以同一窗口内九市归一化，最弱为 0、最强为 100；它描述结构差异，不是经济体量、产值或创新能力的绝对评价。</p></article>
+        <article><h3>年度图：逐年新增与累计总量</h3><p>所有年度图按注册年份归属，区间内每一年都给出数值（早期年份可能为 0，是实测零值而非缺测），不插值也不合并年份。逐年新增 = 该注册年当年企业数；累计总量 = 自当前切片起始年（from）累计至该年，末年累计等于切片总量，把起始年设为 2000 即从 2000 起累计。累计是「按注册年份的队列累计」，不是历史存续/在业存量，未扣除注销、迁出、吊销；注册年份分布也不代表全量工商年度新增注册。</p></article>
+        <article><h3>五维评价与雷达</h3><p>五维评价是横截面打分：只对当前「城市 × 年份区间 × 口径」这一个切片，在九市之间归一化（最弱为 0、最强为 100），不做逐年拆解，换切片后五个维度整体重算，因此不同切片下的分数不可直接比较。雷达的「九市叠加」把九个城市画在同一坐标系，仅用于比较当前切片内的相对结构，不是经济体量、产值或创新能力的绝对评价。</p></article>
       </div>
       <p className="inlineDataNote">{cube.countingNote}</p>
     </div>

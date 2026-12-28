@@ -1,7 +1,7 @@
 # 本地测试报告
 
 测试日期：2026-12-28<br>
-项目：PRD珠三角 · 低空经济产业观测平台 0.3.0（V3 企业分类成果3 口径）<br>
+项目：PRD珠三角 · 低空经济产业观测平台 0.4.0（V3 企业分类成果3 口径 + 年度双视图 / 九市叠加雷达 / 核心·非核心 100% 堆叠）<br>
 主数据源：用户确认的 `广东珠三角九市-低空经济企业数据库1966-2025年.xlsx`；企业标签来自 `企业分类成果3/企业分类结果.xlsx`（V3 四维分类宽表）
 
 ## 验收结论
@@ -12,12 +12,17 @@
 | 产业结构立方体校验 | 通过 | `validate_industry_cube.py` 70 项全部通过：234 格 × 234 测度；`broad` / `exact` 两口径；`core + nonCore = labeled` 且 `both = 0`；主营大类、主营链位合计 = labeled；中类—小类—大类层级可加性；headline 与 `industry_statistics.json` 双向对账（15,358 / 6,898 / 10,412 / 4,946 / 8,637·1,286·706·4,729 / 8,920·706·1,703·4,029）；敏感字段扫描。 |
 | 创新数据校验 | 通过 | `validate_innovation_data.py` 70 项全部通过（与上次一致，未受本次迁移影响）。 |
 | Python 单元测试 | 通过 | `python -m unittest discover -s tests -v` 共 30 项全部通过：年份解析、城市/状态规范化、注册资本单位与梯队边界；标准分类表表头与缺失目录降级；`resolve_classification_workbook` 工作簿/目录解析与缺失报错、排除原因标签与排序；分号切分规则（顿号不切）；V3 立方体结构、单元格恒等式、切片合计与 headline 对账、口径块自洽；`chain_statistics` 四段链位 24/12/12/17 与主营 8,637/1,286/706/4,729；`overview.excludedInScope` 384 拆分；边界几何与发布载荷；创新产出对账。 |
-| TypeScript 与生产构建 | 通过 | `npx tsc -b` 无报错；`pnpm build` 成功（5.50 s），入口 `assets/index-CUPEdg72.js`、`IndustryPage-7itaB_I1.js`、`MethodologyPage-DIXaIJly.js`、`CitiesPage-BQL-AN8_.js`、`EvolutionPage-CX0qNhWx.js`、`HomePage-DTCBLtgq.js`。 |
+| TypeScript 与生产构建 | 通过 | `npx tsc -b` 无报错；`pnpm build` 成功（4.24 s），入口 `assets/index-Bf1Zvs_4.js`（270.31 kB / gzip 86.70 kB）、CSS `index-CUvqmPBA.css`、`IndustryPage-D1xO1Vml.js`（67.67 kB / gzip 18.71 kB）、`EvolutionPage-B-PDjzKV.js`、`CityDetailPage-BPYcJeJi.js`、`Chart-CxWeWNV8.js`（355.55 kB / gzip 118.56 kB）。 |
 | 站内口径自洽 | 通过 | `overview.json`：studyPeriodCount 15,358、rawStudyPeriodCount 15,742、excludedInScope 384（分支 339 / 反低空玩具模型 38 / 非九市 7）、coreCount 10,412、nonCoreCount 4,946、chainCounts 8,637/1,286/706/4,729；`industry_statistics.json`：labelCoverage 15,358（100.0%）/ 6,898（44.91%）、63/65 小类、平均标签 1.80 / 2.18；`chain_statistics.json` 四段小类数 24/12/12/17。 |
 | 立方体与文档数字对账 | 通过 | `industry_cube.json`（142,099 字节，234 测度）与 `reports/INDUSTRY_CUBE_CHECK.md` 全部一致：纳入 15,358、官方精确对应 6,898、核心 10,412、非核心 4,946、主营链位 8,637/1,286/706/4,729、主营大类 8,920/706/1,703/4,029、横向支撑 4,729、宽口径平均标签 1.80、精确口径 2.18。 |
 | 前端旧文案清理 | 通过 | `grep -rnE "严格|宽松|未分类|未获识别|核心与非核心存在重叠|二次分类成果|二次分类" src public/data/*.json` 无命中；Home / Evolution / Cities / Methodology / Industry 的分母与数字全部改为 15,358 / 6,898 / 10,412 / 4,946 / 8,637·1,286·706·4,729，链位说明改为 24/12/12/17，方法页对账行改为「纳入统计 15,358 + 排除主体 384 = 研究期原始 15,742」。 |
 | 分类结果接入（V3） | 通过 | `build_data.py` 退出码 0：主库研究期 15,742 家与成果3 纳入 15,358 + 排除 384 对账闭合，企业代码一一对应；城市均落在九市内；注册年份可解析；小类代码均在 65 类目录内；核心小类 36 个、链位 24/12/12/17。7 条非致命预警写入质量报告（含 384 家排除拆分、宽口径 100% / 精确 44.91%、63/65 小类命中）。 |
-| 数据结构文档同步 | 通过 | `docs/DATA_SCHEMA.md` 已更新 overview / industry_statistics / cube / chain 字段口径；`README.md`、`docs/METHODOLOGY.md`、`docs/DATA_SOURCE_AUDIT.md`、`docs/CHANGELOG.md`、`docs/UPGRADE_PROMPT.md`、`HANDOFF.md` 同步更新。 |
+| 年度双视图（逐年新增 / 累计总量） | 通过 | `cumulativeYearTotals()` 在切片层由 `Add(y)` 前缀和派生 `C(y)=Σ_{t=from..y} Add(t)`，末年累计 = 切片总量（`from` 改起点即可，如 `from=2000`）；`AnnualPair` 并排显示两图，各图独立 y 轴并在 note 注明「两图纵轴独立、不可按柱高比对」；`IndustrySliceBar` 三态开关 并排对比（默认）/ 仅逐年新增（`?mode=add`）/ 仅累计总量（`?mode=cum`），重置回到并排默认；A/B/C/D/E/H 年度图全部跟随；截面类图（结构构成、雷达、目录、排名）带「截面（当前切片）」徽标且不参与切换。 |
+| 九市叠加雷达 | 通过 | `CityRadar` 增加「单市对比 / 九市叠加」（`?radar=overlay`）两个 tab；叠加时每市一个独立 radar series（九市配色），图例可逐市隐藏/显示，仅选中市 0.14 面积填充、其余仅轮廓；归一化保持同切片九市最优=100、五维等权；小雷达与排名表保留。 |
+| 各市核心/非核心表达 | 通过 | 删除 `CoreSmallMultiples`（中类 Top6 深/浅色，曾被读成市级核心/非核心图）；新增 `CityCoreSplit`：各市横向 100% 堆叠条（核心 #0B9F92 / 非核心 #8794A8，段内标「X 家 · Y%」，核心占比降序：珠海 81.9% 居首、广州 64.3% 末位），下方附城市/已分类/核心/占比/非核心/占比小表，行点击切换城市。 |
+| 图表去歧义与标注规范 | 通过 | 链位年度图与九市图改用主营链位 `chainMain`（四段互斥、合计 = 已分类），不再堆叠会重复计入的 `chainPresence`；H 图加入「其他行业（其余合计）」桶闭合到全部样本记录；横向条形图 category 轴标题 `nameLocation:'start'` 且不压首行，value 轴标题为「企业数（家）」等；图例位于顶部居中/底部居中且字号 ≥10；所有图 note 以「城市 · 年份 · 口径｜」开头；`CityDetailPage` 过期占位改为跳转 `/industry?city=…` 的链接；Evolution A 段标题对齐「逐年新增 / 累计总量」，B/C/D 链到 `/industry#major` `#core` `#chain`。 |
+| 浏览器实测（桌面 + 移动端） | 通过 | 无头 Chrome 本地预览：`/industry` 默认并排（A 段左新增右累计、双 y 轴），`?mode=cum&radar=overlay` 单累计图 + 九市叠加雷达（9 条彩色轮廓 + 九市图例），B 结构 mix + 九市并排栈柱，C 四大业态，D `CityCoreSplit` + 小表，E 主营链位并排与九市图，H 含「其他行业（其余合计）」，局限卡新文案均正常；390px 宽移动端为单列不会横向溢出。 |
+| 结构与数据文档同步 | 通过 | `docs/DATA_SCHEMA.md` 已更新 overview / industry_statistics / cube / chain 字段口径与 `/industry` URL 参数（`mode`、`radar`）；`README.md`、`docs/METHODOLOGY.md`（两视图 / 累计定义与限制 / 图表阅读约定 / 雷达叠加）、`docs/CHANGELOG.md`（0.4.0）、`docs/UPGRADE_PROMPT_V2.md`、`HANDOFF.md`、本报告同步更新。 |
 
 ## 数据质量提示
 
@@ -34,7 +39,7 @@
 
 ## 构建提示
 
-`pnpm build` 成功并按路由拆分。入口块 `index-CUPEdg72.js` 270.31 kB（gzip 86.69 kB），图表块 355.55 kB（gzip 118.56 kB，低于 500 kB 提示阈值），产业结构页分块 `IndustryPage-7itaB_I1.js` 53.82 kB（gzip 15.17 kB）。
+`pnpm build` 成功并按路由拆分。入口块 `index-Bf1Zvs_4.js` 270.31 kB（gzip 86.70 kB），样式 `index-CUvqmPBA.css`，图表块 `Chart-CxWeWNV8.js` 355.55 kB（gzip 118.56 kB，低于 500 kB 提示阈值），产业结构页分块 `IndustryPage-D1xO1Vml.js` 67.67 kB（gzip 18.71 kB），演化页 `EvolutionPage-B-PDjzKV.js`，城市详情页 `CityDetailPage-BPYcJeJi.js`。
 
 ## 发布状态
 
