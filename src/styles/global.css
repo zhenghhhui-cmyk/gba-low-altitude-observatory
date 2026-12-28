@@ -581,3 +581,134 @@ h1, h2, h3, p { margin-top: 0; }
 .moduleError p { margin: 0 0 12px; font-size: 11px; color: #7c8d9b; }
 .moduleError code { display: block; background: #fbf4f2; border: 1px solid #f0d3cd; border-radius: 6px; padding: 12px; font-size: 11px; color: #8a3a2c; white-space: pre-wrap; }
 .moduleError button { margin-top: 14px; border: 1px solid #e0e7ed; background: #fff; border-radius: 6px; padding: 7px 14px; font-size: 10px; color: #4b6478; }
+
+/* ---------- Innovation module v2 (2026-12-28 data) ---------- */
+.innovationNav { position: sticky; top: 74px; z-index: 20; background: rgba(244, 246, 248, .94); backdrop-filter: blur(8px); }
+.innovationPage .chartCardHeader { flex-wrap: wrap; }
+.innovationKpis .kpiCard { min-height: 106px; }
+.levelTag { display: inline-flex; align-items: center; justify-content: center; height: 16px; padding: 0 6px; border-radius: 8px; font-size: 7px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.levelCore { color: #0f8c76; background: #e3f6f1; }
+.levelSupport { color: #9a6414; background: #fdf0dc; }
+
+.compTable { min-width: 560px; }
+.compTable td small { font-size: 7px; line-height: 1.5; }
+.scopeCard { margin-top: 13px; }
+.scopeTable { min-width: 700px; }
+.scopeTable td small { display: block; font-size: 7px; line-height: 1.5; }
+.scopeTable th:nth-child(2), .scopeTable td:nth-child(2), .scopeTable th:nth-child(3), .scopeTable td:nth-child(3), .scopeTable th:nth-child(4), .scopeTable td:nth-child(4) { white-space: nowrap; text-align: right; }
+.scopeTable th:first-child, .scopeTable td:first-child { text-align: left; }
+.totalRow td { background: #f7fafb; color: #2c4459; font-weight: 600; border-top: 1px solid #e2e9ef; }
+
+.enterpriseScopeBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 10px 12px; background: #fff; border: 1px solid #e2e9ef; border-radius: 8px; }
+.enterpriseScopeBar .inlineDataNote { flex: 1 1 380px; margin: 0; }
+.rankHeaderActions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.enterpriseRankChart { height: 360px; }
+.enterpriseRankChart.rankTall { height: 600px; }
+.enterpriseTable { min-width: 980px; }
+.enterpriseTableWide { min-width: 1160px; }
+.enterprisePanel .dataPending { margin: 0 0 12px; }
+.enterprisePanel .notice { margin: 0 0 12px; }
+
+.attrCard { margin-top: 2px; }
+.attrGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 11px; }
+.attrBlock { min-width: 0; background: #fbfdfd; border: 1px solid #e4ebf0; border-radius: 8px; padding: 12px 14px; }
+.attrBlockHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.attrBlockHead strong { color: #2c4459; font-size: 10px; }
+.attrBlockHead span { color: #93a1ad; font-size: 8px; }
+.attrStackBar { display: flex; height: 9px; border-radius: 5px; overflow: hidden; background: #eef2f5; margin: 9px 0 10px; }
+.attrStackBar i { display: block; height: 100%; min-width: 1px; }
+.attrLegend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 12px; }
+.attrLegend li { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto auto; align-items: center; gap: 6px; min-width: 0; }
+.attrLegend li > i { width: 7px; height: 7px; border-radius: 2px; }
+.attrLegend li > span { color: #5b7086; font-size: 8px; line-height: 1.45; min-width: 0; overflow-wrap: anywhere; }
+.attrLegend li > b { color: #2c4459; font-size: 8px; font-weight: 600; font-family: 'DM Mono', monospace; }
+.attrLegend li > small { color: #93a1ad; font-size: 7px; min-width: 32px; text-align: right; }
+.attrLegend li em { margin-left: 4px; padding: 1px 4px; border-radius: 3px; background: #eef2f5; color: #8493a1; font-size: 6px; font-style: normal; white-space: nowrap; }
+.attrLegend .attrMissing > span { color: #8b98a2; }
+
+.patentDetailTags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.patentMetaTag { display: inline-flex; align-items: center; height: 16px; padding: 0 6px; border-radius: 8px; background: #f0f4f7; color: #5b7086; font-size: 7px; white-space: nowrap; }
+.detailLoading { margin-top: 12px; padding: 11px 12px; border-radius: 6px; background: #f2f8fb; border: 1px dashed #cfe3ee; color: #3c6279; font-size: 9px; }
+.detailError { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 11px 12px; border-radius: 6px; background: #fff7e9; border: 1px solid #f4e2bf; color: #775b2d; font-size: 9px; }
+.patentLongBlock { margin-top: 12px; border: 1px solid #e7edf1; border-radius: 7px; background: #fff; padding: 11px 12px; }
+.patentLongBlock > small, .patentReasonGrid > div > small { display: block; margin-bottom: 5px; color: #8b99a3; font-size: 8px; }
+.patentLongBlock p { margin: 0; max-height: 260px; overflow: auto; color: #40576a; font-size: 9px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
+.patentReasonGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-top: 12px; }
+.patentReasonGrid > div { border: 1px solid #e7edf1; border-radius: 7px; background: #fff; padding: 11px 12px; }
+.patentReasonGrid .evidenceText { max-height: 180px; overflow: auto; overflow-wrap: anywhere; }
+
+.patentMiniList li { padding: 0; }
+.patentMiniButton { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; border: 0; background: transparent; text-align: left; padding: 7px 8px; border-radius: 4px; }
+.patentMiniButton:hover { background: #f3f9fc; }
+.patentMiniButton .levelTag { justify-self: start; }
+.patentMiniButton .patentMiniName { font-size: 8px; line-height: 1.5; color: #40576a; }
+.patentMiniButton .patentMiniMeta { font-size: 7px; color: #93a1ad; white-space: nowrap; }
+
+.collabScopeBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.collabScopeBar .inlineDataNote { margin: 0; flex: 1 1 360px; }
+.collabSummary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.collabSummary article { background: #fff; border: 1px solid #e3e9ee; border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.collabSummary article.collabZero { border-style: dashed; }
+.collabSummary small { display: block; color: #8493a1; font-size: 8px; }
+.collabSummary strong { display: flex; align-items: baseline; gap: 4px; margin-top: 6px; color: #1d3b54; font-size: 22px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+.collabSummary strong em { color: #7d8d9b; font-size: 8px; font-style: normal; font-weight: 400; letter-spacing: 0; }
+.collabSummary p { margin: 7px 0 0; color: #93a0aa; font-size: 7px; line-height: 1.55; }
+.collabEdgeTable { min-width: 620px; }
+.collabCityGrid { margin-bottom: 10px; }
+.collabComboTrack { height: 4px; border-radius: 2px; background: #eef2f5; overflow: hidden; margin-top: 8px; }
+.collabComboTrack i { display: block; height: 100%; border-radius: 2px; background: #0b9f92; }
+.collabCityNote { border-top: 1px solid #edf1f4; padding-top: 10px; }
+.collabCityNote p { margin: 0 0 4px; color: #7d8d9b; font-size: 8px; line-height: 1.65; }
+.collabCityNote b { color: #2c4a5f; }
+.collabPatentCard { margin-top: 2px; }
+.collabCountBadge { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 12px; background: #eef7fb; color: #1d6f8a; font: 9px 'DM Mono', monospace; white-space: nowrap; }
+.collabPatentWrap { max-height: 520px; overflow: auto; }
+.collabPatentWrap thead th { position: sticky; top: 0; z-index: 1; }
+.collabPatentWrap .dataTable { min-width: 760px; }
+
+.cityMajorCard { margin-top: 13px; }
+.cityMajorCard .chartCanvas, .domainCharts .chartCanvas { height: 340px; }
+.cityDataTable { min-width: 960px; }
+.cityDataTable th:nth-child(n+2), .cityDataTable td:nth-child(n+2) { text-align: right; white-space: nowrap; }
+.cityTrendActions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.cityTrendCard .chartCanvas { height: 270px; }
+
+.majorSummaryGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 12px 0 13px; }
+.majorSummaryCard { background: #fff; border: 1px solid #e3e9ee; border-top: 3px solid #1687e8; border-radius: 8px; padding: 13px 14px; min-width: 0; }
+.majorSummaryHead { display: flex; align-items: center; gap: 7px; }
+.majorDot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+.majorSummaryHead strong { color: #2c4459; font-size: 11px; flex: 1; min-width: 0; }
+.majorSummaryHead small { color: #93a1ad; font-size: 8px; }
+.majorSummaryValue { display: flex; align-items: baseline; gap: 6px; margin: 11px 0 8px; }
+.majorSummaryValue b { color: #1d3b54; font-size: 23px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+.majorSummaryValue span { color: #8493a1; font-size: 8px; }
+.majorSummaryMeta { display: flex; flex-wrap: wrap; gap: 4px 10px; border-top: 1px solid #edf1f4; padding-top: 8px; color: #7d8d9b; font-size: 8px; }
+.majorTag { display: inline-flex; align-items: center; padding: 2px 6px; border: 1px solid #dbe4ec; border-radius: 10px; font-size: 7px; white-space: nowrap; }
+.taxonomyCatalogTable { min-width: 900px; }
+.taxonomyCatalogTable td:nth-child(n+5), .taxonomyCatalogTable th:nth-child(n+5) { text-align: right; white-space: nowrap; }
+.otherTagChart { height: 360px; }
+.sourceCard { margin-top: 13px; }
+.sourceTable { min-width: 820px; }
+.sourceTable td:nth-child(4), .sourceTable td:nth-child(5) { white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .attrGrid { grid-template-columns: 1fr; }
+  .majorSummaryGrid { grid-template-columns: 1fr; }
+  .collabSummary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cityTrendActions { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+  .innovationNav { top: 108px; }
+  .innovationKpis .kpiCard { min-height: 96px; }
+  .collabSummary { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .collabSummary article { padding: 10px; }
+  .collabSummary strong { font-size: 18px; }
+  .attrLegend { grid-template-columns: 1fr; }
+  .patentReasonGrid { grid-template-columns: 1fr; }
+  .domainCharts .chartCanvas, .cityMajorCard .chartCanvas, .otherTagChart { height: 300px; }
+  .enterpriseRankChart { height: 320px; }
+  .enterpriseRankChart.rankTall { height: 540px; }
+  .patentMiniButton { grid-template-columns: 34px minmax(0, 1fr); }
+  .patentMiniButton .patentMiniMeta { grid-column: 2; white-space: normal; }
+  .scopeCard .dataTable, .compTable { min-width: 560px; }
+}

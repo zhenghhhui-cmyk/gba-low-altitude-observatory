@@ -1,1677 +1,1752 @@
 {
   "meta": {
     "module": "Innovation Output",
-    "sourceFileName": "珠三角九市低空技术专利筛选结果_2000-2025_V1.0.xlsx",
-    "dataVersion": "V1.0",
-    "scriptVersion": "1.0.0",
-    "generatedAt": "2026-12-11T12:14:22+08:00",
-    "sourceFileLastModified": "2026-12-11T11:40:54+08:00",
+    "dataVersion": "2026-12-28-V2",
+    "scriptVersion": "2.0.0",
+    "generatedAt": "2026-12-28T16:04:16+08:00",
+    "sourceFileLastModified": "2026-12-28T13:44:27+08:00",
     "studyPeriod": {
       "startYear": 2000,
       "endYear": 2025
     },
     "observedRange": {
-      "startYear": 2014,
-      "endYear": 2025
+      "all": {
+        "startYear": 2000,
+        "endYear": 2025
+      },
+      "low": {
+        "startYear": 2009,
+        "endYear": 2025
+      }
     },
-    "countingNote": "区域按专利唯一ID去重；城市按城市内部专利唯一ID去重；企业关联按企业—专利组合计数。"
+    "sourceFiles": [
+      {
+        "key": "lowPatents",
+        "fileName": "企业低空相关专利信息表（2000-2025）.xlsx",
+        "sheet": "企业低空相关专利信息表",
+        "rows": 4672,
+        "bytes": 4052323,
+        "lastModified": "2026-12-28T13:44:27+08:00"
+      },
+      {
+        "key": "lowEnterprises",
+        "fileName": "企业低空相关创新产出总表（2000-2025）.xlsx",
+        "sheet": "企业低空相关创新产出总表",
+        "rows": 15742,
+        "bytes": 1697141,
+        "lastModified": "2026-12-28T13:14:41+08:00"
+      },
+      {
+        "key": "allPatents",
+        "fileName": "企业全部专利信息表（2000-2025）.xlsx",
+        "sheet": "企业全部专利信息表",
+        "rows": 65093,
+        "bytes": 44215258,
+        "lastModified": "2026-12-28T13:44:10+08:00"
+      },
+      {
+        "key": "allEnterprises",
+        "fileName": "企业创新产出总表（2000-2025）.xlsx",
+        "sheet": "企业创新产出总表",
+        "rows": 15742,
+        "bytes": 1727768,
+        "lastModified": "2026-12-28T13:14:21+08:00"
+      }
+    ],
+    "techRuleVersion": "LOWALT-TECH-1.0",
+    "identificationMethod": "组合文本证据及IPC/CPC候选辅助",
+    "verificationStatus": "规则分级",
+    "countingNote": "低空技术专利按唯一申请号计数（专利级）；企业—专利关联按（企业, 专利）对计数，同一专利由多家企业共同关联时在各企业分别计数（关联级）。主口径为珠三角九市；全量口径含 7 家非九市企业（29 件低空专利）仅用于披露差额，不进入九市图表与排行。"
   },
+  "scope": "珠三角九市",
+  "years": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
   "cities": {
-    "广州市": [
+    "广州": [
       {
         "year": 2000,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2001,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2002,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2003,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 2,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2004,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2005,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2006,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 1,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2007,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2008,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 2,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2009,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 15,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2010,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 50,
+        "low": 8,
+        "core": 0,
+        "support": 8
       },
       {
         "year": 2011,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 51,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2012,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 45,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2013,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 46,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2014,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 126,
+        "low": 4,
+        "core": 3,
+        "support": 1
       },
       {
         "year": 2015,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 254,
+        "low": 26,
+        "core": 22,
+        "support": 4
       },
       {
         "year": 2016,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 637,
+        "low": 67,
+        "core": 42,
+        "support": 25
       },
       {
         "year": 2017,
-        "candidates": 2,
-        "a": 2,
-        "b": 0,
-        "c": 0
+        "all": 946,
+        "low": 112,
+        "core": 78,
+        "support": 34
       },
       {
         "year": 2018,
-        "candidates": 3,
-        "a": 2,
-        "b": 0,
-        "c": 1
+        "all": 1839,
+        "low": 202,
+        "core": 110,
+        "support": 92
       },
       {
         "year": 2019,
-        "candidates": 1,
-        "a": 1,
-        "b": 0,
-        "c": 0
+        "all": 1900,
+        "low": 116,
+        "core": 58,
+        "support": 58
       },
       {
         "year": 2020,
-        "candidates": 4,
-        "a": 2,
-        "b": 2,
-        "c": 0
+        "all": 2242,
+        "low": 118,
+        "core": 69,
+        "support": 49
       },
       {
         "year": 2021,
-        "candidates": 14,
-        "a": 9,
-        "b": 5,
-        "c": 0
+        "all": 2425,
+        "low": 143,
+        "core": 61,
+        "support": 82
       },
       {
         "year": 2022,
-        "candidates": 10,
-        "a": 7,
-        "b": 1,
-        "c": 2
+        "all": 1842,
+        "low": 119,
+        "core": 59,
+        "support": 60
       },
       {
         "year": 2023,
-        "candidates": 38,
-        "a": 34,
-        "b": 3,
-        "c": 1
+        "all": 1915,
+        "low": 132,
+        "core": 67,
+        "support": 65
       },
       {
         "year": 2024,
-        "candidates": 22,
-        "a": 15,
-        "b": 3,
-        "c": 4
+        "all": 1495,
+        "low": 114,
+        "core": 51,
+        "support": 63
       },
       {
         "year": 2025,
-        "candidates": 17,
-        "a": 13,
-        "b": 4,
-        "c": 0
+        "all": 488,
+        "low": 35,
+        "core": 8,
+        "support": 27
       }
     ],
-    "深圳市": [
+    "深圳": [
       {
         "year": 2000,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 19,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2001,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 39,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2002,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 54,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2003,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 38,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2004,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 30,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2005,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 54,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2006,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 109,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2007,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 102,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2008,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 106,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2009,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 183,
+        "low": 1,
+        "core": 1,
+        "support": 0
       },
       {
         "year": 2010,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 217,
+        "low": 4,
+        "core": 2,
+        "support": 2
       },
       {
         "year": 2011,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 366,
+        "low": 6,
+        "core": 6,
+        "support": 0
       },
       {
         "year": 2012,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 454,
+        "low": 10,
+        "core": 9,
+        "support": 1
       },
       {
         "year": 2013,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 549,
+        "low": 8,
+        "core": 8,
+        "support": 0
       },
       {
         "year": 2014,
-        "candidates": 5,
-        "a": 3,
-        "b": 0,
-        "c": 2
+        "all": 891,
+        "low": 23,
+        "core": 19,
+        "support": 4
       },
       {
         "year": 2015,
-        "candidates": 37,
-        "a": 22,
-        "b": 7,
-        "c": 8
+        "all": 1198,
+        "low": 115,
+        "core": 91,
+        "support": 24
       },
       {
         "year": 2016,
-        "candidates": 112,
-        "a": 87,
-        "b": 14,
-        "c": 11
+        "all": 2611,
+        "low": 309,
+        "core": 253,
+        "support": 56
       },
       {
         "year": 2017,
-        "candidates": 65,
-        "a": 43,
-        "b": 17,
-        "c": 5
+        "all": 3736,
+        "low": 459,
+        "core": 314,
+        "support": 145
       },
       {
         "year": 2018,
-        "candidates": 78,
-        "a": 62,
-        "b": 7,
-        "c": 9
+        "all": 4549,
+        "low": 375,
+        "core": 244,
+        "support": 131
       },
       {
         "year": 2019,
-        "candidates": 54,
-        "a": 46,
-        "b": 7,
-        "c": 1
+        "all": 4562,
+        "low": 285,
+        "core": 163,
+        "support": 122
       },
       {
         "year": 2020,
-        "candidates": 35,
-        "a": 25,
-        "b": 10,
-        "c": 0
+        "all": 4692,
+        "low": 300,
+        "core": 176,
+        "support": 124
       },
       {
         "year": 2021,
-        "candidates": 32,
-        "a": 22,
-        "b": 4,
-        "c": 6
+        "all": 3976,
+        "low": 261,
+        "core": 161,
+        "support": 100
       },
       {
         "year": 2022,
-        "candidates": 39,
-        "a": 29,
-        "b": 7,
-        "c": 3
+        "all": 3314,
+        "low": 200,
+        "core": 113,
+        "support": 87
       },
       {
         "year": 2023,
-        "candidates": 46,
-        "a": 32,
-        "b": 4,
-        "c": 10
+        "all": 3534,
+        "low": 162,
+        "core": 92,
+        "support": 70
       },
       {
         "year": 2024,
-        "candidates": 29,
-        "a": 18,
-        "b": 9,
-        "c": 2
+        "all": 2825,
+        "low": 149,
+        "core": 80,
+        "support": 69
       },
       {
         "year": 2025,
-        "candidates": 48,
-        "a": 39,
-        "b": 4,
-        "c": 5
+        "all": 800,
+        "low": 71,
+        "core": 35,
+        "support": 36
       }
     ],
-    "珠海市": [
+    "珠海": [
       {
         "year": 2000,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2001,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2002,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2003,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2004,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2005,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2006,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2007,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 5,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2008,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 3,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2009,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 2,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2010,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 16,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2011,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 10,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2012,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 8,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2013,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 22,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2014,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 35,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2015,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 45,
+        "low": 6,
+        "core": 6,
+        "support": 0
       },
       {
         "year": 2016,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 131,
+        "low": 20,
+        "core": 16,
+        "support": 4
       },
       {
         "year": 2017,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 175,
+        "low": 39,
+        "core": 36,
+        "support": 3
       },
       {
         "year": 2018,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 203,
+        "low": 37,
+        "core": 35,
+        "support": 2
       },
       {
         "year": 2019,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 300,
+        "low": 47,
+        "core": 28,
+        "support": 19
       },
       {
         "year": 2020,
-        "candidates": 1,
-        "a": 1,
-        "b": 0,
-        "c": 0
+        "all": 225,
+        "low": 38,
+        "core": 29,
+        "support": 9
       },
       {
         "year": 2021,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 217,
+        "low": 35,
+        "core": 35,
+        "support": 0
       },
       {
         "year": 2022,
-        "candidates": 3,
-        "a": 1,
-        "b": 2,
-        "c": 0
+        "all": 298,
+        "low": 33,
+        "core": 27,
+        "support": 6
       },
       {
         "year": 2023,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 289,
+        "low": 23,
+        "core": 17,
+        "support": 6
       },
       {
         "year": 2024,
-        "candidates": 3,
-        "a": 3,
-        "b": 0,
-        "c": 0
+        "all": 278,
+        "low": 18,
+        "core": 12,
+        "support": 6
       },
       {
         "year": 2025,
-        "candidates": 11,
-        "a": 7,
-        "b": 4,
-        "c": 0
+        "all": 151,
+        "low": 15,
+        "core": 12,
+        "support": 3
       }
     ],
-    "佛山市": [
+    "佛山": [
       {
         "year": 2000,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2001,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2002,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2003,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2004,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2005,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2006,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2007,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2008,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2009,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 1,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2010,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 1,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2011,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 3,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2012,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2013,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 6,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2014,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 6,
+        "low": 1,
+        "core": 1,
+        "support": 0
       },
       {
         "year": 2015,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 5,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2016,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 52,
+        "low": 9,
+        "core": 4,
+        "support": 5
       },
       {
         "year": 2017,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 258,
+        "low": 33,
+        "core": 26,
+        "support": 7
       },
       {
         "year": 2018,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 205,
+        "low": 24,
+        "core": 19,
+        "support": 5
       },
       {
         "year": 2019,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 134,
+        "low": 6,
+        "core": 2,
+        "support": 4
       },
       {
         "year": 2020,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 253,
+        "low": 35,
+        "core": 26,
+        "support": 9
       },
       {
         "year": 2021,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 312,
+        "low": 7,
+        "core": 2,
+        "support": 5
       },
       {
         "year": 2022,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 341,
+        "low": 14,
+        "core": 4,
+        "support": 10
       },
       {
         "year": 2023,
-        "candidates": 3,
-        "a": 3,
-        "b": 0,
-        "c": 0
+        "all": 275,
+        "low": 13,
+        "core": 6,
+        "support": 7
       },
       {
         "year": 2024,
-        "candidates": 1,
-        "a": 1,
-        "b": 0,
-        "c": 0
+        "all": 213,
+        "low": 9,
+        "core": 8,
+        "support": 1
       },
       {
         "year": 2025,
-        "candidates": 3,
-        "a": 3,
-        "b": 0,
-        "c": 0
+        "all": 51,
+        "low": 9,
+        "core": 5,
+        "support": 4
       }
     ],
-    "东莞市": [
+    "东莞": [
       {
         "year": 2000,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2001,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2002,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2003,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2004,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2005,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2006,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2007,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2008,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2009,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2010,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 12,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2011,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 21,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2012,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 34,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2013,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 28,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2014,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 16,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2015,
-        "candidates": 1,
-        "a": 0,
-        "b": 1,
-        "c": 0
+        "all": 73,
+        "low": 7,
+        "core": 7,
+        "support": 0
       },
       {
         "year": 2016,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 130,
+        "low": 3,
+        "core": 3,
+        "support": 0
       },
       {
         "year": 2017,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 173,
+        "low": 5,
+        "core": 4,
+        "support": 1
       },
       {
         "year": 2018,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 195,
+        "low": 32,
+        "core": 5,
+        "support": 27
       },
       {
         "year": 2019,
-        "candidates": 1,
-        "a": 1,
-        "b": 0,
-        "c": 0
+        "all": 338,
+        "low": 8,
+        "core": 4,
+        "support": 4
       },
       {
         "year": 2020,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 334,
+        "low": 11,
+        "core": 4,
+        "support": 7
       },
       {
         "year": 2021,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 465,
+        "low": 5,
+        "core": 4,
+        "support": 1
       },
       {
         "year": 2022,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 425,
+        "low": 9,
+        "core": 7,
+        "support": 2
       },
       {
         "year": 2023,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 310,
+        "low": 17,
+        "core": 4,
+        "support": 13
       },
       {
         "year": 2024,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 317,
+        "low": 8,
+        "core": 7,
+        "support": 1
       },
       {
         "year": 2025,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 35,
+        "low": 2,
+        "core": 0,
+        "support": 2
       }
     ],
-    "中山市": [
+    "中山": [
       {
         "year": 2000,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2001,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2002,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2003,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2004,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2005,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2006,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2007,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2008,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2009,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2010,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2011,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2012,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2013,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2014,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2015,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 4,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2016,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 21,
+        "low": 2,
+        "core": 0,
+        "support": 2
       },
       {
         "year": 2017,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 38,
+        "low": 1,
+        "core": 0,
+        "support": 1
       },
       {
         "year": 2018,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 34,
+        "low": 7,
+        "core": 1,
+        "support": 6
       },
       {
         "year": 2019,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 42,
+        "low": 4,
+        "core": 1,
+        "support": 3
       },
       {
         "year": 2020,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 26,
+        "low": 3,
+        "core": 0,
+        "support": 3
       },
       {
         "year": 2021,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 43,
+        "low": 18,
+        "core": 15,
+        "support": 3
       },
       {
         "year": 2022,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 49,
+        "low": 6,
+        "core": 3,
+        "support": 3
       },
       {
         "year": 2023,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 54,
+        "low": 7,
+        "core": 6,
+        "support": 1
       },
       {
         "year": 2024,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 43,
+        "low": 12,
+        "core": 10,
+        "support": 2
       },
       {
         "year": 2025,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 22,
+        "low": 8,
+        "core": 5,
+        "support": 3
       }
     ],
-    "惠州市": [
+    "惠州": [
       {
         "year": 2000,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2001,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2002,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2003,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2004,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2005,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 3,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2006,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 9,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2007,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 14,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2008,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 4,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2009,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 1,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2010,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 4,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2011,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 14,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2012,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 25,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2013,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 58,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2014,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 52,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2015,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 77,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2016,
-        "candidates": 19,
-        "a": 17,
-        "b": 1,
-        "c": 1
+        "all": 108,
+        "low": 5,
+        "core": 5,
+        "support": 0
       },
       {
         "year": 2017,
-        "candidates": 23,
-        "a": 20,
-        "b": 2,
-        "c": 1
+        "all": 153,
+        "low": 11,
+        "core": 11,
+        "support": 0
       },
       {
         "year": 2018,
-        "candidates": 1,
-        "a": 0,
-        "b": 0,
-        "c": 1
+        "all": 166,
+        "low": 2,
+        "core": 2,
+        "support": 0
       },
       {
         "year": 2019,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 143,
+        "low": 1,
+        "core": 1,
+        "support": 0
       },
       {
         "year": 2020,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 193,
+        "low": 7,
+        "core": 7,
+        "support": 0
       },
       {
         "year": 2021,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 187,
+        "low": 6,
+        "core": 6,
+        "support": 0
       },
       {
         "year": 2022,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 132,
+        "low": 2,
+        "core": 1,
+        "support": 1
       },
       {
         "year": 2023,
-        "candidates": 4,
-        "a": 2,
-        "b": 2,
-        "c": 0
+        "all": 155,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2024,
-        "candidates": 1,
-        "a": 1,
-        "b": 0,
-        "c": 0
+        "all": 163,
+        "low": 9,
+        "core": 8,
+        "support": 1
       },
       {
         "year": 2025,
-        "candidates": 7,
-        "a": 6,
-        "b": 1,
-        "c": 0
+        "all": 30,
+        "low": 1,
+        "core": 1,
+        "support": 0
       }
     ],
-    "江门市": [
+    "江门": [
       {
         "year": 2000,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2001,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2002,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2003,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2004,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2005,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2006,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2007,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2008,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2009,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2010,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2011,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2012,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2013,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2014,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2015,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2016,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2017,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 4,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2018,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 8,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2019,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 11,
+        "low": 3,
+        "core": 0,
+        "support": 3
       },
       {
         "year": 2020,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 7,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2021,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 9,
+        "low": 4,
+        "core": 4,
+        "support": 0
       },
       {
         "year": 2022,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 18,
+        "low": 1,
+        "core": 1,
+        "support": 0
       },
       {
         "year": 2023,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 9,
+        "low": 2,
+        "core": 2,
+        "support": 0
       },
       {
         "year": 2024,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 6,
+        "low": 6,
+        "core": 6,
+        "support": 0
       },
       {
         "year": 2025,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 2,
+        "low": 1,
+        "core": 1,
+        "support": 0
       }
     ],
-    "肇庆市": [
+    "肇庆": [
       {
         "year": 2000,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2001,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2002,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2003,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2004,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2005,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2006,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2007,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2008,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2009,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2010,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2011,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2012,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2013,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2014,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2015,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 0,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2016,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 1,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2017,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 1,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2018,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 20,
+        "low": 2,
+        "core": 2,
+        "support": 0
       },
       {
         "year": 2019,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 10,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2020,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 57,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2021,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 1,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2022,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 6,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2023,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 5,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2024,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 4,
+        "low": 0,
+        "core": 0,
+        "support": 0
       },
       {
         "year": 2025,
-        "candidates": 0,
-        "a": 0,
-        "b": 0,
-        "c": 0
+        "all": 2,
+        "low": 0,
+        "core": 0,
+        "support": 0
       }
     ]
+  },
+  "notes": {
+    "all": "城市内全部专利（专利级）。",
+    "low": "城市内低空技术专利（专利级，核心 + 支撑 = 低空）。"
   }
 }

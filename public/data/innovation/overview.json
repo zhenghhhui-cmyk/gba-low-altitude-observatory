@@ -1,88 +1,271 @@
 {
   "meta": {
     "module": "Innovation Output",
-    "sourceFileName": "珠三角九市低空技术专利筛选结果_2000-2025_V1.0.xlsx",
-    "dataVersion": "V1.0",
-    "scriptVersion": "1.0.0",
-    "generatedAt": "2026-12-11T12:14:22+08:00",
-    "sourceFileLastModified": "2026-12-11T11:40:54+08:00",
+    "dataVersion": "2026-12-28-V2",
+    "scriptVersion": "2.0.0",
+    "generatedAt": "2026-12-28T16:04:16+08:00",
+    "sourceFileLastModified": "2026-12-28T13:44:27+08:00",
     "studyPeriod": {
       "startYear": 2000,
       "endYear": 2025
     },
     "observedRange": {
-      "startYear": 2014,
-      "endYear": 2025
+      "all": {
+        "startYear": 2000,
+        "endYear": 2025
+      },
+      "low": {
+        "startYear": 2009,
+        "endYear": 2025
+      }
     },
-    "countingNote": "区域按专利唯一ID去重；城市按城市内部专利唯一ID去重；企业关联按企业—专利组合计数。"
+    "sourceFiles": [
+      {
+        "key": "lowPatents",
+        "fileName": "企业低空相关专利信息表（2000-2025）.xlsx",
+        "sheet": "企业低空相关专利信息表",
+        "rows": 4672,
+        "bytes": 4052323,
+        "lastModified": "2026-12-28T13:44:27+08:00"
+      },
+      {
+        "key": "lowEnterprises",
+        "fileName": "企业低空相关创新产出总表（2000-2025）.xlsx",
+        "sheet": "企业低空相关创新产出总表",
+        "rows": 15742,
+        "bytes": 1697141,
+        "lastModified": "2026-12-28T13:14:41+08:00"
+      },
+      {
+        "key": "allPatents",
+        "fileName": "企业全部专利信息表（2000-2025）.xlsx",
+        "sheet": "企业全部专利信息表",
+        "rows": 65093,
+        "bytes": 44215258,
+        "lastModified": "2026-12-28T13:44:10+08:00"
+      },
+      {
+        "key": "allEnterprises",
+        "fileName": "企业创新产出总表（2000-2025）.xlsx",
+        "sheet": "企业创新产出总表",
+        "rows": 15742,
+        "bytes": 1727768,
+        "lastModified": "2026-12-28T13:14:21+08:00"
+      }
+    ],
+    "techRuleVersion": "LOWALT-TECH-1.0",
+    "identificationMethod": "组合文本证据及IPC/CPC候选辅助",
+    "verificationStatus": "规则分级",
+    "countingNote": "低空技术专利按唯一申请号计数（专利级）；企业—专利关联按（企业, 专利）对计数，同一专利由多家企业共同关联时在各企业分别计数（关联级）。主口径为珠三角九市；全量口径含 7 家非九市企业（29 件低空专利）仅用于披露差额，不进入九市图表与排行。"
+  },
+  "scope": {
+    "primary": "珠三角九市",
+    "cities": [
+      "广州",
+      "深圳",
+      "珠海",
+      "佛山",
+      "东莞",
+      "中山",
+      "惠州",
+      "江门",
+      "肇庆"
+    ],
+    "full": {
+      "enterprises": 15742,
+      "patentEnterprises": 2094,
+      "allPatents": 65093,
+      "allLinks": 65135,
+      "lowPatents": 4672,
+      "lowLinks": 4685,
+      "lowEnterprises": 643,
+      "corePatents": 2904,
+      "supportPatents": 1768,
+      "coreLinks": 2908,
+      "supportLinks": 1777
+    },
+    "nine": {
+      "enterprises": 15735,
+      "patentEnterprises": 2090,
+      "allPatents": 65012,
+      "allLinks": 65054,
+      "lowPatents": 4643,
+      "lowLinks": 4656,
+      "lowEnterprises": 641,
+      "corePatents": 2899,
+      "supportPatents": 1744,
+      "coreLinks": 2903,
+      "supportLinks": 1753
+    },
+    "nonNine": {
+      "enterprises": 7,
+      "patentEnterprises": 4,
+      "allPatents": 81,
+      "allLinks": 81,
+      "lowPatents": 29,
+      "lowLinks": 29,
+      "lowEnterprises": 2,
+      "cities": [
+        {
+          "city": "杭州",
+          "enterprises": 1,
+          "lowEnterprises": 1,
+          "allPatentEnterprises": 1,
+          "lowPatents": 28,
+          "allPatents": 69
+        },
+        {
+          "city": "合肥",
+          "enterprises": 1,
+          "lowEnterprises": 1,
+          "allPatentEnterprises": 1,
+          "lowPatents": 1,
+          "allPatents": 5
+        },
+        {
+          "city": "韶关",
+          "enterprises": 1,
+          "lowEnterprises": 0,
+          "allPatentEnterprises": 1,
+          "lowPatents": 0,
+          "allPatents": 6
+        },
+        {
+          "city": "湘潭",
+          "enterprises": 1,
+          "lowEnterprises": 0,
+          "allPatentEnterprises": 1,
+          "lowPatents": 0,
+          "allPatents": 1
+        },
+        {
+          "city": "武汉",
+          "enterprises": 1,
+          "lowEnterprises": 0,
+          "allPatentEnterprises": 0,
+          "lowPatents": 0,
+          "allPatents": 0
+        },
+        {
+          "city": "云浮",
+          "enterprises": 1,
+          "lowEnterprises": 0,
+          "allPatentEnterprises": 0,
+          "lowPatents": 0,
+          "allPatents": 0
+        },
+        {
+          "city": "清远",
+          "enterprises": 1,
+          "lowEnterprises": 0,
+          "allPatentEnterprises": 0,
+          "lowPatents": 0,
+          "allPatents": 0
+        }
+      ]
+    }
   },
   "kpis": {
-    "mainSamplePatents": 21538,
-    "rawKeywordHits": 723,
-    "extendedOrIpcAdded": 46,
-    "screenedCandidates": 769,
-    "highConfidence": 576,
-    "potentiallyRelevant": 120,
-    "technicalCandidates": 696,
-    "productDesigns": 73,
-    "enterprises": 68,
-    "enterprisePatentLinks": 820,
-    "crossCityPatents": 4,
-    "ipcB64uCandidates": 117,
-    "inventionCandidates": 391,
-    "utilityCandidates": 305,
-    "cityDedupSum": 773
-  },
-  "tiers": [
-    {
-      "key": "A",
-      "name": "High-confidence Technical Candidates",
-      "nameZh": "高置信低空技术候选",
-      "count": 576,
-      "types": {
-        "发明专利": 317,
-        "实用新型专利": 259,
-        "外观设计专利": 0
-      },
-      "inConservativeCount": true,
-      "definition": "发明/实用新型，标题直接命中对象词或 IPC 含 B64U；属规则筛选的高置信候选，仍建议抽样核验。"
+    "nine": {
+      "lowPatents": 4643,
+      "lowLinks": 4656,
+      "corePatents": 2899,
+      "supportPatents": 1744,
+      "lowEnterprises": 641,
+      "allPatents": 65012,
+      "allLinks": 65054,
+      "patentEnterprises": 2090
     },
-    {
-      "key": "B",
-      "name": "Potentially Relevant Patents",
-      "nameZh": "潜在相关专利（待复核）",
-      "count": 120,
-      "types": {
-        "发明专利": 74,
-        "实用新型专利": 46,
-        "外观设计专利": 0
-      },
-      "inConservativeCount": false,
-      "definition": "发明/实用新型，仅摘要或主权项命中，标题与 IPC 均无直接证据；待逐项复核，不并入保守口径。"
-    },
-    {
-      "key": "C",
-      "name": "Low-altitude Product Designs",
-      "nameZh": "低空产品外观设计",
-      "count": 73,
-      "types": {
-        "发明专利": 0,
-        "实用新型专利": 0,
-        "外观设计专利": 73
-      },
-      "inConservativeCount": false,
-      "definition": "低空产品外观设计单列，不计入发明与实用新型的技术专利统计。"
+    "full": {
+      "lowPatents": 4672,
+      "lowLinks": 4685,
+      "corePatents": 2904,
+      "supportPatents": 1768,
+      "lowEnterprises": 643,
+      "allPatents": 65093,
+      "allLinks": 65135,
+      "patentEnterprises": 2094
     }
-  ],
-  "counters": {
-    "regionUnique": 769,
-    "cityDedupSum": 773,
-    "crossCityPatents": 4,
-    "cityOvercount": 4
   },
-  "observedRange": {
-    "startYear": 2014,
-    "endYear": 2025
+  "composition": {
+    "level": {
+      "patent": {
+        "core": 2904,
+        "support": 1768
+      },
+      "link": {
+        "core": 2908,
+        "support": 1777
+      }
+    },
+    "type": {
+      "patent": {
+        "inventionApply": 1509,
+        "inventionGrant": 854,
+        "utility": 2309,
+        "design": 0
+      },
+      "link": {
+        "inventionApply": 1509,
+        "inventionGrant": 867,
+        "utility": 2309,
+        "design": 0
+      }
+    },
+    "granted": {
+      "patent": {
+        "yes": 3260,
+        "no": 1412
+      },
+      "link": {
+        "yes": 3273,
+        "no": 1412
+      }
+    },
+    "ipcHit": {
+      "patent": {
+        "yes": 3704,
+        "no": 968
+      },
+      "link": {
+        "yes": 3714,
+        "no": 971
+      }
+    },
+    "major": {
+      "patent": {
+        "飞行器技术": 2904,
+        "运行与支撑技术": 953,
+        "任务应用技术": 815
+      },
+      "link": {
+        "飞行器技术": 2908,
+        "运行与支撑技术": 958,
+        "任务应用技术": 819
+      }
+    },
+    "allPatents": {
+      "patent": {
+        "inventionApply": 19026,
+        "inventionGrant": 10124,
+        "utility": 25190,
+        "design": 10753,
+        "total": 65093
+      }
+    }
   },
-  "preObservedNote": "2000—2013 年在当前筛选结果中没有候选记录；这反映词表与检索范围的观察起点，不表示珠三角当时没有低空技术创新。"
+  "otherTags": {
+    "patents": 2082,
+    "labels": 2827,
+    "distinct": 13
+  },
+  "excluded": {
+    "bPendingLowLinks": 569,
+    "bPendingAllLinks": 16147,
+    "techCPendingPatents": 12925,
+    "notes": [
+      "B 类待复核低空专利（企业关联 569 条）主体证据不足，未计入任何合计，仅作上限参考。",
+      "技术 C 类待核验专利 12,925 件（源表说明）未纳入统计。"
+    ]
+  }
 }
