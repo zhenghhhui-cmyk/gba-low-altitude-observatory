@@ -91,12 +91,14 @@ Environment note: on this machine the default `python` lacks numpy/pandas; the p
 
 - Repository: `https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory` (public, `main`).
 - V3 migration commit `a5296f9` pushed to `main` (2026-12-28) as `zhenghhhui-cmyk`; Git Credential Manager stores the credential, so pushes need no new login. `github.com` HTTPS through the session proxy can be intermittent; retry if needed.
+- **0.4.0 published as `6128279` (2026-12-28).** On this run `github.com:443` answered `CONNECT tunnel failed, response 502` through the session proxy while `api.github.com` worked, so the local commit was published through the GitHub Git Data API (blobs → tree with `base_tree` → commit → `PATCH /git/refs/heads/main`); the resulting tree `792c949` is byte-identical to the local commit and the commit object was written back locally, so `main` and `origin/main` both point at `6128279` and no manual sync is needed. If `git push` fails again with 502, either retry or reuse the same API route (`D:\WorkBuddyspace\2026-12-28-11-58-53\push_via_api.py` was a one-off outside the repo).
 - Do not upload `.local-data/`, original workbooks or the enterprise list. The V3 workbook is read at build time only.
 
 ## Netlify state
 
 - Site: `https://gba-low-altitude-observatory.netlify.app`; site ID `4023e5a4-e1db-462f-99b1-82bd5f8572ec`; account `huihui-zheng`.
 - Linked to the GitHub repo, branch `main`; build command and publish dir come from `netlify.toml`. Pushing `main` triggers a build automatically.
+- Deploy of `6128279` (0.4.0) verified 2026-12-28: live `index.html` serves `assets/index-Bf1Zvs_4.js` + `assets/index-CUvqmPBA.css`, and `/assets/IndustryPage-D1xO1Vml.js` (67,678 B), `/assets/EvolutionPage-B-PDjzKV.js` (9,707 B) match the local build byte-for-byte; `/`, `/industry`, `/industry?mode=cum&radar=overlay`, `/methodology`, `/cities`, `/evolution`, `/data/industry_cube.json`, `/data/industry_statistics.json` all return HTTP 200; live `/data/industry_cube.json` is 142,099 bytes, `calibers` keys only `broad` / `exact`, `headline.labeledBroadInScope = 15358`, `labeledExactInScope = 6898`, `broadCore = 10412`, `broadNonCore = 4946`, `broadBoth = 0`.
 - Deploy of `a5296f9` verified 2026-12-28: live entry `assets/index-CUPEdg72.js` matches local build; `/`, `/industry`, `/methodology`, `/cities`, `/evolution`, `/data/industry_statistics.json` return HTTP 200; live `/data/industry_cube.json` is 142,099 bytes with 234 measures, `calibers` keys only `broad` / `exact`, `headline.labeledBroadInScope = 15358`, `labeledExactInScope = 6898`; live `/data/overview.json` has `studyPeriodCount = 15358`, `rawStudyPeriodCount = 15742`, `excludedInScope.count = 384`, `coreCount = 10412`, `chainCounts` 8,637 / 1,286 / 706 / 4,729.
 
 ## Remaining work

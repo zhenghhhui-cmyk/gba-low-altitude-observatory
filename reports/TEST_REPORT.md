@@ -43,6 +43,6 @@
 
 ## 发布状态
 
-- **GitHub**：迁移提交 `a5296f9` 已推送到 `main`（作者 `zhenghhhui-cmyk`）。
-- **Netlify**：推送后自动构建并上线，2026-12-28 实测线上入口 `assets/index-CUPEdg72.js` 与本地构建一致；`/`、`/industry`、`/methodology`、`/cities`、`/evolution`、`/data/industry_statistics.json` 均返回 HTTP 200；线上 `/data/industry_cube.json` 为 142,099 字节、234 个度量，`calibers` 仅 `broad` / `exact`，`headline.labeledBroadInScope = 15358`、`labeledExactInScope = 6898`；线上 `/data/overview.json` 的 `studyPeriodCount = 15358`、`rawStudyPeriodCount = 15742`、`excludedInScope.count = 384`、`coreCount = 10412`、`chainCounts = 8,637/1,286/706/4,729`。
+- **GitHub**：0.4.0 提交 `6128279` 已发布到 `main`（作者 `zhenghhhui-cmyk`）；当次会话代理对 `github.com:443` 返回 502，改用 GitHub Git Data API 发布（blob → tree → commit → 更新 ref），树对象 `792c949` 与本地提交一致，本地 `main` / `origin/main` 均已对齐 `6128279`。此前迁移提交 `a5296f9` 保持为父提交。
+- **Netlify**：更新 `main` 后自动构建并上线，2026-12-28 实测线上 `index.html` 引用 `assets/index-Bf1Zvs_4.js` + `assets/index-CUvqmPBA.css`；`/assets/IndustryPage-D1xO1Vml.js`（67,678 B）、`/assets/EvolutionPage-B-PDjzKV.js`（9,707 B）与本地构建字节一致；`/`、`/industry`、`/industry?mode=cum&radar=overlay`、`/methodology`、`/cities`、`/evolution`、`/data/industry_cube.json`、`/data/industry_statistics.json` 均返回 HTTP 200；线上 `/data/industry_cube.json` 为 142,099 字节，`calibers` 仅 `broad` / `exact`，`headline` 中 `labeledBroadInScope = 15358`、`labeledExactInScope = 6898`、`broadCore = 10412`、`broadNonCore = 4946`、`broadBoth = 0`。上一版 `a5296f9` 的线上核验记录保留在 HANDOFF。
 - 企业名单仍仅在本机开发预览中使用，未进入公开仓库或线上产物。
