@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 — 2026-12-28
+
+- **雷达图默认就是「九市叠加」，并可自选叠加哪些城市。** The radar used to open in 单市对比 and hid the overlay behind a small toggle and an in-chart legend; the user reported the nine-city overlay still looked unavailable. Now 九市叠加 is the default view (`?radar=single` opts into single-city comparison; an omitted `radar` or `radar=overlay` is the overlay). The view toggle is enlarged (9px → 11px). A 叠加城市 chip row above the chart lets the reader check/uncheck each of the nine cities (at least one is kept; `全选九市` restores all), and cities that are not overlaid fade out in the nine mini radar cards and the ranked score table.
+- **Overlay reading aids.** In overlay mode the dimension list on the right shows the highest and lowest overlaid city with their score for each dimension (computed only over the overlaid cities, shown when at least two are checked); the card header shows `叠加 n/9 市` plus `已高亮 <city>` when a city slice is active; the tooltip still gives one city's five scores and composite. The in-chart legend was removed in favour of the chips, so the desktop overlay chart got its full 400px height back (380px on mobile) instead of 340px.
+- **URL contract.** `radar` is now opt-out: `?radar=single` = single-city profile, omitted (or `?radar=overlay`) = nine-city overlay. A `radar` parameter without `tab` or hash still keeps 总览 and scrolls to `#radar`; 重置 clears `radar` back to the overlay. The chosen subset of cities is page-local state (not written to the URL) and resets to all nine on reload. Scores, normalisation and the composite are unchanged — switching views or adding/removing cities never re-scores.
+
 ## 0.5.0 — 2026-12-28
 
 - **产业结构页拆成 5 个板块。** The page was one very long scroll; it is now one default 总览 board (A 切片概览 → B 城市内部结构 → G 五维评价 → H 分类目录 → I 来源字段 → ! 口径与局限, with its `.subnav` anchor row and B/C/D order renumbered) plus four standalone boards holding one dimension each: **C 四大业态** (`?tab=major`), **D 核心与非核心** (`?tab=core`), **E 产业链** (`?tab=chain`) and the new **F 规模与生命周期** (`?tab=scale`). A sticky tab bar (`SectionTabs`: role=tablist, ← → Home End keyboard, `n / 5` counter) sits under the slice bar with prev/next pagers at the bottom of each board; switching while the bar is stuck lands on the top of the new board. Only the active board is mounted.

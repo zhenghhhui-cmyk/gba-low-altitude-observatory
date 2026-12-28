@@ -414,11 +414,23 @@ h1, h2, h3, p { margin-top: 0; }
 .coreSplitTable .dataTable tbody tr:hover { background: #f6fafd; }
 
 /* Radar view tabs */
-.radarViewBar { display: inline-flex; gap: 3px; background: #f1f5f8; border-radius: 6px; padding: 3px; margin: 2px 0 10px; }
-.radarViewButton { border: 0; background: transparent; border-radius: 4px; padding: 6px 12px; font-size: 9px; color: #64798c; }
+.radarControls { display: grid; gap: 8px; margin: 2px 0 10px; }
+.radarViewBar { display: inline-flex; justify-self: start; gap: 3px; background: #f1f5f8; border-radius: 6px; padding: 3px; margin: 0; }
+.radarViewButton { border: 0; background: transparent; border-radius: 4px; padding: 6px 14px; font-size: 11px; color: #64798c; cursor: pointer; }
 .radarViewButton.active { background: #fff; color: #1d4f74; box-shadow: 0 1px 3px rgba(23, 42, 61, .12); }
 .radarViewButton:hover { color: #1d4f74; }
-.radarOverlay { height: 400px !important; }
+.radarCityPicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.radarPickerLabel { font-size: 9px; color: #7b8b99; margin-right: 2px; }
+.radarCityChip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid #dbe4ec; background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 10px; color: #93a2af; cursor: pointer; }
+.radarCityChip i { width: 7px; height: 7px; border-radius: 50%; opacity: .4; }
+.radarCityChip.on { border-color: #b9d4ea; background: #f5f9fd; color: #23394d; font-weight: 600; }
+.radarCityChip.on i { opacity: 1; }
+.radarCityChip:hover { border-color: #9cc3e2; }
+.radarPickerAll { border: 0; background: transparent; padding: 4px; font-size: 9px; color: #2f6fb0; cursor: pointer; text-decoration: underline; }
+.radarPickerAll:disabled { color: #b6c2cc; text-decoration: none; cursor: default; }
+.radarCardActions { display: inline-flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.radarLeader { color: #2f6fb0 !important; }
+.radarMain.radarOverlay { height: 400px !important; }
 .cityIndustryLink { display: grid; gap: 5px; background: #fff; border: 1px solid #d9e9e4; border-radius: 8px; padding: 13px 14px; text-decoration: none; }
 .cityIndustryLink strong { font-size: 10px; color: #0e7f6f; }
 .cityIndustryLink span { font-size: 9px; line-height: 1.7; color: #6b7f90; }
@@ -439,6 +451,8 @@ h1, h2, h3, p { margin-top: 0; }
 .radarCard { background: #fff; border: 1px solid #e3e9ee; border-radius: 8px; padding: 8px 10px 7px; cursor: pointer; }
 .radarCard:hover { border-color: #b9d4ea; }
 .radarCard.active { border-color: #0b9f92; box-shadow: 0 0 0 1px rgba(11, 159, 146, .3) inset; }
+.radarCard.dimmed { opacity: .42; }
+.radarCard.dimmed:hover { opacity: .9; }
 .radarCard header { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
 .radarCard header strong { font-size: 10px; color: #2b4459; }
 .radarCard header span { font-size: 7px; color: #8b99a4; }
@@ -450,6 +464,8 @@ h1, h2, h3, p { margin-top: 0; }
 .cityScoreTable .dataTable { min-width: 720px; }
 .cityScoreTable .dataTable tbody tr { cursor: pointer; }
 .cityScoreTable .dataTable tbody tr:hover { background: #f6fafd; }
+.cityScoreTable .dataTable tbody tr.radarDimRow td { color: #b9c4cd; }
+.cityScoreTable .dataTable tbody tr.radarDimRow.radarDimRow strong, .cityScoreTable .dataTable tbody tr.radarDimRow.radarDimRow b { color: #b9c4cd; }
 .rankBadge { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #eff3f6; color: #6b7f90; font-size: 8px; font-family: 'DM Mono', monospace; }
 .rankBadge.top { background: #0b9f92; color: #fff; }
 
@@ -475,7 +491,7 @@ h1, h2, h3, p { margin-top: 0; }
   .sliceReadout { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .industryKpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .cityStructureCharts .chartCanvas, .radarMain { height: 280px !important; }
-  .radarOverlay { height: 380px !important; }
+  .radarMain.radarOverlay { height: 380px !important; }
   .coreSplitChart { height: 320px !important; }
   .pairChart, .annualPair.single .pairChart { height: 290px !important; }
 }

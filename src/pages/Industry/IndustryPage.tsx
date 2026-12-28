@@ -70,7 +70,9 @@ function parseAnnualView(params: URLSearchParams): AnnualView {
 }
 
 function parseRadarView(params: URLSearchParams): RadarView {
-  return params.get('radar') === 'overlay' ? 'overlay' : 'single'
+  // Nine-city overlay is the default view; `?radar=single` opts into the
+  // single-city profile against the nine-city average.
+  return params.get('radar') === 'single' ? 'single' : 'overlay'
 }
 
 export function IndustryPage() {
@@ -127,7 +129,7 @@ export function IndustryPage() {
   // Deep links such as /industry#radar or /industry#core must scroll after the
   // lazily loaded cube and the active board render; the browser tries to jump
   // before the sections exist. Targets that are already fully visible are left
-  // alone so that toggling a view (e.g. radar=overlay on the overview board)
+  // alone so that toggling a view (e.g. radar=single on the overview board)
   // does not move the page.
   useEffect(() => {
     if (!cube || !scrollAnchor) return
@@ -188,7 +190,7 @@ export function IndustryPage() {
     if (merged.from === DEFAULT_SLICE.from) next.delete('from'); else next.set('from', String(merged.from))
     if (merged.to === DEFAULT_SLICE.to) next.delete('to'); else next.set('to', String(merged.to))
     if (merged.mode === 'both') next.delete('mode'); else next.set('mode', merged.mode)
-    if (merged.radar === 'single') next.delete('radar'); else next.set('radar', merged.radar)
+    if (merged.radar === 'overlay') next.delete('radar'); else next.set('radar', merged.radar)
     setParams(next, { replace: true })
   }
 

@@ -56,8 +56,9 @@ export type TabLocation = {
 
 /**
  * Resolve the active board. Precedence: hash > `tab` > default (overview).
- * `?radar=overlay` without `tab` or hash stays on the overview board and asks
- * the page to scroll to the radar section instead of changing the URL.
+ * `?radar=overlay` / `?radar=single` without `tab` or hash stays on the overview
+ * board and asks the page to scroll to the radar section instead of changing
+ * the URL.
  */
 export function parseTab(params: URLSearchParams, hash: string): TabLocation {
   const hashId = hash.replace(/^#/, '')
@@ -69,7 +70,7 @@ export function parseTab(params: URLSearchParams, hash: string): TabLocation {
   if (raw && (SECTION_KEYS as string[]).includes(raw)) {
     return { tab: raw as SectionKey, anchor: '', fromHash: false }
   }
-  if (!raw && !hashId && params.get('radar') === 'overlay') {
+  if (!raw && !hashId && params.has('radar')) {
     return { tab: 'overview', anchor: 'radar', fromHash: false }
   }
   return { tab: 'overview', anchor: '', fromHash: false }
