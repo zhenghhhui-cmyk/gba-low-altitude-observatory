@@ -83,14 +83,14 @@ Environment note: on this machine the default `python` lacks numpy/pandas; the p
 ## GitHub state
 
 - Repository: `https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory` (public, `main`).
-- Pushed as `zhenghhhui-cmyk`; Git Credential Manager stores the credential, so pushes need no new login. `github.com` HTTPS through the session proxy can be intermittent; retry if needed.
+- V3 migration commit `a5296f9` pushed to `main` (2026-12-28) as `zhenghhhui-cmyk`; Git Credential Manager stores the credential, so pushes need no new login. `github.com` HTTPS through the session proxy can be intermittent; retry if needed.
 - Do not upload `.local-data/`, original workbooks or the enterprise list. The V3 workbook is read at build time only.
 
 ## Netlify state
 
 - Site: `https://gba-low-altitude-observatory.netlify.app`; site ID `4023e5a4-e1db-462f-99b1-82bd5f8572ec`; account `huihui-zheng`.
 - Linked to the GitHub repo, branch `main`; build command and publish dir come from `netlify.toml`. Pushing `main` triggers a build automatically.
-- After the V3 migration push, verify `/data/industry_cube.json` is anonymously reachable, its `calibers` keys are only `broad` / `exact`, and `headline.labeledBroadInScope == 15358`.
+- Deploy of `a5296f9` verified 2026-12-28: live entry `assets/index-CUPEdg72.js` matches local build; `/`, `/industry`, `/methodology`, `/cities`, `/evolution`, `/data/industry_statistics.json` return HTTP 200; live `/data/industry_cube.json` is 142,099 bytes with 234 measures, `calibers` keys only `broad` / `exact`, `headline.labeledBroadInScope = 15358`, `labeledExactInScope = 6898`; live `/data/overview.json` has `studyPeriodCount = 15358`, `rawStudyPeriodCount = 15742`, `excludedInScope.count = 384`, `coreCount = 10412`, `chainCounts` 8,637 / 1,286 / 706 / 4,729.
 
 ## Remaining work
 

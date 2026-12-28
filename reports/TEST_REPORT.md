@@ -38,5 +38,6 @@
 
 ## 发布状态
 
-- 本次口径迁移已提交并推送到 `main`，由 Netlify 自动构建发布；线上核验记录见下一次发布状态提交与 `HANDOFF.md`。
+- **GitHub**：迁移提交 `a5296f9` 已推送到 `main`（作者 `zhenghhhui-cmyk`）。
+- **Netlify**：推送后自动构建并上线，2026-12-28 实测线上入口 `assets/index-CUPEdg72.js` 与本地构建一致；`/`、`/industry`、`/methodology`、`/cities`、`/evolution`、`/data/industry_statistics.json` 均返回 HTTP 200；线上 `/data/industry_cube.json` 为 142,099 字节、234 个度量，`calibers` 仅 `broad` / `exact`，`headline.labeledBroadInScope = 15358`、`labeledExactInScope = 6898`；线上 `/data/overview.json` 的 `studyPeriodCount = 15358`、`rawStudyPeriodCount = 15742`、`excludedInScope.count = 384`、`coreCount = 10412`、`chainCounts = 8,637/1,286/706/4,729`。
 - 企业名单仍仅在本机开发预览中使用，未进入公开仓库或线上产物。

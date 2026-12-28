@@ -123,6 +123,6 @@ pnpm build
 网页版已部署：<https://gba-low-altitude-observatory.netlify.app>。`netlify.toml` 已配置 `pnpm build`、`dist` 发布目录、Node.js 24.22.3 和 SPA 刷新重写规则。
 
 - 线上站点：[gba-low-altitude-observatory.netlify.app](https://gba-low-altitude-observatory.netlify.app)（Netlify site ID `4023e5a4-e1db-462f-99b1-82bd5f8572ec`），匿名访问首页、七个主页面、城市详情页、`/data/overview.json` 与 `/data/industry_cube.json` 均返回 200。
-- 代码仓库：[zhenghhhui-cmyk/gba-low-altitude-observatory](https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory)，`main` 上部署提交为 `8044e43`（在 11b2d08 的更名 / 已分类口径 / 逐年序列之上，去掉五维评价的逐年走势），共 21 个提交、103 个文件，其后的提交只更新文档与发布记录。
-- 线上产物由 Netlify 从 GitHub 构建，`/data/industry_cube.json`（约 139 kB，234 个度量）可匿名获取。
+- 代码仓库：[zhenghhhui-cmyk/gba-low-altitude-observatory](https://github.com/zhenghhhui-cmyk/gba-low-altitude-observatory)，`main` 上部署提交为 `a5296f9`（全站迁移到 V3 企业分类成果3：宽口径 15,358 / 官方精确对应 6,898 / 核心 10,412 / 非核心 4,946 / 链位 8,637·1,286·706·4,729），其后的提交只更新文档与发布记录。
+- 线上产物由 Netlify 从 `a5296f9` 构建：入口包 `assets/index-CUPEdg72.js`、产业结构页分块 `assets/IndustryPage-7itaB_I1.js` 与本地 `pnpm build` 文件名一致；`/data/industry_cube.json`（142,099 字节，234 个度量，口径键仅 `broad` / `exact`，`headline.labeledBroadInScope = 15358`）可匿名获取。
 - Netlify 已与 GitHub 仓库绑定（构建命令 `pnpm build`、发布目录 `dist` 均来自 `netlify.toml`），每次推送 `main` 自动构建发布。
