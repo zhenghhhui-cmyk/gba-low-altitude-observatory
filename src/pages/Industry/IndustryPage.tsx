@@ -208,7 +208,8 @@ export function IndustryPage() {
   function onTabChange(key: SectionKey) {
     if (key === activeTab) return
     const bar = document.getElementById('industryTabs')
-    pendingTabScroll.current = Boolean(bar && bar.getBoundingClientRect().top <= 78)
+    const barTop = bar ? parseFloat(getComputedStyle(bar).top) || 0 : 0
+    pendingTabScroll.current = Boolean(bar && bar.getBoundingClientRect().top <= barTop + 4)
     const next = new URLSearchParams(params)
     if (key === 'overview') next.delete('tab')
     else next.set('tab', key)

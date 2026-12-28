@@ -10,17 +10,42 @@ type TabsProps = {
 
 /**
  * Board tab bar. Five boards: 总览 (the scrolling page) + C/D/E/F.
- * Sticky below the 74px top bar on desktop; a single horizontally scrollable
- * row on small screens. Keyboard: ← → Home End move the selection and the
- * focus together.
+ * Sticky right below the top bar at every width (the bar wraps on small
+ * screens, so the offset is measured from the real top bar height). Keyboard:
+ * ← → Home End move the selection and the focus together.
  */
 export function SectionTabs({ active, onChange }: TabsProps) {
   const refs = useRef<Array<HTMLButtonElement | null>>([])
+  const wrapRef = useRef<HTMLDivElement | null>(null)
   const activeIndex = SECTION_TABS.findIndex((tab) => tab.key === active)
 
   useEffect(() => {
     refs.current[activeIndex]?.scrollIntoView({ inline: 'nearest', block: 'nearest' })
   }, [activeIndex])
+
+  // Keep the sticky offset in sync with the real top bar height (74px on
+  // desktop, two rows on narrow screens) and expose the combined bar height so
+  // anchor jumps land below the sticky tab bar instead of underneath it.
+  useEffect(() => {
+    const wrap = wrapRef.current
+    if (!wrap) return
+    const topbar = document.querySelector<HTMLElement>('.topbar')
+    const sync = () => {
+      const top = Math.round((topbar ?? wrap).getBoundingClientRect().height) || 74
+      wrap.style.setProperty('--tabsTop', `${top}px`)
+      document.documentElement.style.setProperty('--tabsOffset', `${top + Math.round(wrap.getBoundingClientRect().height) + 12}px`)
+    }
+    sync()
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(sync)
+    observer?.observe(wrap)
+    if (topbar) observer?.observe(topbar)
+    window.addEventListener('resize', sync)
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', sync)
+      document.documentElement.style.removeProperty('--tabsOffset')
+    }
+  }, [])
 
   function select(index: number) {
     const tab = SECTION_TABS[index]
@@ -46,7 +71,7 @@ export function SectionTabs({ active, onChange }: TabsProps) {
   }
 
   return (
-    <div className="sectionTabsWrap" id="industryTabs">
+    <div className="sectionTabsWrap" id="industryTabs" ref={wrapRef}>
       <div className="sectionTabs" role="tablist" aria-label="产业结构板块" onKeyDown={onKeyDown}>
         {SECTION_TABS.map((tab, index) => {
           const selected = tab.key === active

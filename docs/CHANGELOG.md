@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2 — 2026-12-28
+
+- **板块导航栏在所有宽度下吸顶。** The board tab bar (`SectionTabs` / `.sectionTabsWrap`) was only sticky at `min-width: 1024px`, so as soon as the browser window was narrower than 1024 CSS px (narrow window, split screen, page zoom) the bar lost its sticky positioning and scrolled away with the page. It is now `position: sticky` at every width. The offset is no longer a breakpoint constant: `SectionTabs` measures the real top bar height (74px on desktop, 108px once the top bar wraps into two rows on narrow screens) and writes `--tabsTop`; a `ResizeObserver` on the top bar and the tab bar keeps it, plus the shared `--tabsOffset` (top bar + tab bar + 12px), in sync on resize and zoom.
+- **Landing positions follow the sticky bar.** Board switches while the bar is stuck (`onTabChange` now compares against the computed sticky `top`, not the hard-coded 78px) and `.subnav` anchor jumps land just below the sticky bar at every width (`scroll-margin-top: var(--tabsOffset)` on `.sectionBoard` and `.industryPage .analysisSection`; other pages keep the 158px default). The bar uses a softly blurred 97% white background so scrolling charts do not bleed through the stuck row. No URL, data, score or board-content changes.
+
 ## 0.5.1 — 2026-12-28
 
 - **雷达图默认就是「九市叠加」，并可自选叠加哪些城市。** The radar used to open in 单市对比 and hid the overlay behind a small toggle and an in-chart legend; the user reported the nine-city overlay still looked unavailable. Now 九市叠加 is the default view (`?radar=single` opts into single-city comparison; an omitted `radar` or `radar=overlay` is the overlay). The view toggle is enlarged (9px → 11px). A 叠加城市 chip row above the chart lets the reader check/uncheck each of the nine cities (at least one is kept; `全选九市` restores all), and cities that are not overlaid fade out in the nine mini radar cards and the ranked score table.
